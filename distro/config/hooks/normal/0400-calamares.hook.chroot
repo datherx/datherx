@@ -15,23 +15,34 @@ if [ -d "$BRAND" ]; then
   fi
 fi
 
-# Que el GRUB del sistema instalado vea a los otros sistemas.
-# Debian desactiva os-prober desde GRUB 2.06; sin esto, al instalar junto a
-# otro sistema el menú no lo muestra. Los paquetes "-bin" no traen
-# /etc/default/grub, así que se crea cuando falta.
+# Que el GRUB del sistema instalado vea a los otros sistemas y use el tema y
+# la tipografía de DatherX. Debian desactiva os-prober desde GRUB 2.06; sin
+# esto, al instalar junto a otro sistema el menú no lo muestra. Los paquetes
+# "-bin" no traen /etc/default/grub, así que se crea cuando falta.
 if [ ! -f /etc/default/grub ]; then
   cat > /etc/default/grub <<'GRUBEOF'
 # DatherX OS — configuración de GRUB.
 GRUB_DEFAULT=0
 GRUB_TIMEOUT=5
+GRUB_TIMEOUT_STYLE=menu
 GRUB_DISTRIBUTOR="DatherX OS"
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUB_CMDLINE_LINUX=""
 # Incluir los otros sistemas instalados en el menú.
 GRUB_DISABLE_OS_PROBER=false
+# Tema propio (fondo 16:9, DejaVu Sans) y resolución más alta disponible.
+GRUB_THEME="/boot/grub/themes/datherx/theme.txt"
+GRUB_GFXMODE=1920x1080,1600x900,1280x720,1024x768,auto
 GRUBEOF
-elif ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
-  printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+else
+  grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub \
+    || printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+  grep -q '^GRUB_THEME=' /etc/default/grub \
+    || printf '\n# DatherX: tema y tipografía del menú de arranque.\nGRUB_THEME="/boot/grub/themes/datherx/theme.txt"\n' >> /etc/default/grub
+  grep -q '^GRUB_GFXMODE=' /etc/default/grub \
+    || printf 'GRUB_GFXMODE=1920x1080,1600x900,1280x720,1024x768,auto\n' >> /etc/default/grub
+  grep -q '^GRUB_TIMEOUT_STYLE=' /etc/default/grub \
+    || printf 'GRUB_TIMEOUT_STYLE=menu\n' >> /etc/default/grub
 fi
 
 # No pisar el cargador de respaldo del otro sistema. La partición de arranque

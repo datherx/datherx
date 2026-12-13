@@ -1,0 +1,52 @@
+desktop-image: "background.png"
+desktop-color: "#0B0B0C"
+title-color: "#C9A227"
+title-font: "DejaVu Sans Regular 24"
+title-text: ""
+message-font: "DejaVu Sans Regular 16"
+terminal-font: "DejaVu Sans Regular 16"
+
+# barra de ayuda inferior
++ label {
+	top = 100%-46
+	left = 0
+	width = 100%
+	height = 20
+	text = "@KEYMAP_SHORT@"
+	align = "center"
+	color = "#6B6B70"
+	font = "DejaVu Sans Regular 16"
+}
+
+# menú de arranque
++ boot_menu {
+	left = 14%
+	width = 72%
+	top = 36%
+	height = 50%-60
+	item_color = "#F2F0EB"
+	item_font = "DejaVu Sans Regular 24"
+	selected_item_color = "#C9A227"
+	selected_item_font = "DejaVu Sans Regular 24"
+	item_height = 34
+	item_padding = 0
+	item_spacing = 10
+	icon_width = 0
+	icon_heigh = 0
+	item_icon_space = 0
+}
+
+# barra de tiempo de espera
++ progress_bar {
+	id = "__timeout__"
+	left = 14%
+	top = 34%
+	height = 14
+	width = 72%
+	font = "DejaVu Sans Regular 16"
+	text_color = "#0B0B0C"
+	fg_color = "#C9A227"
+	bg_color = "#2A2A2D"
+	border_color = "#C9A227"
+	text = "@TIMEOUT_NOTIFICATION_LONG@"
+}

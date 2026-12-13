@@ -2,6 +2,9 @@
 # DatherX OS — verificación previa a publicar la ISO.
 # Si falta algo de la marca o de la configuración, el build falla aquí
 # en vez de llegar a la web o a Archive.org.
+#
+# Numerado 9999 a propósito: verifica al final, cuando ya corrieron los
+# hooks de live-build (1000–9020), que son los que pueden deshacer ajustes.
 set -u
 
 VERSION_ESPERADA="${VERSION_ESPERADA:-0.4.0}"
@@ -86,6 +89,16 @@ contiene /etc/locale.conf 'LC_NUMERIC=es_MX.UTF-8' "números y fechas en formato
 contiene /etc/default/keyboard 'XKBLAYOUT="latam"' "teclado latinoamericano"
 contiene /etc/calamares/modules/locale.conf 'Mexico_City' \
   "el instalador propone Ciudad de México"
+
+# Menú de arranque con marca: fuente DejaVu para la ISO viva, tema completo
+# para el sistema instalado y GRUB_THEME en /etc/default/grub.
+requiere /boot/grub/themes/datherx/theme.txt "tema del menú instalado"
+requiere /boot/grub/themes/datherx/background.png "fondo del menú instalado"
+requiere /boot/grub/themes/datherx/dejavu24.pf2 "fuente grande del menú"
+contiene /etc/default/grub 'GRUB_THEME="/boot/grub/themes/datherx/theme.txt"' \
+  "el sistema instalado usa el tema de DatherX"
+contiene /etc/default/grub 'GRUB_GFXMODE=1920x1080' \
+  "el menú instalado busca pantalla completa"
 
 if command -v zenity >/dev/null 2>&1; then
   echo "  ok    zenity instalado (bienvenida y Acerca de)"

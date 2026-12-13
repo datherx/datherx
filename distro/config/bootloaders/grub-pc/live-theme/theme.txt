@@ -1,35 +1,36 @@
 desktop-image: "../splash.png"
+desktop-color: "#0B0B0C"
 title-color: "#C9A227"
-title-font: "Unifont Regular 16"
-title-text: "DatherX OS"
-message-font: "Unifont Regular 16"
-terminal-font: "Unifont Regular 16"
+title-font: "DejaVu Sans Regular 24"
+title-text: ""
+message-font: "DejaVu Sans Regular 16"
+terminal-font: "DejaVu Sans Regular 16"
 
 # barra de ayuda inferior
 + label {
-	top = 100%-50
+	top = 100%-46
 	left = 0
 	width = 100%
 	height = 20
 	text = "@KEYMAP_SHORT@"
 	align = "center"
 	color = "#6B6B70"
-	font = "Unifont Regular 16"
+	font = "DejaVu Sans Regular 16"
 }
 
 # menú de arranque
 + boot_menu {
 	left = 12%
 	width = 76%
-	top = 48%
-	height = 40%-60
+	top = 40%
+	height = 46%-60
 	item_color = "#F2F0EB"
-	item_font = "Unifont Regular 16"
+	item_font = "DejaVu Sans Regular 24"
 	selected_item_color = "#C9A227"
-	selected_item_font = "Unifont Regular 16"
-	item_height = 22
+	selected_item_font = "DejaVu Sans Regular 24"
+	item_height = 34
 	item_padding = 0
-	item_spacing = 4
+	item_spacing = 10
 	icon_width = 0
 	icon_heigh = 0
 	item_icon_space = 0
@@ -40,9 +41,9 @@ terminal-font: "Unifont Regular 16"
 	id = "__timeout__"
 	left = 15%
 	top = 100%-84
-	height = 16
+	height = 14
 	width = 70%
-	font = "Unifont Regular 16"
+	font = "DejaVu Sans Regular 16"
 	text_color = "#0B0B0C"
 	fg_color = "#C9A227"
 	bg_color = "#2A2A2D"

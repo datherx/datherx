@@ -53,7 +53,8 @@ unsquashfs -q -d "$RAIZ" "$MNT/live/filesystem.squashfs" \
   etc/xdg/autostart etc/xdg/xfce4/xfconf/xfce-perchannel-xml \
   usr/share/doc/datherx-os usr/share/themes/DatherX usr/share/icons/DatherX \
   usr/share/backgrounds/datherx usr/share/applications usr/share/xsessions \
-  usr/local/bin >/dev/null 2>&1
+  usr/local/bin etc/calamares/modules etc/default/grub etc/default/keyboard \
+  etc/locale.conf >/dev/null 2>&1
 
 ok()   { printf '  ok    %s\n' "$1"; }
 mal()  { printf '  FALLA %s\n' "$1"; fallos=$((fallos + 1)); }
@@ -107,6 +108,33 @@ hay etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml "configuraci�
 grep -q 'autologin-user=' "$RAIZ"/etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null \
   && mal "autologin estático (se heredaría al instalar)" \
   || ok "sin autologin estático"
+
+echo
+echo "-- menú de arranque --"
+if grep -q 'Iniciar DatherX OS' "$MNT/boot/grub/grub.cfg" 2>/dev/null; then
+  ok "el menú arranca DatherX directo, en español"
+else
+  mal "el menú de GRUB no trae la entrada «Iniciar DatherX OS»"
+fi
+grep -q 'Iniciar DatherX OS' "$MNT/isolinux/live.cfg" 2>/dev/null \
+  && ok "el menú de BIOS también" || mal "el menú de BIOS no trae la entrada"
+
+echo
+echo "-- instalación junto a otro sistema --"
+grep -q 'installEFIFallback: false' "$RAIZ/etc/calamares/modules/bootloader.conf" 2>/dev/null \
+  && ok "no pisa el cargador de respaldo del otro sistema" \
+  || mal "installEFIFallback sigue activo"
+grep -q 'efiBootloaderId: "DatherX_OS"' "$RAIZ/etc/calamares/modules/bootloader.conf" 2>/dev/null \
+  && ok "carpeta propia EFI/DatherX_OS" || mal "sin carpeta propia en la partición de arranque"
+grep -q 'GRUB_DISABLE_OS_PROBER=false' "$RAIZ/etc/default/grub" 2>/dev/null \
+  && ok "el menú incluirá los otros sistemas" || mal "os-prober desactivado"
+
+echo
+echo "-- idioma y teclado --"
+grep -q 'LANG=es_MX.UTF-8' "$RAIZ/etc/locale.conf" 2>/dev/null \
+  && ok "idioma es_MX.UTF-8" || mal "el idioma no es es_MX"
+grep -q 'XKBLAYOUT="latam"' "$RAIZ/etc/default/keyboard" 2>/dev/null \
+  && ok "teclado latam" || mal "el teclado no es latam"
 
 echo
 echo "-- paquetes --"

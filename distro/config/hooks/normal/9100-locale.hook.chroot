@@ -1,5 +1,11 @@
 #!/bin/sh
 # DatherX OS — idioma, teclado y zona horaria de México
+#
+# Este hook DEBE correr después de los hooks de live-build (1000–9020):
+# el hook 1020-create-locales-files hace
+#     echo "LANG=C.UTF-8" >/etc/default/locale
+# y como /etc/default/locale es un enlace a /etc/locale.conf, borraría el
+# idioma si corriéramos antes. Por eso está numerado 9100.
 set -e
 
 # Español de México, en todos los apartados (fechas, números, moneda...).

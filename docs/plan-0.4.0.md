@@ -36,13 +36,14 @@ Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
 | `hooks/normal/0300-desktop` + `datherx-autologin.service` | El autologin ya no se hereda al instalar: un servicio lo activa solo cuando existe `/run/live`. |
 | `usr/local/bin/datherx-bienvenida` y `datherx-acerca` | Ventana de bienvenida (instalar, ayuda, actualizaciones, sitio) y un «Acerca de DatherX» propio. |
 | `usr/share/doc/datherx-os/ayuda.html` | Guía rápida en español dentro del sistema, abierta en el navegador. |
-| `hooks/normal/0990-verifica` (nuevo) | Gate automático: el build falla si falta licencia, tema, iconos, bloqueador, versión o si quedó autologin estático. |
+| `hooks/normal/9999-verifica` (nuevo) | Gate automático: el build falla si falta licencia, tema, iconos, bloqueador, versión o si quedó autologin estático. |
 | `datherx-bloqueo` (corregido) | Deja Ctrl+Alt+L en `commands/custom` al iniciar sesión. Un archivo propio de atajos borraba TODOS los de Xfce. |
 | `datherx-bloquear` (nuevo) | Ctrl+Alt+L: bloquea solo en el sistema instalado; en la viva avisa que está desactivado. |
 | `base.list` + `hooks/normal/0700-bloqueo` | Bloqueador propio: `xfce4-screensaver` en lugar de `light-locker`, con Ctrl+Alt+L y bloqueo por inactividad solo en el sistema instalado. |
 | `hooks/normal/0300-desktop` | El login usa tema, iconos y fondo propios en vez de Adwaita. |
 | `hooks/normal/0600-marca-menus` (nuevo) | Quita «Xfce» del menú y del selector de sesión: terminal, preferencias, descripciones, «Acerca de Xfce» oculto y sesión `datherx`. |
 | `datherx-instalar` (corregido el 11-12) | Pasa `LANG`/`LANGUAGE` explícitos a Calamares: sin ellos el instalador salía en catalán, finés o alemán (Qt elegía una traducción al azar). El gate exige ese `LANG`. |
+| `hooks/normal/9100-locale` (renumerado el 12-12) | Idioma, teclado y zona horaria. Debe correr después de los hooks de live-build: `1020-create-locales-files` escribe `LANG=C.UTF-8` en `/etc/default/locale` (enlace a `/etc/locale.conf`) y si corriéramos antes lo borraría. El gate `9999-verifica` corre al final por la misma razón. |
 | `web/index.html` | Versión, SHA, tamaño, bitácora, botón principal e item nuevo de Archive. |
 
 `unattended-upgrades` viene instalado pero **deshabilitado en la ISO**: se
@@ -102,3 +103,24 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
   junto a Arch o Windows, el menú del sistema instalado ya los lista.
 - `grub-*-bin` no trae `/etc/default/grub`: el hook lo crea si falta (con
   `GRUB_DISABLE_OS_PROBER=false`), y el gate lo exige.
+
+## Ajustes del 12-12 (segunda pasada: idioma y menú de arranque)
+
+- **Idioma del sistema instalado**: live-build `1:20250505+deb13u1` ejecuta
+  su hook `1020-create-locales-files` **después** de los hooks propios y
+  escribe `LANG=C.UTF-8` en `/etc/default/locale`. Como `0200-locale` había
+  convertido ese archivo en enlace a `/etc/locale.conf`, el idioma se perdía
+  al final del build y la ISO arrancaba en inglés. Los hooks propios ahora se
+  numeran después de los de live-build: `9100-locale`, `9500-iconos`,
+  `9999-verifica`. Regla: cualquier hook propio que deba sobrevivir va con
+  número **mayor a 9020**.
+- **Menú de arranque (GRUB)**: fondo de 1920×1080 (antes 800×600, que GRUB
+  estiraba y se veía suave), `gfxmode` prueba `1920x1080,1600x900,1280x720,
+  1024x768,auto`, y tipografía DejaVu Sans 24 (`dejavu24.pf2`) en lugar de
+  Unifont de mapa de bits. Los .pf2 y el fondo viven en
+  `config/includes.binary/boot/grub/` (ISO) y
+  `config/includes.chroot/boot/grub/themes/datherx/` (sistema instalado).
+  Se regeneran con `tools/genera-menus.sh`.
+- **Sistema instalado con el mismo tema**: `0400-calamares` añade
+  `GRUB_THEME`, `GRUB_GFXMODE` y `GRUB_TIMEOUT_STYLE` a `/etc/default/grub`;
+  el gate `9999-verifica` exige el tema, el fondo, la fuente y ambas líneas.
