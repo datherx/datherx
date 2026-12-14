@@ -119,5 +119,16 @@
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
     "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales."
+  },
+  {
+    "slug": "practica-octava-con-regla",
+    "titulo": "Práctica — comprobar una octava con una regla",
+    "tipo": "practica",
+    "disciplina": "Física",
+    "tema": "Ondas estacionarias en una cuerda",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada."
   }
 ]
