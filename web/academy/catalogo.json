@@ -1,5 +1,16 @@
 [
   {
+    "slug": "como-usar-academy",
+    "titulo": "Cómo usar Academy sin perderte",
+    "tipo": "fundamento",
+    "disciplina": "Metodología",
+    "tema": "Uso de Academy",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio."
+  },
+  {
     "slug": "investigar-y-verificar",
     "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
     "tipo": "fundamento",
@@ -53,6 +64,17 @@
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
     "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano."
+  },
+  {
+    "slug": "pulso-compas-y-subdivision",
+    "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
+    "tipo": "disciplina",
+    "disciplina": "Música",
+    "tema": "Métrica y compás en la notación occidental",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos."
   },
   {
     "slug": "coordinacion-kernel-corazon",

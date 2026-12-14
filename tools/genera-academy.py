@@ -685,6 +685,14 @@ def render_vision() -> str:
 
 def render_portada(fichas: list[dict[str, Any]]) -> str:
     disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas})
+    guia = next((f["meta"]["slug"] for f in fichas if f["meta"]["slug"] == "como-usar-academy"), None)
+    enlace_guia = (
+        f'    <p style="margin:18px 0 0;color:var(--gris);font-size:14.5px">\n'
+        f'      ¿Primera vez aquí? <a class="enlace" href="{html.escape(guia, quote=True)}.html">Cómo usar Academy sin perderte →</a>\n'
+        f"    </p>\n"
+        if guia
+        else ""
+    )
     opts_disc = "\n".join(
         f'          <option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>'
         for d in disciplinas
@@ -738,7 +746,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         bloques_disc.append(
             f"""        <div class="bloque">
           <div class="rotulo">{html.escape(d)}</div>
-          <h3>{len(de_esa)} ficha(s)</h3>
+          <h3>{len(de_esa)} {'ficha' if len(de_esa) == 1 else 'fichas'}</h3>
           <ul>{enlaces}</ul>
         </div>"""
         )
@@ -757,6 +765,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       <a class="boton" href="#explorador">Explorar fichas</a>
       <a class="boton secundario" href="vision.html">Leer la visión fundacional</a>
     </div>
+{enlace_guia}
   </div>
 </div>
 
