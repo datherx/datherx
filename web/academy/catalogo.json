@@ -22,6 +22,17 @@
     "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo."
   },
   {
+    "slug": "ruta-de-entrada",
+    "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
+    "tipo": "fundamento",
+    "disciplina": "Metodología",
+    "tema": "Recorrido inicial sugerido",
+    "nivel": "inicial",
+    "estado": "propuesta",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito."
+  },
+  {
     "slug": "recurso-compartido-arranque",
     "titulo": "Compartir un recurso común sin borrar el de otro",
     "tipo": "caso",
