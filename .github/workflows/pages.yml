@@ -2,12 +2,19 @@ name: pages
 
 # Publica web/ en GitHub Pages (gratis, repo público).
 # URL: https://<usuario>.github.io/datherx/  ·  o dominio propio después.
+#
+# El trabajo «validar» corre antes del despliegue: si el contenido de
+# Academy está desincronizado, tiene enlaces rotos o cita commits que no
+# existen, no se publica nada. Para saltarlo en una emergencia, ejecuta
+# el workflow a mano y revisa el error en la pestaña Actions.
 
 on:
   push:
     branches: [master, main]
     paths:
       - "web/**"
+      - "academy/**"
+      - "tools/genera-academy.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -21,7 +28,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validar:
+    name: Validar antes de publicar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio con historial
+        uses: actions/checkout@v4
+        with:
+          # El generador comprueba que los commits citados existan.
+          fetch-depth: 0
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar fichas, enlaces y HTML sincronizado
+        run: python3 tools/genera-academy.py --check
+
   deploy:
+    name: Publicar en Pages
+    needs: validar
     runs-on: ubuntu-latest
     environment:
       name: github-pages
