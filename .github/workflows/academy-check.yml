@@ -1,0 +1,45 @@
+name: academy-check
+
+# Valida las fichas y el HTML generado de DatherX Academy.
+# No publica nada: solo avisa si el contenido está desincronizado,
+# tiene enlaces rotos, commits inexistentes o datos sensibles.
+
+on:
+  push:
+    branches: [master, main, academy]
+    paths:
+      - "academy/**"
+      - "tools/genera-academy.py"
+      - "web/academy/**"
+      - "web/sitemap.xml"
+      - ".github/workflows/academy-check.yml"
+  pull_request:
+    paths:
+      - "academy/**"
+      - "tools/genera-academy.py"
+      - "web/academy/**"
+      - "web/sitemap.xml"
+      - ".github/workflows/academy-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar Academy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio con historial
+        uses: actions/checkout@v4
+        with:
+          # El generador comprueba que los commits citados existan.
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar fichas, enlaces y HTML sincronizado
+        run: python3 tools/genera-academy.py --check

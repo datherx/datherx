@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se construyó Academy sin backend — DatherX Academy</title>
+<meta name="description" content="Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/academy-sin-backend.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html" class="activo">Academy</a>
+      <a href="vision.html">Visión</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html#ciclo">El ciclo</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / Ingeniería de software / Sitios estáticos y mejora progresiva</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Caso de estudio</span>
+      <span class="badge">Ingeniería de software</span>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-experiencia">Experiencia registrada</span>
+    </div>
+    <h1>Cómo se construyó Academy sin backend</h1>
+    <p class="entrada">Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Sitios estáticos y mejora progresiva</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Experiencia registrada</strong></div>
+      <div class="meta-item"><span>Origen verificable</span><strong>DatherX Academy · primera versión pública (<a class="enlace" href="https://github.com/datherx/datherx/commit/8552e16" rel="noopener noreferrer">8552e16</a>)</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <h2 id="que-pertenece-a-datherx-y-que-puedes-llevarte">Qué pertenece a DatherX y qué puedes llevarte</h2>
+<ul>
+<li><strong>Contexto original:</strong> publicar Academy dentro de la web de DatherX usando GitHub Pages, sin backend y sin cuentas.</li>
+<li><strong>Idea transferable:</strong> separar el contenido de su presentación, generar archivos estáticos y comprobar automáticamente que lo publicado coincide con la fuente.</li>
+</ul>
+<h2 id="el-problema">El problema</h2>
+<p>Academy necesitaba publicar fichas, casos y referencias verificables, pero no quería arrastrar infraestructura desde el primer día. Tampoco podía depender de una IA, de una base de datos remota ni de un servicio que hubiera que mantener aparte.</p>
+<p>Al mismo tiempo, la web de DatherX ya se publicaba como sitio estático en GitHub Pages. Añadir un servidor solo para Academy habría creado dos sistemas que mantener, dos formas de autenticación y un costo innecesario para una primera versión.</p>
+<h2 id="la-decision">La decisión</h2>
+<p>En lugar de construir una plataforma grande, se eligió una cadena sencilla:</p>
+<div class="tabla-env"><table><thead><tr><th>Capa</th><th>Qué se usa</th><th>Qué evita</th></tr></thead><tbody><tr><td>Contenido</td><td>Markdown con metadatos en <code>academy/fichas/</code></td><td>Editar HTML a mano y perder la fuente</td></tr><tr><td>Generación</td><td><code>tools/genera-academy.py</code>, solo librería estándar de Python</td><td>Dependencias, servidores y bases de datos</td></tr><tr><td>Presentación</td><td>HTML y CSS estáticos en <code>web/academy/</code></td><td>Depender de JavaScript para leer</td></tr><tr><td>Mejora</td><td>JavaScript opcional para filtros, copiar y cuaderno local</td><td>Funciones que se rompen sin conexión</td></tr><tr><td>Publicación</td><td>GitHub Pages sobre archivos ya generados</td><td>Un backend que haya que operar</td></tr></tbody></table></div>
+<p>El generador lee cada ficha, valida sus metadatos y produce el HTML, un <code>catalogo.json</code> y la entrada correspondiente en <code>sitemap.xml</code>. El HTML generado se guarda en el repositorio, porque GitHub Pages sirve archivos, no ejecuta el generador en cada visita.</p>
+<p>Ese guardado tiene un riesgo evidente: si alguien cambia una ficha y olvida regenerar, la web queda desactualizada. Para eso existe la comprobación.</p>
+<h2 id="como-se-comprueba">Cómo se comprueba</h2>
+<p>El comando principal es:</p>
+<pre><code class="language-sh">python3 tools/genera-academy.py --check</code></pre>
+<p>Ese modo no escribe nada: compara lo que debería generarse con lo que está guardado y falla si encuentra diferencias. También revisa:</p>
+<ul>
+<li>Campos obligatorios, tipos, niveles, estados y fechas.</li>
+<li>Que los commits citados en los casos existan de verdad en el historial.</li>
+<li>Que las conexiones entre fichas apunten a slugs existentes.</li>
+<li>Que no haya rutas personales, tokens ni contraseñas.</li>
+<li>Que no queden páginas HTML huérfanas en <code>web/academy/</code>.</li>
+</ul>
+<p>La primera publicación llevó seis fichas. Esta es la séptima. El flujo de GitHub Actions <code>academy-check</code> repite la validación cuando cambian las fichas, el generador o el HTML de Academy, con el historial completo del repositorio para poder comprobar los commits citados.</p>
+<h2 id="por-que-no-hay-backend-todavia">Por qué no hay backend (todavía)</h2>
+<p>Un backend tendría sentido si Academy necesitara cuentas, sincronización entre dispositivos, búsqueda sobre miles de fichas o contenido que cambia sin volver a publicar. Nada de eso era necesario para la primera versión.</p>
+<p>La decisión tiene límites claros:</p>
+<ul>
+<li><strong>No hay cuentas ni progreso en la nube.</strong> El cuaderno es local y se puede exportar, pero no se sincroniza solo.</li>
+<li><strong>No hay búsqueda de texto completo en el servidor.</strong> Los filtros actuales trabajan sobre las tarjetas ya cargadas.</li>
+<li><strong>No hay actualización automática de fuentes externas.</strong> Cada ficha declara su fecha de revisión y sus límites.</li>
+<li><strong>No hay IA integrada.</strong> Academy se lee y se usa sin ella.</li>
+</ul>
+<p>Si alguna de esas necesidades aparece de verdad, se puede evaluar una solución. Agregarla antes de tener la necesidad sería construir una promesa, no una capacidad.</p>
+<h2 id="la-misma-idea-fuera-de-la-informatica">La misma idea fuera de la informática</h2>
+<p>Piensa en un catálogo impreso de una biblioteca:</p>
+<ul>
+<li>El catálogo puede leerse sin electricidad, sin conexión y sin preguntar a nadie.</li>
+<li>Es barato de reproducir y fácil de archivar.</li>
+<li>Pero no se actualiza solo cuando llega un libro nuevo: alguien tiene que reimprimirlo.</li>
+</ul>
+<p>Un catálogo en línea con base de datos se actualiza al instante, pero necesita servidor, respaldo, permisos y alguien que lo mantenga. Ninguno de los dos es mejor en abstracto: depende de cuánto cambie la información, quién la use y qué recursos haya.</p>
+<p>Academy eligió el catálogo reproducible para empezar. La comparación se rompe si se usa para afirmar que un sitio estático «siempre es mejor»: para ventas en tiempo real, mensajería o datos médicos críticos, un sistema estático no alcanza.</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Abre Academy y desactiva JavaScript en el navegador. Comprueba que las fichas siguen leyéndose y que solo desaparecen los filtros y el cuaderno.</li>
+<li>Toma una nota breve y conviértela en HTML sin backend, a mano o con un script pequeño. Ábrela en el navegador y revisa que sus enlaces funcionen.</li>
+<li>Explica por qué guardar el HTML generado ayuda a GitHub Pages y qué riesgo crea. Después, explica cómo lo resuelve <code>--check</code>.</li>
+</ol>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿En qué momento un sitio estático deja de ser suficiente para un proyecto real?</li>
+<li>Si hubiera 500 fichas, ¿cómo buscarías sin backend y sin enviar tus búsquedas a un servidor?</li>
+<li>¿Qué datos no deberías guardar nunca en el almacenamiento local de un navegador?</li>
+<li>¿Qué diferencia hay entre validar que el HTML esté sincronizado y validar que el contenido sea correcto?</li>
+</ul>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Describe únicamente la primera versión publicada. No existen buscador con índice, cuentas, base de datos, comentarios ni IA integrada.</li><li>Las cifras y funciones corresponden al 2026-12-13 y pueden cambiar con las siguientes fichas.</li><li>El cuaderno personal vive en el navegador; si se borran los datos del sitio, se pierde.</li><li>GitHub Pages solo entrega archivos estáticos: no ejecuta código del servidor ni procesos en segundo plano.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber que una página web se descarga como archivos HTML, CSS y JavaScript</li><li>No se requiere servidor propio ni experiencia con bases de datos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Contenido versionable separado de la presentación</li><li>Generación estática a partir de Markdown</li><li>Validación automática antes de publicar</li><li>Mejora progresiva: primero HTML, después JavaScript</li><li>Independencia de servicios obligatorios y de IA</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>DatherX (2026-12-13) — Commit 8552e16 — <a class="enlace" href="https://github.com/datherx/datherx/commit/8552e16" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/8552e16</a></li><li>Archivo en el repositorio — tools/genera-academy.py</li><li>Archivo en el repositorio — academy/esquema.md</li><li>Registro de publicación — <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/49191182521" rel="noopener noreferrer">https://github.com/datherx/datherx/actions/runs/49191182521</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Fichas relacionadas</h3><ul><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="academy-sin-backend">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender para comprender. Comprender para construir. Construir para descubrir.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

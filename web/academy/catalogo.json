@@ -22,6 +22,17 @@
     "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos."
   },
   {
+    "slug": "academy-sin-backend",
+    "titulo": "Cómo se construyó Academy sin backend",
+    "tipo": "caso",
+    "disciplina": "Ingeniería de software",
+    "tema": "Sitios estáticos y mejora progresiva",
+    "nivel": "intermedio",
+    "estado": "experiencia",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados."
+  },
+  {
     "slug": "orden-ejecucion-idioma",
     "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
     "tipo": "caso",
