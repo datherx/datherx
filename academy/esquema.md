@@ -1,5 +1,9 @@
 # Esquema de fichas de DatherX Academy
 
+El documento fundacional vive en `academy/vision.md` y el generador lo publica
+como `web/academy/vision.html`. No edites el HTML generado a mano: cambia el
+Markdown y ejecuta `tools/genera-academy.py`.
+
 Cada ficha es un archivo Markdown (`.md`) dentro de `academy/fichas/`.
 Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor sencillo; listas con `- `).
 

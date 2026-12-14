@@ -240,6 +240,24 @@ article.contenido blockquote {
 }
 article.contenido blockquote p:last-child { margin-bottom: 0; }
 
+.indice-vision {
+  background: var(--panel); border: 1px solid var(--linea);
+  border-radius: var(--radio); padding: 20px 24px; margin: 0 0 32px;
+}
+article.contenido nav.indice-vision h2 {
+  margin: 0 0 12px; padding: 0; border: 0;
+  font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--oro);
+}
+article.contenido nav.indice-vision ol {
+  columns: 2; column-gap: 30px; margin: 0; padding-left: 20px;
+  font-size: 14.5px; line-height: 1.6;
+}
+article.contenido nav.indice-vision li { margin-bottom: 6px; break-inside: avoid; }
+.indice-vision a { color: var(--texto); }
+.indice-vision a:hover { color: var(--oro-claro); }
+article.contenido nav.indice-vision + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (max-width: 700px) { article.contenido nav.indice-vision ol { columns: 1; } }
+
 /* Código y tablas */
 code {
   font-family: Iosevka, "DejaVu Sans Mono", ui-monospace, monospace;

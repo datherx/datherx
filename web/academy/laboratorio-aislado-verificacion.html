@@ -23,6 +23,7 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html" class="activo">Academy</a>
+      <a href="vision.html">Visión</a>
       <a href="index.html#disciplinas">Disciplinas</a>
       <a href="index.html#ciclo">El ciclo</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,29 +58,29 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <h2>Regla de todo laboratorio</h2>
+      <h2 id="regla-de-todo-laboratorio">Regla de todo laboratorio</h2>
 <p>Antes de experimentar, <strong>separa el lugar de pruebas del lugar donde vives o trabajas</strong>. Cometer errores es útil para aprender solo cuando el error no destruye tu trabajo real.</p>
 <p>En esta práctica vas a comprobar una idea fundamental de integridad de datos: <em>si un archivo cambia aunque sea en una sola letra, su huella SHA-256 cambia por completo</em>.</p>
-<h2>Paso 1: crear el espacio aislado</h2>
+<h2 id="paso-1-crear-el-espacio-aislado">Paso 1: crear el espacio aislado</h2>
 <p>Crea una carpeta temporal exclusiva para la prueba y entra en ella:</p>
 <pre><code class="language-sh">mkdir -p /tmp/practica-academy
 cd /tmp/practica-academy</code></pre>
-<h2>Paso 2: crear un archivo de prueba y medirlo</h2>
+<h2 id="paso-2-crear-un-archivo-de-prueba-y-medirlo">Paso 2: crear un archivo de prueba y medirlo</h2>
 <p>Escribe una frase sencilla en un archivo y calcula su suma SHA-256:</p>
 <pre><code class="language-sh">printf &#x27;Hola Academy\n&#x27; &gt; prueba.txt
 sha256sum prueba.txt</code></pre>
 <p>Anota los primeros y últimos caracteres de la huella que apareció en pantalla.</p>
-<h2>Paso 3: formular una hipótesis y cambiar un carácter</h2>
+<h2 id="paso-3-formular-una-hipotesis-y-cambiar-un-caracter">Paso 3: formular una hipótesis y cambiar un carácter</h2>
 <p>Antes de ejecutar nada, responde mentalmente: <em>si cambio solo la <code>A</code> mayúscula por <code>a</code> minúscula, ¿cambiará solo un carácter de la huella o cambiará casi toda?</em></p>
 <p>Ahora compruébalo:</p>
 <pre><code class="language-sh">printf &#x27;Hola academy\n&#x27; &gt; prueba.txt
 sha256sum prueba.txt</code></pre>
 <p>Observa el resultado real y compáralo con tu hipótesis.</p>
-<h2>Paso 4: limpiar el laboratorio</h2>
+<h2 id="paso-4-limpiar-el-laboratorio">Paso 4: limpiar el laboratorio</h2>
 <p>Cuando termines, borra únicamente la carpeta temporal que creaste:</p>
 <pre><code class="language-sh">cd ~
 rm -rf /tmp/practica-academy</code></pre>
-<h2>Qué demuestra este experimento</h2>
+<h2 id="que-demuestra-este-experimento">Qué demuestra este experimento</h2>
 <ul>
 <li>Que un cambio mínimo en la entrada transforma por completo una suma criptográfica (<code>efecto avalancha</code>), razón por la cual sirve para verificar si una descarga de varios gigabytes llegó intacta o se dañó por un solo bit.</li>
 <li>Que puedes diseñar pruebas rápidas, medibles y reversibles antes de tocar un proyecto real.</li>
@@ -140,6 +141,7 @@ rm -rf /tmp/practica-academy</code></pre>
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#explorador">Todas las fichas</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>

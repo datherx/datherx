@@ -23,6 +23,7 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html" class="activo">Academy</a>
+      <a href="vision.html">Visión</a>
       <a href="index.html#disciplinas">Disciplinas</a>
       <a href="index.html#ciclo">El ciclo</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,37 +58,37 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <h2>Qué pertenece a DatherX y qué puedes llevarte a otro campo</h2>
+      <h2 id="que-pertenece-a-datherx-y-que-puedes-llevarte-a-otro-campo">Qué pertenece a DatherX y qué puedes llevarte a otro campo</h2>
 <ul>
 <li><strong>Contexto original (DatherX OS):</strong> cómo ordena <code>live-build</code> los scripts que construyen la imagen del sistema operativo en Debian 13.</li>
 <li><strong>Idea transferible (cualquier disciplina):</strong> cuando varios pasos modifican el <strong>mismo recurso o archivo</strong>, gana el último que escribe, no el que tenía la mejor intención.</li>
 </ul>
-<h2>El problema observado</h2>
+<h2 id="el-problema-observado">El problema observado</h2>
 <p>Al construir la imagen ISO de DatherX OS, un script propio configuraba el idioma en español de México (<code>LANG=es_MX.UTF-8</code>). Aun así, al arrancar la imagen, el instalador seguía saliendo en inglés.</p>
 <p>La primera suposición fácil habría sido culpar al programa instalador. En lugar de adivinar, se inspeccionó el archivo final dentro de la imagen generada y los scripts propios de la herramienta constructora (<code>live-build</code>).</p>
-<h2>Qué estaba pasando en realidad</h2>
+<h2 id="que-estaba-pasando-en-realidad">Qué estaba pasando en realidad</h2>
 <p>En <code>live-build</code>, los scripts de ajuste (llamados <em>hooks</em>) se ejecutan en orden alfabético según el número al inicio de su nombre:</p>
 <ol>
 <li>Primero corría el script propio de DatherX (numerado <code>0300</code>), escribiendo <code>es_MX.UTF-8</code> en <code>/etc/locale.conf</code> (al que apunta <code>/etc/default/locale</code>).</li>
 <li>Después, entre los números <code>1000</code> y <code>9020</code>, corrían los scripts internos de <code>live-build</code>. Uno llamado <code>1020-create-locales-files</code> ejecutaba <code>LANG=C.UTF-8 &gt; /etc/default/locale</code>, borrando el idioma anterior sin dar ningún mensaje de error.</li>
 </ol>
 <p>No había ningún fallo en el instalador: el problema era el <strong>orden de ejecución sobre un recurso compartido</strong>.</p>
-<h2>La decisión y la verificación</h2>
+<h2 id="la-decision-y-la-verificacion">La decisión y la verificación</h2>
 <p>En vez de pelear con el programa instalador o parchear síntomas, el script propio se renumeró a <code>9100-locale.hook.chroot</code> (después de <code>9020</code>), acompañado de una verificación automática (<code>9999-verifica.hook.chroot</code>) que comprueba el contenido real al final del armado.</p>
-<h2>Por qué esto importa fuera de Linux</h2>
+<h2 id="por-que-esto-importa-fuera-de-linux">Por qué esto importa fuera de Linux</h2>
 <p>El mismo patrón aparece en lugares que no tienen nada que ver con sistemas operativos:</p>
 <ul>
 <li><strong>En una cocina o taller:</strong> si alguien limpia y ordena una mesa antes de que otra persona corte madera encima, el orden final deja aserrín aunque el primero haya limpiado perfecto.</li>
 <li><strong>En organización de documentos:</strong> si dos personas editan la misma hoja de cálculo sin orden o control de versiones, la última copia guardada pisa los cambios de la primera.</li>
 <li><strong>En biología o medicina (analogía limitada):</strong> el momento en que ocurre una señal importa tanto como la señal misma; una sustancia liberada antes o después cambia el efecto.</li>
 </ul>
-<h2>Cómo comprobar lo aprendido</h2>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
 <ol>
 <li>Piensa en una tarea cotidiana donde dos pasos toquen lo mismo (por ejemplo, ordenar un cuarto, editar un trabajo en equipo o preparar una mezcla).</li>
 <li>Explica qué pasaría si inviertes el orden de los dos pasos.</li>
 <li>Propón una comprobación final sencilla que avise si el paso anterior fue sobrescrito.</li>
 </ol>
-<h2>Preguntas para seguir explorando</h2>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
 <ul>
 <li>¿Por qué un error que <strong>no muestra mensaje de fallo</strong> suele ser más difícil de encontrar que un programa que se cierra?</li>
 <li>¿En qué situaciones conviene impedir que el segundo paso toque el archivo, en lugar de solo mover el primer paso al final?</li>
@@ -148,6 +149,7 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#explorador">Todas las fichas</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>

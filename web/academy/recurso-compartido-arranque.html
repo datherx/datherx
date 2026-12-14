@@ -23,6 +23,7 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html" class="activo">Academy</a>
+      <a href="vision.html">Visión</a>
       <a href="index.html#disciplinas">Disciplinas</a>
       <a href="index.html#ciclo">El ciclo</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,15 +58,15 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <h2>Qué pertenece a DatherX y qué es transferible</h2>
+      <h2 id="que-pertenece-a-datherx-y-que-es-transferible">Qué pertenece a DatherX y qué es transferible</h2>
 <ul>
 <li><strong>Contexto original:</strong> cómo funciona la partición EFI (ESP) cuando conviven dos sistemas operativos en el mismo disco.</li>
 <li><strong>Principio transferible:</strong> cuando varios proyectos o personas comparten un recurso único, cada quien debe vivir en su propio espacio identificado y <strong>prohibir</strong> escribir sobre las rutas de respaldo comunes sin permiso.</li>
 </ul>
-<h2>El problema real al instalar junto a otro sistema</h2>
+<h2 id="el-problema-real-al-instalar-junto-a-otro-sistema">El problema real al instalar junto a otro sistema</h2>
 <p>En equipos modernos con arranque UEFI existe una sola partición común (la partición EFI, en formato FAT32) donde cada sistema operativo guarda su programa de arranque.</p>
 <p>Además de su carpeta propia, muchas herramientas copian por defecto un archivo de respaldo en una ruta universal llamada <code>EFI/BOOT/BOOTX64.EFI</code>. Si ya tenías otro sistema instalado (por ejemplo, Windows u otro Linux) que usaba ese archivo de respaldo, sobrescribirlo puede dejarlo sin arranque o sustituir su comportamiento.</p>
-<h2>Qué se hizo y cómo se comprobó</h2>
+<h2 id="que-se-hizo-y-como-se-comprobo">Qué se hizo y cómo se comprobó</h2>
 <p>En el instalador de DatherX (<code>0400-calamares.hook.chroot</code>) se fijaron dos reglas:</p>
 <ol>
 <li><strong>Espacio propio:</strong> <code>efiBootloaderId: &quot;DatherX_OS&quot;</code>, para que todos sus archivos de arranque vivan únicamente dentro de <code>EFI/DatherX_OS/</code>.</li>
@@ -77,14 +78,14 @@
 <li>Se completó la instalación en modo manual montando la partición EFI sin formatear.</li>
 <li>Después de instalar, se comprobó que <code>EFI/DatherX_OS/</code> existía con sus archivos y que el <code>md5sum</code> de <code>EFI/BOOT/BOOTX64.EFI</code> era exactamente el mismo.</li>
 </ul>
-<h2>La idea más allá de los sistemas operativos</h2>
+<h2 id="la-idea-mas-alla-de-los-sistemas-operativos">La idea más allá de los sistemas operativos</h2>
 <p>Piensa en una biblioteca o en una libreta compartida entre materias:</p>
 <ul>
 <li>Si cada materia usa su propia carpeta o separador (<code>español/</code>, <code>física/</code>, <code>música/</code>), pueden convivir cien temas sin estorbarse.</li>
 <li>Si todo el mundo escribe en «la primera página libre del frente», tarde o temprano alguien borra o tapa el trabajo de otro.</li>
 <li>Verificar no es «creer que no lo borré»: es comprobar antes y después que el trabajo ajeno sigue idéntico.</li>
 </ul>
-<h2>Cómo comprobar lo aprendido</h2>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
 <ol>
 <li>En un dispositivo o carpeta compartida que uses con alguien más, identifica qué parte debería ser «espacio común» (solo lectura o reglas claras) y qué parte debería tener una carpeta por persona o proyecto.</li>
 <li>Explica por qué <strong>medir antes y después</strong> (como comparar una suma de verificación) es más confiable que asumir que un programa «no tocó nada».</li>
@@ -145,6 +146,7 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#explorador">Todas las fichas</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>

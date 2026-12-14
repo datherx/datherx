@@ -16,11 +16,13 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
 RAIZ = Path(__file__).resolve().parent.parent
 FICHAS_DIR = RAIZ / "academy" / "fichas"
+VISION_PATH = RAIZ / "academy" / "vision.md"
 SALIDA_DIR = RAIZ / "web" / "academy"
 SITEMAP_PATH = RAIZ / "web" / "sitemap.xml"
 BASE_PUBLICA = "https://datherx.github.io/datherx"
@@ -224,9 +226,21 @@ def formatear_inline(texto: str) -> str:
     return texto
 
 
+def id_encabezado(texto: str, usados: dict[str, int]) -> str:
+    base = unicodedata.normalize("NFD", texto)
+    base = "".join(c for c in base if unicodedata.category(c) != "Mn")
+    base = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()
+    if not base:
+        base = "seccion"
+    n = usados.get(base, 0)
+    usados[base] = n + 1
+    return base if n == 0 else f"{base}-{n + 1}"
+
+
 def md_a_html(md: str) -> str:
     lineas = md.splitlines()
     out: list[str] = []
+    ids_usados: dict[str, int] = {}
     i = 0
     n = len(lineas)
 
@@ -262,8 +276,10 @@ def md_a_html(md: str) -> str:
         m_h = re.match(r"^(#{2,4})\s+(.+)$", stripped)
         if m_h:
             nivel = len(m_h.group(1))
-            contenido = formatear_inline(m_h.group(2).strip())
-            out.append(f"<h{nivel}>{contenido}</h{nivel}>")
+            texto_enc = m_h.group(2).strip()
+            contenido = formatear_inline(texto_enc)
+            ancla = id_encabezado(texto_enc, ids_usados)
+            out.append(f'<h{nivel} id="{ancla}">{contenido}</h{nivel}>')
             i += 1
             continue
 
@@ -377,6 +393,7 @@ def envolver_pagina(
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html"{' class="activo"' if activo == 'academy' else ''}>Academy</a>
+      <a href="vision.html"{' class="activo"' if activo == 'vision' else ''}>Visión</a>
       <a href="index.html#disciplinas">Disciplinas</a>
       <a href="index.html#ciclo">El ciclo</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -400,6 +417,7 @@ def envolver_pagina(
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#explorador">Todas las fichas</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
@@ -549,6 +567,122 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
     )
 
 
+def encabezados_h2(md: str) -> list[tuple[str, str]]:
+    usados: dict[str, int] = {}
+    salida: list[tuple[str, str]] = []
+    en_codigo = False
+    for linea in md.splitlines():
+        s = linea.strip()
+        if s.startswith("```"):
+            en_codigo = not en_codigo
+            continue
+        if en_codigo:
+            continue
+        m = re.match(r"^(#{2,4})\s+(.+)$", s)
+        if not m:
+            continue
+        texto = m.group(2).strip()
+        ancla = id_encabezado(texto, usados)
+        if len(m.group(1)) == 2:
+            salida.append((ancla, texto))
+    return salida
+
+
+def render_vision() -> str:
+    texto = VISION_PATH.read_text(encoding="utf-8")
+    lineas = texto.splitlines()
+    titulo = "DatherX Academy"
+    if lineas and lineas[0].startswith("# "):
+        titulo = lineas[0][2:].strip()
+        resto = lineas[1:]
+    else:
+        resto = lineas
+
+    inicio = next((i for i, l in enumerate(resto) if l.strip().startswith("## ")), len(resto))
+    intro = [
+        l.strip()
+        for l in resto[:inicio]
+        if l.strip() and not re.fullmatch(r"-{3,}", l.strip())
+    ]
+    subtitulo = intro[0] if intro else "Visión, filosofía, propósito y especificación fundacional"
+    lema = intro[1] if len(intro) > 1 else ""
+
+    md_cuerpo = "\n".join(resto[inicio:]).strip() + "\n"
+    secciones = encabezados_h2(md_cuerpo)
+    indice = "".join(
+        f'<li><a href="#{html.escape(ancla, quote=True)}">{html.escape(titulo_sec)}</a></li>'
+        for ancla, titulo_sec in secciones
+    )
+    cuerpo_render = md_a_html(md_cuerpo)
+
+    lema_html = (
+        f'<p style="margin:0;color:var(--oro-claro);font-size:clamp(16px,2vw,19px)">{html.escape(lema)}</p>'
+        if lema
+        else ""
+    )
+
+    cuerpo = f"""
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / Documento fundacional</div>
+    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:12px">Visión abierta · 27 secciones</div>
+    <h1>{html.escape(titulo)}</h1>
+    <p class="entrada">{html.escape(subtitulo)}.</p>
+    {lema_html}
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-vision" aria-label="Contenido del documento">
+        <h2>En esta página</h2>
+        <ol>{indice}</ol>
+      </nav>
+      {cuerpo_render}
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Estado del documento</h3>
+        <ul>
+          <li>Es una especificación fundacional: define propósito, límites y criterios.</li>
+          <li>No es una promesa de funciones ya implementadas.</li>
+          <li>Las capacidades se incorporan por fases, con evidencia y aprobación.</li>
+        </ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Cómo leerlo</h3>
+        <ul>
+          <li>Propósito y filosofía: secciones 1 y 2.</li>
+          <li>Rigor, límites y evidencia: secciones 13 a 18.</li>
+          <li>Arquitectura y construcción: secciones 19 a 24.</li>
+          <li>Criterio de éxito: sección 25.</li>
+        </ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Volver a la práctica</h3>
+        <ul>
+          <li><a class="enlace" href="index.html#explorador">Explorar fichas verificables</a></li>
+          <li><a class="enlace" href="index.html#ciclo">Ver el ciclo Academy ↔ DatherX</a></li>
+          <li><a class="enlace" href="../index.html">Sitio principal de DatherX</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+"""
+    return envolver_pagina(
+        titulo=f"{titulo} — Visión y especificación fundacional",
+        descripcion="Visión, filosofía, propósito y especificación fundacional de DatherX Academy: autonomía, evidencia, límites y construcción progresiva.",
+        canonical_rel="academy/vision.html",
+        cuerpo_html=cuerpo,
+        activo="vision",
+    )
+
+
 def render_portada(fichas: list[dict[str, Any]]) -> str:
     disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas})
     opts_disc = "\n".join(
@@ -621,7 +755,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     </p>
     <div class="acciones">
       <a class="boton" href="#explorador">Explorar fichas</a>
-      <a class="boton secundario" href="#ciclo">Cómo funciona el ciclo</a>
+      <a class="boton secundario" href="vision.html">Leer la visión fundacional</a>
     </div>
   </div>
 </div>
@@ -683,6 +817,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
           <li>Las conexiones entre disciplinas muestran tanto semejanzas como <strong>dónde dejan de aplicar</strong>.</li>
           <li>Cada ficha indica su estado real: <em>Verificado</em>, <em>Experiencia</em>, <em>Simulación</em> o <em>Propuesta</em>.</li>
         </ul>
+        <p style="margin:14px 0 0"><a class="enlace" href="vision.html">Leer la visión completa →</a></p>
       </div>
       <div class="bloque">
         <div class="rotulo">Independencia</div>
@@ -783,6 +918,7 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str) -> str:
         urls_existentes.append((f"{BASE_PUBLICA}/", fecha_def, "weekly", "1.0"))
 
     urls_existentes.append((f"{BASE_PUBLICA}/academy/", fecha_def, "weekly", "0.9"))
+    urls_existentes.append((f"{BASE_PUBLICA}/academy/vision.html", fecha_def, "monthly", "0.8"))
     for slug, fecha in slugs:
         urls_existentes.append((f"{BASE_PUBLICA}/academy/{slug}.html", fecha, "monthly", "0.7"))
 
@@ -850,6 +986,17 @@ def main() -> int:
     args = ap.parse_args()
 
     fichas, errores = cargar_fichas()
+
+    if not VISION_PATH.exists():
+        errores.append(f"No existe el documento fundacional {VISION_PATH}")
+    else:
+        vision_raw = VISION_PATH.read_text(encoding="utf-8")
+        for patron, desc in PATRONES_SENSIBLES:
+            if patron.search(vision_raw):
+                errores.append(f"{VISION_PATH}: contiene información sensible o local ({desc})")
+        if len(vision_raw.strip()) < 500:
+            errores.append(f"{VISION_PATH}: el documento fundacional está casi vacío")
+
     if errores:
         for e in errores:
             print(f"ERROR: {e}", file=sys.stderr)
@@ -858,6 +1005,7 @@ def main() -> int:
     mapa_slugs = {f["meta"]["slug"]: f for f in fichas}
     esperados: dict[Path, str] = {}
     esperados[SALIDA_DIR / "index.html"] = render_portada(fichas)
+    esperados[SALIDA_DIR / "vision.html"] = render_vision()
     for f in fichas:
         slug = f["meta"]["slug"]
         esperados[SALIDA_DIR / f"{slug}.html"] = render_ficha(f, mapa_slugs)
