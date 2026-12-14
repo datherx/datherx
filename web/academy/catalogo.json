@@ -44,6 +44,17 @@
     "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados."
   },
   {
+    "slug": "dos-versiones-mismo-archivo",
+    "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+    "tipo": "caso",
+    "disciplina": "Control de versiones",
+    "tema": "Conflictos entre copias de trabajo y archivos generados",
+    "nivel": "intermedio",
+    "estado": "experiencia",
+    "fecha_revision": "2026-12-13",
+    "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una."
+  },
+  {
     "slug": "orden-ejecucion-idioma",
     "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
     "tipo": "caso",

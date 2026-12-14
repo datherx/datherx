@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas — DatherX Academy</title>
+<meta name="description" content="La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/dos-versiones-mismo-archivo.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html" class="activo">Academy</a>
+      <a href="vision.html">Visión</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html#ciclo">El ciclo</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / Control de versiones / Conflictos entre copias de trabajo y archivos generados</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Caso de estudio</span>
+      <span class="badge">Control de versiones</span>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-experiencia">Experiencia registrada</span>
+    </div>
+    <h1>Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</h1>
+    <p class="entrada">La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Conflictos entre copias de trabajo y archivos generados</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Experiencia registrada</strong></div>
+      <div class="meta-item"><span>Origen verificable</span><strong>DatherX OS y DatherX Academy · 0.4.0 «Obsidiana» (en preparación) y Academy (13-12) (<a class="enlace" href="https://github.com/datherx/datherx/commit/92603cb" rel="noopener noreferrer">92603cb</a>)</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <h2 id="que-pertenece-a-datherx-y-que-puedes-llevarte">Qué pertenece a DatherX y qué puedes llevarte</h2>
+<ul>
+<li><strong>Contexto original (DatherX):</strong> la web del sistema operativo se actualizaba en una copia de trabajo detenida en el tiempo, mientras Academy, en otra rama, agregaba páginas y reescribía el mapa del sitio.</li>
+<li><strong>Idea transferible:</strong> cuando dos trabajos distintos escriben <strong>el mismo archivo generado</strong>, el resultado no depende de quién tuvo mejor intención, sino de qué copia se publique al final. Y si la copia es vieja, el archivo no sale con error: sale incompleto.</li>
+</ul>
+<h2 id="que-es-un-mapa-del-sitio-y-por-que-importa">Qué es un mapa del sitio y por qué importa</h2>
+<p>Un <code>sitemap.xml</code> es una lista de las direcciones de un sitio, pensada para que los buscadores sepan qué páginas existen. No cambia lo que ve una persona al entrar, pero sí lo que un buscador encuentra y vuelve a revisar.</p>
+<p>En la web de DatherX, ese archivo lo genera un programa: <code>tools/genera-academy.py</code>. Cada vez que se añade una ficha, el programa lo reescribe con la portada, la visión y todas las fichas publicadas.</p>
+<h2 id="que-se-observo">Qué se observó</h2>
+<p>El 2026-12-13, al revisar el estado de la copia de trabajo del OS antes de continuar con la versión 0.4.0, apareció esto:</p>
+<div class="tabla-env"><table><thead><tr><th>Dónde</th><th>Direcciones en el mapa</th></tr></thead><tbody><tr><td>Rama publicada (<code>origin/main</code>)</td><td>15</td></tr><tr><td>Copia de trabajo del OS</td><td>1</td></tr></tbody></table></div>
+<p>La copia de trabajo estaba <strong>siete commits atrás</strong>: no tenía ninguno de los cambios de Academy. Su archivo no estaba «roto»; era el archivo correcto de una versión anterior, cuando el sitio todavía tenía una sola página. El problema es que, al commitear esa copia tal como estaba, el mapa habría vuelto a una sola dirección y las catorce páginas de Academy habrían desaparecido del mapa aunque siguieran existiendo y respondiendo.</p>
+<h2 id="la-parte-que-casi-nadie-mira">La parte que casi nadie mira</h2>
+<p>El script que actualiza la web del OS, <code>tools/actualiza-web.py</code>, hace un reemplazo para poner la fecha del día en el mapa:</p>
+<pre><code class="language-python">s = re.sub(r&quot;&lt;lastmod&gt;[^&lt;]*&lt;/lastmod&gt;&quot;, f&quot;&lt;lastmod&gt;{dia.isoformat()}&lt;/lastmod&gt;&quot;, s)</code></pre>
+<p>Ese <code>re.sub</code> sin límite <strong>reemplaza todas las apariciones</strong>, no solo la primera. Funcionaba perfecto cuando el mapa tenía un solo registro. Con quince, habría puesto la misma fecha en las quince páginas, incluidas las fichas que no se tocaron ese día.</p>
+<p>No es un error de sintaxis: el programa no se rompe. Es un programa que fue correcto para el mundo en que se escribió y dejó de serlo cuando el archivo creció. Ese tipo de fallo no avisa.</p>
+<h2 id="la-decision-propuesta-todavia-sin-ejecutar">La decisión propuesta (todavía sin ejecutar)</h2>
+<p>Antes de publicar la 0.4.0, la copia de trabajo tiene que <strong>traer primero los siete commits de Academy</strong> y luego aplicar sus propios cambios. El mapa no se resuelve eligiendo una de las dos versiones: se resuelve dejando que el generador lo reescriba con todas las fichas y comprobando que la fecha de la portada sea la correcta.</p>
+<p>Además, el script del OS debería dejar de suponer cuántos registros hay. La forma sana es que la fecha solo se cambie en la entrada de la portada, o que el mapa lo genere un solo programa para todas las páginas.</p>
+<p>Esto <strong>no está hecho</strong>. Al 2026-12-13 la copia sigue como se describió.</p>
+<h2 id="por-que-importa-fuera-de-linux">Por qué importa fuera de Linux</h2>
+<ul>
+<li><strong>En un trabajo escolar en equipo:</strong> si dos personas editan el mismo documento desde copias distintas, la que se entregue al final define lo que existe. La otra no «falló»: simplemente no se entregó.</li>
+<li><strong>En un taller:</strong> si dos personas anotan en la misma hoja de inventario y una usa una hoja vieja, el conteo final puede ser correcto en su hoja y falso en el almacén.</li>
+<li><strong>En biología (analogía limitada):</strong> dos señales que escriben sobre el mismo proceso no se suman; la última en llegar define el estado. La analogía falla porque los sistemas vivos tienen memoria y compensación, cosa que un archivo de texto no tiene.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Abre el mapa publicado de un sitio que conozcas y cuenta cuántas direcciones tiene. Después busca una página del sitio que no aparezca en la lista: eso también enseña.</li>
+<li>Explica con tus palabras qué significa que una copia de trabajo esté «siete commits atrás» sin usar la palabra «vieja». ¿Qué cambió y qué no?</li>
+<li>Escribe un caso cotidiano donde dos personas actualicen la misma lista y una no se entera de lo que hizo la otra. Indica cómo lo detectarías antes de entregar.</li>
+</ol>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Conviene que los archivos generados se guarden en el repositorio o que se generen al publicar?</li>
+<li>¿Qué comprobación automática habría avisado de este problema <strong>antes</strong> de publicar?</li>
+<li>Si dos programas pueden escribir el mismo archivo, ¿quién debería tener la última palabra y por qué?</li>
+</ul>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Este caso quedó abierto el 2026-12-13. Describe lo observado y la solución propuesta; no afirma que ya esté resuelto.</li><li>Los números (una URL frente a quince, siete commits de diferencia) son de ese día y cambian con cada publicación.</li><li>Los detalles de git y de GitHub Pages no se generalizan a otros sistemas sin revisar cómo guardan versiones.</li><li>No se publica ninguna ruta local ni credencial; solo nombres de archivo y commits del repositorio.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber que un repositorio guarda versiones de archivos</li><li>Haber visto alguna vez un archivo XML o una lista de direcciones</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un archivo generado por dos herramientas distintas se pelea consigo mismo</li><li>Trabajar en una copia vieja no da error; da una versión incompleta</li><li>Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince</li><li>Antes de publicar hay que comparar con la versión remota, no solo con la propia</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>DatherX (2026-12-13) — Commit 92603cb, mapa del sitio con quince direcciones — <a class="enlace" href="https://github.com/datherx/datherx/commit/92603cb" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/92603cb</a></li><li>DatherX (2026-12-13) — Commit dc8acdf, validación obligatoria antes de publicar — <a class="enlace" href="https://github.com/datherx/datherx/commit/dc8acdf" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/dc8acdf</a></li><li>Archivo generado — web/sitemap.xml en la rama academy del repositorio</li><li>Archivo del repositorio — tools/actualiza-web.py (copia de trabajo del OS, sin publicar al 2026-12-13)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Fichas relacionadas</h3><ul><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="dos-versiones-mismo-archivo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender para comprender. Comprender para construir. Construir para descubrir.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

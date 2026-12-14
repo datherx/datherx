@@ -134,6 +134,11 @@
     <p class="parrafo">No necesitas saber programación ni conocer DatherX para entrar a otra disciplina.</p>
     <div class="dos">
         <div class="bloque">
+          <div class="rotulo">Control de versiones</div>
+          <h3>1 ficha</h3>
+          <ul><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a> <span style="color:var(--gris);font-size:13px">(Caso de estudio)</span></li></ul>
+        </div>
+        <div class="bloque">
           <div class="rotulo">Diseño de sistemas</div>
           <h3>1 ficha</h3>
           <ul><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a> <span style="color:var(--gris);font-size:13px">(Caso de estudio)</span></li></ul>
@@ -196,6 +201,7 @@
         Disciplina
         <select id="filtro-disciplina">
           <option value="">Todas</option>
+          <option value="Control de versiones">Control de versiones</option>
           <option value="Diseño de sistemas">Diseño de sistemas</option>
           <option value="Fisiología">Fisiología</option>
           <option value="Física">Física</option>
@@ -228,7 +234,7 @@
           <option value="propuesta">Propuesta</option>
         </select>
       </label>
-      <div id="contador-fichas" class="contador">12 fichas disponibles</div>
+      <div id="contador-fichas" class="contador">13 fichas disponibles</div>
     </div>
 
     <div id="lista-fichas" class="rejilla">
@@ -286,6 +292,20 @@
           <span>Intermedio · Rev. 2026-12-13</span>
           <span class="marca-local" style="color:var(--oro-claro)"></span>
           <a class="enlace" href="academy-sin-backend.html">Abrir →</a>
+        </div>
+      </article>
+      <article class="tarjeta" data-slug="dos-versiones-mismo-archivo" data-disciplina="Control de versiones" data-tipo="caso" data-estado="experiencia" data-busqueda="Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas Control de versiones Conflictos entre copias de trabajo y archivos generados La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una. Un archivo generado por dos herramientas distintas se pelea consigo mismo Trabajar en una copia vieja no da error; da una versión incompleta Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince Antes de publicar hay que comparar con la versión remota, no solo con la propia">
+        <div class="insignias">
+          <span class="badge oro">Caso de estudio</span>
+          <span class="badge">Control de versiones</span>
+          <span class="badge estado-experiencia">Experiencia registrada</span>
+        </div>
+        <h3><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></h3>
+        <p>La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.</p>
+        <div class="pie-tarjeta">
+          <span>Intermedio · Rev. 2026-12-13</span>
+          <span class="marca-local" style="color:var(--oro-claro)"></span>
+          <a class="enlace" href="dos-versiones-mismo-archivo.html">Abrir →</a>
         </div>
       </article>
       <article class="tarjeta" data-slug="orden-ejecucion-idioma" data-disciplina="Sistemas operativos" data-tipo="caso" data-estado="experiencia" data-busqueda="Orden de ejecución: por qué el idioma volvía a inglés Sistemas operativos Procesos en cadena y estado compartido Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden. El orden en que ocurren los pasos cambia el resultado final Estado compartido y sobrescritura silenciosa Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste">
