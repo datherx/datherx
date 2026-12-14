@@ -1,0 +1,918 @@
+#!/usr/bin/env python3
+"""DatherX Academy — generador y validador estático (solo librería estándar).
+
+Uso:
+    tools/genera-academy.py          Genera web/academy/*.html, catalogo.json y sitemap.xml
+    tools/genera-academy.py --check  Valida fichas, seguridad, commits y enlaces sin escribir
+
+Lee archivos Markdown de academy/fichas/**/*.md y genera páginas HTML estáticas
+listas para GitHub Pages y para funcionar sin JavaScript, sin backend y sin IA.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+RAIZ = Path(__file__).resolve().parent.parent
+FICHAS_DIR = RAIZ / "academy" / "fichas"
+SALIDA_DIR = RAIZ / "web" / "academy"
+SITEMAP_PATH = RAIZ / "web" / "sitemap.xml"
+BASE_PUBLICA = "https://datherx.github.io/datherx"
+
+TIPOS_VALIDOS = {
+    "fundamento": "Fundamento",
+    "caso": "Caso de estudio",
+    "disciplina": "Disciplina",
+    "conexion": "Conexión interdisciplinaria",
+    "practica": "Práctica aislada",
+}
+
+NIVELES_VALIDOS = {
+    "inicial": "Inicial",
+    "intermedio": "Intermedio",
+    "profundo": "Profundo",
+}
+
+ESTADOS_VALIDOS = {
+    "verificado": "Verificado",
+    "experiencia": "Experiencia registrada",
+    "simulacion": "Simulación",
+    "propuesta": "Propuesta",
+}
+
+CAMPOS_OBLIGATORIOS = [
+    "titulo",
+    "slug",
+    "tipo",
+    "disciplina",
+    "tema",
+    "nivel",
+    "estado",
+    "fecha_revision",
+    "resumen",
+    "prerrequisitos",
+    "fundamentos",
+    "fuentes",
+    "limites",
+]
+
+PATRONES_SENSIBLES = [
+    (re.compile(r"/home/shadow\b"), "ruta personal local (/home/shadow)"),
+    (re.compile(r"/run/media/shadow\b"), "ruta de montaje local"),
+    (re.compile(r"\b(gho|ghp|github_pat)_[A-Za-z0-9_]{10,}"), "token de GitHub"),
+    (re.compile(r"obsidiana2026"), "contraseña de prueba de VM"),
+    (re.compile(r"\b85954\b"), "contraseña local"),
+]
+
+
+def parse_frontmatter(texto: str, archivo: Path) -> tuple[dict[str, Any], str]:
+    lineas = texto.splitlines()
+    if not lineas or lineas[0].strip() != "---":
+        raise ValueError(f"{archivo}: falta el bloque inicial '---'")
+    fin = None
+    for i in range(1, len(lineas)):
+        if lineas[i].strip() == "---":
+            fin = i
+            break
+    if fin is None:
+        raise ValueError(f"{archivo}: falta el cierre '---' del bloque de metadatos")
+
+    meta: dict[str, Any] = {}
+    clave_actual: str | None = None
+    for idx, raw in enumerate(lineas[1:fin], start=2):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        if re.match(r"^\s*-\s+", raw):
+            if clave_actual is None:
+                raise ValueError(f"{archivo}:{idx}: elemento de lista sin clave previa")
+            valor = re.sub(r"^\s*-\s+", "", raw).strip()
+            if not isinstance(meta[clave_actual], list):
+                meta[clave_actual] = []
+            meta[clave_actual].append(valor)
+            continue
+        if ":" not in raw:
+            raise ValueError(f"{archivo}:{idx}: línea de metadatos inválida: {raw!r}")
+        clave, resto = raw.split(":", 1)
+        clave = clave.strip()
+        valor = resto.strip()
+        clave_actual = clave
+        if valor == "":
+            meta[clave] = []
+        else:
+            if (valor.startswith('"') and valor.endswith('"')) or (
+                valor.startswith("'") and valor.endswith("'")
+            ):
+                valor = valor[1:-1]
+            meta[clave] = valor
+
+    cuerpo = "\n".join(lineas[fin + 1 :]).strip() + "\n"
+    return meta, cuerpo
+
+
+def verificar_commit_git(commit: str) -> bool:
+    try:
+        res = subprocess.run(
+            ["git", "cat-file", "-t", f"{commit}^{{commit}}"],
+            cwd=RAIZ,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return res.returncode == 0 and res.stdout.strip() == "commit"
+    except Exception:
+        return False
+
+
+def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]:
+    errores: list[str] = []
+
+    for campo in CAMPOS_OBLIGATORIOS:
+        val = meta.get(campo)
+        if not val:
+            errores.append(f"{archivo}: falta el campo obligatorio '{campo}'")
+
+    slug = str(meta.get("slug", ""))
+    if slug and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        errores.append(f"{archivo}: slug inválido ({slug!r}); usa minúsculas, números y guiones")
+
+    tipo = meta.get("tipo")
+    if tipo and tipo not in TIPOS_VALIDOS:
+        errores.append(f"{archivo}: tipo inválido ({tipo!r}); usa {sorted(TIPOS_VALIDOS)}")
+
+    nivel = meta.get("nivel")
+    if nivel and nivel not in NIVELES_VALIDOS:
+        errores.append(f"{archivo}: nivel inválido ({nivel!r})")
+
+    estado = meta.get("estado")
+    if estado and estado not in ESTADOS_VALIDOS:
+        errores.append(f"{archivo}: estado inválido ({estado!r})")
+
+    fecha = str(meta.get("fecha_revision", ""))
+    if fecha and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
+        errores.append(f"{archivo}: fecha_revision debe tener formato YYYY-MM-DD")
+
+    if tipo == "caso":
+        for c in ("proyecto", "version", "commit"):
+            if not meta.get(c):
+                errores.append(f"{archivo}: ficha tipo 'caso' requiere '{c}'")
+        commit = str(meta.get("commit", ""))
+        if commit and not verificar_commit_git(commit):
+            errores.append(f"{archivo}: el commit {commit!r} no existe en este repositorio")
+
+    if tipo == "conexion":
+        for c in ("origen", "destino"):
+            if not meta.get(c):
+                errores.append(f"{archivo}: ficha tipo 'conexion' requiere '{c}'")
+
+    for campo_lista in ("prerrequisitos", "fundamentos", "fuentes", "limites"):
+        val = meta.get(campo_lista)
+        if val is not None and not isinstance(val, list):
+            errores.append(f"{archivo}: '{campo_lista}' debe ser una lista ('- ...')")
+
+    todo = f"{json.dumps(meta, ensure_ascii=False)}\n{cuerpo}"
+    for patron, desc in PATRONES_SENSIBLES:
+        if patron.search(todo):
+            errores.append(f"{archivo}: contiene información sensible o local ({desc})")
+
+    if "/datherx/" in cuerpo:
+        errores.append(
+            f"{archivo}: evita rutas absolutas '/datherx/' en enlaces internos; usa rutas relativas"
+        )
+
+    if len(cuerpo.strip()) < 80:
+        errores.append(f"{archivo}: el contenido de la ficha está casi vacío")
+
+    return errores
+
+
+def formatear_inline(texto: str) -> str:
+    tokens: list[str] = []
+
+    def guardar(html_str: str) -> str:
+        idx = len(tokens)
+        tokens.append(html_str)
+        return f"\x00TOK{idx}\x00"
+
+    def repl_code(m: re.Match[str]) -> str:
+        return guardar(f"<code>{html.escape(m.group(1))}</code>")
+
+    texto = re.sub(r"`([^`]+)`", repl_code, texto)
+
+    def repl_link(m: re.Match[str]) -> str:
+        etiqueta = html.escape(m.group(1))
+        url = m.group(2).strip()
+        if url.lower().startswith("javascript:"):
+            return etiqueta
+        attrs = ' class="enlace"'
+        if url.startswith("http://") or url.startswith("https://"):
+            attrs += ' rel="noopener noreferrer"'
+        return guardar(f'<a href="{html.escape(url, quote=True)}"{attrs}>{etiqueta}</a>')
+
+    texto = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, texto)
+    texto = html.escape(texto)
+    texto = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", texto)
+    texto = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", texto)
+
+    for idx, tok in enumerate(tokens):
+        texto = texto.replace(f"\x00TOK{idx}\x00", tok)
+    return texto
+
+
+def md_a_html(md: str) -> str:
+    lineas = md.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(lineas)
+
+    while i < n:
+        linea = lineas[i]
+        stripped = linea.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # Bloque de código ```
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            i += 1
+            codigo: list[str] = []
+            while i < n and not lineas[i].strip().startswith("```"):
+                codigo.append(lineas[i])
+                i += 1
+            i += 1
+            cls = f' class="language-{html.escape(lang, quote=True)}"' if lang else ""
+            cuerpo = html.escape("\n".join(codigo))
+            out.append(f"<pre><code{cls}>{cuerpo}</code></pre>")
+            continue
+
+        # Separador ---
+        if re.fullmatch(r"-{3,}", stripped):
+            out.append("<hr>")
+            i += 1
+            continue
+
+        # Encabezados ## / ### / ####
+        m_h = re.match(r"^(#{2,4})\s+(.+)$", stripped)
+        if m_h:
+            nivel = len(m_h.group(1))
+            contenido = formatear_inline(m_h.group(2).strip())
+            out.append(f"<h{nivel}>{contenido}</h{nivel}>")
+            i += 1
+            continue
+
+        # Cita >
+        if stripped.startswith(">"):
+            cita: list[str] = []
+            while i < n and lineas[i].strip().startswith(">"):
+                cita.append(re.sub(r"^>\s?", "", lineas[i].strip()))
+                i += 1
+            out.append(f"<blockquote><p>{formatear_inline(' '.join(cita))}</p></blockquote>")
+            continue
+
+        # Tabla Markdown
+        if "|" in stripped and i + 1 < n and re.match(r"^\s*\|?[\s:|-]+\|[\s:|-]*$", lineas[i + 1]):
+            def celdas(row: str) -> list[str]:
+                r = row.strip()
+                if r.startswith("|"):
+                    r = r[1:]
+                if r.endswith("|"):
+                    r = r[:-1]
+                return [c.strip() for c in r.split("|")]
+
+            cab = celdas(lineas[i])
+            i += 2
+            filas: list[list[str]] = []
+            while i < n and "|" in lineas[i] and lineas[i].strip():
+                filas.append(celdas(lineas[i]))
+                i += 1
+            ths = "".join(f"<th>{formatear_inline(c)}</th>" for c in cab)
+            trs = "".join(
+                "<tr>" + "".join(f"<td>{formatear_inline(c)}</td>" for c in f) + "</tr>"
+                for f in filas
+            )
+            out.append(f'<div class="tabla-env"><table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>')
+            continue
+
+        # Lista desordenada - / *
+        if re.match(r"^[-*]\s+", stripped):
+            items: list[str] = []
+            while i < n and re.match(r"^\s*[-*]\s+", lineas[i]):
+                item = re.sub(r"^\s*[-*]\s+", "", lineas[i]).strip()
+                items.append(f"<li>{formatear_inline(item)}</li>")
+                i += 1
+            out.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+            continue
+
+        # Lista ordenada 1.
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\s*\d+\.\s+", lineas[i]):
+                item = re.sub(r"^\s*\d+\.\s+", "", lineas[i]).strip()
+                items.append(f"<li>{formatear_inline(item)}</li>")
+                i += 1
+            out.append("<ol>\n" + "\n".join(items) + "\n</ol>")
+            continue
+
+        # Párrafo normal
+        par: list[str] = []
+        while i < n:
+            s = lineas[i].strip()
+            if (
+                not s
+                or s.startswith("```")
+                or s.startswith("#")
+                or s.startswith(">")
+                or re.fullmatch(r"-{3,}", s)
+                or re.match(r"^[-*]\s+", s)
+                or re.match(r"^\d+\.\s+", s)
+            ):
+                break
+            par.append(s)
+            i += 1
+        out.append(f"<p>{formatear_inline(' '.join(par))}</p>")
+
+    return "\n".join(out)
+
+
+def envolver_pagina(
+    *,
+    titulo: str,
+    descripcion: str,
+    canonical_rel: str,
+    cuerpo_html: str,
+    activo: str = "academy",
+) -> str:
+    canonical = f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
+    if canonical_rel == "academy/index.html":
+        canonical = f"{BASE_PUBLICA}/academy/"
+    return f"""<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(titulo)}</title>
+<meta name="description" content="{html.escape(descripcion, quote=True)}">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="{html.escape(canonical, quote=True)}">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html"{' class="activo"' if activo == 'academy' else ''}>Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html#ciclo">El ciclo</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+{cuerpo_html}
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender para comprender. Comprender para construir. Construir para descubrir.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>
+"""
+
+
+def formatear_fuente(texto: str) -> str:
+    # Convierte URLs sueltas al final en enlace legible.
+    m = re.search(r"(https?://\S+)$", texto)
+    if not m:
+        return html.escape(texto)
+    url = m.group(1)
+    pref = html.escape(texto[: m.start()].rstrip(" —-"))
+    return f'{pref} — <a class="enlace" href="{html.escape(url, quote=True)}" rel="noopener noreferrer">{html.escape(url)}</a>'
+
+
+def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -> str:
+    meta = ficha["meta"]
+    slug = meta["slug"]
+    tipo = meta["tipo"]
+    estado = meta["estado"]
+    nivel = meta["nivel"]
+
+    extras_meta: list[str] = []
+    if tipo == "caso":
+        commit = html.escape(str(meta["commit"]))
+        url_commit = f"https://github.com/datherx/datherx/commit/{commit}"
+        extras_meta.append(
+            f'<div class="meta-item"><span>Origen verificable</span><strong>{html.escape(str(meta["proyecto"]))} · {html.escape(str(meta["version"]))} (<a class="enlace" href="{url_commit}" rel="noopener noreferrer">{commit}</a>)</strong></div>'
+        )
+    if tipo == "conexion":
+        extras_meta.append(
+            f'<div class="meta-item"><span>Relación</span><strong>{html.escape(str(meta["origen"]))} ↔ {html.escape(str(meta["destino"]))}</strong></div>'
+        )
+
+    prereqs = "".join(f"<li>{html.escape(str(x))}</li>" for x in meta.get("prerrequisitos", []))
+    fundamentos = "".join(f"<li>{html.escape(str(x))}</li>" for x in meta.get("fundamentos", []))
+    fuentes = "".join(f"<li>{formatear_fuente(str(x))}</li>" for x in meta.get("fuentes", []))
+    limites = "".join(f"<li>{html.escape(str(x))}</li>" for x in meta.get("limites", []))
+
+    conexiones_html = ""
+    conns = meta.get("conexiones") or []
+    if conns:
+        items_c: list[str] = []
+        for c in conns:
+            c_str = str(c).strip()
+            if c_str in mapa_slugs:
+                t_dest = html.escape(mapa_slugs[c_str]["meta"]["titulo"])
+                items_c.append(f'<li><a class="enlace" href="{c_str}.html">{t_dest}</a></li>')
+        if items_c:
+            conexiones_html = f'<div class="caja-lateral"><h3>Fichas relacionadas</h3><ul>{"".join(items_c)}</ul></div>'
+
+    cuerpo_render = md_a_html(ficha["cuerpo"])
+
+    cuerpo = f"""
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / {html.escape(str(meta['disciplina']))} / {html.escape(str(meta['tema']))}</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">{html.escape(TIPOS_VALIDOS[tipo])}</span>
+      <span class="badge">{html.escape(str(meta['disciplina']))}</span>
+      <span class="badge">{html.escape(NIVELES_VALIDOS[nivel])}</span>
+      <span class="badge estado-{html.escape(estado)}">{html.escape(ESTADOS_VALIDOS[estado])}</span>
+    </div>
+    <h1>{html.escape(str(meta['titulo']))}</h1>
+    <p class="entrada">{html.escape(str(meta['resumen']))}</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>{html.escape(str(meta['tema']))}</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>{html.escape(str(meta['fecha_revision']))}</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>{html.escape(ESTADOS_VALIDOS[estado])}</strong></div>
+      {"".join(extras_meta)}
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      {cuerpo_render}
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul>{limites}</ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul>{prereqs}</ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul>{fundamentos}</ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul>{fuentes}</ul>
+      </div>
+
+      {conexiones_html}
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="{html.escape(slug, quote=True)}">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+"""
+    return envolver_pagina(
+        titulo=f"{meta['titulo']} — DatherX Academy",
+        descripcion=str(meta["resumen"]),
+        canonical_rel=f"academy/{slug}.html",
+        cuerpo_html=cuerpo,
+    )
+
+
+def render_portada(fichas: list[dict[str, Any]]) -> str:
+    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas})
+    opts_disc = "\n".join(
+        f'          <option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>'
+        for d in disciplinas
+    )
+    opts_tipo = "\n".join(
+        f'          <option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
+        for k, v in TIPOS_VALIDOS.items()
+    )
+    opts_estado = "\n".join(
+        f'          <option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
+        for k, v in ESTADOS_VALIDOS.items()
+    )
+
+    tarjetas: list[str] = []
+    for f in fichas:
+        m = f["meta"]
+        slug = m["slug"]
+        busqueda = " ".join(
+            [
+                str(m["titulo"]),
+                str(m["disciplina"]),
+                str(m["tema"]),
+                str(m["resumen"]),
+                " ".join(str(x) for x in m.get("fundamentos", [])),
+            ]
+        )
+        tarjetas.append(
+            f"""      <article class="tarjeta" data-slug="{html.escape(slug, quote=True)}" data-disciplina="{html.escape(str(m['disciplina']), quote=True)}" data-tipo="{html.escape(str(m['tipo']), quote=True)}" data-estado="{html.escape(str(m['estado']), quote=True)}" data-busqueda="{html.escape(busqueda, quote=True)}">
+        <div class="insignias">
+          <span class="badge oro">{html.escape(TIPOS_VALIDOS[m['tipo']])}</span>
+          <span class="badge">{html.escape(str(m['disciplina']))}</span>
+          <span class="badge estado-{html.escape(m['estado'])}">{html.escape(ESTADOS_VALIDOS[m['estado']])}</span>
+        </div>
+        <h3><a href="{html.escape(slug, quote=True)}.html">{html.escape(str(m['titulo']))}</a></h3>
+        <p>{html.escape(str(m['resumen']))}</p>
+        <div class="pie-tarjeta">
+          <span>{html.escape(NIVELES_VALIDOS[m['nivel']])} · Rev. {html.escape(str(m['fecha_revision']))}</span>
+          <span class="marca-local" style="color:var(--oro-claro)"></span>
+          <a class="enlace" href="{html.escape(slug, quote=True)}.html">Abrir →</a>
+        </div>
+      </article>"""
+        )
+
+    bloques_disc: list[str] = []
+    for d in disciplinas:
+        de_esa = [f for f in fichas if f["meta"]["disciplina"] == d]
+        enlaces = "".join(
+            f'<li><a class="enlace" href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a> <span style="color:var(--gris);font-size:13px">({html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])})</span></li>'
+            for f in de_esa
+        )
+        bloques_disc.append(
+            f"""        <div class="bloque">
+          <div class="rotulo">{html.escape(d)}</div>
+          <h3>{len(de_esa)} ficha(s)</h3>
+          <ul>{enlaces}</ul>
+        </div>"""
+        )
+
+    cuerpo = f"""
+<div class="hero">
+  <div class="env">
+    <div class="kicker">DatherX Academy · Visión abierta</div>
+    <h1>Aprender para comprender. <em>Construir para descubrir.</em></h1>
+    <p class="entrada">
+      DatherX Academy reúne el aprendizaje, los casos reales nacidos al construir
+      DatherX y rutas verificables hacia cualquier otra disciplina. Sin orden
+      obligatorio, sin cuentas y sin depender de inteligencia artificial.
+    </p>
+    <div class="acciones">
+      <a class="boton" href="#explorador">Explorar fichas</a>
+      <a class="boton secundario" href="#ciclo">Cómo funciona el ciclo</a>
+    </div>
+  </div>
+</div>
+
+<section id="ciclo">
+  <div class="env">
+    <p class="titulo">El ciclo</p>
+    <h2>Aprender y construir no están separados.</h2>
+    <p class="parrafo">
+      Cada cosa que se construye en DatherX genera problemas reales, decisiones,
+      errores y evidencia. Esa experiencia regresa a Academy como material
+      verificable y reutilizable, incluso fuera de la informática.
+    </p>
+    <div class="ciclo">
+      <div class="paso-ciclo">
+        <span class="num">01 · Academy</span>
+        <h3>Fundamentos</h3>
+        <p>Investigación, fuentes y bases necesarias antes de asumir o copiar.</p>
+      </div>
+      <div class="paso-ciclo">
+        <span class="num">02 · Aprendizaje</span>
+        <h3>Comprensión</h3>
+        <p>Ejercicios y preguntas para comprobar qué se entiende de verdad.</p>
+      </div>
+      <div class="paso-ciclo">
+        <span class="num">03 · DatherX</span>
+        <h3>Construcción</h3>
+        <p>Aplicar lo aprendido en el sistema operativo, herramientas y diseño.</p>
+      </div>
+      <div class="paso-ciclo">
+        <span class="num">04 · Experiencia</span>
+        <h3>Prueba real</h3>
+        <p>Decisiones, fallos reales y límites observados sin maquillar.</p>
+      </div>
+      <div class="paso-ciclo">
+        <span class="num">05 · Evidencia</span>
+        <h3>Trazabilidad</h3>
+        <p>Commits, registros, fechas y condiciones bajo las cuales se probó.</p>
+      </div>
+      <div class="paso-ciclo">
+        <span class="num">06 · Regreso</span>
+        <h3>Conocimiento libre</h3>
+        <p>Se vuelve ejemplo, laboratorio o puente hacia otras disciplinas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principios">
+  <div class="env">
+    <p class="titulo">Principios</p>
+    <h2>Tu futuro y tu recorrido son tuyos.</h2>
+    <div class="dos">
+      <div class="bloque oro">
+        <div class="rotulo">Autonomía</div>
+        <h3>No tienes que construir DatherX ni seguir un único camino.</h3>
+        <ul>
+          <li>Puedes empezar por biología, física, música, metodología o sistemas.</li>
+          <li>Las conexiones entre disciplinas muestran tanto semejanzas como <strong>dónde dejan de aplicar</strong>.</li>
+          <li>Cada ficha indica su estado real: <em>Verificado</em>, <em>Experiencia</em>, <em>Simulación</em> o <em>Propuesta</em>.</li>
+        </ul>
+      </div>
+      <div class="bloque">
+        <div class="rotulo">Independencia</div>
+        <h3>Útil sin IA, sin cuentas y sin rastreo.</h3>
+        <ul>
+          <li>Todo el contenido se lee directo en HTML estático, sin JavaScript obligatorio.</li>
+          <li>Las prácticas están aisladas de los sistemas reales de producción.</li>
+          <li>Tu cuaderno personal (si activas JS) se guarda solo en tu dispositivo y puedes exportarlo en JSON.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="disciplinas">
+  <div class="env">
+    <p class="titulo">Por interés</p>
+    <h2>Empieza por donde quieras.</h2>
+    <p class="parrafo">No necesitas saber programación ni conocer DatherX para entrar a otra disciplina.</p>
+    <div class="dos">
+{chr(10).join(bloques_disc)}
+    </div>
+  </div>
+</section>
+
+<section id="explorador">
+  <div class="env">
+    <p class="titulo">Biblioteca verificable</p>
+    <h2>Fichas, casos de estudio y prácticas.</h2>
+
+    <div id="controles-explorador" class="controles oculto">
+      <label>
+        Buscar
+        <input id="filtro-texto" type="search" placeholder="Tema, concepto o palabra...">
+      </label>
+      <label>
+        Disciplina
+        <select id="filtro-disciplina">
+          <option value="">Todas</option>
+{opts_disc}
+        </select>
+      </label>
+      <label>
+        Tipo
+        <select id="filtro-tipo">
+          <option value="">Todos</option>
+{opts_tipo}
+        </select>
+      </label>
+      <label>
+        Estado
+        <select id="filtro-estado">
+          <option value="">Todos</option>
+{opts_estado}
+        </select>
+      </label>
+      <div id="contador-fichas" class="contador">{len(fichas)} fichas disponibles</div>
+    </div>
+
+    <div id="lista-fichas" class="rejilla">
+{chr(10).join(tarjetas)}
+    </div>
+
+    <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
+      <div class="rotulo">Tu cuaderno local</div>
+      <p id="cuaderno-conteo" style="margin:0 0 14px"></p>
+      <div class="acciones">
+        <button id="btn-exportar" class="boton secundario chico" type="button">Exportar progreso (JSON)</button>
+        <button id="btn-importar" class="boton secundario chico" type="button">Importar respaldo</button>
+        <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return envolver_pagina(
+        titulo="DatherX Academy — Aprender, comprender y construir",
+        descripcion="Entorno abierto de aprendizaje, casos de estudio verificables de DatherX y conexiones interdisciplinarias con límites explícitos.",
+        canonical_rel="academy/index.html",
+        cuerpo_html=cuerpo,
+    )
+
+
+def actualizar_sitemap(slugs: list[str], fecha_def: str) -> str:
+    urls_existentes: list[tuple[str, str, str, str]] = []
+    if SITEMAP_PATH.exists():
+        raw = SITEMAP_PATH.read_text(encoding="utf-8")
+        for m in re.finditer(
+            r"<url>\s*<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>\s*<changefreq>([^<]+)</changefreq>\s*<priority>([^<]+)</priority>\s*</url>",
+            raw,
+            re.DOTALL,
+        ):
+            loc, lastmod, freq, prio = (g.strip() for g in m.groups())
+            if "/academy/" not in loc:
+                urls_existentes.append((loc, lastmod, freq, prio))
+
+    if not urls_existentes:
+        urls_existentes.append((f"{BASE_PUBLICA}/", fecha_def, "weekly", "1.0"))
+
+    urls_existentes.append((f"{BASE_PUBLICA}/academy/", fecha_def, "weekly", "0.9"))
+    for slug, fecha in slugs:
+        urls_existentes.append((f"{BASE_PUBLICA}/academy/{slug}.html", fecha, "monthly", "0.7"))
+
+    bloques = [
+        f"""  <url>
+    <loc>{html.escape(loc)}</loc>
+    <lastmod>{html.escape(lastmod)}</lastmod>
+    <changefreq>{html.escape(freq)}</changefreq>
+    <priority>{html.escape(prio)}</priority>
+  </url>"""
+        for loc, lastmod, freq, prio in urls_existentes
+    ]
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(bloques) + "\n</urlset>\n"
+
+
+def cargar_fichas() -> tuple[list[dict[str, Any]], list[str]]:
+    if not FICHAS_DIR.exists():
+        return [], [f"No existe la carpeta {FICHAS_DIR}"]
+
+    archivos = sorted(FICHAS_DIR.rglob("*.md"))
+    if not archivos:
+        return [], [f"No hay archivos .md en {FICHAS_DIR}"]
+
+    fichas: list[dict[str, Any]] = []
+    errores: list[str] = []
+    slugs_vistos: dict[str, Path] = {}
+
+    for archivo in archivos:
+        try:
+            meta, cuerpo = parse_frontmatter(archivo.read_text(encoding="utf-8"), archivo)
+        except ValueError as e:
+            errores.append(str(e))
+            continue
+
+        errs = validar_ficha(meta, cuerpo, archivo)
+        errores.extend(errs)
+
+        slug = str(meta.get("slug", ""))
+        if slug:
+            if slug in slugs_vistos:
+                errores.append(f"{archivo}: slug duplicado '{slug}' (ya usado en {slugs_vistos[slug]})")
+            slugs_vistos[slug] = archivo
+
+        fichas.append({"meta": meta, "cuerpo": cuerpo, "archivo": archivo})
+
+    # Validar enlaces internos entre fichas (conexiones y links .html en markdown).
+    for f in fichas:
+        m = f["meta"]
+        for c in m.get("conexiones") or []:
+            if str(c).strip() not in slugs_vistos:
+                errores.append(f"{f['archivo']}: conexión '{c}' no corresponde a ningún slug existente")
+        for match in re.finditer(r"\]\(([a-z0-9-]+)\.html\)", f["cuerpo"]):
+            destino = match.group(1)
+            if destino != "index" and destino not in slugs_vistos:
+                errores.append(f"{f['archivo']}: enlace roto a '{destino}.html'")
+
+    orden_tipo = {"fundamento": 0, "caso": 1, "disciplina": 2, "conexion": 3, "practica": 4}
+    fichas.sort(key=lambda f: (orden_tipo.get(f["meta"].get("tipo", ""), 9), str(f["meta"].get("titulo", ""))))
+    return fichas, errores
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Genera y valida DatherX Academy.")
+    ap.add_argument("--check", action="store_true", help="Solo valida sin escribir archivos")
+    args = ap.parse_args()
+
+    fichas, errores = cargar_fichas()
+    if errores:
+        for e in errores:
+            print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+    mapa_slugs = {f["meta"]["slug"]: f for f in fichas}
+    esperados: dict[Path, str] = {}
+    esperados[SALIDA_DIR / "index.html"] = render_portada(fichas)
+    for f in fichas:
+        slug = f["meta"]["slug"]
+        esperados[SALIDA_DIR / f"{slug}.html"] = render_ficha(f, mapa_slugs)
+
+    catalogo = [
+        {
+            "slug": f["meta"]["slug"],
+            "titulo": f["meta"]["titulo"],
+            "tipo": f["meta"]["tipo"],
+            "disciplina": f["meta"]["disciplina"],
+            "tema": f["meta"]["tema"],
+            "nivel": f["meta"]["nivel"],
+            "estado": f["meta"]["estado"],
+            "fecha_revision": f["meta"]["fecha_revision"],
+            "resumen": f["meta"]["resumen"],
+        }
+        for f in fichas
+    ]
+    esperados[SALIDA_DIR / "catalogo.json"] = json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n"
+
+    fechas = sorted(str(f["meta"]["fecha_revision"]) for f in fichas)
+    fecha_max = fechas[-1] if fechas else "2026-12-13"
+    slugs_sitemap = [(f["meta"]["slug"], str(f["meta"]["fecha_revision"])) for f in fichas]
+    esperados[SITEMAP_PATH] = actualizar_sitemap(slugs_sitemap, fecha_max)
+
+    if args.check:
+        desactualizados: list[Path] = []
+        for ruta, contenido in esperados.items():
+            if not ruta.exists() or ruta.read_text(encoding="utf-8") != contenido:
+                desactualizados.append(ruta)
+        # Verificar que no haya archivos HTML huérfanos en web/academy/
+        if SALIDA_DIR.exists():
+            for existente in SALIDA_DIR.glob("*.html"):
+                if existente not in esperados:
+                    desactualizados.append(existente)
+        if desactualizados:
+            for d in desactualizados:
+                print(f"DESACTUALIZADO: {d.relative_to(RAIZ)}", file=sys.stderr)
+            print("Ejecuta tools/genera-academy.py para regenerar.", file=sys.stderr)
+            return 1
+        print(f"OK: {len(fichas)} fichas validadas y sincronizadas.")
+        return 0
+
+    SALIDA_DIR.mkdir(parents=True, exist_ok=True)
+    # Limpiar HTML huérfanos si se renombró alguna ficha
+    for existente in SALIDA_DIR.glob("*.html"):
+        if existente not in esperados:
+            existente.unlink()
+
+    for ruta, contenido in esperados.items():
+        ruta.write_text(contenido, encoding="utf-8")
+
+    print(f"Generado: {len(fichas)} fichas en {SALIDA_DIR.relative_to(RAIZ)}/")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

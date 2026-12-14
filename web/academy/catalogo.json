@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "investigar-y-verificar",
+    "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+    "tipo": "fundamento",
+    "disciplina": "Metodología",
+    "tema": "Investigación y verificación",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo."
+  },
+  {
+    "slug": "recurso-compartido-arranque",
+    "titulo": "Compartir un recurso común sin borrar el de otro",
+    "tipo": "caso",
+    "disciplina": "Diseño de sistemas",
+    "tema": "Convivencia en espacios compartidos",
+    "nivel": "intermedio",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos."
+  },
+  {
+    "slug": "orden-ejecucion-idioma",
+    "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+    "tipo": "caso",
+    "disciplina": "Sistemas operativos",
+    "tema": "Procesos en cadena y estado compartido",
+    "nivel": "inicial",
+    "estado": "experiencia",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden."
+  },
+  {
+    "slug": "circulacion-y-corazon",
+    "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
+    "tipo": "disciplina",
+    "disciplina": "Fisiología",
+    "tema": "Sistema cardiovascular",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano."
+  },
+  {
+    "slug": "coordinacion-kernel-corazon",
+    "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
+    "tipo": "conexion",
+    "disciplina": "Pensamiento sistémico",
+    "tema": "Analogías y límites entre disciplinas",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica."
+  },
+  {
+    "slug": "laboratorio-aislado-verificacion",
+    "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+    "tipo": "practica",
+    "disciplina": "Metodología",
+    "tema": "Experimentación segura en entorno aislado",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales."
+  }
+]

@@ -1,0 +1,268 @@
+/* DatherX Academy — mejoras progresivas en el navegador.
+ * El sitio funciona al 100 % sin JavaScript: esto solo añade filtros locales,
+ * botón de copiar y un cuaderno personal guardado únicamente en este dispositivo.
+ */
+(function () {
+  var STORAGE_KEY = 'datherx_academy_cuaderno_v1';
+
+  // 1. Menú móvil y sombra del header.
+  var btnMenu = document.querySelector('.menu-btn');
+  var nav = document.getElementById('menu-principal');
+  if (btnMenu && nav) {
+    function cerrarMenu() {
+      nav.classList.remove('abierto');
+      btnMenu.setAttribute('aria-expanded', 'false');
+      btnMenu.setAttribute('aria-label', 'Abrir menú');
+    }
+    btnMenu.addEventListener('click', function () {
+      var abierto = nav.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', String(abierto));
+      btnMenu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) cerrarMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') cerrarMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) cerrarMenu();
+    });
+  }
+
+  var barra = document.querySelector('header.barra');
+  if (barra) {
+    function pintarSombra() {
+      barra.style.boxShadow = window.scrollY > 8 ? '0 10px 30px rgba(0,0,0,.35)' : 'none';
+    }
+    window.addEventListener('scroll', pintarSombra, { passive: true });
+    pintarSombra();
+  }
+
+  // 2. Botón «Copiar» en bloques <pre>.
+  function copiarTexto(texto, btn) {
+    function listo() {
+      var antes = btn.textContent;
+      btn.textContent = 'Copiado';
+      setTimeout(function () { btn.textContent = antes; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(listo, function () { respaldoCopiar(texto, listo); });
+    } else {
+      respaldoCopiar(texto, listo);
+    }
+  }
+  function respaldoCopiar(texto, listo) {
+    var ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); listo(); } catch (e) {}
+    ta.remove();
+  }
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    var texto = (code || pre).textContent.replace(/\s+$/, '');
+    var caja = document.createElement('div');
+    caja.className = 'codigo';
+    pre.parentNode.insertBefore(caja, pre);
+    caja.appendChild(pre);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copiar';
+    btn.textContent = 'Copiar';
+    btn.addEventListener('click', function () { copiarTexto(texto, btn); });
+    caja.appendChild(btn);
+  });
+
+  // 3. Cuaderno personal local (localStorage, sin cookies ni servidores).
+  function leerCuaderno() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { version: 1, fichas: {} };
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || typeof parsed.fichas !== 'object') {
+        return { version: 1, fichas: {} };
+      }
+      return parsed;
+    } catch (e) {
+      return { version: 1, fichas: {} };
+    }
+  }
+  function guardarCuaderno(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var etiquetasEstado = {
+    '': 'Sin marcar',
+    'consultado': '1 · Información consultada',
+    'explicado': '2 · Concepto comprendido',
+    'ejercitado': '3 · Ejercicio realizado',
+    'verificado': '4 · Resultado verificado'
+  };
+
+  // En portada: filtros + resumen del cuaderno local.
+  var listaFichas = document.getElementById('lista-fichas');
+  if (listaFichas) {
+    var fTexto = document.getElementById('filtro-texto');
+    var fDisc = document.getElementById('filtro-disciplina');
+    var fTipo = document.getElementById('filtro-tipo');
+    var fEstado = document.getElementById('filtro-estado');
+    var contador = document.getElementById('contador-fichas');
+    var tarjetas = Array.prototype.slice.call(listaFichas.querySelectorAll('.tarjeta'));
+
+    var controles = document.getElementById('controles-explorador');
+    if (controles) controles.classList.remove('oculto');
+
+    function normalizar(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function filtrar() {
+      var q = normalizar(fTexto ? fTexto.value.trim() : '');
+      var d = fDisc ? fDisc.value : '';
+      var t = fTipo ? fTipo.value : '';
+      var e = fEstado ? fEstado.value : '';
+      var visibles = 0;
+      tarjetas.forEach(function (card) {
+        var ok = true;
+        if (d && card.dataset.disciplina !== d) ok = false;
+        if (t && card.dataset.tipo !== t) ok = false;
+        if (e && card.dataset.estado !== e) ok = false;
+        if (q && normalizar(card.dataset.busqueda || card.textContent).indexOf(q) === -1) ok = false;
+        card.classList.toggle('oculto', !ok);
+        if (ok) visibles++;
+      });
+      if (contador) {
+        contador.textContent = visibles === tarjetas.length
+          ? visibles + ' fichas disponibles'
+          : visibles + ' de ' + tarjetas.length + ' fichas';
+      }
+    }
+
+    [fTexto, fDisc, fTipo, fEstado].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', filtrar);
+      el.addEventListener('change', filtrar);
+    });
+    filtrar();
+
+    // Mostrar estado local en las tarjetas si existe y activar exportar/importar.
+    var cuadernoBox = document.getElementById('cuaderno-resumen');
+    if (cuadernoBox) {
+      cuadernoBox.classList.remove('oculto');
+      function pintarResumen() {
+        var cuaderno = leerCuaderno();
+        var conteo = 0;
+        tarjetas.forEach(function (card) {
+          var slug = card.dataset.slug;
+          var marca = card.querySelector('.marca-local');
+          var reg = cuaderno.fichas[slug];
+          if (reg && (reg.progreso || reg.nota)) {
+            conteo++;
+            if (marca) {
+              marca.textContent = reg.progreso ? etiquetasEstado[reg.progreso] || reg.progreso : 'Con nota local';
+            }
+          } else if (marca) {
+            marca.textContent = '';
+          }
+        });
+        var txt = document.getElementById('cuaderno-conteo');
+        if (txt) {
+          txt.textContent = conteo === 0
+            ? 'Todavía no guardas notas ni avances en este navegador.'
+            : 'Tienes ' + conteo + ' ficha(s) con progreso o notas guardadas solo en este navegador.';
+        }
+      }
+      pintarResumen();
+
+      var btnExp = document.getElementById('btn-exportar');
+      if (btnExp) {
+        btnExp.addEventListener('click', function () {
+          var blob = new Blob([JSON.stringify(leerCuaderno(), null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'datherx-academy-cuaderno.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      var inputImp = document.getElementById('input-importar');
+      var btnImp = document.getElementById('btn-importar');
+      if (btnImp && inputImp) {
+        btnImp.addEventListener('click', function () { inputImp.click(); });
+        inputImp.addEventListener('change', function () {
+          var archivo = inputImp.files && inputImp.files[0];
+          if (!archivo) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var datos = JSON.parse(String(reader.result || ''));
+              if (!datos || typeof datos.fichas !== 'object') throw new Error('formato');
+              guardarCuaderno({ version: 1, fichas: datos.fichas });
+              pintarResumen();
+            } catch (err) {
+              alert('El archivo no tiene el formato de cuaderno de DatherX Academy.');
+            }
+          };
+          reader.readAsText(archivo);
+          inputImp.value = '';
+        });
+      }
+    }
+  }
+
+  // En ficha individual: panel de seguimiento personal en localStorage.
+  var cajaFicha = document.getElementById('cuaderno-ficha');
+  if (cajaFicha && cajaFicha.dataset.slug) {
+    cajaFicha.classList.remove('oculto');
+    var slugFicha = cajaFicha.dataset.slug;
+    var selProg = document.getElementById('cuaderno-progreso');
+    var txtNota = document.getElementById('cuaderno-nota');
+    var msgEstado = document.getElementById('cuaderno-estado');
+    var datosActuales = leerCuaderno();
+    var reg = datosActuales.fichas[slugFicha] || {};
+    if (selProg) selProg.value = reg.progreso || '';
+    if (txtNota) txtNota.value = reg.nota || '';
+
+    function salvarFicha() {
+      var db = leerCuaderno();
+      var p = selProg ? selProg.value : '';
+      var n = txtNota ? txtNota.value : '';
+      if (!p && !n.trim()) {
+        delete db.fichas[slugFicha];
+      } else {
+        db.fichas[slugFicha] = {
+          progreso: p,
+          nota: n,
+          actualizado: new Date().toISOString().slice(0, 10)
+        };
+      }
+      if (guardarCuaderno(db) && msgEstado) {
+        msgEstado.textContent = 'Guardado solo en este navegador (' + new Date().toLocaleTimeString() + ').';
+      }
+    }
+
+    if (selProg) selProg.addEventListener('change', salvarFicha);
+    if (txtNota) {
+      var timer = null;
+      txtNota.addEventListener('input', function () {
+        if (msgEstado) msgEstado.textContent = 'Escribiendo…';
+        clearTimeout(timer);
+        timer = setTimeout(salvarFicha, 450);
+      });
+    }
+  }
+})();

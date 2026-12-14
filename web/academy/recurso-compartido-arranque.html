@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compartir un recurso común sin borrar el de otro — DatherX Academy</title>
+<meta name="description" content="Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/recurso-compartido-arranque.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html" class="activo">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html#ciclo">El ciclo</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / Diseño de sistemas / Convivencia en espacios compartidos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Caso de estudio</span>
+      <span class="badge">Diseño de sistemas</span>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Compartir un recurso común sin borrar el de otro</h1>
+    <p class="entrada">Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Convivencia en espacios compartidos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Origen verificable</span><strong>DatherX OS · 0.4.0 «Obsidiana» (<a class="enlace" href="https://github.com/datherx/datherx/commit/472e967" rel="noopener noreferrer">472e967</a>)</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <h2>Qué pertenece a DatherX y qué es transferible</h2>
+<ul>
+<li><strong>Contexto original:</strong> cómo funciona la partición EFI (ESP) cuando conviven dos sistemas operativos en el mismo disco.</li>
+<li><strong>Principio transferible:</strong> cuando varios proyectos o personas comparten un recurso único, cada quien debe vivir en su propio espacio identificado y <strong>prohibir</strong> escribir sobre las rutas de respaldo comunes sin permiso.</li>
+</ul>
+<h2>El problema real al instalar junto a otro sistema</h2>
+<p>En equipos modernos con arranque UEFI existe una sola partición común (la partición EFI, en formato FAT32) donde cada sistema operativo guarda su programa de arranque.</p>
+<p>Además de su carpeta propia, muchas herramientas copian por defecto un archivo de respaldo en una ruta universal llamada <code>EFI/BOOT/BOOTX64.EFI</code>. Si ya tenías otro sistema instalado (por ejemplo, Windows u otro Linux) que usaba ese archivo de respaldo, sobrescribirlo puede dejarlo sin arranque o sustituir su comportamiento.</p>
+<h2>Qué se hizo y cómo se comprobó</h2>
+<p>En el instalador de DatherX (<code>0400-calamares.hook.chroot</code>) se fijaron dos reglas:</p>
+<ol>
+<li><strong>Espacio propio:</strong> <code>efiBootloaderId: &quot;DatherX_OS&quot;</code>, para que todos sus archivos de arranque vivan únicamente dentro de <code>EFI/DatherX_OS/</code>.</li>
+<li><strong>Prohibir la sobrescritura del respaldo común:</strong> <code>installEFIFallback: false</code>, evitando tocar <code>EFI/BOOT/BOOTX64.EFI</code>.</li>
+</ol>
+<p>Luego se probó una instalación real en una máquina virtual UEFI que ya tenía otro sistema en el disco:</p>
+<ul>
+<li>Antes de instalar se calculó la huella (<code>md5sum</code>) del archivo <code>EFI/BOOT/BOOTX64.EFI</code> existente.</li>
+<li>Se completó la instalación en modo manual montando la partición EFI sin formatear.</li>
+<li>Después de instalar, se comprobó que <code>EFI/DatherX_OS/</code> existía con sus archivos y que el <code>md5sum</code> de <code>EFI/BOOT/BOOTX64.EFI</code> era exactamente el mismo.</li>
+</ul>
+<h2>La idea más allá de los sistemas operativos</h2>
+<p>Piensa en una biblioteca o en una libreta compartida entre materias:</p>
+<ul>
+<li>Si cada materia usa su propia carpeta o separador (<code>español/</code>, <code>física/</code>, <code>música/</code>), pueden convivir cien temas sin estorbarse.</li>
+<li>Si todo el mundo escribe en «la primera página libre del frente», tarde o temprano alguien borra o tapa el trabajo de otro.</li>
+<li>Verificar no es «creer que no lo borré»: es comprobar antes y después que el trabajo ajeno sigue idéntico.</li>
+</ul>
+<h2>Cómo comprobar lo aprendido</h2>
+<ol>
+<li>En un dispositivo o carpeta compartida que uses con alguien más, identifica qué parte debería ser «espacio común» (solo lectura o reglas claras) y qué parte debería tener una carpeta por persona o proyecto.</li>
+<li>Explica por qué <strong>medir antes y después</strong> (como comparar una suma de verificación) es más confiable que asumir que un programa «no tocó nada».</li>
+</ol>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La configuración concreta (installEFIFallback y efiBootloaderId) pertenece a Calamares en sistemas UEFI.</li><li>Que la carpeta de archivos no se toque no sustituye que la persona usuaria elija «Conservar» en el particionado manual durante la instalación.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber que una computadora guarda archivos en particiones de disco</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Separación por espacios de nombres (carpetas propias)</li><li>No tocar rutas genéricas cuando ya están ocupadas</li><li>Pruebas de no regresión con sumas de verificación</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>DatherX (2026-12-11) — Commit 472e967 — <a class="enlace" href="https://github.com/datherx/datherx/commit/472e967" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/472e967</a></li><li>Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot</li><li>Verificación documentada en VM UEFI sobre disco compartido (md5 del cargador previo conservado)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Fichas relacionadas</h3><ul><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="recurso-compartido-arranque">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender para comprender. Comprender para construir. Construir para descubrir.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

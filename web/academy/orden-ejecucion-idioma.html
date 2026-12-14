@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orden de ejecución: por qué el idioma volvía a inglés — DatherX Academy</title>
+<meta name="description" content="Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/orden-ejecucion-idioma.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html" class="activo">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html#ciclo">El ciclo</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academy</a> / Sistemas operativos / Procesos en cadena y estado compartido</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Caso de estudio</span>
+      <span class="badge">Sistemas operativos</span>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-experiencia">Experiencia registrada</span>
+    </div>
+    <h1>Orden de ejecución: por qué el idioma volvía a inglés</h1>
+    <p class="entrada">Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Procesos en cadena y estado compartido</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Experiencia registrada</strong></div>
+      <div class="meta-item"><span>Origen verificable</span><strong>DatherX OS · 0.4.0 «Obsidiana» (<a class="enlace" href="https://github.com/datherx/datherx/commit/498fb26" rel="noopener noreferrer">498fb26</a>)</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <h2>Qué pertenece a DatherX y qué puedes llevarte a otro campo</h2>
+<ul>
+<li><strong>Contexto original (DatherX OS):</strong> cómo ordena <code>live-build</code> los scripts que construyen la imagen del sistema operativo en Debian 13.</li>
+<li><strong>Idea transferible (cualquier disciplina):</strong> cuando varios pasos modifican el <strong>mismo recurso o archivo</strong>, gana el último que escribe, no el que tenía la mejor intención.</li>
+</ul>
+<h2>El problema observado</h2>
+<p>Al construir la imagen ISO de DatherX OS, un script propio configuraba el idioma en español de México (<code>LANG=es_MX.UTF-8</code>). Aun así, al arrancar la imagen, el instalador seguía saliendo en inglés.</p>
+<p>La primera suposición fácil habría sido culpar al programa instalador. En lugar de adivinar, se inspeccionó el archivo final dentro de la imagen generada y los scripts propios de la herramienta constructora (<code>live-build</code>).</p>
+<h2>Qué estaba pasando en realidad</h2>
+<p>En <code>live-build</code>, los scripts de ajuste (llamados <em>hooks</em>) se ejecutan en orden alfabético según el número al inicio de su nombre:</p>
+<ol>
+<li>Primero corría el script propio de DatherX (numerado <code>0300</code>), escribiendo <code>es_MX.UTF-8</code> en <code>/etc/locale.conf</code> (al que apunta <code>/etc/default/locale</code>).</li>
+<li>Después, entre los números <code>1000</code> y <code>9020</code>, corrían los scripts internos de <code>live-build</code>. Uno llamado <code>1020-create-locales-files</code> ejecutaba <code>LANG=C.UTF-8 &gt; /etc/default/locale</code>, borrando el idioma anterior sin dar ningún mensaje de error.</li>
+</ol>
+<p>No había ningún fallo en el instalador: el problema era el <strong>orden de ejecución sobre un recurso compartido</strong>.</p>
+<h2>La decisión y la verificación</h2>
+<p>En vez de pelear con el programa instalador o parchear síntomas, el script propio se renumeró a <code>9100-locale.hook.chroot</code> (después de <code>9020</code>), acompañado de una verificación automática (<code>9999-verifica.hook.chroot</code>) que comprueba el contenido real al final del armado.</p>
+<h2>Por qué esto importa fuera de Linux</h2>
+<p>El mismo patrón aparece en lugares que no tienen nada que ver con sistemas operativos:</p>
+<ul>
+<li><strong>En una cocina o taller:</strong> si alguien limpia y ordena una mesa antes de que otra persona corte madera encima, el orden final deja aserrín aunque el primero haya limpiado perfecto.</li>
+<li><strong>En organización de documentos:</strong> si dos personas editan la misma hoja de cálculo sin orden o control de versiones, la última copia guardada pisa los cambios de la primera.</li>
+<li><strong>En biología o medicina (analogía limitada):</strong> el momento en que ocurre una señal importa tanto como la señal misma; una sustancia liberada antes o después cambia el efecto.</li>
+</ul>
+<h2>Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Piensa en una tarea cotidiana donde dos pasos toquen lo mismo (por ejemplo, ordenar un cuarto, editar un trabajo en equipo o preparar una mezcla).</li>
+<li>Explica qué pasaría si inviertes el orden de los dos pasos.</li>
+<li>Propón una comprobación final sencilla que avise si el paso anterior fue sobrescrito.</li>
+</ol>
+<h2>Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un error que <strong>no muestra mensaje de fallo</strong> suele ser más difícil de encontrar que un programa que se cierra?</li>
+<li>¿En qué situaciones conviene impedir que el segundo paso toque el archivo, en lugar de solo mover el primer paso al final?</li>
+</ul>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La numeración de hooks (1000–9020 vs 9100) es específica de live-build en Debian; otros constructores de sistemas usan mecanismos distintos.</li><li>En la fecha de este registro (2026-12-13), el cambio quedó en el repositorio y la ISO terminó de compilarse, pero la imagen nueva todavía estaba pendiente de prueba de arranque tras este ajuste.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber leer instrucciones paso a paso (no requiere programar)</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El orden en que ocurren los pasos cambia el resultado final</li><li>Estado compartido y sobrescritura silenciosa</li><li>Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>DatherX (2026-12-12) — Commit 498fb26 — <a class="enlace" href="https://github.com/datherx/datherx/commit/498fb26" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/498fb26</a></li><li>Archivo en el repositorio — distro/config/hooks/normal/9100-locale.hook.chroot</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Fichas relacionadas</h3><ul><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="orden-ejecucion-idioma">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender para comprender. Comprender para construir. Construir para descubrir.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>
