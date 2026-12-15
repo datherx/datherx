@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "generado_desde": "academy/fichas/**/*.md",
+  "tipos_relacion": {
+    "prerrequisito": "Prerrequisito",
+    "parte_de": "Parte de",
+    "deriva_de": "Derivado de",
+    "fundamenta": "Fundamenta",
+    "evidencia_de": "Evidencia de",
+    "aplicacion_de": "Aplicación de",
+    "analogia_con": "Analogía con",
+    "contradice": "Contradice",
+    "relacionado_con": "Relacionado con",
+    "amplia": "Amplía",
+    "sustituye": "Sustituye",
+    "revisa": "Revisa"
+  },
+  "nodos": [
+    {
+      "id": "como-usar-academy",
+      "slug": "como-usar-academy",
+      "titulo": "Cómo usar Academy sin perderte",
+      "tipo": "fundamento",
+      "disciplina": "Metodología",
+      "tema": "Uso de Academy",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/como-usar-academy.html"
+    },
+    {
+      "id": "investigar-y-verificar",
+      "slug": "investigar-y-verificar",
+      "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+      "tipo": "fundamento",
+      "disciplina": "Metodología",
+      "tema": "Investigación y verificación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/investigar-y-verificar.html"
+    },
+    {
+      "id": "ruta-de-entrada",
+      "slug": "ruta-de-entrada",
+      "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
+      "tipo": "fundamento",
+      "disciplina": "Metodología",
+      "tema": "Recorrido inicial sugerido",
+      "nivel": "inicial",
+      "estado": "propuesta",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/ruta-de-entrada.html"
+    },
+    {
+      "id": "academy-sin-backend",
+      "slug": "academy-sin-backend",
+      "titulo": "Cómo se construyó Academy sin backend",
+      "tipo": "caso",
+      "disciplina": "Ingeniería de software",
+      "tema": "Sitios estáticos y mejora progresiva",
+      "nivel": "intermedio",
+      "estado": "experiencia",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/academy-sin-backend.html"
+    },
+    {
+      "id": "dos-versiones-mismo-archivo",
+      "slug": "dos-versiones-mismo-archivo",
+      "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+      "tipo": "caso",
+      "disciplina": "Control de versiones",
+      "tema": "Conflictos entre copias de trabajo y archivos generados",
+      "nivel": "intermedio",
+      "estado": "experiencia",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/dos-versiones-mismo-archivo.html"
+    },
+    {
+      "id": "orden-ejecucion-idioma",
+      "slug": "orden-ejecucion-idioma",
+      "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+      "tipo": "caso",
+      "disciplina": "Sistemas operativos",
+      "tema": "Procesos en cadena y estado compartido",
+      "nivel": "inicial",
+      "estado": "experiencia",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/orden-ejecucion-idioma.html"
+    },
+    {
+      "id": "recurso-compartido-arranque",
+      "slug": "recurso-compartido-arranque",
+      "titulo": "Compartir un recurso común sin borrar el de otro",
+      "tipo": "caso",
+      "disciplina": "Diseño de sistemas",
+      "tema": "Convivencia en espacios compartidos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/recurso-compartido-arranque.html"
+    },
+    {
+      "id": "circulacion-y-corazon",
+      "slug": "circulacion-y-corazon",
+      "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
+      "tipo": "disciplina",
+      "disciplina": "Fisiología",
+      "tema": "Sistema cardiovascular",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/circulacion-y-corazon.html"
+    },
+    {
+      "id": "pulso-compas-y-subdivision",
+      "slug": "pulso-compas-y-subdivision",
+      "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
+      "tipo": "disciplina",
+      "disciplina": "Música",
+      "tema": "Métrica y compás en la notación occidental",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/pulso-compas-y-subdivision.html"
+    },
+    {
+      "id": "razones-y-fracciones-equivalentes",
+      "slug": "razones-y-fracciones-equivalentes",
+      "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+      "tipo": "disciplina",
+      "disciplina": "Matemáticas",
+      "tema": "Fracciones equivalentes, razones y tasas unitarias",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/razones-y-fracciones-equivalentes.html"
+    },
+    {
+      "id": "coordinacion-kernel-corazon",
+      "slug": "coordinacion-kernel-corazon",
+      "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
+      "tipo": "conexion",
+      "disciplina": "Pensamiento sistémico",
+      "tema": "Analogías y límites entre disciplinas",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/coordinacion-kernel-corazon.html"
+    },
+    {
+      "id": "musica-ondas-y-proporciones",
+      "slug": "musica-ondas-y-proporciones",
+      "titulo": "Música, ondas y proporciones: por qué una octava es el doble",
+      "tipo": "conexion",
+      "disciplina": "Física",
+      "tema": "Frecuencia, proporciones e intervalos musicales",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/musica-ondas-y-proporciones.html"
+    },
+    {
+      "id": "laboratorio-aislado-verificacion",
+      "slug": "laboratorio-aislado-verificacion",
+      "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+      "tipo": "practica",
+      "disciplina": "Metodología",
+      "tema": "Experimentación segura en entorno aislado",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/laboratorio-aislado-verificacion.html"
+    },
+    {
+      "id": "practica-acidez-con-col-morada",
+      "slug": "practica-acidez-con-col-morada",
+      "titulo": "Práctica — medir acidez con col morada",
+      "tipo": "practica",
+      "disciplina": "Química",
+      "tema": "Ácidos, bases e indicadores naturales",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-14",
+      "ruta": "academy/practica-acidez-con-col-morada.html"
+    },
+    {
+      "id": "practica-octava-con-regla",
+      "slug": "practica-octava-con-regla",
+      "titulo": "Práctica — comprobar una octava con una regla",
+      "tipo": "practica",
+      "disciplina": "Física",
+      "tema": "Ondas estacionarias en una cuerda",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-13",
+      "ruta": "academy/practica-octava-con-regla.html"
+    }
+  ],
+  "aristas": [
+    {
+      "origen": "como-usar-academy",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "como-usar-academy",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "como-usar-academy",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "como-usar-academy",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "investigar-y-verificar",
+      "destino": "orden-ejecucion-idioma",
+      "tipo": "relacionado_con",
+      "origen_slug": "investigar-y-verificar",
+      "destino_slug": "orden-ejecucion-idioma"
+    },
+    {
+      "origen": "investigar-y-verificar",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "investigar-y-verificar",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "ruta-de-entrada",
+      "destino": "como-usar-academy",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "como-usar-academy"
+    },
+    {
+      "origen": "ruta-de-entrada",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "academy-sin-backend",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "academy-sin-backend",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "academy-sin-backend",
+      "destino": "recurso-compartido-arranque",
+      "tipo": "relacionado_con",
+      "origen_slug": "academy-sin-backend",
+      "destino_slug": "recurso-compartido-arranque"
+    },
+    {
+      "origen": "dos-versiones-mismo-archivo",
+      "destino": "orden-ejecucion-idioma",
+      "tipo": "relacionado_con",
+      "origen_slug": "dos-versiones-mismo-archivo",
+      "destino_slug": "orden-ejecucion-idioma"
+    },
+    {
+      "origen": "dos-versiones-mismo-archivo",
+      "destino": "academy-sin-backend",
+      "tipo": "relacionado_con",
+      "origen_slug": "dos-versiones-mismo-archivo",
+      "destino_slug": "academy-sin-backend"
+    },
+    {
+      "origen": "dos-versiones-mismo-archivo",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "dos-versiones-mismo-archivo",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "orden-ejecucion-idioma",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "orden-ejecucion-idioma",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "orden-ejecucion-idioma",
+      "destino": "recurso-compartido-arranque",
+      "tipo": "relacionado_con",
+      "origen_slug": "orden-ejecucion-idioma",
+      "destino_slug": "recurso-compartido-arranque"
+    },
+    {
+      "origen": "recurso-compartido-arranque",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "recurso-compartido-arranque",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "recurso-compartido-arranque",
+      "destino": "orden-ejecucion-idioma",
+      "tipo": "relacionado_con",
+      "origen_slug": "recurso-compartido-arranque",
+      "destino_slug": "orden-ejecucion-idioma"
+    },
+    {
+      "origen": "circulacion-y-corazon",
+      "destino": "coordinacion-kernel-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "circulacion-y-corazon",
+      "destino_slug": "coordinacion-kernel-corazon"
+    },
+    {
+      "origen": "pulso-compas-y-subdivision",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "pulso-compas-y-subdivision",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "pulso-compas-y-subdivision",
+      "destino": "coordinacion-kernel-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "pulso-compas-y-subdivision",
+      "destino_slug": "coordinacion-kernel-corazon"
+    },
+    {
+      "origen": "razones-y-fracciones-equivalentes",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "relacionado_con",
+      "origen_slug": "razones-y-fracciones-equivalentes",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "razones-y-fracciones-equivalentes",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "razones-y-fracciones-equivalentes",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "coordinacion-kernel-corazon",
+      "destino": "circulacion-y-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "coordinacion-kernel-corazon",
+      "destino_slug": "circulacion-y-corazon"
+    },
+    {
+      "origen": "coordinacion-kernel-corazon",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "coordinacion-kernel-corazon",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "musica-ondas-y-proporciones",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "relacionado_con",
+      "origen_slug": "musica-ondas-y-proporciones",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "musica-ondas-y-proporciones",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "musica-ondas-y-proporciones",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "musica-ondas-y-proporciones",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "musica-ondas-y-proporciones",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "laboratorio-aislado-verificacion",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "laboratorio-aislado-verificacion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "laboratorio-aislado-verificacion",
+      "destino": "recurso-compartido-arranque",
+      "tipo": "relacionado_con",
+      "origen_slug": "laboratorio-aislado-verificacion",
+      "destino_slug": "recurso-compartido-arranque"
+    },
+    {
+      "origen": "practica-acidez-con-col-morada",
+      "destino": "ruta-de-entrada",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-acidez-con-col-morada",
+      "destino_slug": "ruta-de-entrada"
+    },
+    {
+      "origen": "practica-acidez-con-col-morada",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-acidez-con-col-morada",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-acidez-con-col-morada",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-acidez-con-col-morada",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "practica-octava-con-regla",
+      "destino": "musica-ondas-y-proporciones",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-octava-con-regla",
+      "destino_slug": "musica-ondas-y-proporciones"
+    },
+    {
+      "origen": "practica-octava-con-regla",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-octava-con-regla",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "practica-octava-con-regla",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-octava-con-regla",
+      "destino_slug": "investigar-y-verificar"
+    }
+  ]
+}

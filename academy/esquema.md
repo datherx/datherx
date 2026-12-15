@@ -9,6 +9,7 @@ Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor senc
 
 ## Campos obligatorios (todas las fichas)
 
+- `id` (opcional, recomendado): Identificador estable del artículo. Si falta, se usa `slug`.
 - `titulo`: Título claro de la ficha.
 - `slug`: Nombre de archivo HTML sin extensión (solo minúsculas, números y guiones, ej. `investigar-sin-asumir`).
 - `tipo`: Uno de:
@@ -28,6 +29,8 @@ Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor senc
 - `prerrequisitos`: Lista de conocimientos previos necesarios (o `Ninguno` si parte de cero).
 - `fuentes`: Lista de referencias reales con autor/institución, fecha y URL o ruta del repo.
 - `limites`: Lista de advertencias, alcance real y dónde deja de aplicar lo explicado.
+- `conexiones` (legado, opcional): Lista de slugs relacionados. El generador los interpreta como relación `relacionado_con`.
+- `relaciones` (recomendado, opcional): Lista tipada para el grafo. Formato por ítem: `tipo:destino` (ej. `prerrequisito:investigar-y-verificar`). Tipos válidos: `prerrequisito`, `parte_de`, `deriva_de`, `fundamenta`, `evidencia_de`, `aplicacion_de`, `analogia_con`, `contradice`, `relacionado_con`, `amplia`, `sustituye`, `revisa`. El destino debe ser un slug existente.
 
 ## Campos extra según el tipo
 

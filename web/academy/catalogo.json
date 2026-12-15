@@ -1,5 +1,6 @@
 [
   {
+    "id": "como-usar-academy",
     "slug": "como-usar-academy",
     "titulo": "Cómo usar Academy sin perderte",
     "tipo": "fundamento",
@@ -8,9 +9,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio."
+    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.",
+    "ruta": "academy/como-usar-academy.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "laboratorio-aislado-verificacion"
+      }
+    ]
   },
   {
+    "id": "investigar-y-verificar",
     "slug": "investigar-y-verificar",
     "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
     "tipo": "fundamento",
@@ -19,9 +32,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo."
+    "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo.",
+    "ruta": "academy/investigar-y-verificar.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "orden-ejecucion-idioma"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "laboratorio-aislado-verificacion"
+      }
+    ]
   },
   {
+    "id": "ruta-de-entrada",
     "slug": "ruta-de-entrada",
     "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
     "tipo": "fundamento",
@@ -30,20 +55,21 @@
     "nivel": "inicial",
     "estado": "propuesta",
     "fecha_revision": "2026-12-13",
-    "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito."
+    "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.",
+    "ruta": "academy/ruta-de-entrada.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "como-usar-academy"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   },
   {
-    "slug": "recurso-compartido-arranque",
-    "titulo": "Compartir un recurso común sin borrar el de otro",
-    "tipo": "caso",
-    "disciplina": "Diseño de sistemas",
-    "tema": "Convivencia en espacios compartidos",
-    "nivel": "intermedio",
-    "estado": "verificado",
-    "fecha_revision": "2026-12-13",
-    "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos."
-  },
-  {
+    "id": "academy-sin-backend",
     "slug": "academy-sin-backend",
     "titulo": "Cómo se construyó Academy sin backend",
     "tipo": "caso",
@@ -52,9 +78,21 @@
     "nivel": "intermedio",
     "estado": "experiencia",
     "fecha_revision": "2026-12-13",
-    "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados."
+    "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+    "ruta": "academy/academy-sin-backend.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "recurso-compartido-arranque"
+      }
+    ]
   },
   {
+    "id": "dos-versiones-mismo-archivo",
     "slug": "dos-versiones-mismo-archivo",
     "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
     "tipo": "caso",
@@ -63,9 +101,25 @@
     "nivel": "intermedio",
     "estado": "experiencia",
     "fecha_revision": "2026-12-13",
-    "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una."
+    "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+    "ruta": "academy/dos-versiones-mismo-archivo.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "orden-ejecucion-idioma"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "academy-sin-backend"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   },
   {
+    "id": "orden-ejecucion-idioma",
     "slug": "orden-ejecucion-idioma",
     "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
     "tipo": "caso",
@@ -74,9 +128,44 @@
     "nivel": "inicial",
     "estado": "experiencia",
     "fecha_revision": "2026-12-13",
-    "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden."
+    "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.",
+    "ruta": "academy/orden-ejecucion-idioma.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "recurso-compartido-arranque"
+      }
+    ]
   },
   {
+    "id": "recurso-compartido-arranque",
+    "slug": "recurso-compartido-arranque",
+    "titulo": "Compartir un recurso común sin borrar el de otro",
+    "tipo": "caso",
+    "disciplina": "Diseño de sistemas",
+    "tema": "Convivencia en espacios compartidos",
+    "nivel": "intermedio",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.",
+    "ruta": "academy/recurso-compartido-arranque.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "orden-ejecucion-idioma"
+      }
+    ]
+  },
+  {
+    "id": "circulacion-y-corazon",
     "slug": "circulacion-y-corazon",
     "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
     "tipo": "disciplina",
@@ -85,9 +174,17 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano."
+    "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano.",
+    "ruta": "academy/circulacion-y-corazon.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "coordinacion-kernel-corazon"
+      }
+    ]
   },
   {
+    "id": "pulso-compas-y-subdivision",
     "slug": "pulso-compas-y-subdivision",
     "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
     "tipo": "disciplina",
@@ -96,9 +193,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos."
+    "resumen": "Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos.",
+    "ruta": "academy/pulso-compas-y-subdivision.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "coordinacion-kernel-corazon"
+      }
+    ]
   },
   {
+    "id": "razones-y-fracciones-equivalentes",
     "slug": "razones-y-fracciones-equivalentes",
     "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
     "tipo": "disciplina",
@@ -107,9 +216,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica."
+    "resumen": "Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica.",
+    "ruta": "academy/razones-y-fracciones-equivalentes.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "pulso-compas-y-subdivision"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   },
   {
+    "id": "coordinacion-kernel-corazon",
     "slug": "coordinacion-kernel-corazon",
     "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
     "tipo": "conexion",
@@ -118,9 +239,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica."
+    "resumen": "Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica.",
+    "ruta": "academy/coordinacion-kernel-corazon.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "circulacion-y-corazon"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   },
   {
+    "id": "musica-ondas-y-proporciones",
     "slug": "musica-ondas-y-proporciones",
     "titulo": "Música, ondas y proporciones: por qué una octava es el doble",
     "tipo": "conexion",
@@ -129,9 +262,25 @@
     "nivel": "intermedio",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas."
+    "resumen": "Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas.",
+    "ruta": "academy/musica-ondas-y-proporciones.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "pulso-compas-y-subdivision"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   },
   {
+    "id": "laboratorio-aislado-verificacion",
     "slug": "laboratorio-aislado-verificacion",
     "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
     "tipo": "practica",
@@ -140,20 +289,21 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
-    "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales."
+    "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.",
+    "ruta": "academy/laboratorio-aislado-verificacion.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "recurso-compartido-arranque"
+      }
+    ]
   },
   {
-    "slug": "practica-octava-con-regla",
-    "titulo": "Práctica — comprobar una octava con una regla",
-    "tipo": "practica",
-    "disciplina": "Física",
-    "tema": "Ondas estacionarias en una cuerda",
-    "nivel": "inicial",
-    "estado": "verificado",
-    "fecha_revision": "2026-12-13",
-    "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada."
-  },
-  {
+    "id": "practica-acidez-con-col-morada",
     "slug": "practica-acidez-con-col-morada",
     "titulo": "Práctica — medir acidez con col morada",
     "tipo": "practica",
@@ -162,6 +312,48 @@
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-14",
-    "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros."
+    "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.",
+    "ruta": "academy/practica-acidez-con-col-morada.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "ruta-de-entrada"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "laboratorio-aislado-verificacion"
+      }
+    ]
+  },
+  {
+    "id": "practica-octava-con-regla",
+    "slug": "practica-octava-con-regla",
+    "titulo": "Práctica — comprobar una octava con una regla",
+    "tipo": "practica",
+    "disciplina": "Física",
+    "tema": "Ondas estacionarias en una cuerda",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-13",
+    "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.",
+    "ruta": "academy/practica-octava-con-regla.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "musica-ondas-y-proporciones"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "pulso-compas-y-subdivision"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ]
   }
 ]

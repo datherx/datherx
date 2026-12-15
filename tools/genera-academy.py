@@ -48,6 +48,23 @@ ESTADOS_VALIDOS = {
     "propuesta": "Propuesta",
 }
 
+# Tipos de relación del grafo (spec: grafo de conocimiento). Se guardan en
+# snake_case; "relacionado_con" es el valor por defecto para `conexiones`.
+TIPOS_RELACION = {
+    "prerrequisito": "Prerrequisito",
+    "parte_de": "Parte de",
+    "deriva_de": "Derivado de",
+    "fundamenta": "Fundamenta",
+    "evidencia_de": "Evidencia de",
+    "aplicacion_de": "Aplicación de",
+    "analogia_con": "Analogía con",
+    "contradice": "Contradice",
+    "relacionado_con": "Relacionado con",
+    "amplia": "Amplía",
+    "sustituye": "Sustituye",
+    "revisa": "Revisa",
+}
+
 CAMPOS_OBLIGATORIOS = [
     "titulo",
     "slug",
@@ -131,6 +148,57 @@ def verificar_commit_git(commit: str) -> bool:
         return False
 
 
+def normalizar_relaciones(meta: dict[str, Any]) -> list[dict[str, str]]:
+    """Convierte `relaciones` y `conexiones` (legado) a una lista uniforme.
+
+    Formatos aceptados en `relaciones` (lista):
+    - "tipo:destino"              (string, compatible con el parser actual)
+    - "tipo:destino:nota"         (nota opcional)
+    - {tipo, destino, nota}       (dict, por compatibilidad futura)
+    `conexiones` (legado): lista de slugs => tipo relacionado_con.
+    """
+    rels: list[dict[str, str]] = []
+    vistas: set[tuple[str, str]] = set()
+
+    def agregar(tipo: str, destino: str, nota: str = "") -> None:
+        tipo = str(tipo).strip()
+        destino = str(destino).strip()
+        nota = str(nota).strip()
+        if not tipo or not destino:
+            return
+        clave = (tipo, destino)
+        if clave in vistas:
+            return
+        vistas.add(clave)
+        item: dict[str, str] = {"tipo": tipo, "destino": destino}
+        if nota:
+            item["nota"] = nota
+        rels.append(item)
+
+    for item in meta.get("relaciones") or []:
+        if isinstance(item, dict):
+            agregar(item.get("tipo", ""), item.get("destino", ""), item.get("nota", ""))
+        elif isinstance(item, str):
+            bruto = item.strip()
+            if not bruto:
+                continue
+            # "tipo:destino" o "tipo:destino:nota" (destino es slug sin ':')
+            partes = bruto.split(":", 2)
+            if len(partes) >= 2:
+                agregar(partes[0], partes[1], partes[2] if len(partes) == 3 else "")
+            else:
+                # destino solo => relacionado_con
+                agregar("relacionado_con", bruto)
+        # otras formas se validan en validar_ficha.
+
+    # Compatibilidad: `conexiones` (lista de slugs) => relacionado_con.
+    for slug in meta.get("conexiones") or []:
+        if isinstance(slug, str):
+            agregar("relacionado_con", slug)
+
+    return rels
+
+
 def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]:
     errores: list[str] = []
 
@@ -142,6 +210,10 @@ def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]
     slug = str(meta.get("slug", ""))
     if slug and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         errores.append(f"{archivo}: slug inválido ({slug!r}); usa minúsculas, números y guiones")
+
+    id_art = str(meta.get("id", slug))
+    if id_art and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", id_art):
+        errores.append(f"{archivo}: id inválido ({id_art!r}); usa minúsculas, números y guiones")
 
     tipo = meta.get("tipo")
     if tipo and tipo not in TIPOS_VALIDOS:
@@ -172,10 +244,42 @@ def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]
             if not meta.get(c):
                 errores.append(f"{archivo}: ficha tipo 'conexion' requiere '{c}'")
 
-    for campo_lista in ("prerrequisitos", "fundamentos", "fuentes", "limites"):
+    for campo_lista in ("prerrequisitos", "fundamentos", "fuentes", "limites", "conexiones"):
         val = meta.get(campo_lista)
         if val is not None and not isinstance(val, list):
             errores.append(f"{archivo}: '{campo_lista}' debe ser una lista ('- ...')")
+
+    # Conexiones legado: lista de slugs.
+    for c in meta.get("conexiones") or []:
+        if not isinstance(c, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", c):
+            errores.append(f"{archivo}: conexión inválida ({c!r}); debe ser un slug")
+
+    # Relaciones tipadas (modelo de grafo).
+    rels = meta.get("relaciones")
+    if rels is not None:
+        if not isinstance(rels, list):
+            errores.append(f"{archivo}: 'relaciones' debe ser una lista")
+        else:
+            for item in rels:
+                if isinstance(item, dict):
+                    rtipo = str(item.get("tipo", "")).strip()
+                    destino = str(item.get("destino", "")).strip()
+                elif isinstance(item, str):
+                    partes = item.strip().split(":", 2)
+                    if len(partes) >= 2:
+                        rtipo, destino = partes[0].strip(), partes[1].strip()
+                    else:
+                        rtipo, destino = "relacionado_con", item.strip()
+                else:
+                    errores.append(f"{archivo}: relación inválida ({item!r}); usa 'tipo:destino'")
+                    continue
+                if not rtipo or not destino:
+                    errores.append(f"{archivo}: relación incompleta ({item!r}); requiere 'tipo' y 'destino'")
+                    continue
+                if rtipo not in TIPOS_RELACION:
+                    errores.append(f"{archivo}: tipo de relación inválido ({rtipo!r}); usa {sorted(TIPOS_RELACION)}")
+                if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", destino):
+                    errores.append(f"{archivo}: destino de relación inválido ({destino!r}); debe ser un slug")
 
     todo = f"{json.dumps(meta, ensure_ascii=False)}\n{cuerpo}"
     for patron, desc in PATRONES_SENSIBLES:
@@ -477,19 +581,22 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
     limites = "".join(f"<li>{html.escape(str(x))}</li>" for x in meta.get("limites", []))
 
     conexiones_html = ""
-    conns = meta.get("conexiones") or []
-    if conns:
+    rels = normalizar_relaciones(meta)
+    if rels:
         items_c: list[str] = []
-        for c in conns:
-            c_str = str(c).strip()
-            if c_str in mapa_slugs:
-                t_dest = html.escape(mapa_slugs[c_str]["meta"]["titulo"])
-                items_c.append(f'<li><a class="enlace" href="{c_str}.html">{t_dest}</a></li>')
-        if items_c:
-            conexiones_html = f'<div class="caja-lateral"><h3>Fichas relacionadas</h3><ul>{"".join(items_c)}</ul></div>'
+        for r in rels:
+            destino = r["destino"]
+            rtipo = r["tipo"]
+            etiqueta = TIPOS_RELACION.get(rtipo, rtipo)
+            pref = f'<span class="rel-tipo">{html.escape(etiqueta)}</span> '
+            if destino in mapa_slugs:
+                t_dest = html.escape(str(mapa_slugs[destino]["meta"]["titulo"]))
+                items_c.append(f'<li>{pref}<a class="enlace" href="{html.escape(destino, quote=True)}.html">{t_dest}</a></li>')
+            else:
+                items_c.append(f"<li>{pref}<code>{html.escape(destino)}</code></li>")
+        conexiones_html = f'<div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones">{"".join(items_c)}</ul></div>'
 
     cuerpo_render = md_a_html(ficha["cuerpo"])
-
     cuerpo = f"""
 <div class="cabecera-ficha">
   <div class="env">
@@ -980,19 +1087,30 @@ def cargar_fichas() -> tuple[list[dict[str, Any]], list[str]]:
 
         fichas.append({"meta": meta, "cuerpo": cuerpo, "archivo": archivo})
 
-    # Validar enlaces internos entre fichas (conexiones y links .html en markdown).
+    orden_tipo = {"fundamento": 0, "caso": 1, "disciplina": 2, "conexion": 3, "practica": 4}
+    fichas.sort(key=lambda f: (orden_tipo.get(str(f["meta"].get("tipo")), 99), str(f["meta"].get("slug"))))
+
+    mapa = {str(f["meta"].get("slug")): f for f in fichas if f["meta"].get("slug")}
+
+    # Validar enlaces internos entre fichas (relaciones/conexiones y links .html en markdown).
     for f in fichas:
         m = f["meta"]
-        for c in m.get("conexiones") or []:
-            if str(c).strip() not in slugs_vistos:
-                errores.append(f"{f['archivo']}: conexión '{c}' no corresponde a ningún slug existente")
-        for match in re.finditer(r"\]\(([a-z0-9-]+)\.html\)", f["cuerpo"]):
-            destino = match.group(1)
-            if destino != "index" and destino not in slugs_vistos:
-                errores.append(f"{f['archivo']}: enlace roto a '{destino}.html'")
-
-    orden_tipo = {"fundamento": 0, "caso": 1, "disciplina": 2, "conexion": 3, "practica": 4}
-    fichas.sort(key=lambda f: (orden_tipo.get(f["meta"].get("tipo", ""), 9), str(f["meta"].get("titulo", ""))))
+        for rel in normalizar_relaciones(m):
+            destino = rel["destino"]
+            if destino not in mapa:
+                errores.append(f"{f['archivo']}: la relación '{rel['tipo']}' apunta a '{destino}', que no existe")
+        for enlace in re.findall(r"\]\(([^)]+\.html)\)", f["cuerpo"]):
+            enlace = enlace.split("#")[0]
+            if enlace.startswith("http://") or enlace.startswith("https://"):
+                continue
+            if "/" in enlace:
+                base = Path(enlace).name
+            else:
+                base = enlace
+            if base in {"index.html", "vision.html"}:
+                continue
+            if base.replace(".html", "") not in mapa:
+                errores.append(f"{f['archivo']}: enlace interno roto a '{enlace}'")
     return fichas, errores
 
 
@@ -1002,6 +1120,7 @@ def main() -> int:
     args = ap.parse_args()
 
     fichas, errores = cargar_fichas()
+    mapa = {str(f["meta"].get("slug")): f for f in fichas if f["meta"].get("slug")}
 
     if not VISION_PATH.exists():
         errores.append(f"No existe el documento fundacional {VISION_PATH}")
@@ -1028,6 +1147,7 @@ def main() -> int:
 
     catalogo = [
         {
+            "id": f["meta"].get("id", f["meta"]["slug"]),
             "slug": f["meta"]["slug"],
             "titulo": f["meta"]["titulo"],
             "tipo": f["meta"]["tipo"],
@@ -1037,11 +1157,49 @@ def main() -> int:
             "estado": f["meta"]["estado"],
             "fecha_revision": f["meta"]["fecha_revision"],
             "resumen": f["meta"]["resumen"],
+            "ruta": f"academy/{f['meta']['slug']}.html",
+            "relaciones": normalizar_relaciones(f["meta"]),
         }
         for f in fichas
     ]
     esperados[SALIDA_DIR / "catalogo.json"] = json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n"
 
+    # Grafo de conocimiento (mismo modelo, derivado de las fichas).
+    nodos = []
+    aristas = []
+    for f in fichas:
+        m = f["meta"]
+        nodos.append({
+            "id": m.get("id", m["slug"]),
+            "slug": m["slug"],
+            "titulo": m["titulo"],
+            "tipo": m["tipo"],
+            "disciplina": m["disciplina"],
+            "tema": m["tema"],
+            "nivel": m["nivel"],
+            "estado": m["estado"],
+            "fecha_revision": m["fecha_revision"],
+            "ruta": f"academy/{m['slug']}.html",
+        })
+        origen = m.get("id", m["slug"])
+        for rel in normalizar_relaciones(m):
+            destino_slug = rel["destino"]
+            destino_meta = mapa.get(destino_slug, {}).get("meta", {})
+            aristas.append({
+                "origen": origen,
+                "destino": destino_meta.get("id", destino_slug),
+                "tipo": rel["tipo"],
+                "origen_slug": m["slug"],
+                "destino_slug": destino_slug,
+            })
+    grafo = {
+        "version": 1,
+        "generado_desde": "academy/fichas/**/*.md",
+        "tipos_relacion": TIPOS_RELACION,
+        "nodos": nodos,
+        "aristas": aristas,
+    }
+    esperados[SALIDA_DIR / "grafo.json"] = json.dumps(grafo, ensure_ascii=False, indent=2) + "\n"
     fechas = sorted(str(f["meta"]["fecha_revision"]) for f in fichas)
     fecha_max = fechas[-1] if fechas else "2026-12-13"
     slugs_sitemap = [(f["meta"]["slug"], str(f["meta"]["fecha_revision"])) for f in fichas]
