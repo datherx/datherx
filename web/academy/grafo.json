@@ -197,6 +197,18 @@
       "ruta": "academy/practica-germinacion-frijol.html"
     },
     {
+      "id": "practica-medir-altura-con-sombra",
+      "slug": "practica-medir-altura-con-sombra",
+      "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
+      "tipo": "practica",
+      "disciplina": "Matemáticas",
+      "tema": "Triángulos semejantes y medición indirecta",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-15",
+      "ruta": "academy/practica-medir-altura-con-sombra.html"
+    },
+    {
       "id": "practica-octava-con-regla",
       "slug": "practica-octava-con-regla",
       "titulo": "Práctica — comprobar una octava con una regla",
@@ -482,6 +494,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-germinacion-frijol",
       "destino_slug": "practica-acidez-con-col-morada"
+    },
+    {
+      "origen": "practica-medir-altura-con-sombra",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-medir-altura-con-sombra",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-medir-altura-con-sombra",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-medir-altura-con-sombra",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-medir-altura-con-sombra",
+      "destino": "practica-octava-con-regla",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-medir-altura-con-sombra",
+      "destino_slug": "practica-octava-con-regla"
     },
     {
       "origen": "practica-octava-con-regla",
