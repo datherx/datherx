@@ -19,10 +19,10 @@ fundamentos:
   - Trabajar en una copia vieja no da error; da una versión incompleta
   - Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince
   - Antes de publicar hay que comparar con la versión remota, no solo con la propia
-conexiones:
-  - orden-ejecucion-idioma
-  - academy-sin-backend
-  - investigar-y-verificar
+relaciones:
+  - evidencia_de:investigar-y-verificar
+  - relacionado_con:orden-ejecucion-idioma
+  - relacionado_con:academy-sin-backend
 fuentes:
   - DatherX (2026-12-13) — Commit 92603cb, mapa del sitio con quince direcciones — https://github.com/datherx/datherx/commit/92603cb
   - DatherX (2026-12-13) — Commit dc8acdf, validación obligatoria antes de publicar — https://github.com/datherx/datherx/commit/dc8acdf

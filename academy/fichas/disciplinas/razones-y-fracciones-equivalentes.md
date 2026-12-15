@@ -17,9 +17,9 @@ fundamentos:
   - Simplificar es quitar factores comunes, no cambiar la cantidad
   - Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas
   - La tasa unitaria permite comparar precios o velocidades de forma justa
-conexiones:
-  - pulso-compas-y-subdivision
-  - investigar-y-verificar
+relaciones:
+  - relacionado_con:pulso-compas-y-subdivision
+  - fundamenta:investigar-y-verificar
 fuentes:
   - OpenStax Prealgebra 2e (2020) — «4.1 Visualize Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions
   - OpenStax Prealgebra 2e (2020) — «4.2 Multiply and Divide Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions

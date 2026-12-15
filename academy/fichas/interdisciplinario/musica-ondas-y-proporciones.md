@@ -19,10 +19,10 @@ fundamentos:
   - Una octava corresponde a duplicar la frecuencia
   - Al encadenar intervalos, las proporciones se multiplican, no se suman
   - La afinación moderna (temperamento igual) divide la octava en 12 pasos iguales en proporción, no en frecuencia
-conexiones:
-  - pulso-compas-y-subdivision
-  - razones-y-fracciones-equivalentes
-  - investigar-y-verificar
+relaciones:
+  - analogia_con:pulso-compas-y-subdivision
+  - prerrequisito:razones-y-fracciones-equivalentes
+  - fundamenta:investigar-y-verificar
 fuentes:
   - OpenStax College Physics 2e (2022) — «17.2 Speed of Sound, Frequency, and Wavelength» — https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength
   - OpenStax College Physics 2e (2022) — «17.1 Sound» — https://openstax.org/books/college-physics-2e/pages/17-1-sound

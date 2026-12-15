@@ -17,9 +17,9 @@ fundamentos:
   - Separación por espacios de nombres (carpetas propias)
   - No tocar rutas genéricas cuando ya están ocupadas
   - Pruebas de no regresión con sumas de verificación
-conexiones:
-  - investigar-y-verificar
-  - orden-ejecucion-idioma
+relaciones:
+  - evidencia_de:investigar-y-verificar
+  - relacionado_con:orden-ejecucion-idioma
 fuentes:
   - DatherX (2026-12-11) — Commit 472e967 — https://github.com/datherx/datherx/commit/472e967
   - Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot

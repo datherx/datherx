@@ -16,10 +16,10 @@ fundamentos:
   - Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f
   - Una octava corresponde a duplicar la frecuencia
   - Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»
-conexiones:
-  - musica-ondas-y-proporciones
-  - pulso-compas-y-subdivision
-  - investigar-y-verificar
+relaciones:
+  - aplicacion_de:musica-ondas-y-proporciones
+  - aplicacion_de:razones-y-fracciones-equivalentes
+  - fundamenta:investigar-y-verificar
 fuentes:
   - OpenStax College Physics 2e (2022) — «16.10 Superposition and Interference» — https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference
   - OpenStax University Physics Volume 1 (2023) — «16.6 Standing Waves and Resonance» — https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance

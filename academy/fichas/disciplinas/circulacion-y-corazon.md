@@ -14,8 +14,9 @@ fundamentos:
   - Estructura en cuatro cámaras y válvulas unidireccionales
   - Doble circuito: pulmonar y sistémico
   - Conducción eléctrica propia desde el nodo sinoauricular
-conexiones:
-  - coordinacion-kernel-corazon
+relaciones:
+  - relacionado_con:coordinacion-kernel-corazon
+  - fundamenta:investigar-y-verificar
 fuentes:
   - OpenStax (2022) — Anatomy and Physiology 2e, Capítulo 19: The Cardiovascular System: The Heart — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction
   - National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart/how-the-heart-works

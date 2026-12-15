@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conexiones — DatherX Academy</title>
+<meta name="description" content="Mapa de relaciones entre fichas de DatherX Academy, generado desde el grafo de conocimiento.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/conexiones.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Academy</a>
+      <a href="index.html#explorador">Explorar</a>
+      <a href="conexiones.html" class="activo">Conexiones</a>
+      <a href="vision.html">Visión</a>
+      <a href="../index.html#descarga">DatherX OS</a>
+      <a class="etiqueta" href="../index.html">Sitio principal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Grafo de conocimiento</div>
+    <h1>Conexiones entre fichas</h1>
+    <p>Vista generada a partir de las relaciones declaradas en cada ficha (<code>grafo.json</code> / <code>catalogo.json</code>).
+    No es un ranking ni una ruta obligatoria: muestra qué fichas se enlazan y con qué tipo de relación.
+    Funciona sin JavaScript.</p>
+  </div>
+</section>
+
+<section>
+  <div class="env">
+    <div class="cuadricula" style="margin-bottom:18px">
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Nodos (fichas)</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">15</p></div>
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Relaciones</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">39</p></div>
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Tipos usados</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">6</p></div>
+    </div>
+
+    <div class="nota" style="margin-bottom:22px">
+      <strong>Cómo leerlo.</strong> Cada relación tiene tipo (prerrequisito, fundamenta, analogía, evidencia, etc.).
+      Una flecha <span class="rel-flecha" aria-hidden="true">→</span> significa “la ficha de origen declara esta relación hacia la ficha destino”.
+      Los tipos se validan con <code>python3 tools/genera-academy.py --check</code>.
+    </div>
+
+    <h2 style="margin:0 0 12px">Por tipo de relación</h2>
+    <div class="cuadricula-2" style="margin-bottom:28px">
+      <article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Prerrequisito</span><span class="badge">4</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul></article><article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Fundamenta</span><span class="badge">7</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul></article><article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Evidencia de</span><span class="badge">5</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul></article><article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Aplicación de</span><span class="badge">4</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li><li><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li></ul></article><article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Analogía con</span><span class="badge">2</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a></li></ul></article><article class="tarjeta" style="padding:18px"><div class="tarjeta-top"><span class="badge oro">Relacionado con</span><span class="badge">17</span></div><ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li><li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a></li><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li><li><a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li><li><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li><li><a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a></li><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="rel-flecha" aria-hidden="true">→</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li></ul></article>
+    </div>
+
+    <h2 style="margin:0 0 12px">Por disciplina</h2>
+    <div class="cuadricula-2">
+      <div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Control de versiones</h3><ul class="lista-relaciones"><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a> <span class="muted">(3 sale · 1 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Diseño de sistemas</h3><ul class="lista-relaciones"><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a> <span class="muted">(2 sale · 3 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Fisiología</h3><ul class="lista-relaciones"><li><a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a> <span class="muted">(2 sale · 2 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Física</h3><ul class="lista-relaciones"><li><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a> <span class="muted">(3 sale · 1 entra)</span></li><li><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a> <span class="muted">(3 sale · 1 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Ingeniería de software</h3><ul class="lista-relaciones"><li><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a> <span class="muted">(2 sale · 1 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Matemáticas</h3><ul class="lista-relaciones"><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a> <span class="muted">(2 sale · 3 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Metodología</h3><ul class="lista-relaciones"><li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="muted">(3 sale · 1 entra)</span></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a> <span class="muted">(2 sale · 14 entra)</span></li><li><a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a> <span class="muted">(2 sale · 3 entra)</span></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a> <span class="muted">(6 sale · 2 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Música</h3><ul class="lista-relaciones"><li><a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a> <span class="muted">(2 sale · 2 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Pensamiento sistémico</h3><ul class="lista-relaciones"><li><a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a> <span class="muted">(2 sale · 2 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Química</h3><ul class="lista-relaciones"><li><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a> <span class="muted">(3 sale · 0 entra)</span></li></ul></div><div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">Sistemas operativos</h3><ul class="lista-relaciones"><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a> <span class="muted">(2 sale · 3 entra)</span></li></ul></div>
+    </div>
+
+    <p class="muted" style="margin-top:20px">Datos fuente: <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a>. Se regeneran con el generador; no se editan a mano.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <ul>
+        <li><a href="index.html">Portada de Academy</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Código y dudas</h3>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

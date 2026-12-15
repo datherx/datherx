@@ -17,9 +17,9 @@ fundamentos:
   - El orden en que ocurren los pasos cambia el resultado final
   - Estado compartido y sobrescritura silenciosa
   - Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste
-conexiones:
-  - investigar-y-verificar
-  - recurso-compartido-arranque
+relaciones:
+  - evidencia_de:investigar-y-verificar
+  - relacionado_con:recurso-compartido-arranque
 fuentes:
   - DatherX (2026-12-12) — Commit 498fb26 — https://github.com/datherx/datherx/commit/498fb26
   - Archivo en el repositorio — distro/config/hooks/normal/9100-locale.hook.chroot

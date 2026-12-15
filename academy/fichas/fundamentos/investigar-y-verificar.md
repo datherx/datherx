@@ -14,9 +14,9 @@ fundamentos:
   - Investigar antes de asumir
   - Distinguir hecho, hipótesis e interpretación
   - Niveles reales de aprendizaje
-conexiones:
-  - orden-ejecucion-idioma
-  - laboratorio-aislado-verificacion
+relaciones:
+  - evidencia_de:orden-ejecucion-idioma
+  - relacionado_con:laboratorio-aislado-verificacion
 fuentes:
   - Especificación fundacional de DatherX Academy (Secciones 2, 7 y 15) — https://github.com/datherx/datherx
 limites:

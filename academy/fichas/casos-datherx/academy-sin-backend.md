@@ -20,9 +20,9 @@ fundamentos:
   - Validación automática antes de publicar
   - Mejora progresiva: primero HTML, después JavaScript
   - Independencia de servicios obligatorios y de IA
-conexiones:
-  - investigar-y-verificar
-  - recurso-compartido-arranque
+relaciones:
+  - evidencia_de:investigar-y-verificar
+  - relacionado_con:recurso-compartido-arranque
 fuentes:
   - DatherX (2026-12-13) — Commit 8552e16 — https://github.com/datherx/datherx/commit/8552e16
   - Archivo en el repositorio — tools/genera-academy.py

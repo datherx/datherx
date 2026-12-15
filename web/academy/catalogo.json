@@ -13,12 +13,16 @@
     "ruta": "academy/como-usar-academy.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "prerrequisito",
         "destino": "investigar-y-verificar"
       },
       {
         "tipo": "relacionado_con",
         "destino": "laboratorio-aislado-verificacion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "ruta-de-entrada"
       }
     ]
   },
@@ -36,7 +40,7 @@
     "ruta": "academy/investigar-y-verificar.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "evidencia_de",
         "destino": "orden-ejecucion-idioma"
       },
       {
@@ -59,12 +63,28 @@
     "ruta": "academy/ruta-de-entrada.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "prerrequisito",
         "destino": "como-usar-academy"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "prerrequisito",
         "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-octava-con-regla"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "circulacion-y-corazon"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "dos-versiones-mismo-archivo"
       }
     ]
   },
@@ -82,7 +102,7 @@
     "ruta": "academy/academy-sin-backend.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "evidencia_de",
         "destino": "investigar-y-verificar"
       },
       {
@@ -105,16 +125,16 @@
     "ruta": "academy/dos-versiones-mismo-archivo.html",
     "relaciones": [
       {
+        "tipo": "evidencia_de",
+        "destino": "investigar-y-verificar"
+      },
+      {
         "tipo": "relacionado_con",
         "destino": "orden-ejecucion-idioma"
       },
       {
         "tipo": "relacionado_con",
         "destino": "academy-sin-backend"
-      },
-      {
-        "tipo": "relacionado_con",
-        "destino": "investigar-y-verificar"
       }
     ]
   },
@@ -132,7 +152,7 @@
     "ruta": "academy/orden-ejecucion-idioma.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "evidencia_de",
         "destino": "investigar-y-verificar"
       },
       {
@@ -155,7 +175,7 @@
     "ruta": "academy/recurso-compartido-arranque.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "evidencia_de",
         "destino": "investigar-y-verificar"
       },
       {
@@ -180,6 +200,10 @@
       {
         "tipo": "relacionado_con",
         "destino": "coordinacion-kernel-corazon"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
       }
     ]
   },
@@ -197,7 +221,7 @@
     "ruta": "academy/pulso-compas-y-subdivision.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       },
       {
@@ -224,7 +248,7 @@
         "destino": "pulso-compas-y-subdivision"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
     ]
@@ -243,11 +267,11 @@
     "ruta": "academy/coordinacion-kernel-corazon.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "analogia_con",
         "destino": "circulacion-y-corazon"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
     ]
@@ -266,15 +290,15 @@
     "ruta": "academy/musica-ondas-y-proporciones.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "analogia_con",
         "destino": "pulso-compas-y-subdivision"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "prerrequisito",
         "destino": "razones-y-fracciones-equivalentes"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
     ]
@@ -293,7 +317,7 @@
     "ruta": "academy/laboratorio-aislado-verificacion.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "aplicacion_de",
         "destino": "investigar-y-verificar"
       },
       {
@@ -316,16 +340,16 @@
     "ruta": "academy/practica-acidez-con-col-morada.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
-        "destino": "ruta-de-entrada"
+        "tipo": "aplicacion_de",
+        "destino": "laboratorio-aislado-verificacion"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       },
       {
         "tipo": "relacionado_con",
-        "destino": "laboratorio-aislado-verificacion"
+        "destino": "ruta-de-entrada"
       }
     ]
   },
@@ -343,15 +367,15 @@
     "ruta": "academy/practica-octava-con-regla.html",
     "relaciones": [
       {
-        "tipo": "relacionado_con",
+        "tipo": "aplicacion_de",
         "destino": "musica-ondas-y-proporciones"
       },
       {
-        "tipo": "relacionado_con",
-        "destino": "pulso-compas-y-subdivision"
+        "tipo": "aplicacion_de",
+        "destino": "razones-y-fracciones-equivalentes"
       },
       {
-        "tipo": "relacionado_con",
+        "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
     ]

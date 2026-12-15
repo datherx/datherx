@@ -15,9 +15,13 @@ fundamentos:
   - Primero el método, después el contenido, después la medición
   - Una disciplina de riesgo se lee distinto que una de cálculo
   - Un caso real enseña lo que una explicación ordenada no muestra
-conexiones:
-  - como-usar-academy
-  - investigar-y-verificar
+relaciones:
+  - prerrequisito:como-usar-academy
+  - prerrequisito:investigar-y-verificar
+  - relacionado_con:razones-y-fracciones-equivalentes
+  - relacionado_con:practica-octava-con-regla
+  - relacionado_con:circulacion-y-corazon
+  - relacionado_con:dos-versiones-mismo-archivo
 fuentes:
   - DatherX Academy (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json
   - DatherX Academy (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html

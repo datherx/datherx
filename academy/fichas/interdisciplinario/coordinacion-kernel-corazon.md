@@ -16,9 +16,9 @@ fundamentos:
   - Una analogía sirve para formular preguntas, no para sustituir fundamentos
   - Semejanzas funcionales vs mecanismos físicos reales
   - Límites explícitos de toda comparación
-conexiones:
-  - circulacion-y-corazon
-  - investigar-y-verificar
+relaciones:
+  - analogia_con:circulacion-y-corazon
+  - fundamenta:investigar-y-verificar
 fuentes:
   - Especificación fundacional de DatherX Academy (Sección 6) — https://github.com/datherx/datherx
   - OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction

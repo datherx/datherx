@@ -16,9 +16,9 @@ fundamentos:
   - El compás agrupa pulsos; la subdivisión parte cada pulso
   - El número de arriba indica la agrupación; el de abajo, qué figura cuenta
   - Dos compases distintos pueden tener el mismo número de corcheas
-conexiones:
-  - investigar-y-verificar
-  - coordinacion-kernel-corazon
+relaciones:
+  - fundamenta:investigar-y-verificar
+  - relacionado_con:coordinacion-kernel-corazon
 fuentes:
   - Open Music Theory, versión 2 (2023) — «Simple Meter and Time Signatures», Mark Gotham, Chelsey Hamm y Kris Shaffer — https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/
   - Open Music Theory, versión 2 (2023) — «Compound Meter and Time Signatures», Mark Gotham y Chelsey Hamm — https://viva.pressbooks.pub/openmusictheory/chapter/compound-meters-and-time-signatures/

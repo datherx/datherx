@@ -15,9 +15,10 @@ fundamentos:
   - Leer el estado, las fuentes y los límites de cada ficha
   - Distinguir consultar de comprender y de verificar
   - Usar el cuaderno local solo si te sirve
-conexiones:
-  - investigar-y-verificar
-  - laboratorio-aislado-verificacion
+relaciones:
+  - prerrequisito:investigar-y-verificar
+  - relacionado_con:laboratorio-aislado-verificacion
+  - relacionado_con:ruta-de-entrada
 fuentes:
   - Especificación fundacional de DatherX Academy (secciones 21 y 22) — https://github.com/datherx/datherx
   - Archivo en el repositorio — academy/esquema.md

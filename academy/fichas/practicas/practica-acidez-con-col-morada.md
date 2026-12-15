@@ -16,10 +16,10 @@ fundamentos:
   - Las antocianinas cambian de color según el pH porque son ácidos débiles
   - Un indicador no da un valor exacto; da un intervalo
   - Una práctica se juzga por su registro y sus límites, no por lo bonito del color
-conexiones:
-  - ruta-de-entrada
-  - investigar-y-verificar
-  - laboratorio-aislado-verificacion
+relaciones:
+  - aplicacion_de:laboratorio-aislado-verificacion
+  - fundamenta:investigar-y-verificar
+  - relacionado_con:ruta-de-entrada
 fuentes:
   - OpenStax Chemistry 2e — «14.2 pH and pOH» — https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh
   - Vitz et al., Chemistry LibreTexts — «Indicators in Foods» — https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Indicators_in_Foods

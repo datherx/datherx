@@ -497,11 +497,10 @@ def envolver_pagina(
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html"{' class="activo"' if activo == 'academy' else ''}>Academy</a>
+      <a href="index.html#explorador">Explorar</a>
+      <a href="conexiones.html"{' class="activo"' if activo == 'conexiones' else ''}>Conexiones</a>
       <a href="vision.html"{' class="activo"' if activo == 'vision' else ''}>Visión</a>
-      <a href="index.html#disciplinas">Disciplinas</a>
-      <a href="index.html#ciclo">El ciclo</a>
       <a href="../index.html#descarga">DatherX OS</a>
-      <a href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio</a>
       <a class="etiqueta" href="../index.html">Sitio principal</a>
     </nav>
   </div>
@@ -523,6 +522,7 @@ def envolver_pagina(
         <li><a href="index.html">Portada de Academy</a></li>
         <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>
@@ -555,6 +555,119 @@ def formatear_fuente(texto: str) -> str:
     pref = html.escape(texto[: m.start()].rstrip(" —-"))
     return f'{pref} — <a class="enlace" href="{html.escape(url, quote=True)}" rel="noopener noreferrer">{html.escape(url)}</a>'
 
+
+
+def render_conexiones(fichas: list[dict[str, Any]]) -> str:
+    mapa = {str(f["meta"].get("slug")): f for f in fichas}
+    # agrupar aristas por tipo
+    por_tipo: dict[str, list[dict[str, str]]] = {}
+    for f in fichas:
+        m = f["meta"]
+        origen_slug = str(m["slug"])
+        for rel in normalizar_relaciones(m):
+            tipo = rel["tipo"]
+            destino = rel["destino"]
+            por_tipo.setdefault(tipo, []).append({
+                "origen": origen_slug,
+                "destino": destino,
+                "origen_titulo": str(m["titulo"]),
+                "destino_titulo": str(mapa.get(destino, {}).get("meta", {}).get("titulo", destino)),
+            })
+    for tipo in por_tipo:
+        por_tipo[tipo].sort(key=lambda a: (a["origen_titulo"], a["destino_titulo"]))
+
+    # resumen
+    total_aristas = sum(len(v) for v in por_tipo.values())
+    total_nodos = len(fichas)
+    tipos_orden = [t for t in TIPOS_RELACION.keys() if t in por_tipo]
+
+    tarjetas_tipo = []
+    for tipo in tipos_orden:
+        items = por_tipo[tipo]
+        lis = []
+        for a in items:
+            lis.append(
+                f'<li><a class="enlace" href="{html.escape(a["origen"], quote=True)}.html">{html.escape(a["origen_titulo"])}</a>'
+                f' <span class="rel-flecha" aria-hidden="true">→</span> '
+                f'<a class="enlace" href="{html.escape(a["destino"], quote=True)}.html">{html.escape(a["destino_titulo"])}</a></li>'
+            )
+        tarjetas_tipo.append(
+            f'<article class="tarjeta" style="padding:18px">'
+            f'<div class="tarjeta-top"><span class="badge oro">{html.escape(TIPOS_RELACION.get(tipo, tipo))}</span>'
+            f'<span class="badge">{len(items)}</span></div>'
+            f'<ul class="lista-relaciones" style="margin-top:10px">{"".join(lis)}</ul>'
+            f'</article>'
+        )
+
+    # por disciplina
+    por_disc: dict[str, list[dict[str, Any]]] = {}
+    for f in fichas:
+        d = str(f["meta"].get("disciplina", ""))
+        por_disc.setdefault(d, []).append(f)
+    bloques_disc = []
+    for disc in sorted(por_disc.keys()):
+        fs = sorted(por_disc[disc], key=lambda x: str(x["meta"]["titulo"]))
+        lis = []
+        for f in fs:
+            m = f["meta"]
+            rels = normalizar_relaciones(m)
+            salientes = len(rels)
+            entrantes = sum(1 for x in fichas for r in normalizar_relaciones(x["meta"]) if r["destino"] == m["slug"])
+            lis.append(
+                f'<li><a class="enlace" href="{html.escape(m["slug"], quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
+                f' <span class="muted">({salientes} sale · {entrantes} entra)</span></li>'
+            )
+        bloques_disc.append(
+            f'<div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">{html.escape(disc)}</h3>'
+            f'<ul class="lista-relaciones">{"".join(lis)}</ul></div>'
+        )
+
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Grafo de conocimiento</div>
+    <h1>Conexiones entre fichas</h1>
+    <p>Vista generada a partir de las relaciones declaradas en cada ficha (<code>grafo.json</code> / <code>catalogo.json</code>).
+    No es un ranking ni una ruta obligatoria: muestra qué fichas se enlazan y con qué tipo de relación.
+    Funciona sin JavaScript.</p>
+  </div>
+</section>
+
+<section>
+  <div class="env">
+    <div class="cuadricula" style="margin-bottom:18px">
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Nodos (fichas)</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{total_nodos}</p></div>
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Relaciones</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{total_aristas}</p></div>
+      <div class="tarjeta" style="padding:18px"><div class="rotulo">Tipos usados</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{len(tipos_orden)}</p></div>
+    </div>
+
+    <div class="nota" style="margin-bottom:22px">
+      <strong>Cómo leerlo.</strong> Cada relación tiene tipo (prerrequisito, fundamenta, analogía, evidencia, etc.).
+      Una flecha <span class="rel-flecha" aria-hidden="true">→</span> significa “la ficha de origen declara esta relación hacia la ficha destino”.
+      Los tipos se validan con <code>python3 tools/genera-academy.py --check</code>.
+    </div>
+
+    <h2 style="margin:0 0 12px">Por tipo de relación</h2>
+    <div class="cuadricula-2" style="margin-bottom:28px">
+      {''.join(tarjetas_tipo)}
+    </div>
+
+    <h2 style="margin:0 0 12px">Por disciplina</h2>
+    <div class="cuadricula-2">
+      {''.join(bloques_disc)}
+    </div>
+
+    <p class="muted" style="margin-top:20px">Datos fuente: <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a>. Se regeneran con el generador; no se editan a mano.</p>
+  </div>
+</section>
+"""
+    return envolver_pagina(
+        titulo="Conexiones — DatherX Academy",
+        descripcion="Mapa de relaciones entre fichas de DatherX Academy, generado desde el grafo de conocimiento.",
+        canonical_rel="academy/conexiones.html",
+        cuerpo_html=cuerpo,
+        activo="conexiones",
+    )
 
 def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -> str:
     meta = ficha["meta"]
@@ -1042,6 +1155,7 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str) -> str:
 
     urls_existentes.append((f"{BASE_PUBLICA}/academy/", fecha_def, "weekly", "0.9"))
     urls_existentes.append((f"{BASE_PUBLICA}/academy/vision.html", fecha_def, "monthly", "0.8"))
+    urls_existentes.append((f"{BASE_PUBLICA}/academy/conexiones.html", fecha_def, "weekly", "0.7"))
     for slug, fecha in slugs:
         urls_existentes.append((f"{BASE_PUBLICA}/academy/{slug}.html", fecha, "monthly", "0.7"))
 
@@ -1107,7 +1221,7 @@ def cargar_fichas() -> tuple[list[dict[str, Any]], list[str]]:
                 base = Path(enlace).name
             else:
                 base = enlace
-            if base in {"index.html", "vision.html"}:
+            if base in {"index.html", "vision.html", "conexiones.html"}:
                 continue
             if base.replace(".html", "") not in mapa:
                 errores.append(f"{f['archivo']}: enlace interno roto a '{enlace}'")
@@ -1141,6 +1255,7 @@ def main() -> int:
     esperados: dict[Path, str] = {}
     esperados[SALIDA_DIR / "index.html"] = render_portada(fichas)
     esperados[SALIDA_DIR / "vision.html"] = render_vision()
+    esperados[SALIDA_DIR / "conexiones.html"] = render_conexiones(fichas)
     for f in fichas:
         slug = f["meta"]["slug"]
         esperados[SALIDA_DIR / f"{slug}.html"] = render_ficha(f, mapa_slugs)

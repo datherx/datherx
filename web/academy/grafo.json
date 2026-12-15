@@ -201,7 +201,7 @@
     {
       "origen": "como-usar-academy",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "prerrequisito",
       "origen_slug": "como-usar-academy",
       "destino_slug": "investigar-y-verificar"
     },
@@ -213,9 +213,16 @@
       "destino_slug": "laboratorio-aislado-verificacion"
     },
     {
+      "origen": "como-usar-academy",
+      "destino": "ruta-de-entrada",
+      "tipo": "relacionado_con",
+      "origen_slug": "como-usar-academy",
+      "destino_slug": "ruta-de-entrada"
+    },
+    {
       "origen": "investigar-y-verificar",
       "destino": "orden-ejecucion-idioma",
-      "tipo": "relacionado_con",
+      "tipo": "evidencia_de",
       "origen_slug": "investigar-y-verificar",
       "destino_slug": "orden-ejecucion-idioma"
     },
@@ -229,21 +236,49 @@
     {
       "origen": "ruta-de-entrada",
       "destino": "como-usar-academy",
-      "tipo": "relacionado_con",
+      "tipo": "prerrequisito",
       "origen_slug": "ruta-de-entrada",
       "destino_slug": "como-usar-academy"
     },
     {
       "origen": "ruta-de-entrada",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "prerrequisito",
       "origen_slug": "ruta-de-entrada",
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "ruta-de-entrada",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "ruta-de-entrada",
+      "destino": "practica-octava-con-regla",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "practica-octava-con-regla"
+    },
+    {
+      "origen": "ruta-de-entrada",
+      "destino": "circulacion-y-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "circulacion-y-corazon"
+    },
+    {
+      "origen": "ruta-de-entrada",
+      "destino": "dos-versiones-mismo-archivo",
+      "tipo": "relacionado_con",
+      "origen_slug": "ruta-de-entrada",
+      "destino_slug": "dos-versiones-mismo-archivo"
+    },
+    {
       "origen": "academy-sin-backend",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "evidencia_de",
       "origen_slug": "academy-sin-backend",
       "destino_slug": "investigar-y-verificar"
     },
@@ -253,6 +288,13 @@
       "tipo": "relacionado_con",
       "origen_slug": "academy-sin-backend",
       "destino_slug": "recurso-compartido-arranque"
+    },
+    {
+      "origen": "dos-versiones-mismo-archivo",
+      "destino": "investigar-y-verificar",
+      "tipo": "evidencia_de",
+      "origen_slug": "dos-versiones-mismo-archivo",
+      "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "dos-versiones-mismo-archivo",
@@ -269,16 +311,9 @@
       "destino_slug": "academy-sin-backend"
     },
     {
-      "origen": "dos-versiones-mismo-archivo",
-      "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
-      "origen_slug": "dos-versiones-mismo-archivo",
-      "destino_slug": "investigar-y-verificar"
-    },
-    {
       "origen": "orden-ejecucion-idioma",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "evidencia_de",
       "origen_slug": "orden-ejecucion-idioma",
       "destino_slug": "investigar-y-verificar"
     },
@@ -292,7 +327,7 @@
     {
       "origen": "recurso-compartido-arranque",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "evidencia_de",
       "origen_slug": "recurso-compartido-arranque",
       "destino_slug": "investigar-y-verificar"
     },
@@ -311,9 +346,16 @@
       "destino_slug": "coordinacion-kernel-corazon"
     },
     {
+      "origen": "circulacion-y-corazon",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "circulacion-y-corazon",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
       "origen": "pulso-compas-y-subdivision",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "fundamenta",
       "origen_slug": "pulso-compas-y-subdivision",
       "destino_slug": "investigar-y-verificar"
     },
@@ -334,49 +376,49 @@
     {
       "origen": "razones-y-fracciones-equivalentes",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "fundamenta",
       "origen_slug": "razones-y-fracciones-equivalentes",
       "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "coordinacion-kernel-corazon",
       "destino": "circulacion-y-corazon",
-      "tipo": "relacionado_con",
+      "tipo": "analogia_con",
       "origen_slug": "coordinacion-kernel-corazon",
       "destino_slug": "circulacion-y-corazon"
     },
     {
       "origen": "coordinacion-kernel-corazon",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "fundamenta",
       "origen_slug": "coordinacion-kernel-corazon",
       "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "musica-ondas-y-proporciones",
       "destino": "pulso-compas-y-subdivision",
-      "tipo": "relacionado_con",
+      "tipo": "analogia_con",
       "origen_slug": "musica-ondas-y-proporciones",
       "destino_slug": "pulso-compas-y-subdivision"
     },
     {
       "origen": "musica-ondas-y-proporciones",
       "destino": "razones-y-fracciones-equivalentes",
-      "tipo": "relacionado_con",
+      "tipo": "prerrequisito",
       "origen_slug": "musica-ondas-y-proporciones",
       "destino_slug": "razones-y-fracciones-equivalentes"
     },
     {
       "origen": "musica-ondas-y-proporciones",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "fundamenta",
       "origen_slug": "musica-ondas-y-proporciones",
       "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "laboratorio-aislado-verificacion",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "aplicacion_de",
       "origen_slug": "laboratorio-aislado-verificacion",
       "destino_slug": "investigar-y-verificar"
     },
@@ -389,43 +431,43 @@
     },
     {
       "origen": "practica-acidez-con-col-morada",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-acidez-con-col-morada",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "practica-acidez-con-col-morada",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-acidez-con-col-morada",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-acidez-con-col-morada",
       "destino": "ruta-de-entrada",
       "tipo": "relacionado_con",
       "origen_slug": "practica-acidez-con-col-morada",
       "destino_slug": "ruta-de-entrada"
     },
     {
-      "origen": "practica-acidez-con-col-morada",
-      "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
-      "origen_slug": "practica-acidez-con-col-morada",
-      "destino_slug": "investigar-y-verificar"
-    },
-    {
-      "origen": "practica-acidez-con-col-morada",
-      "destino": "laboratorio-aislado-verificacion",
-      "tipo": "relacionado_con",
-      "origen_slug": "practica-acidez-con-col-morada",
-      "destino_slug": "laboratorio-aislado-verificacion"
-    },
-    {
       "origen": "practica-octava-con-regla",
       "destino": "musica-ondas-y-proporciones",
-      "tipo": "relacionado_con",
+      "tipo": "aplicacion_de",
       "origen_slug": "practica-octava-con-regla",
       "destino_slug": "musica-ondas-y-proporciones"
     },
     {
       "origen": "practica-octava-con-regla",
-      "destino": "pulso-compas-y-subdivision",
-      "tipo": "relacionado_con",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "aplicacion_de",
       "origen_slug": "practica-octava-con-regla",
-      "destino_slug": "pulso-compas-y-subdivision"
+      "destino_slug": "razones-y-fracciones-equivalentes"
     },
     {
       "origen": "practica-octava-con-regla",
       "destino": "investigar-y-verificar",
-      "tipo": "relacionado_con",
+      "tipo": "fundamenta",
       "origen_slug": "practica-octava-con-regla",
       "destino_slug": "investigar-y-verificar"
     }

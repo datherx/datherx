@@ -14,9 +14,9 @@ fundamentos:
   - Aislamiento del entorno de pruebas antes de experimentar
   - Evidencia reproducible mediante suma SHA-256
   - Limpieza al terminar un experimento
-conexiones:
-  - investigar-y-verificar
-  - recurso-compartido-arranque
+relaciones:
+  - aplicacion_de:investigar-y-verificar
+  - relacionado_con:recurso-compartido-arranque
 fuentes:
   - Especificación fundacional de DatherX Academy (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx
 limites:
