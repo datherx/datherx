@@ -514,5 +514,32 @@
         "destino": "investigar-y-verificar"
       }
     ]
+  },
+  {
+    "id": "practica-precio-por-unidad",
+    "slug": "practica-precio-por-unidad",
+    "titulo": "Práctica — comparar precio por unidad en el súper",
+    "tipo": "practica",
+    "disciplina": "Matemáticas",
+    "tema": "Razón, tasa unitaria y precio por unidad",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-15",
+    "resumen": "Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.",
+    "ruta": "academy/practica-precio-por-unidad.html",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-leer-etiqueta-nutricional"
+      }
+    ]
   }
 ]

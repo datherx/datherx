@@ -255,6 +255,18 @@
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
       "ruta": "academy/practica-octava-con-regla.html"
+    },
+    {
+      "id": "practica-precio-por-unidad",
+      "slug": "practica-precio-por-unidad",
+      "titulo": "Práctica — comparar precio por unidad en el súper",
+      "tipo": "practica",
+      "disciplina": "Matemáticas",
+      "tema": "Razón, tasa unitaria y precio por unidad",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-15",
+      "ruta": "academy/practica-precio-por-unidad.html"
     }
   ],
   "aristas": [
@@ -635,6 +647,27 @@
       "tipo": "fundamenta",
       "origen_slug": "practica-octava-con-regla",
       "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-precio-por-unidad",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-precio-por-unidad",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-precio-por-unidad",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-precio-por-unidad",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-precio-por-unidad",
+      "destino": "practica-leer-etiqueta-nutricional",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-precio-por-unidad",
+      "destino_slug": "practica-leer-etiqueta-nutricional"
     }
   ]
 }
