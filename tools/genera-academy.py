@@ -497,9 +497,9 @@ def envolver_pagina(
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html"{' class="activo"' if activo == 'academy' else ''}>Academy</a>
-      <a href="index.html#explorador">Explorar</a>
+      <a href="index.html#explorador">Explorar / buscar</a>
       <a href="conexiones.html"{' class="activo"' if activo == 'conexiones' else ''}>Conexiones</a>
-      <a href="vision.html"{' class="activo"' if activo == 'vision' else ''}>Visión</a>
+      <a href="vision.html"{' class="activo"' if activo == 'vision' else ''}>Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
       <a class="etiqueta" href="../index.html">Sitio principal</a>
     </nav>
@@ -965,7 +965,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     enlaces_inicio: list[str] = []
     if ruta:
         enlaces_inicio.append(
-            f'<a class="enlace" href="{html.escape(ruta, quote=True)}.html">Empieza por la ruta de seis fichas →</a>'
+            f'<a class="enlace" href="{html.escape(ruta, quote=True)}.html">Ruta sugerida (opcional, 6 fichas) →</a>'
         )
     if guia:
         enlaces_inicio.append(
@@ -990,6 +990,67 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         f'          <option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
         for k, v in ESTADOS_VALIDOS.items()
     )
+
+    # conteos de transparencia
+    por_estado = {}
+    por_tipo = {}
+    for f in fichas:
+        e = str(f["meta"]["estado"])
+        t = str(f["meta"]["tipo"])
+        por_estado[e] = por_estado.get(e, 0) + 1
+        por_tipo[t] = por_tipo.get(t, 0) + 1
+    chips_estado = " ".join(
+        f'<span class="badge estado-{html.escape(k)}">{html.escape(ESTADOS_VALIDOS[k])}: {v}</span>'
+        for k, v in sorted(por_estado.items())
+    )
+    chips_tipo = " ".join(
+        f'<span class="badge">{html.escape(TIPOS_VALIDOS[k])}: {v}</span>'
+        for k, v in sorted(por_tipo.items())
+    )
+
+    # rutas sugeridas (opcionales) desde prerequisitos
+    mapa = {str(f["meta"]["slug"]): f for f in fichas}
+    prereqs = []
+    for f in fichas:
+        for rel in normalizar_relaciones(f["meta"]):
+            if rel["tipo"] == "prerrequisito":
+                o = str(f["meta"]["slug"]); d = rel["destino"]
+                prereqs.append((d, o))  # destino antes de origen
+    # construir cadenas simples desde nodos que son destino pero no origen como prereq
+    destinos = {d for d, _ in prereqs}
+    origenes = {o for _, o in prereqs}
+    inicios = [d for d in destinos if d not in origenes]
+    rutas_html = []
+    vistos = set()
+    for ini in inicios:
+        cadena = [ini]
+        actual = ini
+        guard = 0
+        while guard < 10:
+            sig = [o for d, o in prereqs if d == actual and o not in cadena]
+            if not sig:
+                break
+            actual = sorted(sig)[0]
+            cadena.append(actual)
+            guard += 1
+        if len(cadena) >= 2:
+            key = tuple(cadena)
+            if key in vistos:
+                continue
+            vistos.add(key)
+            eslabones = []
+            for i, slug in enumerate(cadena):
+                titulo = html.escape(str(mapa.get(slug, {}).get("meta", {}).get("titulo", slug)))
+                eslabones.append(f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">{titulo}</a>')
+            rutas_html.append("<li>" + ' <span class=\"rel-flecha\" aria-hidden=\"true\">&rarr;</span> '.join(eslabones) + "</li>")
+    bloque_rutas = ""
+    if rutas_html:
+        bloque_rutas = f"""
+    <div class="nota" style="margin-top:18px">
+      <strong>Rutas sugeridas (opcionales).</strong> Calculadas desde relaciones <code>prerrequisito</code> del grafo.
+      No son obligatorias: puedes entrar por cualquier ficha.
+      <ul class="lista-relaciones" style="margin-top:10px">{''.join(rutas_html)}</ul>
+    </div>"""
 
     tarjetas: list[str] = []
     for f in fichas:
@@ -1039,21 +1100,90 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     cuerpo = f"""
 <div class="hero">
   <div class="env">
-    <div class="kicker">DatherX Academy · Visión abierta</div>
+    <div class="kicker">DatherX Academy · conocimiento abierto y verificable</div>
     <h1>Aprender para comprender. Construir para descubrir. <em>Descubrir para volver a aprender.</em></h1>
     <p class="ciclo-lema">Aprender<span>→</span>Comprender<span>→</span>Construir<span>→</span>Descubrir<span>→</span><em>Aprender</em></p>
     <p class="entrada">
-      DatherX Academy reúne el aprendizaje, los casos reales nacidos al construir
-      DatherX y rutas verificables hacia cualquier otra disciplina. Sin orden
-      obligatorio, sin cuentas y sin depender de inteligencia artificial.
+      Biblioteca de fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
+      <strong>No es un curso</strong> y no hay ruta obligatoria: entra por cualquier ficha, mira sus fuentes y sus límites.
+      Sin cuentas, sin rastreo y sin depender de inteligencia artificial.
     </p>
     <div class="acciones">
-      <a class="boton" href="#explorador">Explorar fichas</a>
-      <a class="boton secundario" href="vision.html">Leer la visión fundacional</a>
+      <a class="boton" href="#explorador">Buscar y explorar fichas</a>
+      <a class="boton secundario" href="conexiones.html">Ver mapa de conexiones</a>
+      <a class="boton secundario" href="vision.html">Leer la visión (27 secciones)</a>
     </div>
 {enlace_guia}
+    <div class="insignias" style="margin-top:18px">
+      <span class="badge oro">{len(fichas)} fichas</span>
+      {chips_estado}
+      <span class="badge">Sin backend · sin cuentas · HTML estático</span>
+    </div>
   </div>
 </div>
+
+<section id="explorador">
+  <div class="env">
+    <p class="titulo">Biblioteca verificable</p>
+    <h2>Busca una ficha o entra por una disciplina.</h2>
+    <p class="parrafo">Cada ficha declara su estado, fuentes y límites. Las conexiones muestran cómo se relacionan (sin imponer orden).</p>
+
+    <div id="controles-explorador" class="controles oculto">
+      <label>
+        Buscar
+        <input id="filtro-texto" type="search" placeholder="Tema, concepto o palabra...">
+      </label>
+      <label>
+        Disciplina
+        <select id="filtro-disciplina">
+          <option value="">Todas</option>
+{opts_disc}
+        </select>
+      </label>
+      <label>
+        Tipo
+        <select id="filtro-tipo">
+          <option value="">Todos</option>
+{opts_tipo}
+        </select>
+      </label>
+      <label>
+        Estado
+        <select id="filtro-estado">
+          <option value="">Todos</option>
+{opts_estado}
+        </select>
+      </label>
+      <div id="contador-fichas" class="contador">{len(fichas)} fichas disponibles</div>
+    </div>
+
+    <div id="lista-fichas" class="rejilla">
+{chr(10).join(tarjetas)}
+    </div>
+
+    <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
+      <div class="rotulo">Tu cuaderno local</div>
+      <p id="cuaderno-conteo" style="margin:0 0 14px"></p>
+      <div class="acciones">
+        <button id="btn-exportar" class="boton secundario chico" type="button">Exportar progreso (JSON)</button>
+        <button id="btn-importar" class="boton secundario chico" type="button">Importar respaldo</button>
+        <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="disciplinas">
+  <div class="env">
+    <p class="titulo">Por interés</p>
+    <h2>Empieza por donde quieras.</h2>
+    <p class="parrafo">No necesitas saber programación ni conocer DatherX para entrar a otra disciplina.</p>
+    <div class="dos">
+{chr(10).join(bloques_disc)}
+    </div>
+    {bloque_rutas}
+  </div>
+</section>
 
 <section id="ciclo">
   <div class="env">
@@ -1111,74 +1241,14 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         <p style="margin:14px 0 0"><a class="enlace" href="vision.html">Leer la visión completa →</a></p>
       </div>
       <div class="bloque">
-        <div class="rotulo">Independencia</div>
+        <div class="rotulo">Independencia y transparencia</div>
         <h3>Útil sin IA, sin cuentas y sin rastreo.</h3>
         <ul>
           <li>Todo el contenido se lee directo en HTML estático, sin JavaScript obligatorio.</li>
           <li>Las prácticas están aisladas de los sistemas reales de producción.</li>
           <li>Tu cuaderno personal (si activas JS) se guarda solo en tu dispositivo y puedes exportarlo en JSON.</li>
+          <li>El mapa del conocimiento es público: <a class="enlace" href="conexiones.html">conexiones</a> · <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a>.</li>
         </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="disciplinas">
-  <div class="env">
-    <p class="titulo">Por interés</p>
-    <h2>Empieza por donde quieras.</h2>
-    <p class="parrafo">No necesitas saber programación ni conocer DatherX para entrar a otra disciplina.</p>
-    <div class="dos">
-{chr(10).join(bloques_disc)}
-    </div>
-  </div>
-</section>
-
-<section id="explorador">
-  <div class="env">
-    <p class="titulo">Biblioteca verificable</p>
-    <h2>Fichas, casos de estudio y prácticas.</h2>
-
-    <div id="controles-explorador" class="controles oculto">
-      <label>
-        Buscar
-        <input id="filtro-texto" type="search" placeholder="Tema, concepto o palabra...">
-      </label>
-      <label>
-        Disciplina
-        <select id="filtro-disciplina">
-          <option value="">Todas</option>
-{opts_disc}
-        </select>
-      </label>
-      <label>
-        Tipo
-        <select id="filtro-tipo">
-          <option value="">Todos</option>
-{opts_tipo}
-        </select>
-      </label>
-      <label>
-        Estado
-        <select id="filtro-estado">
-          <option value="">Todos</option>
-{opts_estado}
-        </select>
-      </label>
-      <div id="contador-fichas" class="contador">{len(fichas)} fichas disponibles</div>
-    </div>
-
-    <div id="lista-fichas" class="rejilla">
-{chr(10).join(tarjetas)}
-    </div>
-
-    <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
-      <div class="rotulo">Tu cuaderno local</div>
-      <p id="cuaderno-conteo" style="margin:0 0 14px"></p>
-      <div class="acciones">
-        <button id="btn-exportar" class="boton secundario chico" type="button">Exportar progreso (JSON)</button>
-        <button id="btn-importar" class="boton secundario chico" type="button">Importar respaldo</button>
-        <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
       </div>
     </div>
   </div>
