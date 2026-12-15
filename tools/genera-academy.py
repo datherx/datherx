@@ -765,7 +765,8 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
 <div class="hero">
   <div class="env">
     <div class="kicker">DatherX Academy · Visión abierta</div>
-    <h1>Aprender para comprender. <em>Construir para descubrir.</em></h1>
+    <h1>Aprender para comprender. Construir para descubrir. <em>Descubrir para volver a aprender.</em></h1>
+    <p class="ciclo-lema">Aprender<span>→</span>Comprender<span>→</span>Construir<span>→</span>Descubrir<span>→</span><em>Aprender</em></p>
     <p class="entrada">
       DatherX Academy reúne el aprendizaje, los casos reales nacidos al construir
       DatherX y rutas verificables hacia cualquier otra disciplina. Sin orden
@@ -782,42 +783,38 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
 <section id="ciclo">
   <div class="env">
     <p class="titulo">El ciclo</p>
-    <h2>Aprender y construir no están separados.</h2>
+    <h2>El ciclo no termina en descubrir: vuelve a aprender.</h2>
     <p class="parrafo">
-      Cada cosa que se construye en DatherX genera problemas reales, decisiones,
-      errores y evidencia. Esa experiencia regresa a Academy como material
-      verificable y reutilizable, incluso fuera de la informática.
+      Cada vuelta deja algo que la siguiente puede usar: una pregunta mejor,
+      un error documentado, una medición que no alcanzó. Lo que se aprende se
+      comprende, se construye y se descubre; lo descubierto se convierte en el
+      punto de partida de otra vuelta.
     </p>
     <div class="ciclo">
       <div class="paso-ciclo">
-        <span class="num">01 · Academy</span>
-        <h3>Fundamentos</h3>
-        <p>Investigación, fuentes y bases necesarias antes de asumir o copiar.</p>
+        <span class="num">01 · Aprender</span>
+        <h3>Entrar por una pregunta</h3>
+        <p>Un interés, una duda o un problema real. Sin orden obligatorio.</p>
       </div>
       <div class="paso-ciclo">
-        <span class="num">02 · Aprendizaje</span>
-        <h3>Comprensión</h3>
-        <p>Ejercicios y preguntas para comprobar qué se entiende de verdad.</p>
+        <span class="num">02 · Comprender</span>
+        <h3>Entender con límites</h3>
+        <p>Por qué funciona, con qué fuentes y dónde deja de aplicar.</p>
       </div>
       <div class="paso-ciclo">
-        <span class="num">03 · DatherX</span>
-        <h3>Construcción</h3>
-        <p>Aplicar lo aprendido en el sistema operativo, herramientas y diseño.</p>
+        <span class="num">03 · Construir</span>
+        <h3>Aplicarlo en algo real</h3>
+        <p>Un proyecto, una práctica, una decisión con evidencia.</p>
       </div>
       <div class="paso-ciclo">
-        <span class="num">04 · Experiencia</span>
-        <h3>Prueba real</h3>
-        <p>Decisiones, fallos reales y límites observados sin maquillar.</p>
+        <span class="num">04 · Descubrir</span>
+        <h3>Encontrar lo imprevisto</h3>
+        <p>Errores, límites y preguntas que no estaban en el plan.</p>
       </div>
       <div class="paso-ciclo">
-        <span class="num">05 · Evidencia</span>
-        <h3>Trazabilidad</h3>
-        <p>Commits, registros, fechas y condiciones bajo las cuales se probó.</p>
-      </div>
-      <div class="paso-ciclo">
-        <span class="num">06 · Regreso</span>
-        <h3>Conocimiento libre</h3>
-        <p>Se vuelve ejemplo, laboratorio o puente hacia otras disciplinas.</p>
+        <span class="num">05 · Aprender</span>
+        <h3>Volver con más</h3>
+        <p>Lo descubierto regresa como material para la siguiente vuelta.</p>
       </div>
     </div>
   </div>

@@ -152,5 +152,16 @@
     "estado": "verificado",
     "fecha_revision": "2026-12-13",
     "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada."
+  },
+  {
+    "slug": "practica-acidez-con-col-morada",
+    "titulo": "Práctica — medir acidez con col morada",
+    "tipo": "practica",
+    "disciplina": "Química",
+    "tema": "Ácidos, bases e indicadores naturales",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-14",
+    "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros."
   }
 ]
