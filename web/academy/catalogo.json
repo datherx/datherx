@@ -408,6 +408,33 @@
     ]
   },
   {
+    "id": "practica-leer-etiqueta-nutricional",
+    "slug": "practica-leer-etiqueta-nutricional",
+    "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+    "tipo": "practica",
+    "disciplina": "Salud",
+    "tema": "Lectura crítica de etiquetas nutricionales",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-15",
+    "resumen": "Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.",
+    "ruta": "academy/practica-leer-etiqueta-nutricional.html",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-densidad-con-agua"
+      }
+    ]
+  },
+  {
     "id": "practica-medir-altura-con-sombra",
     "slug": "practica-medir-altura-con-sombra",
     "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",

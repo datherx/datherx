@@ -209,6 +209,18 @@
       "ruta": "academy/practica-germinacion-frijol.html"
     },
     {
+      "id": "practica-leer-etiqueta-nutricional",
+      "slug": "practica-leer-etiqueta-nutricional",
+      "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+      "tipo": "practica",
+      "disciplina": "Salud",
+      "tema": "Lectura crítica de etiquetas nutricionales",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-15",
+      "ruta": "academy/practica-leer-etiqueta-nutricional.html"
+    },
+    {
       "id": "practica-medir-altura-con-sombra",
       "slug": "practica-medir-altura-con-sombra",
       "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
@@ -527,6 +539,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-germinacion-frijol",
       "destino_slug": "practica-acidez-con-col-morada"
+    },
+    {
+      "origen": "practica-leer-etiqueta-nutricional",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-leer-etiqueta-nutricional",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-leer-etiqueta-nutricional",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-leer-etiqueta-nutricional",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-leer-etiqueta-nutricional",
+      "destino": "practica-densidad-con-agua",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-leer-etiqueta-nutricional",
+      "destino_slug": "practica-densidad-con-agua"
     },
     {
       "origen": "practica-medir-altura-con-sombra",
