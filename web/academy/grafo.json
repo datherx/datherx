@@ -233,6 +233,18 @@
       "ruta": "academy/practica-medir-altura-con-sombra.html"
     },
     {
+      "id": "practica-medir-tu-pulso",
+      "slug": "practica-medir-tu-pulso",
+      "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+      "tipo": "practica",
+      "disciplina": "Biología",
+      "tema": "Pulso, frecuencia cardiaca y medición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-15",
+      "ruta": "academy/practica-medir-tu-pulso.html"
+    },
+    {
       "id": "practica-octava-con-regla",
       "slug": "practica-octava-con-regla",
       "titulo": "Práctica — comprobar una octava con una regla",
@@ -581,6 +593,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-medir-altura-con-sombra",
       "destino_slug": "practica-octava-con-regla"
+    },
+    {
+      "origen": "practica-medir-tu-pulso",
+      "destino": "circulacion-y-corazon",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-medir-tu-pulso",
+      "destino_slug": "circulacion-y-corazon"
+    },
+    {
+      "origen": "practica-medir-tu-pulso",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-medir-tu-pulso",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-medir-tu-pulso",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-medir-tu-pulso",
+      "destino_slug": "razones-y-fracciones-equivalentes"
     },
     {
       "origen": "practica-octava-con-regla",

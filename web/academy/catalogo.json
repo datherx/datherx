@@ -462,6 +462,33 @@
     ]
   },
   {
+    "id": "practica-medir-tu-pulso",
+    "slug": "practica-medir-tu-pulso",
+    "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+    "tipo": "practica",
+    "disciplina": "Biología",
+    "tema": "Pulso, frecuencia cardiaca y medición",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-15",
+    "resumen": "Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.",
+    "ruta": "academy/practica-medir-tu-pulso.html",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "circulacion-y-corazon"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      }
+    ]
+  },
+  {
     "id": "practica-octava-con-regla",
     "slug": "practica-octava-con-regla",
     "titulo": "Práctica — comprobar una octava con una regla",
