@@ -638,11 +638,11 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
             '<h2 style="margin:28px 0 12px">Cadenas de prerrequisitos (declaradas)</h2>'
             '<div class="tarjeta" style="padding:18px; margin-bottom:28px">'
             '<p class="muted" style="margin-top:0">Calculado a partir de relaciones de tipo <code>prerrequisito</code>. '
-            'Significa: conviene leer la primera antes de la segunda. Es una guia, no un bloqueo.</p>'
+            'Significa: conviene leer la primera antes de la segunda. Es una guía, no un bloqueo.</p>'
             '<ul class="lista-relaciones">' + "".join(prereq_items) + '</ul></div>'
         )
 
-    # linea temporal por fecha de revision
+    # línea temporal por fecha de revisión
     por_fecha = sorted(fichas, key=lambda f: (str(f["meta"].get("fecha_revision", "")), str(f["meta"].get("titulo", ""))), reverse=True)
     items_fecha = []
     for f in por_fecha:
@@ -653,10 +653,10 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
             f' <span class="muted">({html.escape(str(m.get("estado", "")))}, {html.escape(str(m.get("disciplina", "")))})</span></li>'
         )
     temporal_bloque = (
-        '<h2 style="margin:28px 0 12px">Linea temporal (por fecha de revision)</h2>'
+        '<h2 style="margin:28px 0 12px">Línea temporal (por fecha de revisión)</h2>'
         '<div class="tarjeta" style="padding:18px; margin-bottom:28px">'
         '<p class="muted" style="margin-top:0">Orden por <code>fecha_revision</code> declarada en cada ficha. '
-        'No es un historial completo de cambios (eso vive en git); es una vista rapida de que se reviso mas recientemente.</p>'
+        'No es un historial completo de cambios (eso vive en git); es una vista rápida de qué se revisó más recientemente.</p>'
         '<ul class="lista-relaciones">' + "".join(items_fecha) + '</ul></div>'
     )
 
@@ -666,7 +666,7 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     <div class="rotulo">Grafo de conocimiento</div>
     <h1>Conexiones entre fichas</h1>
     <p>Vista generada a partir de las relaciones declaradas en cada ficha (<code>grafo.json</code> / <code>catalogo.json</code>).
-    No es un ranking ni una ruta obligatoria: muestra que fichas se enlazan y con que tipo de relacion.
+    No es un ranking ni una ruta obligatoria: muestra qué fichas se enlazan y con qué tipo de relación.
     Funciona sin JavaScript.</p>
   </div>
 </section>
@@ -680,14 +680,14 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     </div>
 
     <div class="nota" style="margin-bottom:22px">
-      <strong>Como leerlo.</strong> Cada relacion tiene tipo (prerrequisito, fundamenta, analogia, evidencia, etc.).
-      Una flecha <span class="rel-flecha" aria-hidden="true">&rarr;</span> significa "la ficha de origen declara esta relacion hacia la ficha destino".
+      <strong>Cómo leerlo.</strong> Cada relación tiene tipo (prerrequisito, fundamenta, analogía, evidencia, etc.).
+      Una flecha <span class="rel-flecha" aria-hidden="true">&rarr;</span> significa "la ficha de origen declara esta relación hacia la ficha destino".
       Los tipos se validan con <code>python3 tools/genera-academy.py --check</code>.
     </div>
 
     {prereq_bloque}
 
-    <h2 style="margin:0 0 12px">Por tipo de relacion</h2>
+    <h2 style="margin:0 0 12px">Por tipo de relación</h2>
     <div class="cuadricula-2" style="margin-bottom:28px">
       {''.join(tarjetas_tipo)}
     </div>
