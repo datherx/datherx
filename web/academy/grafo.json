@@ -185,6 +185,18 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-densidad-con-agua",
+      "slug": "practica-densidad-con-agua",
+      "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
+      "tipo": "practica",
+      "disciplina": "Física",
+      "tema": "Densidad, volumen por desplazamiento y medición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-15",
+      "ruta": "academy/practica-densidad-con-agua.html"
+    },
+    {
       "id": "practica-germinacion-frijol",
       "slug": "practica-germinacion-frijol",
       "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
@@ -473,6 +485,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-acidez-con-col-morada",
       "destino_slug": "ruta-de-entrada"
+    },
+    {
+      "origen": "practica-densidad-con-agua",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-densidad-con-agua",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-densidad-con-agua",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-densidad-con-agua",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-densidad-con-agua",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-densidad-con-agua",
+      "destino_slug": "practica-medir-altura-con-sombra"
     },
     {
       "origen": "practica-germinacion-frijol",
