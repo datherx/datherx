@@ -354,6 +354,33 @@
     ]
   },
   {
+    "id": "practica-germinacion-frijol",
+    "slug": "practica-germinacion-frijol",
+    "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+    "tipo": "practica",
+    "disciplina": "Biología",
+    "tema": "Germinación, dormancia y variables",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-14",
+    "resumen": "Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.",
+    "ruta": "academy/practica-germinacion-frijol.html",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "laboratorio-aislado-verificacion"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-acidez-con-col-morada"
+      }
+    ]
+  },
+  {
     "id": "practica-octava-con-regla",
     "slug": "practica-octava-con-regla",
     "titulo": "Práctica — comprobar una octava con una regla",

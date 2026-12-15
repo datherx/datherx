@@ -185,6 +185,18 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-germinacion-frijol",
+      "slug": "practica-germinacion-frijol",
+      "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+      "tipo": "practica",
+      "disciplina": "Biología",
+      "tema": "Germinación, dormancia y variables",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-14",
+      "ruta": "academy/practica-germinacion-frijol.html"
+    },
+    {
       "id": "practica-octava-con-regla",
       "slug": "practica-octava-con-regla",
       "titulo": "Práctica — comprobar una octava con una regla",
@@ -449,6 +461,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-acidez-con-col-morada",
       "destino_slug": "ruta-de-entrada"
+    },
+    {
+      "origen": "practica-germinacion-frijol",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-germinacion-frijol",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "practica-germinacion-frijol",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "practica-germinacion-frijol",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-germinacion-frijol",
+      "destino": "practica-acidez-con-col-morada",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-germinacion-frijol",
+      "destino_slug": "practica-acidez-con-col-morada"
     },
     {
       "origen": "practica-octava-con-regla",
