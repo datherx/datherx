@@ -1019,7 +1019,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     # construir cadenas simples desde nodos que son destino pero no origen como prereq
     destinos = {d for d, _ in prereqs}
     origenes = {o for _, o in prereqs}
-    inicios = [d for d in destinos if d not in origenes]
+    inicios = sorted(d for d in destinos if d not in origenes)
     rutas_html = []
     vistos = set()
     for ini in inicios:
