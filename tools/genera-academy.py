@@ -582,18 +582,22 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     tipos_orden = [t for t in TIPOS_RELACION.keys() if t in por_tipo]
 
     tarjetas_tipo = []
+    toc_tipo = []
     for tipo in tipos_orden:
         items = por_tipo[tipo]
         lis = []
         for a in items:
             lis.append(
                 f'<li><a class="enlace" href="{html.escape(a["origen"], quote=True)}.html">{html.escape(a["origen_titulo"])}</a>'
-                f' <span class="rel-flecha" aria-hidden="true">→</span> '
+                f' <span class="rel-flecha" aria-hidden="true">&rarr;</span> '
                 f'<a class="enlace" href="{html.escape(a["destino"], quote=True)}.html">{html.escape(a["destino_titulo"])}</a></li>'
             )
+        ancla = f"tipo-{html.escape(tipo, quote=True)}"
+        nombre_tipo = html.escape(TIPOS_RELACION.get(tipo, tipo))
+        toc_tipo.append(f'<a class="badge" href="#{ancla}">{nombre_tipo} ({len(items)})</a>')
         tarjetas_tipo.append(
-            f'<article class="tarjeta" style="padding:18px">'
-            f'<div class="tarjeta-top"><span class="badge oro">{html.escape(TIPOS_RELACION.get(tipo, tipo))}</span>'
+            f'<article class="tarjeta" id="{ancla}" data-tipo-rel="{html.escape(tipo, quote=True)}" style="padding:18px">'
+            f'<div class="tarjeta-top"><span class="badge oro">{nombre_tipo}</span>'
             f'<span class="badge">{len(items)}</span></div>'
             f'<ul class="lista-relaciones" style="margin-top:10px">{"".join(lis)}</ul>'
             f'</article>'
@@ -688,7 +692,16 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     {prereq_bloque}
 
     <h2 style="margin:0 0 12px">Por tipo de relación</h2>
-    <div class="cuadricula-2" style="margin-bottom:28px">
+    <div id="filtro-tipo-rel-wrap" class="oculto" style="margin-bottom:14px">
+      <label for="filtro-tipo-rel" style="font-size:.9rem;color:var(--gris);margin-right:8px">Filtrar por tipo</label>
+      <select id="filtro-tipo-rel" style="max-width:320px">
+        <option value="">Todos los tipos</option>
+        {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_RELACION.get(t,t))}</option>' for t in tipos_orden)}
+      </select>
+      <span id="conteo-tipo-rel" class="muted" style="margin-left:10px"></span>
+    </div>
+    <div class="filtros" style="margin-bottom:16px">{''.join(toc_tipo)}</div>
+    <div id="lista-tipos-rel" class="cuadricula-2" style="margin-bottom:28px">
       {''.join(tarjetas_tipo)}
     </div>
 
@@ -699,7 +712,7 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
 
     {temporal_bloque}
 
-    <p class="muted" style="margin-top:20px">Datos fuente: <a class="enlace" href="grafo.json">grafo.json</a> - <a class="enlace" href="catalogo.json">catalogo.json</a>. Se regeneran con el generador; no se editan a mano.</p>
+    <p class="muted" style="margin-top:20px">Datos fuente: <a class="enlace" href="grafo.json">grafo.json</a> &middot; <a class="enlace" href="catalogo.json">catalogo.json</a>. Se regeneran con el generador; no se editan a mano.</p>
   </div>
 </section>
 """

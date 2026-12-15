@@ -265,4 +265,28 @@
       });
     }
   }
+
+  // En conexiones: filtro por tipo de relación (mejora progresiva).
+  var listaTiposRel = document.getElementById('lista-tipos-rel');
+  var filtroTipoRel = document.getElementById('filtro-tipo-rel');
+  var wrapTipoRel = document.getElementById('filtro-tipo-rel-wrap');
+  if (listaTiposRel && filtroTipoRel) {
+    if (wrapTipoRel) wrapTipoRel.classList.remove('oculto');
+    var tarjetasRel = Array.prototype.slice.call(listaTiposRel.querySelectorAll('[data-tipo-rel]'));
+    var conteoTipoRel = document.getElementById('conteo-tipo-rel');
+    function filtrarRel() {
+      var v = filtroTipoRel.value;
+      var visibles = 0;
+      tarjetasRel.forEach(function (card) {
+        var ok = !v || card.dataset.tipoRel === v;
+        card.classList.toggle('oculto', !ok);
+        if (ok) visibles++;
+      });
+      if (conteoTipoRel) {
+        conteoTipoRel.textContent = v ? (visibles + ' de ' + tarjetasRel.length + ' tipos') : (tarjetasRel.length + ' tipos');
+      }
+    }
+    filtroTipoRel.addEventListener('change', filtrarRel);
+    filtrarRel();
+  }
 })();
