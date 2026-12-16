@@ -4,6 +4,9 @@
  * un QML válido: con "none" abortaba con
  *   "Slideshow file /etc/calamares/branding/datherx/none does not exist".
  * Esta es la presentación que se ve mientras se instala.
+ *
+ * Ojo: el componente Presentation no pinta fondo; sin el Rectangle de abajo
+ * la presentación salía en blanco (y el texto hueso quedaba invisible).
  */
 import QtQuick 2.0;
 import calamares.slideshow 1.0;
@@ -11,6 +14,17 @@ import calamares.slideshow 1.0;
 Presentation
 {
     id: presentation
+
+    /* Paleta de la distro: fondo ónix, texto hueso, títulos oro. */
+    textColor: "#F2F0EB"
+    titleColor: "#C9A227"
+    fontFamily: "DejaVu Sans"
+
+    /* Las diapositivas se dibujan encima de este rectángulo. */
+    Rectangle {
+        anchors.fill: parent
+        color: "#0B0B0C"
+    }
 
     function nextSlide() {
         presentation.goToNextSlide();
@@ -42,8 +56,9 @@ Presentation
             horizontalAlignment: Text.Center
             wrapMode: Text.WordWrap
             color: "#F2F0EB"
+            font.family: presentation.fontFamily
             font.pixelSize: 19
-            text: qsTr("DatherX OS se está instalando en tu equipo.<br/>" +
+            text: qsTr("DatherX OS se está instalando en tu equipo.\n" +
                        "Sin telemetría, sin cuentas en línea y sin licencias por equipo.")
         }
     }
@@ -53,7 +68,7 @@ Presentation
     }
 
     Slide {
-        centeredText: qsTr("El escritorio es XFCE: ligero, en español de México y cómodo en equipos de escuela.")
+        centeredText: qsTr("El escritorio es ligero, en español de México y cómodo para la escuela.")
     }
 
     Slide {

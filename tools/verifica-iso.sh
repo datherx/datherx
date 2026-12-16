@@ -54,7 +54,7 @@ unsquashfs -q -d "$RAIZ" "$MNT/live/filesystem.squashfs" \
   usr/share/doc/datherx-os usr/share/themes/DatherX usr/share/icons/DatherX \
   usr/share/backgrounds/datherx usr/share/applications usr/share/xsessions \
   usr/local/bin etc/calamares/modules etc/default/grub etc/default/keyboard \
-  etc/locale.conf >/dev/null 2>&1
+  etc/locale.conf boot/grub/themes >/dev/null 2>&1
 
 ok()   { printf '  ok    %s\n' "$1"; }
 mal()  { printf '  FALLA %s\n' "$1"; fallos=$((fallos + 1)); }
@@ -118,6 +118,29 @@ else
 fi
 grep -q 'Iniciar DatherX OS' "$MNT/isolinux/live.cfg" 2>/dev/null \
   && ok "el menú de BIOS también" || mal "el menú de BIOS no trae la entrada"
+grep -q 'gfxmode=1920x1080' "$MNT/boot/grub/config.cfg" 2>/dev/null \
+  && ok "el menú pide 1920x1080 (16:9) antes de caer a otras" \
+  || mal "el menú no pide 1920x1080"
+for a in theme.cfg splash.png dejavu16.pf2 dejavu24.pf2; do
+  [ -e "$MNT/boot/grub/$a" ] && ok "menú: $a" || mal "menú: falta $a"
+done
+if [ -e "$MNT/boot/grub/splash.png" ]; then
+  medida=$(identify -format '%wx%h' "$MNT/boot/grub/splash.png" 2>/dev/null || true)
+  [ "$medida" = "1920x1080" ] && ok "fondo del menú en 1920x1080" \
+    || mal "fondo del menú mide ${medida:-?}, se esperaba 1920x1080"
+fi
+grep -q 'GRUB_THEME="/boot/grub/themes/datherx/theme.txt"' "$RAIZ/etc/default/grub" 2>/dev/null \
+  && ok "el instalado usa el tema DatherX en GRUB" \
+  || mal "el instalado no trae GRUB_THEME"
+grep -q 'GRUB_GFXMODE=1920x1080' "$RAIZ/etc/default/grub" 2>/dev/null \
+  && ok "el instalado arranca el menú en 1920x1080" \
+  || mal "el instalado no fija GRUB_GFXMODE"
+grep -q 'GRUB_TIMEOUT_STYLE=menu' "$RAIZ/etc/default/grub" 2>/dev/null \
+  && ok "el instalado muestra el menú sin pulsar teclas" \
+  || mal "el instalado oculta el menú"
+hay boot/grub/themes/datherx/theme.txt "tema del menú dentro del sistema"
+hay boot/grub/themes/datherx/background.png "fondo del menú dentro del sistema"
+hay boot/grub/themes/datherx/dejavu24.pf2 "fuente del menú dentro del sistema"
 
 echo
 echo "-- instalación junto a otro sistema --"
