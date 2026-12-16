@@ -8,6 +8,9 @@
 <meta name="author" content="DatherX">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="https://datherx.github.io/datherx/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="alternate" hreflang="es-MX" href="https://datherx.github.io/datherx/">
+<link rel="alternate" hreflang="x-default" href="https://datherx.github.io/datherx/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DatherX">
@@ -39,10 +42,12 @@
   "alternateName": "DatherX",
   "applicationCategory": "OperatingSystem",
   "operatingSystem": "Debian GNU/Linux 13 (x86_64)",
-  "softwareVersion": "0.3.4",
-  "downloadUrl": "https://archive.org/download/datherx-os-0.3.4-incenso-amd64.hybrid/datherx-os-0.3.4-incenso-amd64.hybrid.iso",
-  "fileSize": "2475753472",
-  "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio. La 0.3.4 está publicada en Archive.org y probada en hardware real.",
+  "softwareVersion": "0.4.0",
+  "datePublished": "2026-12-11",
+  "softwareRequirements": "PC de 64 bits, 4 GB de RAM, 20 GB de disco, USB de 8 GB",
+  "downloadUrl": "https://archive.org/download/datherx-os-0.4.0-obsidiana-amd64.hybrid/datherx-os-0.4.0-obsidiana-amd64.hybrid.iso",
+  "fileSize": "2494922752",
+  "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio. La 0.4.0 «Obsidiana» es la primera versión oficial, con apariencia propia y actualizaciones de seguridad.",
   "url": "https://datherx.github.io/datherx/",
   "image": "https://datherx.github.io/datherx/assets/og.png",
   "inLanguage": "es-MX",
@@ -74,7 +79,15 @@
       "name": "¿Dónde descargo la ISO?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La 0.3.4 «Incienso» está publicada en Archive.org con su SHA-256. La 0.3.0 sigue disponible como versión anterior."
+        "text": "Desde la sección Descarga: el botón principal baja la ISO 0.4.0 «Obsidiana» (unos 2,5 GB), hay torrent para reanudar y la página muestra el SHA-256 para comprobar que llegó completa. La 0.3.4 «Incienso» sigue disponible como versión anterior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo instalarlo sin borrar Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Con particionado manual: la partición destino se marca como / con formato ext4, la partición de arranque existente se monta en /boot/efi sin formatear y el resto no se toca. DatherX instala su cargador en su propia carpeta (EFI/DatherX_OS) y el menú de arranque muestra los dos sistemas."
       }
     },
     {
@@ -390,7 +403,7 @@
       <a href="#acerca">Sobre nosotros</a>
       <a href="#documentacion">Documentación</a>
       <a href="#ayudar">Ayudar</a>
-      <a class="etiqueta" href="#descarga">0.3.4 disponible</a>
+      <a class="etiqueta" href="#descarga">0.4.0 disponible</a>
     </nav>
   </div>
 </header>
@@ -407,8 +420,8 @@
           kernel propio, sin Windows y sin Linux debajo.
         </p>
         <div class="acciones">
-          <a class="boton" href="#descarga">Descargar ISO 0.3.4</a>
-          <a class="boton secundario" href="#pruebas">Prueba en hardware</a>
+          <a class="boton" href="#descarga">Descargar ISO 0.4.0</a>
+          <a class="boton secundario" href="#pruebas">Cómo se verificó</a>
         </div>
         <p class="nota">Sin licencias, sin telemetría, sin letras chiquitas. Instalación en menos de 15 minutos.</p>
       </div>
@@ -459,9 +472,9 @@
       <h2 style="text-align:center">Un proyecto con bases sólidas.</h2>
       <div class="datos-grid">
         <div class="dato">
-          <span class="numero">0.3.4</span>
+          <span class="numero">0.4.0</span>
           <h3>Versión publicada</h3>
-          <p>«Incienso» — en Archive.org, probada en hardware</p>
+          <p>«Obsidiana» — primera versión oficial</p>
         </div>
         <div class="dato">
           <span class="numero">15</span>
@@ -487,51 +500,58 @@
       <p class="titulo">Descarga</p>
       <h2>Una ISO, un USB y quince minutos.</h2>
       <p class="parrafo">
-        La 0.3.4 «Incienso» es la versión actual: corrige el fondo ónix, el
-        arranque de Calamares y el nombre «Debian Live user» que aparecía en el
-        panel. Pasó la prueba en hardware real y está publicada en Archive.org
-        con su suma SHA-256. La 0.3.0, primera imagen con identidad propia, sigue
-        disponible como versión anterior.
+        La 0.4.0 «Obsidiana» es la primera versión oficial de DatherX: trae
+        apariencia propia completa (tema, iconos, fondo del login), ventana de
+        bienvenida, ayuda dentro del sistema y actualizaciones de seguridad
+        automáticas. Ya no hay que reinstalar para recibir parches. La 0.3.4
+        «Incienso», probada en hardware real, sigue disponible como versión
+        anterior.
       </p>
 
       <div class="fichas">
         <div class="ficha">
           <div class="rotulo">Versión actual</div>
-          <strong>0.3.4 «Incienso»</strong>
-          <span class="gris">Beta · x86_64 · 2 475 753 472 bytes</span>
+          <strong>0.4.0 «Obsidiana»</strong>
+          <span class="gris">Estable · x86_64 · 2 494 922 752 bytes · 11-12-2026</span>
           <span class="gris">Publicada en Archive.org</span>
         </div>
         <div class="ficha">
           <div class="rotulo">Versión anterior</div>
-          <strong>0.3.0 «Incienso»</strong>
-          <span class="gris">SHA-256: beb51e53…7aec6ba · 2 465 449 796 bytes</span>
-          <span class="gris">Sigue disponible en Archive.org</span>
+          <strong>0.3.4 «Incienso»</strong>
+          <span class="gris">SHA-256: edfca48e…b11772 · 2 475 753 472 bytes</span>
+          <span class="gris">Probada en hardware real · sigue en Archive.org</span>
         </div>
       </div>
 
       <div class="acciones">
-        <a class="boton" href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Descargar ISO 0.3.4</a>
-        <a class="boton secundario" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Descargar 0.3.0 (anterior)</a>
+        <a class="boton" href="https://archive.org/download/datherx-os-0.4.0-obsidiana-amd64.hybrid/datherx-os-0.4.0-obsidiana-amd64.hybrid.iso" download>Descargar ISO 0.4.0</a>
+        <a class="boton secundario" href="https://archive.org/download/datherx-os-0.4.0-obsidiana-amd64.hybrid/datherx-os-0.4.0-obsidiana-amd64.hybrid_archive.torrent">Descargar por torrent</a>
+        <a class="boton secundario" href="https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid">Ver en Archive.org</a>
       </div>
+      <p class="pista">El botón principal baja el archivo completo (<code>datherx-os-0.4.0-obsidiana-amd64.hybrid.iso</code>) sin pasar por la ficha. Si la conexión se corta, el navegador reanuda al volver a darle; con <code>aria2c</code> también: <code>aria2c -c -x 8 -s 8 -k 1M "URL"</code>. El torrent sirve para reanudar y repartir la carga; se abre con Transmission, qBittorrent o Deluge.</p>
+      <p class="pista">¿Versión anterior? La 0.3.4 «Incienso» sigue en <a class="enlace" href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Archive.org</a>.</p>
 
-      <p class="pista">La ISO se publica en Archive.org como un solo archivo (sin partir en trozos). Su suma oficial está en <a class="enlace" href="SHA256SUMS-0.3.4.txt" download>SHA256SUMS-0.3.4.txt</a>:</p>
-      <p class="hash">edfca48eb40f75b2a28d620c4098e1e1fb5498abb44b47622806fe026cb11772</p>
-      <p class="pista">Ese es el SHA-256 del archivo <code>datherx-os-0.3.4-incenso-amd64.hybrid.iso</code>. Si el tuyo coincide, la descarga llegó completa. La suma de la 0.3.0 sigue en <a class="enlace" href="SHA256SUMS-0.3.0.txt" download>SHA256SUMS-0.3.0.txt</a>.</p>
+      <p class="pista">La ISO se publica en Archive.org como un solo archivo (sin partir en trozos). Su suma oficial está en <a class="enlace" href="SHA256SUMS-0.4.0.txt" download>SHA256SUMS-0.4.0.txt</a>:</p>
+      <p class="hash">4e1edddd34ee0aea44ae26920fb48317da0f52c303be694350e73c42d55620c8</p>
+      <p class="pista">Ese es el SHA-256 del archivo <code>datherx-os-0.4.0-obsidiana-amd64.hybrid.iso</code>. Si el tuyo coincide, la descarga llegó completa. La suma de la 0.3.4 sigue en <a class="enlace" href="SHA256SUMS-0.3.4.txt" download>SHA256SUMS-0.3.4.txt</a>.</p>
 
       <div id="pruebas" style="margin-top:46px">
-        <h3>La 0.3.4, probada en hardware real</h3>
+        <h3>La 0.4.0, verificada antes de publicarse</h3>
         <p class="parrafo">
-          La 0.3.4 corrigió los fallos que aparecieron en la primera prueba en
-          equipo real: el fondo ónix que no se aplicaba en la sesión viva, el
-          instalador que no abría y el nombre «Debian Live user» que salía en el
-          panel. Se probó en una laptop el 10 de diciembre de 2026 y el arranque,
-          el tema y el instalador salieron correctos. Si algo falla en tu equipo,
-          el menú incluye «Diagnóstico de DatherX» para ver qué pasó sin adivinar.
+          La 0.4.0 cambia la cara del sistema: tema e iconos propios, tres fondos,
+          login con la marca, ventana de bienvenida y ayuda dentro del sistema.
+          Además corrige dos fallos de fondo: el usuario de la sesión viva ya no
+          se queda bloqueado sin contraseña, y el autologin de la sesión viva ya
+          no se hereda al instalar. Antes de publicarla se revisó la ISO archivo
+          por archivo y se arrancó en máquina virtual: bienvenida, apariencia,
+          bloqueo e instalador. La prueba en laptop real se hace al momento de
+          publicar. Si algo falla en tu equipo, el menú incluye «Diagnóstico de
+          DatherX» para ver qué pasó sin adivinar.
         </p>
 
         <div class="dos" style="margin-top:34px">
           <div class="bloque oro">
-            <div class="rotulo">Resultado en hardware real · 10-12-2026</div>
+            <div class="rotulo">0.3.4 en hardware real · 10-12-2026</div>
             <ul>
               <li><strong>Identidad:</strong> corregida. El sistema se reporta como DatherX OS y no como Debian.</li>
               <li><strong>Fondo:</strong> corregido. Ahora se aplica al monitor real, no a un nombre genérico.</li>
@@ -557,7 +577,7 @@
           <ul>
             <li>Procesador de 64 bits (x86_64)</li>
             <li>4 GB de RAM</li>
-            <li>20 GB de disco libre (se borra lo que haya)</li>
+            <li>20 GB libres donde se instala DatherX</li>
             <li>USB de 4 GB o más (se borra su contenido)</li>
             <li>Arranque UEFI o BIOS; Secure Boot desactivado</li>
           </ul>
@@ -575,12 +595,34 @@
         <div class="bloque">
           <div class="rotulo">Grabar el USB</div>
           <p>Con Ventoy basta copiar la ISO al USB. Para grabarla directo:</p>
-<pre><code>sudo dd if=datherx-os-0.3.4-incenso-amd64.hybrid.iso \
+<pre><code>sudo dd if=datherx-os-0.4.0-obsidiana-amd64.hybrid.iso \
   of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
-          <p class="pista">El archivo de sumas se descarga aparte: <a class="enlace" href="SHA256SUMS-0.3.4.txt" download>SHA256SUMS-0.3.4.txt</a>. Luego, en la misma carpeta:</p>
-<pre><code>sha256sum -c SHA256SUMS-0.3.4.txt</code></pre>
-          <p class="pista">Cambia <code>sdX</code> por tu USB. Eso borra todo lo que tenga dentro. Verifica con <code>lsblk</code> antes de ejecutar.</p>
+          <p class="pista">El archivo de sumas se descarga aparte: <a class="enlace" href="SHA256SUMS-0.4.0.txt" download>SHA256SUMS-0.4.0.txt</a>. Luego, en la misma carpeta:</p>
+<pre><code>sha256sum -c SHA256SUMS-0.4.0.txt</code></pre>
+          <p class="pista">En Windows, abre PowerShell en la carpeta de descarga:</p>
+<pre><code>Get-FileHash .\datherx-os-0.4.0-obsidiana-amd64.hybrid.iso -Algorithm SHA256</code></pre>
+          <p class="pista">El valor debe ser idéntico al de esta página (o al del archivo <code>SHA256SUMS-0.4.0.txt</code>). Cambia <code>sdX</code> por tu USB al grabar: eso borra todo lo que tenga dentro. Verifica con <code>lsblk</code> antes de ejecutar.</p>
         </div>
+      </div>
+
+      <div class="bloque" style="margin-top:26px">
+        <div class="rotulo">Junto a otro sistema</div>
+        <p>Si ya tienes Windows u otro Linux, DatherX puede convivir con él: no
+        hace falta borrar el disco. En el instalador elige
+        <strong>Particionado manual</strong> y:</p>
+        <ol>
+          <li>La partición donde vivirá DatherX: punto de montaje
+              <code>/</code>, tipo <em>ext4</em> y contenido
+              <em>Formato</em> (esa sí se borra).</li>
+          <li>La partición de arranque que ya existe (100–500 MB, FAT32):
+              punto de montaje <code>/boot/efi</code> y contenido
+              <em>Conservar</em>.</li>
+          <li>Las particiones del otro sistema, intactas.</li>
+        </ol>
+        <p class="pista">DatherX pone su cargador en su propia carpeta
+        (<code>EFI/DatherX_OS</code>), sin reemplazar el del otro sistema, y el
+        menú de arranque muestra los dos. Si algo falla, el registro queda en
+        <code>/tmp/datherx-instalacion.log</code>.</p>
       </div>
     </div>
   </section>
@@ -614,12 +656,12 @@
       <div id="instalacion" style="margin-top:46px">
         <h3>1. Guía de instalación rápida</h3>
         <ol style="margin-top:14px;color:var(--texto);line-height:1.8;padding-left:22px">
-          <li>Descarga la ISO y el archivo de suma desde <a class="enlace" href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Archive.org</a>.</li>
-          <li>Verifica la integridad: <code>sha256sum -c SHA256SUMS-0.3.4.txt</code>.</li>
+          <li>Descarga la ISO y el archivo de suma desde <a class="enlace" href="https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid">Archive.org</a>.</li>
+          <li>Verifica la integridad: <code>sha256sum -c SHA256SUMS-0.4.0.txt</code>.</li>
           <li>Graba la ISO a un USB de 4 GB o más con <code>dd</code> o Ventoy.</li>
           <li>Reinicia y abre el menú de arranque (F12 / F8 / Esc según tu equipo).</li>
           <li>Elige el USB y espera a que cargue la sesión viva de DatherX.</li>
-          <li>Haz clic en «Instalar DatherX OS». Si no abre, abre una terminal (<code>SUPER + T</code>) y ejecuta <code>sudo -E calamares</code>.</li>
+          <li>Abre «Instalar DatherX OS» desde el escritorio o el menú. Si no abre, ejecuta <code>datherx-instalar</code> en una terminal (<code>SUPER + T</code>) y lee el mensaje.</li>
         </ol>
       </div>
 
@@ -639,7 +681,7 @@
         <ul style="margin-top:14px;color:var(--texto);line-height:1.8;padding-left:22px">
           <li><strong>El USB no arranca:</strong> verifica que Secure Boot esté desactivado y que el USB sea el primer dispositivo de arranque.</li>
           <li><strong>Pantalla negra tras elegir el USB:</strong> prueba con el modo seguro del menú de arranque.</li>
-          <li><strong>SHA-256 no coincide:</strong> descarga de nuevo la ISO y el archivo <a class="enlace" href="SHA256SUMS-0.3.4.txt" download>SHA256SUMS-0.3.4.txt</a>; puede haberse corrompido la descarga.</li>
+          <li><strong>SHA-256 no coincide:</strong> descarga de nuevo la ISO y el archivo <a class="enlace" href="SHA256SUMS-0.4.0.txt" download>SHA256SUMS-0.4.0.txt</a>; puede haberse corrompido la descarga.</li>
           <li><strong>Calamares no abre:</strong> abre una terminal con <code>SUPER + T</code> y ejecuta <code>datherx-diagnostico</code>; ahí se ve si el instalador está, si sudo funciona sin contraseña y qué dijo el último intento (<code>/tmp/datherx-instalar.log</code>).</li>
           <li><strong>El fondo sigue azul:</strong> ejecuta <code>/usr/local/bin/datherx-apariencia</code> en la terminal; si cambia, el problema era el autostart, y queda anotado para la siguiente versión.</li>
         </ul>
@@ -774,8 +816,8 @@
             </div>
             <div class="ficha">
               <div class="rotulo">Versión actual</div>
-              <strong>0.3.4</strong>
-              <span class="gris">«Incienso»</span>
+              <strong>0.4.0</strong>
+              <span class="gris">«Obsidiana»</span>
             </div>
             <div class="ficha">
               <div class="rotulo">Prueba en hardware</div>
@@ -860,6 +902,18 @@
       </p>
       <div class="bitacora-grid">
         <div class="bitacora-card">
+          <h3>0.4.0 · Obsidiana</h3>
+          <p>Primera versión oficial: apariencia propia completa y actualizaciones sin reinstalar.</p>
+          <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
+            <li>Tema GTK, iconos y tres fondos propios; login con la marca</li>
+            <li>Ventana de bienvenida, «Acerca de DatherX» y guía dentro del sistema</li>
+            <li>Parches de seguridad automáticos y lanzador «Buscar actualizaciones»</li>
+            <li>Bloqueo de pantalla propio; desactivado en la sesión viva</li>
+            <li>El autologin ya no se hereda al instalar: siempre pide contraseña</li>
+            <li>Verificación automática antes de publicar la ISO</li>
+          </ul>
+        </div>
+        <div class="bitacora-card">
           <h3>0.3.4 · Incienso</h3>
           <p>Quita el último resto visible de Debian: el nombre del usuario en el panel.</p>
           <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
@@ -922,7 +976,11 @@
         </div>
         <div class="bloque">
           <div class="rotulo">¿Dónde descargo la ISO?</div>
-          <p>La 0.3.4 «Incienso» está publicada en <a class="enlace" href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Archive.org</a> con su SHA-256. La 0.3.0 sigue disponible como versión anterior.</p>
+          <p>La 0.4.0 «Obsidiana» está publicada en <a class="enlace" href="https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid">Archive.org</a> con su SHA-256. La 0.3.4 «Incienso» sigue disponible como versión anterior.</p>
+        </div>
+        <div class="bloque">
+          <div class="rotulo">¿Puedo instalarlo sin borrar Windows?</div>
+          <p>Sí. En el particionado manual marca tu partición como <code>/</code> con formato, la de arranque existente como <code>/boot/efi</code> sin formato y no toques las demás. DatherX usa su propia carpeta de arranque y el menú muestra los dos sistemas.</p>
         </div>
       </div>
       <div class="rejilla" style="margin-top:26px">
@@ -949,21 +1007,21 @@
   <section id="estado" class="cierre">
     <div class="env">
       <p class="titulo" style="text-align:center">Estado</p>
-      <h2>0.3.4 publicada y probada en hardware.</h2>
+      <h2>0.4.0: la primera versión oficial.</h2>
       <p class="parrafo">
-        La 0.3.4 «Incienso» ya se puede descargar desde Archive.org. Corrige el
-        fondo ónix, el arranque de Calamares y el nombre del usuario en el panel,
-        que fallaban en la sesión viva, y pasó la prueba en una laptop real el 10
-        de diciembre. La 0.3.0 sigue disponible. El avance diario está en el
-        repositorio.
+        La 0.4.0 «Obsidiana» ya se puede descargar desde Archive.org. Es la
+        primera versión que se instala y se mantiene sola: parches de seguridad
+        automáticos, apariencia propia completa y una guía dentro del sistema.
+        La 0.3.4 «Incienso» sigue disponible como versión anterior. El avance
+        diario está en el repositorio.
       </p>
       <div class="acciones" style="justify-content:center;margin-top:24px">
-        <a class="boton" href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Descargar 0.3.4</a>
+        <a class="boton" href="https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid">Descargar 0.4.0</a>
         <a class="boton secundario" href="https://github.com/datherx/datherx">Ver el código</a>
       </div>
       <p class="pista" style="text-align:center;margin-top:26px">
-        Última compilación de la ISO: correcta · 10 dic 2026 ·
-        <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/48686732303">ver el registro</a>
+        Última compilación de la ISO: correcta · 11 dic 2026 ·
+        <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/48722378889">ver el registro</a>
       </p>
     </div>
   </section>
@@ -977,13 +1035,13 @@
       <ul>
         <li><a href="academy/index.html">Academy</a></li>
         <li><a href="https://github.com/datherx/datherx">GitHub</a></li>
-        <li><a href="https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid">Archive.org</a></li>
+        <li><a href="https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid">Archive.org</a></li>
         <li><a href="https://x.com/DatherX_MX" rel="me">X</a></li>
         <li><a href="https://youtube.com/@DatherX" rel="me">YouTube</a></li>
       </ul>
     </nav>
     <div class="legal">
-      <p>© 2026 DatherX · México · DatherX OS 0.3.4 «Incienso»</p>
+      <p>© 2026 DatherX · México · DatherX OS 0.4.0 «Obsidiana»</p>
       <p>Sitio sin cookies, sin analítica y sin rastreo. DatherX OS se construye sobre Debian; el código propio está bajo <a href="https://github.com/datherx/datherx/blob/main/LICENSE" class="enlace">GPL-3.0 o posterior</a>.</p>
       <p>Contacto: <a href="https://github.com/datherx/datherx/issues" class="enlace">Abre un issue en GitHub</a></p>
     </div>
