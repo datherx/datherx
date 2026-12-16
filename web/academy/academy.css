@@ -339,6 +339,53 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
   * { transition: none !important; animation: none !important; }
 }
 
+/* Impresión y PDF: fondo claro y sin controles de pantalla */
+@media print {
+  @page { margin: 16mm; }
+  html { scroll-behavior: auto; }
+  body { background: #fff; color: #111; font-size: 12pt; line-height: 1.5; }
+  header.barra, footer, .salto, .menu-btn, .copiar, .cuaderno-caja,
+  .controles, .acciones { display: none !important; }
+  .env { max-width: none; padding: 0; }
+  a, a:hover { color: #111; text-decoration: underline; }
+  .migas, .migas a { color: #444; }
+  .cabecera-ficha { padding: 0 0 14px; border-bottom: 1px solid #999; }
+  h1 { font-size: 22pt; margin-bottom: 8px; }
+  h2 { font-size: 15pt; margin: 18px 0 8px; padding-top: 8px; border-top: 1px solid #bbb; }
+  .entrada { color: #222; font-size: 12pt; margin-bottom: 12px; }
+  .meta-grid { margin-top: 12px; }
+  .meta-item, .caja-lateral, .bloque, .tarjeta, .paso-ciclo, .indice-vision {
+    background: #fff; border-color: #bbb; color: #111;
+  }
+  .meta-item span, .caja-lateral h3, .titulo, .kicker, .rotulo,
+  .bloque .rotulo, .paso-ciclo .num { color: #444; }
+  .meta-item strong, .caja-lateral h3, h2, h3, strong, .bloque h3 { color: #111; }
+  .cuerpo-ficha { display: block; padding: 16px 0 0; }
+  aside.lateral { display: block; margin-top: 18px; }
+  .caja-lateral { margin-bottom: 12px; break-inside: avoid; }
+  .caja-lateral ul, .caja-lateral li, article.contenido p,
+  article.contenido li, .bloque ul, .bloque ol, .bloque p, .parrafo { color: #111; }
+  .caja-lateral a, .contenido a, .enlace { color: #111; border-bottom: 0; text-decoration: underline; }
+  article.contenido h3 { color: #111; }
+  article.contenido h2, article.contenido h3, .tarjeta h3, .paso-ciclo h3 { break-after: avoid; }
+  article.contenido blockquote { background: #f5f5f5; border-left-color: #666; color: #111; }
+  pre { background: #f5f5f5; border-color: #bbb; }
+  pre code { color: #111; white-space: pre-wrap; }
+  code { color: #111; }
+  pre, blockquote, table, .tarjeta, .bloque, .paso-ciclo, .caja-lateral, img { break-inside: avoid; }
+  .tabla-env { border-color: #bbb; overflow: visible; }
+  th { background: #eee; color: #111; }
+  th, td { border-bottom-color: #bbb; }
+  .badge, .badge.oro, .badge.estado-verificado, .badge.estado-experiencia,
+  .badge.estado-simulacion, .badge.estado-propuesta {
+    color: #111 !important; border-color: #777 !important; background: none !important;
+  }
+  .indice-vision a { color: #111; }
+  article.contenido a[href^="http"]::after {
+    content: " (" attr(href) ")"; font-size: .82em; word-break: break-all;
+  }
+}
+
 /* Relaciones tipadas (grafo) */
 .lista-relaciones { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lista-relaciones li { margin: 0; line-height: 1.45; }

@@ -521,10 +521,10 @@ def envolver_pagina(
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html"{' class="activo"' if activo == 'academy' else ''}>Academy</a>
+      <a href="index.html"{' class="activo" aria-current="page"' if activo == 'academy' else ''}>Academy</a>
       <a href="index.html#explorador">Explorar / buscar</a>
-      <a href="conexiones.html"{' class="activo"' if activo == 'conexiones' else ''}>Conexiones</a>
-      <a href="vision.html"{' class="activo"' if activo == 'vision' else ''}>Visión (27)</a>
+      <a href="conexiones.html"{' class="activo" aria-current="page"' if activo == 'conexiones' else ''}>Conexiones</a>
+      <a href="vision.html"{' class="activo" aria-current="page"' if activo == 'vision' else ''}>Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
       <a class="etiqueta" href="../index.html">Sitio principal</a>
     </nav>
