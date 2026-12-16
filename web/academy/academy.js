@@ -109,62 +109,61 @@
     'verificado': '4 · Resultado verificado'
   };
 
-  // En portada: filtros + resumen del cuaderno local.
-  var listaFichas = document.getElementById('lista-fichas');
-  if (listaFichas) {
-    var fTexto = document.getElementById('filtro-texto');
-    var fDisc = document.getElementById('filtro-disciplina');
-    var fTipo = document.getElementById('filtro-tipo');
-    var fEstado = document.getElementById('filtro-estado');
+  function normalizar(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  // En portada: búsqueda sobre las tarjetas de disciplina + resumen del cuaderno local.
+  var rejillaDisc = document.querySelector('.rejilla-disciplinas');
+  if (rejillaDisc) {
+    var fDisc = document.getElementById('filtro-disciplinas');
     var contador = document.getElementById('contador-fichas');
-    var tarjetas = Array.prototype.slice.call(listaFichas.querySelectorAll('.tarjeta'));
+    var controles = document.getElementById('controles-disciplinas');
+    if (controles && fDisc) controles.classList.remove('oculto');
 
-    var controles = document.getElementById('controles-explorador');
-    if (controles) controles.classList.remove('oculto');
-
-    function normalizar(s) {
-      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
+    var tarjetas = Array.prototype.slice.call(rejillaDisc.querySelectorAll('.disc-card'));
+    var items = Array.prototype.slice.call(rejillaDisc.querySelectorAll('.disc-lista li[data-slug]'));
+    var totalItems = items.length;
 
     function filtrar() {
-      var q = normalizar(fTexto ? fTexto.value.trim() : '');
-      var d = fDisc ? fDisc.value : '';
-      var t = fTipo ? fTipo.value : '';
-      var e = fEstado ? fEstado.value : '';
+      var q = normalizar(fDisc ? fDisc.value.trim() : '');
       var visibles = 0;
       tarjetas.forEach(function (card) {
-        var ok = true;
-        if (d && card.dataset.disciplina !== d) ok = false;
-        if (t && card.dataset.tipo !== t) ok = false;
-        if (e && card.dataset.estado !== e) ok = false;
-        if (q && normalizar(card.dataset.busqueda || card.textContent).indexOf(q) === -1) ok = false;
-        card.classList.toggle('oculto', !ok);
-        if (ok) visibles++;
+        var casa = q && normalizar(card.querySelector('h3') ? card.querySelector('h3').textContent + ' ' + (card.querySelector('.disc-desc') ? card.querySelector('.disc-desc').textContent : '') : '').indexOf(q) !== -1;
+        var enCard = 0;
+        Array.prototype.slice.call(card.querySelectorAll('.disc-lista li[data-slug]')).forEach(function (li) {
+          var ok = !q || casa || normalizar(li.textContent).indexOf(q) !== -1;
+          li.classList.toggle('oculto', !ok);
+          if (ok) { enCard++; visibles++; }
+        });
+        card.classList.toggle('oculto', q !== '' && enCard === 0);
+        if (contador) {
+          var cuenta = card.querySelector('.disc-cuenta');
+          if (cuenta) {
+            var n = q ? enCard : card.querySelectorAll('.disc-lista li[data-slug]').length;
+            cuenta.textContent = n + (n === 1 ? ' ficha' : ' fichas');
+          }
+        }
       });
       if (contador) {
-        contador.textContent = visibles === tarjetas.length
-          ? visibles + ' fichas disponibles'
-          : visibles + ' de ' + tarjetas.length + ' fichas';
+        contador.textContent = q
+          ? visibles + ' de ' + totalItems + ' fichas'
+          : totalItems + ' fichas en ' + tarjetas.length + ' disciplinas';
       }
     }
-
-    [fTexto, fDisc, fTipo, fEstado].forEach(function (el) {
-      if (!el) return;
-      el.addEventListener('input', filtrar);
-      el.addEventListener('change', filtrar);
-    });
+    if (fDisc) fDisc.addEventListener('input', filtrar);
     filtrar();
 
-    // Mostrar estado local en las tarjetas si existe y activar exportar/importar.
+    // Mostrar estado local en las fichas si existe y activar exportar/importar.
     var cuadernoBox = document.getElementById('cuaderno-resumen');
     if (cuadernoBox) {
       cuadernoBox.classList.remove('oculto');
       function pintarResumen() {
         var cuaderno = leerCuaderno();
         var conteo = 0;
-        tarjetas.forEach(function (card) {
-          var slug = card.dataset.slug;
-          var marca = card.querySelector('.marca-local');
+        items.forEach(function (li) {
+          var slug = li.dataset.slug;
+          var marca = li.querySelector('.marca-local');
           var reg = cuaderno.fichas[slug];
           if (reg && (reg.progreso || reg.nota)) {
             conteo++;

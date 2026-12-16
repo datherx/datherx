@@ -44,7 +44,7 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html" class="activo" aria-current="page">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -61,12 +61,12 @@
     <h1>Aprender para comprender. Construir para descubrir. <em>Descubrir para volver a aprender.</em></h1>
     <p class="ciclo-lema">Aprender<span>→</span>Comprender<span>→</span>Construir<span>→</span>Descubrir<span>→</span><em>Aprender</em></p>
     <p class="entrada">
-      Biblioteca de fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
+      Fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
       <strong>No es un curso</strong> y no hay ruta obligatoria: entra por cualquier ficha, mira sus fuentes y sus límites.
       Sin cuentas, sin rastreo y sin depender de inteligencia artificial.
     </p>
     <div class="acciones">
-      <a class="boton" href="#explorador">Buscar y explorar fichas</a>
+      <a class="boton" href="#disciplinas">Explorar por disciplina</a>
       <a class="boton secundario" href="conexiones.html">Ver mapa de conexiones</a>
       <a class="boton secundario" href="vision.html">Leer la visión (27 secciones)</a>
     </div>
@@ -82,351 +82,108 @@
   </div>
 </div>
 
-<section id="explorador">
+<section id="disciplinas">
   <div class="env">
-    <p class="titulo">Biblioteca verificable</p>
-    <h2>Busca una ficha o entra por una disciplina.</h2>
-    <p class="parrafo">Cada ficha declara su estado, fuentes y límites. Las conexiones muestran cómo se relacionan (sin imponer orden).</p>
+    <p class="titulo">Disciplinas</p>
+    <h2>Elige por dónde entrar.</h2>
+    <p class="parrafo">21 fichas en 9 disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
 
-    <div id="controles-explorador" class="controles oculto">
-      <label>
-        Buscar
-        <input id="filtro-texto" type="search" placeholder="Tema, concepto o palabra...">
+    <div id="controles-disciplinas" class="controles oculto">
+      <label class="controles-busqueda">
+        Buscar ficha, tema o disciplina
+        <input id="filtro-disciplinas" type="search" placeholder="Ej. pulso, idioma, densidad, evidencia...">
       </label>
-      <label>
-        Disciplina
-        <select id="filtro-disciplina">
-          <option value="">Todas</option>
-          <option value="Método y evidencia">Método y evidencia</option>
-          <option value="Matemáticas">Matemáticas</option>
-          <option value="Física">Física</option>
-          <option value="Química">Química</option>
-          <option value="Biología">Biología</option>
-          <option value="Cuerpo y salud">Cuerpo y salud</option>
-          <option value="Música">Música</option>
-          <option value="Sistemas y kernel">Sistemas y kernel</option>
-          <option value="Software y web">Software y web</option>
-        </select>
-      </label>
-      <label>
-        Tipo
-        <select id="filtro-tipo">
-          <option value="">Todos</option>
-          <option value="fundamento">Fundamento</option>
-          <option value="caso">Caso de estudio</option>
-          <option value="disciplina">Disciplina</option>
-          <option value="conexion">Conexión interdisciplinaria</option>
-          <option value="practica">Práctica aislada</option>
-        </select>
-      </label>
-      <label>
-        Estado
-        <select id="filtro-estado">
-          <option value="">Todos</option>
-          <option value="verificado">Verificado</option>
-          <option value="experiencia">Experiencia registrada</option>
-          <option value="simulacion">Simulación</option>
-          <option value="propuesta">Propuesta</option>
-        </select>
-      </label>
-      <div id="contador-fichas" class="contador">21 fichas disponibles</div>
+      <div id="contador-fichas" class="contador">21 fichas en 9 disciplinas</div>
     </div>
 
-    <div id="lista-fichas" class="rejilla">
-      <article class="tarjeta" data-slug="como-usar-academy" data-disciplina="Método y evidencia" data-tipo="fundamento" data-estado="verificado" data-busqueda="Cómo usar Academy sin perderte Método y evidencia Uso de Academy Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio. Empezar por un interés real, no por un orden impuesto Leer el estado, las fuentes y los límites de cada ficha Distinguir consultar de comprender y de verificar Usar el cuaderno local solo si te sirve">
-        <div class="insignias">
-          <span class="badge oro">Fundamento</span>
-          <span class="badge">Método y evidencia</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="como-usar-academy.html">Cómo usar Academy sin perderte</a></h3>
-        <p>Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="como-usar-academy.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="investigar-y-verificar" data-disciplina="Método y evidencia" data-tipo="fundamento" data-estado="verificado" data-busqueda="Investigar antes de asumir y distinguir qué sabes de verdad Método y evidencia Investigación y verificación Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo. Investigar antes de asumir Distinguir hecho, hipótesis e interpretación Niveles reales de aprendizaje">
-        <div class="insignias">
-          <span class="badge oro">Fundamento</span>
-          <span class="badge">Método y evidencia</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></h3>
-        <p>Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="investigar-y-verificar.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="ruta-de-entrada" data-disciplina="Método y evidencia" data-tipo="fundamento" data-estado="propuesta" data-busqueda="Ruta de entrada: seis fichas en un orden que tiene sentido Método y evidencia Recorrido inicial sugerido Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito. Un orden ayuda a no perderse, pero no define qué debes aprender Primero el método, después el contenido, después la medición Una disciplina de riesgo se lee distinto que una de cálculo Un caso real enseña lo que una explicación ordenada no muestra">
-        <div class="insignias">
-          <span class="badge oro">Fundamento</span>
-          <span class="badge">Método y evidencia</span>
-          <span class="badge estado-propuesta">Propuesta</span>
-        </div>
-        <h3><a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></h3>
-        <p>Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="ruta-de-entrada.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="academy-sin-backend" data-disciplina="Software y web" data-tipo="caso" data-estado="experiencia" data-busqueda="Cómo se construyó Academy sin backend Software y web Sitios estáticos y mejora progresiva Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados. Contenido versionable separado de la presentación Generación estática a partir de Markdown Validación automática antes de publicar Mejora progresiva: primero HTML, después JavaScript Independencia de servicios obligatorios y de IA">
-        <div class="insignias">
-          <span class="badge oro">Caso de estudio</span>
-          <span class="badge">Software y web</span>
-          <span class="badge estado-experiencia">Experiencia registrada</span>
-        </div>
-        <h3><a href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a></h3>
-        <p>Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.</p>
-        <div class="pie-tarjeta">
-          <span>Intermedio · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="academy-sin-backend.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="dos-versiones-mismo-archivo" data-disciplina="Software y web" data-tipo="caso" data-estado="experiencia" data-busqueda="Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas Software y web Conflictos entre copias de trabajo y archivos generados La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una. Un archivo generado por dos herramientas distintas se pelea consigo mismo Trabajar en una copia vieja no da error; da una versión incompleta Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince Antes de publicar hay que comparar con la versión remota, no solo con la propia">
-        <div class="insignias">
-          <span class="badge oro">Caso de estudio</span>
-          <span class="badge">Software y web</span>
-          <span class="badge estado-experiencia">Experiencia registrada</span>
-        </div>
-        <h3><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></h3>
-        <p>La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.</p>
-        <div class="pie-tarjeta">
-          <span>Intermedio · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="dos-versiones-mismo-archivo.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="orden-ejecucion-idioma" data-disciplina="Sistemas y kernel" data-tipo="caso" data-estado="experiencia" data-busqueda="Orden de ejecución: por qué el idioma volvía a inglés Sistemas y kernel Procesos en cadena y estado compartido Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden. El orden en que ocurren los pasos cambia el resultado final Estado compartido y sobrescritura silenciosa Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste">
-        <div class="insignias">
-          <span class="badge oro">Caso de estudio</span>
-          <span class="badge">Sistemas y kernel</span>
-          <span class="badge estado-experiencia">Experiencia registrada</span>
-        </div>
-        <h3><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></h3>
-        <p>Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="orden-ejecucion-idioma.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="recurso-compartido-arranque" data-disciplina="Sistemas y kernel" data-tipo="caso" data-estado="verificado" data-busqueda="Compartir un recurso común sin borrar el de otro Sistemas y kernel Convivencia en espacios compartidos Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos. Separación por espacios de nombres (carpetas propias) No tocar rutas genéricas cuando ya están ocupadas Pruebas de no regresión con sumas de verificación">
-        <div class="insignias">
-          <span class="badge oro">Caso de estudio</span>
-          <span class="badge">Sistemas y kernel</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></h3>
-        <p>Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.</p>
-        <div class="pie-tarjeta">
-          <span>Intermedio · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="recurso-compartido-arranque.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="circulacion-y-corazon" data-disciplina="Cuerpo y salud" data-tipo="disciplina" data-estado="verificado" data-busqueda="El corazón y la circulación sanguínea: fundamentos básicos Cuerpo y salud Sistema cardiovascular Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano. Estructura en cuatro cámaras y válvulas unidireccionales Doble circuito: pulmonar y sistémico Conducción eléctrica propia desde el nodo sinoauricular">
-        <div class="insignias">
-          <span class="badge oro">Disciplina</span>
-          <span class="badge">Cuerpo y salud</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></h3>
-        <p>Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="circulacion-y-corazon.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="pulso-compas-y-subdivision" data-disciplina="Música" data-tipo="disciplina" data-estado="verificado" data-busqueda="Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4 Música Métrica y compás en la notación occidental Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos. El pulso es la referencia sobre la que se mide el tiempo El compás agrupa pulsos; la subdivisión parte cada pulso El número de arriba indica la agrupación; el de abajo, qué figura cuenta Dos compases distintos pueden tener el mismo número de corcheas">
-        <div class="insignias">
-          <span class="badge oro">Disciplina</span>
-          <span class="badge">Música</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a></h3>
-        <p>Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="pulso-compas-y-subdivision.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="razones-y-fracciones-equivalentes" data-disciplina="Matemáticas" data-tipo="disciplina" data-estado="verificado" data-busqueda="Razones y fracciones equivalentes: el mismo valor escrito distinto Matemáticas Fracciones equivalentes, razones y tasas unitarias Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica. Una fracción representa partes de un entero Multiplicar numerador y denominador por el mismo número no cambia el valor Simplificar es quitar factores comunes, no cambiar la cantidad Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas La tasa unitaria permite comparar precios o velocidades de forma justa">
-        <div class="insignias">
-          <span class="badge oro">Disciplina</span>
-          <span class="badge">Matemáticas</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></h3>
-        <p>Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="razones-y-fracciones-equivalentes.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="coordinacion-kernel-corazon" data-disciplina="Sistemas y kernel" data-tipo="conexion" data-estado="verificado" data-busqueda="Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía) Sistemas y kernel Analogías y límites entre disciplinas Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica. Una analogía sirve para formular preguntas, no para sustituir fundamentos Semejanzas funcionales vs mecanismos físicos reales Límites explícitos de toda comparación">
-        <div class="insignias">
-          <span class="badge oro">Conexión interdisciplinaria</span>
-          <span class="badge">Sistemas y kernel</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a></h3>
-        <p>Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="coordinacion-kernel-corazon.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="musica-ondas-y-proporciones" data-disciplina="Física" data-tipo="conexion" data-estado="verificado" data-busqueda="Música, ondas y proporciones: por qué una octava es el doble Física Frecuencia, proporciones e intervalos musicales Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas. El sonido es una onda longitudinal con frecuencia, longitud de onda y rapidez La rapidez, la frecuencia y la longitud de onda se relacionan con v = f·λ Una octava corresponde a duplicar la frecuencia Al encadenar intervalos, las proporciones se multiplican, no se suman La afinación moderna (temperamento igual) divide la octava en 12 pasos iguales en proporción, no en frecuencia">
-        <div class="insignias">
-          <span class="badge oro">Conexión interdisciplinaria</span>
-          <span class="badge">Física</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></h3>
-        <p>Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas.</p>
-        <div class="pie-tarjeta">
-          <span>Intermedio · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="musica-ondas-y-proporciones.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="laboratorio-aislado-verificacion" data-disciplina="Método y evidencia" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica aislada: probar una hipótesis sin tocar tu sistema real Método y evidencia Experimentación segura en entorno aislado Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales. Aislamiento del entorno de pruebas antes de experimentar Evidencia reproducible mediante suma SHA-256 Limpieza al terminar un experimento">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Método y evidencia</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></h3>
-        <p>Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="laboratorio-aislado-verificacion.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-acidez-con-col-morada" data-disciplina="Química" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — medir acidez con col morada Química Ácidos, bases e indicadores naturales Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros. El pH mide la concentración de iones hidronio en una escala de 0 a 14 Las antocianinas cambian de color según el pH porque son ácidos débiles Un indicador no da un valor exacto; da un intervalo Una práctica se juzga por su registro y sus límites, no por lo bonito del color">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Química</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a></h3>
-        <p>Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-14</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-acidez-con-col-morada.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-densidad-con-agua" data-disciplina="Física" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — medir densidad con agua y una balanza de cocina Física Densidad, volumen por desplazamiento y medición Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden. La densidad es masa por unidad de volumen (ρ = m/V) El volumen de un objeto irregular se puede medir por desplazamiento de agua Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde Medir con instrumentos caseros da aproximaciones; hay que declarar el error">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Física</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a></h3>
-        <p>Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-15</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-densidad-con-agua.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-germinacion-frijol" data-disciplina="Biología" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — germinar un frijol y probar qué necesita una semilla Biología Germinación, dormancia y variables Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste. Una semilla puede estar en dormancia (metabolismo muy bajo) hasta que las condiciones sean favorables Germinar no es «echarle agua y ya»: la humedad, la temperatura y la luz pueden importar según la especie Una comparación justa cambia una sola condición a la vez (variable) y mantiene las demás iguales Registrar fechas y cambios es la evidencia; la memoria sola se equivoca">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Biología</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a></h3>
-        <p>Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-14</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-germinacion-frijol.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-leer-etiqueta-nutricional" data-disciplina="Cuerpo y salud" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente Cuerpo y salud Lectura crítica de etiquetas nutricionales Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque. La información clave empieza por la porción (serving size) y las porciones por envase Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Cuerpo y salud</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a></h3>
-        <p>Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-15</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-leer-etiqueta-nutricional.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-medir-altura-con-sombra" data-disciplina="Matemáticas" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — medir una altura con sombra y triángulos semejantes Matemáticas Triángulos semejantes y medición indirecta Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales. Dos triángulos semejantes tienen la misma forma: ángulos iguales y lados en la misma proporción Si el sol pega con el mismo ángulo, el objeto y su sombra forman triángulos semejantes Una medición indirecta se calcula; conviene comprobar si el resultado tiene sentido Un error de medición pequeño se multiplica al escalar">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Matemáticas</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a></h3>
-        <p>Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-15</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-medir-altura-con-sombra.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-medir-tu-pulso" data-disciplina="Biología" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — medir tu pulso en reposo y después de moverte Biología Pulso, frecuencia cardiaca y medición Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición. El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel La frecuencia se expresa como una tasa: latidos por minuto El pulso en reposo cambia con edad, condición física, emociones y medicamentos Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Biología</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a></h3>
-        <p>Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-15</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-medir-tu-pulso.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-octava-con-regla" data-disciplina="Física" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — comprobar una octava con una regla Física Ondas estacionarias en una cuerda Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada. La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L) Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f Una octava corresponde a duplicar la frecuencia Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Física</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a></h3>
-        <p>Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-13</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-octava-con-regla.html">Abrir →</a>
-        </div>
-      </article>
-      <article class="tarjeta" data-slug="practica-precio-por-unidad" data-disciplina="Matemáticas" data-tipo="practica" data-estado="verificado" data-busqueda="Práctica — comparar precio por unidad en el súper Matemáticas Razón, tasa unitaria y precio por unidad Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase. Una tasa compara cantidades con unidades distintas (pesos y gramos) Una tasa unitaria lleva el denominador a 1 unidad (o a una base común como 100 g) El precio por unidad permite comparar ofertas de tamaños distintos con la misma base La cuenta solo compara precio; no decide por ti calidad, necesidad o desperdicio">
-        <div class="insignias">
-          <span class="badge oro">Práctica aislada</span>
-          <span class="badge">Matemáticas</span>
-          <span class="badge estado-verificado">Verificado</span>
-        </div>
-        <h3><a href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a></h3>
-        <p>Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.</p>
-        <div class="pie-tarjeta">
-          <span>Inicial · Rev. 2026-12-15</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="practica-precio-por-unidad.html">Abrir →</a>
-        </div>
-      </article>
+    <div class="rejilla-disciplinas">
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 2 2 3.5-4"/></svg></span>
+    <span class="disc-cuenta">4 fichas</span>
+  </div>
+  <h3>Método y evidencia</h3>
+  <p class="disc-desc">Investigar, comprobar y aprender sin perderte.</p>
+  <ul class="disc-lista"><li data-slug="como-usar-academy"><a href="como-usar-academy.html">Cómo usar Academy sin perderte</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="investigar-y-verificar"><a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="laboratorio-aislado-verificacion"><a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="ruta-de-entrada"><a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/></svg></span>
+    <span class="disc-cuenta">3 fichas</span>
+  </div>
+  <h3>Matemáticas</h3>
+  <p class="disc-desc">Razones, sombras y precios para comparar.</p>
+  <ul class="disc-lista"><li data-slug="practica-precio-por-unidad"><a href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-medir-altura-con-sombra"><a href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="razones-y-fracciones-equivalentes"><a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
+    <span class="disc-cuenta">3 fichas</span>
+  </div>
+  <h3>Física</h3>
+  <p class="disc-desc">Ondas, sonido y densidad con medidas caseras.</p>
+  <ul class="disc-lista"><li data-slug="musica-ondas-y-proporciones"><a href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="practica-octava-con-regla"><a href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-densidad-con-agua"><a href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg></span>
+    <span class="disc-cuenta">1 ficha</span>
+  </div>
+  <h3>Química</h3>
+  <p class="disc-desc">Acidez y mezclas que cambian de color.</p>
+  <ul class="disc-lista"><li data-slug="practica-acidez-con-col-morada"><a href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/><path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/></svg></span>
+    <span class="disc-cuenta">2 fichas</span>
+  </div>
+  <h3>Biología</h3>
+  <p class="disc-desc">Semillas, pulso y lo que puedes comprobar en casa.</p>
+  <ul class="disc-lista"><li data-slug="practica-germinacion-frijol"><a href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-medir-tu-pulso"><a href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span>
+    <span class="disc-cuenta">2 fichas</span>
+  </div>
+  <h3>Cuerpo y salud</h3>
+  <p class="disc-desc">Circulación y cómo leer lo que consumimos.</p>
+  <ul class="disc-lista"><li data-slug="circulacion-y-corazon"><a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="practica-leer-etiqueta-nutricional"><a href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>
+    <span class="disc-cuenta">1 ficha</span>
+  </div>
+  <h3>Música</h3>
+  <p class="disc-desc">Pulso, compás y por qué una octava es el doble.</p>
+  <ul class="disc-lista"><li data-slug="pulso-compas-y-subdivision"><a href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>
+    <span class="disc-cuenta">3 fichas</span>
+  </div>
+  <h3>Sistemas y kernel</h3>
+  <p class="disc-desc">Orden, arranque y recursos compartidos.</p>
+  <ul class="disc-lista"><li data-slug="recurso-compartido-arranque"><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="coordinacion-kernel-corazon"><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="orden-ejecucion-idioma"><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul>
+</article>
+<article class="disc-card">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg></span>
+    <span class="disc-cuenta">2 fichas</span>
+  </div>
+  <h3>Software y web</h3>
+  <p class="disc-desc">Versiones, archivos y sitios sin backend.</p>
+  <ul class="disc-lista"><li data-slug="academy-sin-backend"><a href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="dos-versiones-mismo-archivo"><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul>
+</article>
+    </div>
+    
+    <div class="nota" style="margin-top:18px">
+      <strong>Rutas sugeridas (opcionales).</strong> Calculadas desde relaciones <code>prerrequisito</code> del grafo.
+      No son obligatorias: puedes entrar por cualquier ficha.
+      <ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li></ul>
     </div>
 
     <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
@@ -437,103 +194,6 @@
         <button id="btn-importar" class="boton secundario chico" type="button">Importar respaldo</button>
         <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="disciplinas">
-  <div class="env">
-    <p class="titulo">Disciplinas</p>
-    <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">Cada tarjeta reúne las fichas de un área. No necesitas saber programación ni conocer DatherX para empezar por cualquiera.</p>
-    <div class="rejilla-disciplinas">
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 2 2 3.5-4"/></svg></span>
-    <span class="disc-cuenta">4 fichas</span>
-  </div>
-  <h3>Método y evidencia</h3>
-  <p class="disc-desc">Investigar, comprobar y aprender sin perderte.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a><span class="disc-sub">Fundamento</span></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><span class="disc-sub">Fundamento</span></li><li><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><span class="disc-sub">Fundamento</span></li><li><a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/></svg></span>
-    <span class="disc-cuenta">3 fichas</span>
-  </div>
-  <h3>Matemáticas</h3>
-  <p class="disc-desc">Razones, sombras y precios para comparar.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a><span class="disc-sub">Disciplina</span></li><li><a class="enlace" href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a><span class="disc-sub">Práctica aislada</span></li><li><a class="enlace" href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
-    <span class="disc-cuenta">3 fichas</span>
-  </div>
-  <h3>Física</h3>
-  <p class="disc-desc">Ondas, sonido y densidad con medidas caseras.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a><span class="disc-sub">Conexión interdisciplinaria</span></li><li><a class="enlace" href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a><span class="disc-sub">Práctica aislada</span></li><li><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg></span>
-    <span class="disc-cuenta">1 ficha</span>
-  </div>
-  <h3>Química</h3>
-  <p class="disc-desc">Acidez y mezclas que cambian de color.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/><path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/></svg></span>
-    <span class="disc-cuenta">2 fichas</span>
-  </div>
-  <h3>Biología</h3>
-  <p class="disc-desc">Semillas, pulso y lo que puedes comprobar en casa.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><span class="disc-sub">Práctica aislada</span></li><li><a class="enlace" href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span>
-    <span class="disc-cuenta">2 fichas</span>
-  </div>
-  <h3>Cuerpo y salud</h3>
-  <p class="disc-desc">Circulación y cómo leer lo que consumimos.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><span class="disc-sub">Disciplina</span></li><li><a class="enlace" href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><span class="disc-sub">Práctica aislada</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>
-    <span class="disc-cuenta">1 ficha</span>
-  </div>
-  <h3>Música</h3>
-  <p class="disc-desc">Pulso, compás y por qué una octava es el doble.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><span class="disc-sub">Disciplina</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>
-    <span class="disc-cuenta">3 fichas</span>
-  </div>
-  <h3>Sistemas y kernel</h3>
-  <p class="disc-desc">Orden, arranque y recursos compartidos.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio</span></li><li><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio</span></li><li><a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria</span></li></ul>
-</article>
-<article class="disc-card">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg></span>
-    <span class="disc-cuenta">2 fichas</span>
-  </div>
-  <h3>Software y web</h3>
-  <p class="disc-desc">Versiones, archivos y sitios sin backend.</p>
-  <ul class="disc-lista"><li><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a><span class="disc-sub">Caso de estudio</span></li><li><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio</span></li></ul>
-</article>
-    </div>
-    
-    <div class="nota" style="margin-top:18px">
-      <strong>Rutas sugeridas (opcionales).</strong> Calculadas desde relaciones <code>prerrequisito</code> del grafo.
-      No son obligatorias: puedes entrar por cualquier ficha.
-      <ul class="lista-relaciones" style="margin-top:10px"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a> <span class="rel-flecha" aria-hidden="true">&rarr;</span> <a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li></ul>
     </div>
   </div>
 </section>
@@ -620,7 +280,7 @@
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
         <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>

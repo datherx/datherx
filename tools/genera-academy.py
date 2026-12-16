@@ -627,7 +627,7 @@ def envolver_pagina(
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html"{' class="activo" aria-current="page"' if activo == 'academy' else ''}>Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html"{' class="activo" aria-current="page"' if activo == 'conexiones' else ''}>Conexiones</a>
       <a href="vision.html"{' class="activo" aria-current="page"' if activo == 'vision' else ''}>Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -651,7 +651,7 @@ def envolver_pagina(
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
         <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
@@ -1067,7 +1067,7 @@ def render_vision() -> str:
       <div class="caja-lateral">
         <h3>Volver a la práctica</h3>
         <ul>
-          <li><a class="enlace" href="index.html#explorador">Explorar fichas verificables</a></li>
+          <li><a class="enlace" href="index.html#disciplinas">Explorar fichas por disciplina</a></li>
           <li><a class="enlace" href="index.html#ciclo">Ver el ciclo Academy ↔ DatherX</a></li>
           <li><a class="enlace" href="../index.html">Sitio principal de DatherX</a></li>
         </ul>
@@ -1105,19 +1105,6 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         if enlaces_inicio
         else ""
     )
-    opts_disc = "\n".join(
-        f'          <option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>'
-        for d in disciplinas
-    )
-    opts_tipo = "\n".join(
-        f'          <option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
-        for k, v in TIPOS_VALIDOS.items()
-    )
-    opts_estado = "\n".join(
-        f'          <option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
-        for k, v in ESTADOS_VALIDOS.items()
-    )
-
     # conteos de transparencia
     por_estado = {}
     por_tipo = {}
@@ -1179,42 +1166,17 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       <ul class="lista-relaciones" style="margin-top:10px">{''.join(rutas_html)}</ul>
     </div>"""
 
-    tarjetas: list[str] = []
-    for f in fichas:
-        m = f["meta"]
-        slug = m["slug"]
-        busqueda = " ".join(
-            [
-                str(m["titulo"]),
-                str(m["disciplina"]),
-                str(m["tema"]),
-                str(m["resumen"]),
-                " ".join(str(x) for x in m.get("fundamentos", [])),
-            ]
-        )
-        tarjetas.append(
-            f"""      <article class="tarjeta" data-slug="{html.escape(slug, quote=True)}" data-disciplina="{html.escape(str(m['disciplina']), quote=True)}" data-tipo="{html.escape(str(m['tipo']), quote=True)}" data-estado="{html.escape(str(m['estado']), quote=True)}" data-busqueda="{html.escape(busqueda, quote=True)}">
-        <div class="insignias">
-          <span class="badge oro">{html.escape(TIPOS_VALIDOS[m['tipo']])}</span>
-          <span class="badge">{html.escape(str(m['disciplina']))}</span>
-          <span class="badge estado-{html.escape(m['estado'])}">{html.escape(ESTADOS_VALIDOS[m['estado']])}</span>
-        </div>
-        <h3><a href="{html.escape(slug, quote=True)}.html">{html.escape(str(m['titulo']))}</a></h3>
-        <p>{html.escape(str(m['resumen']))}</p>
-        <div class="pie-tarjeta">
-          <span>{html.escape(NIVELES_VALIDOS[m['nivel']])} · Rev. {html.escape(str(m['fecha_revision']))}</span>
-          <span class="marca-local" style="color:var(--oro-claro)"></span>
-          <a class="enlace" href="{html.escape(slug, quote=True)}.html">Abrir →</a>
-        </div>
-      </article>"""
-        )
-
     bloques_disc: list[str] = []
     for d in disciplinas:
-        de_esa = [f for f in fichas if f["meta"]["disciplina"] == d]
+        de_esa = sorted(
+            (f for f in fichas if f["meta"]["disciplina"] == d),
+            key=lambda x: str(x["meta"]["titulo"]),
+        )
         enlaces = "".join(
-            f'<li><a class="enlace" href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
-            f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span></li>'
+            f'<li data-slug="{html.escape(f["meta"]["slug"], quote=True)}">'
+            f'<a href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
+            f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span>'
+            f'<span class="marca-local"></span></li>'
             for f in de_esa
         )
         bloques_disc.append(tarjeta_disciplina(d, len(de_esa), enlaces))
@@ -1226,12 +1188,12 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     <h1>Aprender para comprender. Construir para descubrir. <em>Descubrir para volver a aprender.</em></h1>
     <p class="ciclo-lema">Aprender<span>→</span>Comprender<span>→</span>Construir<span>→</span>Descubrir<span>→</span><em>Aprender</em></p>
     <p class="entrada">
-      Biblioteca de fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
+      Fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
       <strong>No es un curso</strong> y no hay ruta obligatoria: entra por cualquier ficha, mira sus fuentes y sus límites.
       Sin cuentas, sin rastreo y sin depender de inteligencia artificial.
     </p>
     <div class="acciones">
-      <a class="boton" href="#explorador">Buscar y explorar fichas</a>
+      <a class="boton" href="#disciplinas">Explorar por disciplina</a>
       <a class="boton secundario" href="conexiones.html">Ver mapa de conexiones</a>
       <a class="boton secundario" href="vision.html">Leer la visión (27 secciones)</a>
     </div>
@@ -1244,44 +1206,24 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
   </div>
 </div>
 
-<section id="explorador">
+<section id="disciplinas">
   <div class="env">
-    <p class="titulo">Biblioteca verificable</p>
-    <h2>Busca una ficha o entra por una disciplina.</h2>
-    <p class="parrafo">Cada ficha declara su estado, fuentes y límites. Las conexiones muestran cómo se relacionan (sin imponer orden).</p>
+    <p class="titulo">Disciplinas</p>
+    <h2>Elige por dónde entrar.</h2>
+    <p class="parrafo">{len(fichas)} fichas en {len(disciplinas)} disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
 
-    <div id="controles-explorador" class="controles oculto">
-      <label>
-        Buscar
-        <input id="filtro-texto" type="search" placeholder="Tema, concepto o palabra...">
+    <div id="controles-disciplinas" class="controles oculto">
+      <label class="controles-busqueda">
+        Buscar ficha, tema o disciplina
+        <input id="filtro-disciplinas" type="search" placeholder="Ej. pulso, idioma, densidad, evidencia...">
       </label>
-      <label>
-        Disciplina
-        <select id="filtro-disciplina">
-          <option value="">Todas</option>
-{opts_disc}
-        </select>
-      </label>
-      <label>
-        Tipo
-        <select id="filtro-tipo">
-          <option value="">Todos</option>
-{opts_tipo}
-        </select>
-      </label>
-      <label>
-        Estado
-        <select id="filtro-estado">
-          <option value="">Todos</option>
-{opts_estado}
-        </select>
-      </label>
-      <div id="contador-fichas" class="contador">{len(fichas)} fichas disponibles</div>
+      <div id="contador-fichas" class="contador">{len(fichas)} fichas en {len(disciplinas)} disciplinas</div>
     </div>
 
-    <div id="lista-fichas" class="rejilla">
-{chr(10).join(tarjetas)}
+    <div class="rejilla-disciplinas">
+{chr(10).join(bloques_disc)}
     </div>
+    {bloque_rutas}
 
     <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
       <div class="rotulo">Tu cuaderno local</div>
@@ -1292,18 +1234,6 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
       </div>
     </div>
-  </div>
-</section>
-
-<section id="disciplinas">
-  <div class="env">
-    <p class="titulo">Disciplinas</p>
-    <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">Cada tarjeta reúne las fichas de un área. No necesitas saber programación ni conocer DatherX para empezar por cualquiera.</p>
-    <div class="rejilla-disciplinas">
-{chr(10).join(bloques_disc)}
-    </div>
-    {bloque_rutas}
   </div>
 </section>
 
