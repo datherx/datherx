@@ -109,62 +109,107 @@
     'verificado': '4 · Resultado verificado'
   };
 
-  // En portada: filtros + resumen del cuaderno local.
-  var listaFichas = document.getElementById('lista-fichas');
-  if (listaFichas) {
-    var fTexto = document.getElementById('filtro-texto');
-    var fDisc = document.getElementById('filtro-disciplina');
-    var fTipo = document.getElementById('filtro-tipo');
-    var fEstado = document.getElementById('filtro-estado');
+  function normalizar(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  // En portada: búsqueda sobre las tarjetas de disciplina + resumen del cuaderno local.
+  var rejillaDisc = document.querySelector('.rejilla-disciplinas');
+  if (rejillaDisc) {
+    var fDisc = document.getElementById('filtro-disciplinas');
     var contador = document.getElementById('contador-fichas');
-    var tarjetas = Array.prototype.slice.call(listaFichas.querySelectorAll('.tarjeta'));
+    var controles = document.getElementById('controles-disciplinas');
+    var sinResultados = document.getElementById('sin-resultados');
+    if (controles && fDisc) controles.classList.remove('oculto');
 
-    var controles = document.getElementById('controles-explorador');
-    if (controles) controles.classList.remove('oculto');
-
-    function normalizar(s) {
-      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
+    var tarjetas = Array.prototype.slice.call(rejillaDisc.querySelectorAll('.disc-card'));
+    var items = Array.prototype.slice.call(rejillaDisc.querySelectorAll('.disc-lista li[data-slug]'));
+    var totalItems = items.length;
 
     function filtrar() {
-      var q = normalizar(fTexto ? fTexto.value.trim() : '');
-      var d = fDisc ? fDisc.value : '';
-      var t = fTipo ? fTipo.value : '';
-      var e = fEstado ? fEstado.value : '';
+      var q = normalizar(fDisc ? fDisc.value.trim() : '');
       var visibles = 0;
       tarjetas.forEach(function (card) {
-        var ok = true;
-        if (d && card.dataset.disciplina !== d) ok = false;
-        if (t && card.dataset.tipo !== t) ok = false;
-        if (e && card.dataset.estado !== e) ok = false;
-        if (q && normalizar(card.dataset.busqueda || card.textContent).indexOf(q) === -1) ok = false;
-        card.classList.toggle('oculto', !ok);
-        if (ok) visibles++;
+        var h3 = card.querySelector('h3');
+        var desc = card.querySelector('.disc-desc');
+        var casa = q && normalizar((h3 ? h3.textContent : '') + ' ' + (desc ? desc.textContent : '')).indexOf(q) !== -1;
+        var enCard = 0;
+        var detalles = card.querySelector('details.disc-detalles');
+        var hayEnDetalles = false;
+        var enTotal = 0;
+        Array.prototype.slice.call(card.querySelectorAll('.disc-lista li[data-slug]')).forEach(function (li) {
+          enTotal++;
+          var ok = !q || casa || normalizar(li.textContent).indexOf(q) !== -1;
+          li.classList.toggle('oculto', !ok);
+          if (ok) {
+            enCard++;
+            visibles++;
+            if (detalles && detalles.contains(li)) hayEnDetalles = true;
+          }
+        });
+        card.classList.toggle('oculto', q !== '' && enCard === 0);
+        Array.prototype.slice.call(card.querySelectorAll('.disc-lista')).forEach(function (ul) {
+          var hay = Array.prototype.slice.call(ul.querySelectorAll('li[data-slug]')).some(function (li) {
+            return !li.classList.contains('oculto');
+          });
+          ul.classList.toggle('oculto', !hay);
+        });
+        if (detalles) {
+          detalles.open = q !== '' && hayEnDetalles;
+          detalles.classList.toggle('oculto', q !== '' && !hayEnDetalles);
+          var resumen = detalles.querySelector('summary');
+          if (resumen) {
+            var nRes = q ? enCard : enTotal;
+            resumen.textContent = q
+              ? nRes + (nRes === 1 ? ' coincidencia' : ' coincidencias')
+              : 'Ver las ' + enTotal + ' fichas';
+          }
+        }
+        if (contador) {
+          var cuenta = card.querySelector('.disc-cuenta');
+          if (cuenta) {
+            var n = q ? enCard : enTotal;
+            cuenta.textContent = n + (n === 1 ? ' ficha' : ' fichas');
+          }
+        }
       });
       if (contador) {
-        contador.textContent = visibles === tarjetas.length
-          ? visibles + ' fichas disponibles'
-          : visibles + ' de ' + tarjetas.length + ' fichas';
+        contador.textContent = q
+          ? visibles + ' de ' + totalItems + ' fichas'
+          : totalItems + ' fichas en ' + tarjetas.length + ' disciplinas';
       }
+      if (sinResultados) sinResultados.classList.toggle('oculto', !(q && visibles === 0));
     }
-
-    [fTexto, fDisc, fTipo, fEstado].forEach(function (el) {
-      if (!el) return;
-      el.addEventListener('input', filtrar);
-      el.addEventListener('change', filtrar);
-    });
+    if (fDisc) {
+      fDisc.addEventListener('input', filtrar);
+      fDisc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && fDisc.value) {
+          fDisc.value = '';
+          filtrar();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (controles && controles.classList.contains('oculto')) return;
+        e.preventDefault();
+        fDisc.focus();
+        fDisc.select();
+      });
+    }
     filtrar();
 
-    // Mostrar estado local en las tarjetas si existe y activar exportar/importar.
+    // Mostrar estado local en las fichas si existe y activar exportar/importar.
     var cuadernoBox = document.getElementById('cuaderno-resumen');
     if (cuadernoBox) {
       cuadernoBox.classList.remove('oculto');
       function pintarResumen() {
         var cuaderno = leerCuaderno();
         var conteo = 0;
-        tarjetas.forEach(function (card) {
-          var slug = card.dataset.slug;
-          var marca = card.querySelector('.marca-local');
+        items.forEach(function (li) {
+          var slug = li.dataset.slug;
+          var marca = li.querySelector('.marca-local');
           var reg = cuaderno.fichas[slug];
           if (reg && (reg.progreso || reg.nota)) {
             conteo++;
@@ -266,27 +311,87 @@
     }
   }
 
-  // En conexiones: filtro por tipo de relación (mejora progresiva).
+  // En conexiones: filtros por tipo y texto de relación (mejora progresiva).
   var listaTiposRel = document.getElementById('lista-tipos-rel');
   var filtroTipoRel = document.getElementById('filtro-tipo-rel');
+  var filtroTextoRel = document.getElementById('filtro-texto-rel');
   var wrapTipoRel = document.getElementById('filtro-tipo-rel-wrap');
+  var sinResultadosRel = document.getElementById('sin-resultados-rel');
   if (listaTiposRel && filtroTipoRel) {
     if (wrapTipoRel) wrapTipoRel.classList.remove('oculto');
     var tarjetasRel = Array.prototype.slice.call(listaTiposRel.querySelectorAll('[data-tipo-rel]'));
     var conteoTipoRel = document.getElementById('conteo-tipo-rel');
     function filtrarRel() {
       var v = filtroTipoRel.value;
+      var q = normalizar(filtroTextoRel ? filtroTextoRel.value.trim() : '');
       var visibles = 0;
       tarjetasRel.forEach(function (card) {
-        var ok = !v || card.dataset.tipoRel === v;
+        var okTipo = !v || card.dataset.tipoRel === v;
+        var okTexto = !q || normalizar(card.textContent).indexOf(q) !== -1;
+        var ok = okTipo && okTexto;
         card.classList.toggle('oculto', !ok);
         if (ok) visibles++;
       });
       if (conteoTipoRel) {
-        conteoTipoRel.textContent = v ? (visibles + ' de ' + tarjetasRel.length + ' tipos') : (tarjetasRel.length + ' tipos');
+        conteoTipoRel.textContent = (v || q)
+          ? (visibles + ' de ' + tarjetasRel.length + ' tipos')
+          : (tarjetasRel.length + ' tipos');
       }
+      if (sinResultadosRel) sinResultadosRel.classList.toggle('oculto', visibles !== 0);
     }
     filtroTipoRel.addEventListener('change', filtrarRel);
+    if (filtroTextoRel) filtroTextoRel.addEventListener('input', filtrarRel);
+    Array.prototype.slice.call(document.querySelectorAll('.filtros a[href^="#tipo-"]')).forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (filtroTipoRel.value || (filtroTextoRel && filtroTextoRel.value.trim())) {
+          filtroTipoRel.value = '';
+          if (filtroTextoRel) filtroTextoRel.value = '';
+          filtrarRel();
+        }
+      });
+    });
     filtrarRel();
   }
+
+  // Índice de ficha: resaltar la sección visible.
+  var indiceFicha = document.querySelector('.indice-ficha');
+  if (indiceFicha && 'IntersectionObserver' in window) {
+    var enlacesIndice = Array.prototype.slice.call(indiceFicha.querySelectorAll('a[href^="#"]'));
+    var porId = {};
+    var seccionesObs = [];
+    enlacesIndice.forEach(function (a) {
+      var id = decodeURIComponent((a.getAttribute('href') || '').slice(1));
+      var el = id ? document.getElementById(id) : null;
+      if (el) { porId[id] = a; seccionesObs.push(el); }
+    });
+    if (seccionesObs.length) {
+      var observador = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          enlacesIndice.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var act = porId[entry.target.id];
+          if (act) act.setAttribute('aria-current', 'location');
+        });
+      }, { rootMargin: '-92px 0px -70% 0px', threshold: 0 });
+      seccionesObs.forEach(function (s) { observador.observe(s); });
+    }
+  }
+
+  // Imprimir / guardar PDF (botones opcionales) y abrir detalles al imprimir.
+  Array.prototype.slice.call(document.querySelectorAll('[data-imprimir]')).forEach(function (btn) {
+    btn.classList.remove('oculto');
+    btn.addEventListener('click', function () { window.print(); });
+  });
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.slice.call(document.querySelectorAll('details.disc-detalles')).forEach(function (d) {
+      d.dataset.estabaAbierto = d.open ? '1' : '0';
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    Array.prototype.slice.call(document.querySelectorAll('details.disc-detalles')).forEach(function (d) {
+      if (d.dataset.estabaAbierto === '0') d.open = false;
+      delete d.dataset.estabaAbierto;
+    });
+  });
 })();

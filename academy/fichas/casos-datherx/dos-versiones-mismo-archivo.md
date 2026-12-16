@@ -2,7 +2,7 @@
 titulo: Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas
 slug: dos-versiones-mismo-archivo
 tipo: caso
-disciplina: Control de versiones
+disciplina: Software y web
 tema: Conflictos entre copias de trabajo y archivos generados
 nivel: intermedio
 estado: experiencia

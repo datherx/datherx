@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -44,9 +44,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
-      <a href="vision.html" class="activo">Visión (27)</a>
+      <a href="vision.html" class="activo" aria-current="page">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
       <a class="etiqueta" href="../index.html">Sitio principal</a>
     </nav>
@@ -70,7 +70,7 @@
     <article class="contenido">
       <nav class="indice-vision" aria-label="Contenido del documento">
         <h2>En esta página</h2>
-        <ol><li><a href="#1-proposito">1. Propósito</a></li><li><a href="#2-filosofia">2. Filosofía</a></li><li><a href="#3-el-aprendizaje-comprende-mucho-mas-que-conocimientos-tecnicos">3. El aprendizaje comprende mucho más que conocimientos técnicos</a></li><li><a href="#4-mi-yo-y-la-identidad-de-quien-aprende">4. Mi «yo» y la identidad de quien aprende</a></li><li><a href="#5-aprender-con-lo-que-quieres-y-descubrir-lo-que-no-sabias-que-querias-aprender">5. Aprender con lo que quieres y descubrir lo que no sabías que querías aprender</a></li><li><a href="#6-aprendizaje-interdisciplinario">6. Aprendizaje interdisciplinario</a></li><li><a href="#7-aprender-con-cualquier-cosa-encontrar-posibilidades-en-lo-cotidiano">7. Aprender con cualquier cosa: encontrar posibilidades en lo cotidiano</a></li><li><a href="#8-las-dos-actividades-principales-aprender-y-construir-datherx">8. Las dos actividades principales: aprender y construir DatherX</a></li><li><a href="#9-datherx-como-experiencia-real-de-construccion">9. DatherX como experiencia real de construcción</a></li><li><a href="#10-el-ciclo-de-conocimiento-entre-academy-y-datherx">10. El ciclo de conocimiento entre Academy y DatherX</a></li><li><a href="#11-todo-lo-que-se-construye-puede-regresar-como-ejemplo">11. Todo lo que se construye puede regresar como ejemplo</a></li><li><a href="#12-el-futuro-de-cada-persona-pertenece-a-esa-persona">12. El futuro de cada persona pertenece a esa persona</a></li><li><a href="#13-academy-debe-poder-ensenar-disciplinas-que-no-proceden-de-datherx">13. Academy debe poder enseñar disciplinas que no proceden de DatherX</a></li><li><a href="#14-laboratorios-y-experimentacion">14. Laboratorios y experimentación</a></li><li><a href="#15-evaluacion-comprender-y-demostrar-no-memorizar">15. Evaluación: comprender y demostrar, no memorizar</a></li><li><a href="#16-evidencia-trazabilidad-y-conocimiento-verificable">16. Evidencia, trazabilidad y conocimiento verificable</a></li><li><a href="#17-academy-tambien-aprende-de-su-propia-construccion">17. Academy también aprende de su propia construcción</a></li><li><a href="#18-independencia-de-opencode-y-de-la-inteligencia-artificial">18. Independencia de OpenCode y de la inteligencia artificial</a></li><li><a href="#19-integracion-con-el-ecosistema-datherx">19. Integración con el ecosistema DatherX</a></li><li><a href="#20-arquitectura-tecnica-y-evolucion">20. Arquitectura técnica y evolución</a></li><li><a href="#21-organizacion-del-conocimiento">21. Organización del conocimiento</a></li><li><a href="#22-experiencia-de-usuario">22. Experiencia de usuario</a></li><li><a href="#23-construccion-progresiva-de-academy">23. Construcción progresiva de Academy</a></li><li><a href="#24-instrucciones-fundamentales-para-la-construccion-con-opencode">24. Instrucciones fundamentales para la construcción con OpenCode</a></li><li><a href="#25-criterio-de-exito">25. Criterio de éxito</a></li><li><a href="#26-principio-rector">26. Principio rector</a></li><li><a href="#27-declaracion-final">27. Declaración final</a></li></ol>
+        <ol><li><a href="#1-proposito">Propósito</a></li><li><a href="#2-filosofia">Filosofía</a></li><li><a href="#3-el-aprendizaje-comprende-mucho-mas-que-conocimientos-tecnicos">El aprendizaje comprende mucho más que conocimientos técnicos</a></li><li><a href="#4-mi-yo-y-la-identidad-de-quien-aprende">Mi «yo» y la identidad de quien aprende</a></li><li><a href="#5-aprender-con-lo-que-quieres-y-descubrir-lo-que-no-sabias-que-querias-aprender">Aprender con lo que quieres y descubrir lo que no sabías que querías aprender</a></li><li><a href="#6-aprendizaje-interdisciplinario">Aprendizaje interdisciplinario</a></li><li><a href="#7-aprender-con-cualquier-cosa-encontrar-posibilidades-en-lo-cotidiano">Aprender con cualquier cosa: encontrar posibilidades en lo cotidiano</a></li><li><a href="#8-las-dos-actividades-principales-aprender-y-construir-datherx">Las dos actividades principales: aprender y construir DatherX</a></li><li><a href="#9-datherx-como-experiencia-real-de-construccion">DatherX como experiencia real de construcción</a></li><li><a href="#10-el-ciclo-de-conocimiento-entre-academy-y-datherx">El ciclo de conocimiento entre Academy y DatherX</a></li><li><a href="#11-todo-lo-que-se-construye-puede-regresar-como-ejemplo">Todo lo que se construye puede regresar como ejemplo</a></li><li><a href="#12-el-futuro-de-cada-persona-pertenece-a-esa-persona">El futuro de cada persona pertenece a esa persona</a></li><li><a href="#13-academy-debe-poder-ensenar-disciplinas-que-no-proceden-de-datherx">Academy debe poder enseñar disciplinas que no proceden de DatherX</a></li><li><a href="#14-laboratorios-y-experimentacion">Laboratorios y experimentación</a></li><li><a href="#15-evaluacion-comprender-y-demostrar-no-memorizar">Evaluación: comprender y demostrar, no memorizar</a></li><li><a href="#16-evidencia-trazabilidad-y-conocimiento-verificable">Evidencia, trazabilidad y conocimiento verificable</a></li><li><a href="#17-academy-tambien-aprende-de-su-propia-construccion">Academy también aprende de su propia construcción</a></li><li><a href="#18-independencia-de-opencode-y-de-la-inteligencia-artificial">Independencia de OpenCode y de la inteligencia artificial</a></li><li><a href="#19-integracion-con-el-ecosistema-datherx">Integración con el ecosistema DatherX</a></li><li><a href="#20-arquitectura-tecnica-y-evolucion">Arquitectura técnica y evolución</a></li><li><a href="#21-organizacion-del-conocimiento">Organización del conocimiento</a></li><li><a href="#22-experiencia-de-usuario">Experiencia de usuario</a></li><li><a href="#23-construccion-progresiva-de-academy">Construcción progresiva de Academy</a></li><li><a href="#24-instrucciones-fundamentales-para-la-construccion-con-opencode">Instrucciones fundamentales para la construcción con OpenCode</a></li><li><a href="#25-criterio-de-exito">Criterio de éxito</a></li><li><a href="#26-principio-rector">Principio rector</a></li><li><a href="#27-declaracion-final">Declaración final</a></li></ol>
       </nav>
       <h2 id="1-proposito">1. Propósito</h2>
 <p>DatherX Academy nace de una idea: aprender y construir no deberían ser actividades separadas.</p>
@@ -611,6 +611,7 @@
 <p>No se trata únicamente de aprender lo que existe, sino de desarrollar la capacidad de investigar, comprender y crear aquello que todavía no existe.</p>
 <p>Aprender siendo quien soy, para descubrir todo aquello que todavía puedo llegar a comprender, crear y ser.</p>
 <p>Ese es mi yo. Ese es el propósito de DatherX Academy.</p>
+      <p class="subnav" style="margin-top:36px"><a href="#contenido">Volver arriba</a></p>
     </article>
 
     <aside class="lateral">
@@ -621,6 +622,7 @@
           <li>No es una promesa de funciones ya implementadas.</li>
           <li>Las capacidades se incorporan por fases, con evidencia y aprobación.</li>
         </ul>
+        <p class="caja-pie"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
       </div>
 
       <div class="caja-lateral">
@@ -636,8 +638,9 @@
       <div class="caja-lateral">
         <h3>Volver a la práctica</h3>
         <ul>
-          <li><a class="enlace" href="index.html#explorador">Explorar fichas verificables</a></li>
+          <li><a class="enlace" href="index.html#disciplinas">Explorar fichas por disciplina</a></li>
           <li><a class="enlace" href="index.html#ciclo">Ver el ciclo Academy ↔ DatherX</a></li>
+          <li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a></li>
           <li><a class="enlace" href="../index.html">Sitio principal de DatherX</a></li>
         </ul>
       </div>
@@ -657,9 +660,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Pensamiento sistémico / Analogías y límites entre disciplinas</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-sistemas-y-kernel">Sistemas y kernel</a> / Analogías y límites entre disciplinas</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Conexión interdisciplinaria</span>
-      <span class="badge">Pensamiento sistémico</span>
+      <a class="badge" href="index.html#disc-sistemas-y-kernel">Sistemas y kernel</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,7 +70,8 @@
       <div class="meta-item"><span>Tema</span><strong>Analogías y límites entre disciplinas</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
-      <div class="meta-item"><span>Relación</span><strong>Sistemas operativos (Kernel) ↔ Fisiología (Corazón)</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
+      <div class="meta-item"><span>Relación</span><strong>Kernel de un sistema operativo ↔ Corazón y circulación</strong></div>
     </div>
   </div>
 </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#para-que-sirve-esta-conexion">Para qué sirve esta conexión</a></li><li><a href="#que-preguntas-si-ayuda-a-abrir">Qué preguntas sí ayuda a abrir</a></li><li><a href="#donde-deja-de-ser-valida-la-analogia-las-diferencias-reales">Dónde deja de ser válida la analogía (las diferencias reales)</a></li><li><a href="#regla-para-usar-cualquier-analogia">Regla para usar cualquier analogía</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
       <h2 id="para-que-sirve-esta-conexion">Para qué sirve esta conexión</h2>
 <p>Cuando ya entiendes cómo funciona algo en un área —por ejemplo, qué hace un <strong>kernel</strong> dentro de un sistema operativo—, puedes usar esa idea conocida como <strong>puerta de entrada</strong> para hacer buenas preguntas sobre un área nueva, como la <strong>fisiología del corazón</strong>.</p>
 <p>El valor de una analogía no está en decir «esto es igual a aquello», sino en despertar preguntas que antes no sabías cómo formular.</p>
@@ -104,6 +106,16 @@
 <li>Dos cosas en las que la comparación te ayuda a entender la idea general.</li>
 <li>Dos diferencias reales donde la comparación deja de ser cierta.</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Analogía con</span> <a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-sistemas-y-kernel">Más fichas de Sistemas y kernel</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -127,7 +139,7 @@
         <ul><li>Especificación fundacional de DatherX Academy (Sección 6) — <a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">https://github.com/datherx/datherx</a></li><li>OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — <a class="enlace" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction" rel="noopener noreferrer">https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Analogía con</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Analogía con</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="coordinacion-kernel-corazon">
         <h3>Mi cuaderno local</h3>
@@ -160,9 +172,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

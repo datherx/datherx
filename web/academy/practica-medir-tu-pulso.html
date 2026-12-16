@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Biología / Pulso, frecuencia cardiaca y medición</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-biologia">Biología</a> / Pulso, frecuencia cardiaca y medición</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
-      <span class="badge">Biología</span>
+      <a class="badge" href="index.html#disc-biologia">Biología</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,6 +70,7 @@
       <div class="meta-item"><span>Tema</span><strong>Pulso, frecuencia cardiaca y medición</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-15</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 2 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#que-vas-a-medir">Qué vas a medir</a></li><li><a href="#medicion-segura-muneca">Medición segura (muñeca)</a></li><li><a href="#comparacion-reposo-vs-despues-de-moverte">Comparación: reposo vs. después de moverte</a></li><li><a href="#que-observar">Qué observar</a></li><li><a href="#contexto-referencia-no-diagnostico">Contexto (referencia, no diagnóstico)</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir">Preguntas para seguir</a></li></ol></nav>
       <h2 id="que-vas-a-medir">Qué vas a medir</h2>
 <p>El <strong>pulso</strong> es el número de latidos del corazón por minuto. También puedes sentirlo como la expansión de una arteria cada vez que el corazón empuja sangre.</p>
 <h2 id="medicion-segura-muneca">Medición segura (muñeca)</h2>
@@ -114,6 +116,16 @@
 <li>¿Cómo se relaciona esto con la ficha &quot;El corazón y la circulación sanguínea&quot;?</li>
 <li>Si tomas el pulso a distintas horas del día, ¿cambia? ¿Qué variable cambió?</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-biologia">Más fichas de Biología</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -137,7 +149,7 @@
         <ul><li>MedlinePlus Medical Encyclopedia (NIH) — «Pulse» (revisado 2025-01-01, Vorvick) — <a class="enlace" href="https://medlineplus.gov/ency/article/003399.htm" rel="noopener noreferrer">https://medlineplus.gov/ency/article/003399.htm</a></li><li>American Heart Association — «Target Heart Rates Chart» (2024) — <a class="enlace" href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates" rel="noopener noreferrer">https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-medir-tu-pulso">
         <h3>Mi cuaderno local</h3>
@@ -170,9 +182,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

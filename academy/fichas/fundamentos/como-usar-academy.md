@@ -2,11 +2,11 @@
 titulo: Cómo usar Academy sin perderte
 slug: como-usar-academy
 tipo: fundamento
-disciplina: Metodología
+disciplina: Método y evidencia
 tema: Uso de Academy
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-13
+fecha_revision: 2026-12-15
 resumen: Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
@@ -80,6 +80,15 @@ Si activas JavaScript, cada ficha muestra un cuaderno para anotar tu estado de a
 - Si borras los datos del sitio, se pierde. Exporta si quieres conservarlo.
 
 Si prefieres no usarlo, la ficha se lee igual. Nada del contenido depende de JavaScript.
+
+## Atajos para moverte por Academy
+
+- **Índice en cada ficha:** si una ficha tiene varias secciones, al inicio aparece «En esta ficha» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.
+- **Seguir explorando:** al final de cada ficha se reúnen sus relaciones declaradas, el acceso a las demás fichas de su disciplina, el mapa de conexiones y esta guía.
+- **Conexiones de la ficha:** el panel lateral muestra tanto las relaciones que la ficha declara como las fichas que enlazan hacia ella.
+- **Buscar en la portada:** el campo de búsqueda filtra fichas, temas y disciplinas en tu navegador. Si JavaScript está activo, pulsa `/` para enfocar la búsqueda y `Esc` para limpiarla.
+- **Mapa de conexiones:** `conexiones.html` agrupa relaciones por tipo, por disciplina, cadenas de prerrequisitos y línea temporal; los filtros por tipo y texto también funcionan sin conexión.
+- **Imprimir o guardar PDF:** las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.
 
 ## Una primera sesión de 30 minutos
 

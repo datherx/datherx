@@ -2,7 +2,7 @@
 titulo: El corazón y la circulación sanguínea: fundamentos básicos
 slug: circulacion-y-corazon
 tipo: disciplina
-disciplina: Fisiología
+disciplina: Cuerpo y salud
 tema: Sistema cardiovascular
 nivel: inicial
 estado: verificado

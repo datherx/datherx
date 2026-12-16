@@ -16,10 +16,11 @@ VERSION_ESPERADA="${VERSION_ESPERADA:-0.4.0}"
 MNT="${MNT:-/tmp/opencode/isomnt-nueva}"
 RAIZ="${RAIZ:-/tmp/opencode/iso-root}"
 fallos=0
+PRUEBA=""
 
 limpiar() {
   umount "$MNT" 2>/dev/null || true
-  rm -rf "$MNT"
+  rm -rf "$MNT" "$PRUEBA"
 }
 trap limpiar EXIT INT TERM
 
@@ -53,7 +54,8 @@ unsquashfs -q -d "$RAIZ" "$MNT/live/filesystem.squashfs" \
   etc/xdg/autostart etc/xdg/xfce4/xfconf/xfce-perchannel-xml \
   usr/share/doc/datherx-os usr/share/themes/DatherX usr/share/icons/DatherX \
   usr/share/backgrounds/datherx usr/share/applications usr/share/xsessions \
-  usr/local/bin etc/calamares/modules etc/default/grub etc/default/keyboard \
+  usr/local/bin etc/calamares/modules etc/calamares/settings.conf etc/skel \
+  etc/default/grub etc/default/keyboard \
   etc/locale.conf boot/grub/themes >/dev/null 2>&1
 
 ok()   { printf '  ok    %s\n' "$1"; }
@@ -96,7 +98,7 @@ echo
 echo "-- programas propios --"
 for s in datherx-bienvenida datherx-acerca datherx-actualizaciones \
          datherx-bloqueo datherx-autologin datherx-instalar datherx-diagnostico \
-         datherx-apariencia; do
+         datherx-apariencia datherx-limpia-instalador; do
   if [ -x "$RAIZ/usr/local/bin/$s" ]; then ok "$s"; else mal "$s"; fi
 done
 
@@ -151,6 +153,60 @@ grep -q 'efiBootloaderId: "DatherX_OS"' "$RAIZ/etc/calamares/modules/bootloader.
   && ok "carpeta propia EFI/DatherX_OS" || mal "sin carpeta propia en la partición de arranque"
 grep -q 'GRUB_DISABLE_OS_PROBER=false' "$RAIZ/etc/default/grub" 2>/dev/null \
   && ok "el menú incluirá los otros sistemas" || mal "os-prober desactivado"
+
+echo
+echo "-- sistema instalado sin accesos al instalador --"
+hay etc/calamares/modules/shellprocess.conf "limpieza posterior (shellprocess)"
+hay usr/local/bin/datherx-limpia-instalador "limpiador del instalador"
+dice etc/calamares/modules/shellprocess.conf 'dontChroot: false' \
+  "la limpieza corre dentro del sistema instalado"
+dice etc/calamares/modules/shellprocess.conf 'datherx-limpia-instalador' \
+  "shellprocess llama al limpiador"
+if awk '
+  /^[[:space:]]*-[[:space:]]*shellprocess[[:space:]]*$/ { s = NR }
+  /^[[:space:]]*-[[:space:]]*umount[[:space:]]*$/ { u = NR }
+  END { exit !(s && u && s < u) }
+' "$RAIZ/etc/calamares/settings.conf" 2>/dev/null; then
+  ok "shellprocess va en la secuencia antes de umount"
+else
+  mal "shellprocess no está antes de umount en settings.conf"
+fi
+if [ -x "$RAIZ/usr/local/bin/datherx-limpia-instalador" ] \
+   && [ -f "$RAIZ/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" ]; then
+  PRUEBA=$(mktemp -d /tmp/opencode/verifica-limpieza.XXXXXX)
+  mkdir -p "$PRUEBA/usr/share/applications" "$PRUEBA/usr/local/bin" \
+    "$PRUEBA/etc/skel/Escritorio" \
+    "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml" \
+    "$PRUEBA/home/prueba/Escritorio" \
+    "$PRUEBA/home/prueba/.config/xfce4/xfconf/xfce-perchannel-xml"
+  : > "$PRUEBA/usr/share/applications/datherx-instalar.desktop"
+  : > "$PRUEBA/usr/local/bin/datherx-instalar"
+  : > "$PRUEBA/etc/skel/Escritorio/Instalar DatherX OS.desktop"
+  : > "$PRUEBA/home/prueba/Escritorio/Instalar DatherX OS.desktop"
+  cp "$RAIZ/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+    "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/"
+  cp "$RAIZ/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+    "$PRUEBA/home/prueba/.config/xfce4/xfconf/xfce-perchannel-xml/"
+  if "$RAIZ/usr/local/bin/datherx-limpia-instalador" "$PRUEBA" \
+     && [ ! -e "$PRUEBA/usr/share/applications/datherx-instalar.desktop" ] \
+     && [ ! -e "$PRUEBA/usr/local/bin/datherx-instalar" ] \
+     && [ ! -e "$PRUEBA/etc/skel/Escritorio/Instalar DatherX OS.desktop" ] \
+     && [ ! -e "$PRUEBA/home/prueba/Escritorio/Instalar DatherX OS.desktop" ] \
+     && ! grep -q 'datherx-instalar.desktop' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+     && ! grep -q 'value="14"' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+     && grep -q 'datherx-terminal.desktop' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"; then
+    ok "prueba del limpiador: quita el instalador y conserva lo demás"
+  else
+    mal "la prueba del limpiador del instalador falló"
+  fi
+  rm -rf "$PRUEBA"
+  PRUEBA=""
+else
+  mal "no se pudo probar el limpiador del instalador"
+fi
 
 echo
 echo "-- idioma y teclado --"

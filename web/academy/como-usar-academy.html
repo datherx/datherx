@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Metodología / Uso de Academy</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-metodo-y-evidencia">Método y evidencia</a> / Uso de Academy</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Fundamento</span>
-      <span class="badge">Metodología</span>
+      <a class="badge" href="index.html#disc-metodo-y-evidencia">Método y evidencia</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -68,8 +68,9 @@
     <p class="entrada">Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.</p>
     <div class="meta-grid">
       <div class="meta-item"><span>Tema</span><strong>Uso de Academy</strong></div>
-      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-15</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 5 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#no-hay-un-orden-obligatorio">No hay un orden obligatorio</a></li><li><a href="#como-leer-una-ficha">Cómo leer una ficha</a></li><li><a href="#que-significan-los-estados">Qué significan los estados</a></li><li><a href="#el-cuaderno-local-es-opcional">El cuaderno local es opcional</a></li><li><a href="#atajos-para-moverte-por-academy">Atajos para moverte por Academy</a></li><li><a href="#una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</a></li><li><a href="#como-saber-si-avanzaste">Cómo saber si avanzaste</a></li><li><a href="#si-algo-falta-o-esta-mal">Si algo falta o está mal</a></li><li><a href="#lo-que-academy-no-decide-por-ti">Lo que Academy no decide por ti</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
       <h2 id="no-hay-un-orden-obligatorio">No hay un orden obligatorio</h2>
 <p>Academy no te pide empezar por informática ni terminar todas las fichas. Puedes entrar por donde tengas una pregunta real:</p>
 <ul>
@@ -115,6 +117,15 @@
 <li>Si borras los datos del sitio, se pierde. Exporta si quieres conservarlo.</li>
 </ul>
 <p>Si prefieres no usarlo, la ficha se lee igual. Nada del contenido depende de JavaScript.</p>
+<h2 id="atajos-para-moverte-por-academy">Atajos para moverte por Academy</h2>
+<ul>
+<li><strong>Índice en cada ficha:</strong> si una ficha tiene varias secciones, al inicio aparece «En esta ficha» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.</li>
+<li><strong>Seguir explorando:</strong> al final de cada ficha se reúnen sus relaciones declaradas, el acceso a las demás fichas de su disciplina, el mapa de conexiones y esta guía.</li>
+<li><strong>Conexiones de la ficha:</strong> el panel lateral muestra tanto las relaciones que la ficha declara como las fichas que enlazan hacia ella.</li>
+<li><strong>Buscar en la portada:</strong> el campo de búsqueda filtra fichas, temas y disciplinas en tu navegador. Si JavaScript está activo, pulsa <code>/</code> para enfocar la búsqueda y <code>Esc</code> para limpiarla.</li>
+<li><strong>Mapa de conexiones:</strong> <code>conexiones.html</code> agrupa relaciones por tipo, por disciplina, cadenas de prerrequisitos y línea temporal; los filtros por tipo y texto también funcionan sin conexión.</li>
+<li><strong>Imprimir o guardar PDF:</strong> las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.</li>
+</ul>
 <h2 id="una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</h2>
 <ol>
 <li>Elige una ficha por interés, no por obligación.</li>
@@ -153,6 +164,16 @@
 <li>Diseña una comprobación pequeña que puedas hacer sin arriesgar nada real.</li>
 </ol>
 <p>Si puedes completar esos cuatro pasos, ya estás usando Academy como entorno de investigación, no solo como lista de lecturas.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-metodo-y-evidencia">Más fichas de Método y evidencia</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -176,7 +197,7 @@
         <ul><li>Especificación fundacional de DatherX Academy (secciones 21 y 22) — <a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">https://github.com/datherx/datherx</a></li><li>Archivo en el repositorio — academy/esquema.md</li><li>Archivo en el repositorio — academy/vision.md</li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="como-usar-academy">
         <h3>Mi cuaderno local</h3>
@@ -209,9 +230,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

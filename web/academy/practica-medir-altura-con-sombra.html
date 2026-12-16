@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Matemáticas / Triángulos semejantes y medición indirecta</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-matematicas">Matemáticas</a> / Triángulos semejantes y medición indirecta</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
-      <span class="badge">Matemáticas</span>
+      <a class="badge" href="index.html#disc-matematicas">Matemáticas</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,6 +70,7 @@
       <div class="meta-item"><span>Tema</span><strong>Triángulos semejantes y medición indirecta</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-15</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 2 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#la-idea">La idea</a></li><li><a href="#montaje">Montaje</a></li><li><a href="#procedimiento">Procedimiento</a></li><li><a href="#registro">Registro</a></li><li><a href="#comprobacion-no-te-quedes-con-el-numero">Comprobación (no te quedes con el número)</a></li><li><a href="#por-que-funciona-y-cuando-deja-de-funcionar">Por qué funciona (y cuándo deja de funcionar)</a></li><li><a href="#preguntas-para-seguir">Preguntas para seguir</a></li></ol></nav>
       <h2 id="la-idea">La idea</h2>
 <p>No puedes medir un poste alto con una regla escolar. Pero sí puedes medir su sombra en el suelo. Si al mismo tiempo mides la sombra de un objeto de altura conocida (tú, una escoba, un palo medido), obtienes dos triángulos de la misma forma.</p>
 <p>OpenStax lo resume así: si dos triángulos son semejantes, sus ángulos correspondientes son iguales y sus lados correspondientes están en la misma proporción.</p>
@@ -127,6 +129,16 @@ h_obj = 4,80 * (1,00 / 0,80) = 6,00 m</code></pre>
 <li>¿Qué pasa si mides en centímetros en vez de metros? (pista: la razón no cambia).</li>
 <li>¿Cómo comprobarías la altura por otro método para comparar?</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-matematicas">Más fichas de Matemáticas</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -150,7 +162,7 @@ h_obj = 4,80 * (1,00 / 0,80) = 6,00 m</code></pre>
         <ul><li>OpenStax, Prealgebra 2e (Marecek, Anthony-Smith, Mathis, 2020) — «9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem» (Similar Triangles) — <a class="enlace" href="https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem" rel="noopener noreferrer">https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem</a></li><li>CK-12 / LibreTexts (K12 Geometry) — «7.6: Indirect Measurement Applications» (similar triangles and shadows) — <a class="enlace" href="https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/07%3A_Similarity/7.06%3A_Indirect_Measurement_Applications" rel="noopener noreferrer">https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/07%3A_Similarity/7.06%3A_Indirect_Measurement_Applications</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-medir-altura-con-sombra">
         <h3>Mi cuaderno local</h3>
@@ -183,9 +195,11 @@ h_obj = 4,80 * (1,00 / 0,80) = 6,00 m</code></pre>
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

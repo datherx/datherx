@@ -18,7 +18,7 @@ Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor senc
   - `disciplina` (contenido de cualquier área del conocimiento, técnica o no)
   - `conexion` (relación explícita entre dos disciplinas)
   - `practica` (ejercicio o laboratorio aislado, fuera de producción)
-- `disciplina`: Disciplina principal (ej. `Metodología`, `Sistemas operativos`, `Fisiología`, `Pensamiento sistémico`).
+- `disciplina`: Disciplina principal (ej. `Método y evidencia`, `Sistemas y kernel`, `Cuerpo y salud`, `Software y web`).
 - `tema`: Tema concreto dentro de esa disciplina.
 - `nivel`: `inicial` | `intermedio` | `profundo`.
 - `estado`: `verificado` | `experiencia` | `simulacion` | `propuesta`.

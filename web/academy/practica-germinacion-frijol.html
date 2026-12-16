@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Biología / Germinación, dormancia y variables</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-biologia">Biología</a> / Germinación, dormancia y variables</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
-      <span class="badge">Biología</span>
+      <a class="badge" href="index.html#disc-biologia">Biología</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,6 +70,7 @@
       <div class="meta-item"><span>Tema</span><strong>Germinación, dormancia y variables</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-14</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#la-pregunta-antes-de-hacer-nada">La pregunta (antes de hacer nada)</a></li><li><a href="#que-dice-la-biologia-base-verificable">Qué dice la biología (base verificable)</a></li><li><a href="#materiales">Materiales</a></li><li><a href="#montaje-control-basico">Montaje (control básico)</a></li><li><a href="#el-paso-que-lo-vuelve-experimento-comparacion">El paso que lo vuelve experimento (comparación)</a></li><li><a href="#registro-evidencia">Registro (evidencia)</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir">Preguntas para seguir</a></li></ol></nav>
       <h2 id="la-pregunta-antes-de-hacer-nada">La pregunta (antes de hacer nada)</h2>
 <p>Una semilla parece un objeto seco y quieto. Pero dentro trae un embrión vivo en pausa. La pregunta es:</p>
 <blockquote><p>¿Qué condición hace que este frijol pase de quieto a germinar, y cómo lo comprobaría sin adivinar?</p></blockquote>
@@ -132,6 +134,16 @@
 <li>¿Por qué una semilla muy pequeña podría necesitar estar cerca de la superficie (luz)?</li>
 <li>¿Cómo harías esta prueba más confiable (más semillas, más días, medir temperatura)?</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-biologia">Más fichas de Biología</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -155,7 +167,7 @@
         <ul><li>OpenStax (2018/2025) — Biology 2e, «32.2 Pollination and Fertilization» (sección Seed Germination) — <a class="enlace" href="https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization" rel="noopener noreferrer">https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization</a></li><li>WVU Extension — «Bean in a Bag» (actividad de germinación) — <a class="enlace" href="https://extension.wvu.edu/youth-family/youth-family-learning-activities/bean-in-a-bag" rel="noopener noreferrer">https://extension.wvu.edu/youth-family/youth-family-learning-activities/bean-in-a-bag</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-germinacion-frijol">
         <h3>Mi cuaderno local</h3>
@@ -188,9 +200,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

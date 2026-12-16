@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Metodología / Experimentación segura en entorno aislado</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-metodo-y-evidencia">Método y evidencia</a> / Experimentación segura en entorno aislado</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
-      <span class="badge">Metodología</span>
+      <a class="badge" href="index.html#disc-metodo-y-evidencia">Método y evidencia</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,6 +70,7 @@
       <div class="meta-item"><span>Tema</span><strong>Experimentación segura en entorno aislado</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 1 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#regla-de-todo-laboratorio">Regla de todo laboratorio</a></li><li><a href="#paso-1-crear-el-espacio-aislado">Paso 1: crear el espacio aislado</a></li><li><a href="#paso-2-crear-un-archivo-de-prueba-y-medirlo">Paso 2: crear un archivo de prueba y medirlo</a></li><li><a href="#paso-3-formular-una-hipotesis-y-cambiar-un-caracter">Paso 3: formular una hipótesis y cambiar un carácter</a></li><li><a href="#paso-4-limpiar-el-laboratorio">Paso 4: limpiar el laboratorio</a></li><li><a href="#que-demuestra-este-experimento">Qué demuestra este experimento</a></li></ol></nav>
       <h2 id="regla-de-todo-laboratorio">Regla de todo laboratorio</h2>
 <p>Antes de experimentar, <strong>separa el lugar de pruebas del lugar donde vives o trabajas</strong>. Cometer errores es útil para aprender solo cuando el error no destruye tu trabajo real.</p>
 <p>En esta práctica vas a comprobar una idea fundamental de integridad de datos: <em>si un archivo cambia aunque sea en una sola letra, su huella SHA-256 cambia por completo</em>.</p>
@@ -105,6 +107,16 @@ rm -rf /tmp/practica-academy</code></pre>
 <li>Que un cambio mínimo en la entrada transforma por completo una suma criptográfica (<code>efecto avalancha</code>), razón por la cual sirve para verificar si una descarga de varios gigabytes llegó intacta o se dañó por un solo bit.</li>
 <li>Que puedes diseñar pruebas rápidas, medibles y reversibles antes de tocar un proyecto real.</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-metodo-y-evidencia">Más fichas de Método y evidencia</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -128,7 +140,7 @@ rm -rf /tmp/practica-academy</code></pre>
         <ul><li>Especificación fundacional de DatherX Academy (Sección 14: Laboratorios y experimentación) — <a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">https://github.com/datherx/datherx</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="laboratorio-aislado-verificacion">
         <h3>Mi cuaderno local</h3>
@@ -161,9 +173,11 @@ rm -rf /tmp/practica-academy</code></pre>
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>

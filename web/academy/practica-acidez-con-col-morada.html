@@ -28,8 +28,8 @@
 @media (max-width: 860px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
-  nav a { padding: 4px 0; width: auto; font-size: 14px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
 }
 </style></noscript>
 </head>
@@ -43,8 +43,8 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo">Academy</a>
-      <a href="index.html#explorador">Explorar / buscar</a>
+      <a href="index.html" class="activo" aria-current="page">Academy</a>
+      <a href="index.html#disciplinas">Disciplinas</a>
       <a href="conexiones.html">Conexiones</a>
       <a href="vision.html">Visión (27)</a>
       <a href="../index.html#descarga">DatherX OS</a>
@@ -57,10 +57,10 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / Química / Ácidos, bases e indicadores naturales</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-quimica">Química</a> / Ácidos, bases e indicadores naturales</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
-      <span class="badge">Química</span>
+      <a class="badge" href="index.html#disc-quimica">Química</a>
       <span class="badge">Inicial</span>
       <span class="badge estado-verificado">Verificado</span>
     </div>
@@ -70,6 +70,7 @@
       <div class="meta-item"><span>Tema</span><strong>Ácidos, bases e indicadores naturales</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-14</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
       
     </div>
   </div>
@@ -78,6 +79,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#la-hipotesis-escrita-antes-de-empezar">La hipótesis, escrita antes de empezar</a></li><li><a href="#materiales">Materiales</a></li><li><a href="#procedimiento">Procedimiento</a></li><li><a href="#registro-de-datos">Registro de datos</a></li><li><a href="#como-saber-si-funciono">Cómo saber si funcionó</a></li><li><a href="#por-que-el-color-cambia">Por qué el color cambia</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#lo-que-esta-practica-no-demuestra">Lo que esta práctica no demuestra</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
       <h2 id="la-hipotesis-escrita-antes-de-empezar">La hipótesis, escrita antes de empezar</h2>
 <p>El pigmento de la col morada pertenece al grupo de las <strong>antocianinas</strong>. En medio ácido predomina su forma protonada, que se ve roja; en medio básico predomina la forma desprotonada, que se ve azul o verde.</p>
 <p>De ahí sale una predicción comprobable:</p>
@@ -155,6 +157,16 @@
 <li>¿Qué otras plantas de tu casa contienen antocianinas?</li>
 <li>¿Por qué un indicador cambia a lo largo de dos unidades de pH y no de golpe?</li>
 </ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-quimica">Más fichas de Química</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="como-usar-academy.html">Cómo usar Academy</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
     </article>
 
     <aside class="lateral">
@@ -178,7 +190,7 @@
         <ul><li>OpenStax Chemistry 2e — «14.2 pH and pOH» — <a class="enlace" href="https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh" rel="noopener noreferrer">https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh</a></li><li>Vitz et al., Chemistry LibreTexts — «Indicators in Foods» — <a class="enlace" href="https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Indicators_in_Foods" rel="noopener noreferrer">https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Indicators_in_Foods</a></li><li>CK-12, Chemistry LibreTexts — «21.20 Indicators» — <a class="enlace" href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.20%3A_Indicators" rel="noopener noreferrer">https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.20%3A_Indicators</a></li><li>American River College, Chemistry LibreTexts — «Procedure: Prepare Red Cabbage Juice Indicator» — <a class="enlace" href="https://chem.libretexts.org/Courses/American_River_College/Lab_Manual_for_General_Organic_and_Biological_Chemistry-1-semester/06%3A_Acids_and_Bases_(Project)/6.02%3A_Directions/6.2.03%3A_Procedure-Prepare_Red_Cabbage_Juice_Indicator" rel="noopener noreferrer">https://chem.libretexts.org/Courses/American_River_College/Lab_Manual_for_General_Organic_and_Biological_Chemistry-1-semester/06%3A_Acids_and_Bases_(Project)/6.02%3A_Directions/6.2.03%3A_Procedure-Prepare_Red_Cabbage_Juice_Indicator</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-acidez-con-col-morada">
         <h3>Mi cuaderno local</h3>
@@ -211,9 +223,11 @@
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="index.html#explorador">Todas las fichas</a></li>
+        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>
