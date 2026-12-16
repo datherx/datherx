@@ -6,12 +6,12 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 ---
 
-## Estado actual: 0.4.0 «Obsidiana» (en construcción)
+## Estado actual: 0.4.0 «Obsidiana» (publicada)
 
 | Fase | Qué | Estado |
 |---|---|---|
 | **Empresa y redes** | Marca, paleta, sitio web, X y YouTube | ✅ Cerrado |
-| **Distro Linux** | Debian 13 + perfil `live-build` + marca propia | ✅ 0.3.4 publicada en Archive.org · 0.4.0 en construcción |
+| **Distro Linux** | Debian 13 + perfil `live-build` + marca propia | ✅ 0.4.0 publicada en Archive.org · 0.3.4 como versión anterior |
 | **OS propio (kernel)** | Esqueleto x86_64 para Limine | ⏸️ En pausa |
 
 ---
@@ -53,7 +53,7 @@ Para añadir una ficha, copia `academy/plantilla.md`, respeta `academy/esquema.m
 
 ## Probar la ISO
 
-La 0.3.4 «Incienso» ya está publicada en [Archive.org](https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid). La 0.4.0 «Obsidiana» se está construyendo en GitHub Actions.
+La 0.4.0 «Obsidiana» ya está publicada en [Archive.org](https://archive.org/details/datherx-os-0.4.0-obsidiana-amd64.hybrid) con su SHA-256. La 0.3.4 «Incienso» sigue disponible como versión anterior. También puedes construir y descargar la última ISO desde GitHub Actions:
 
 1. Ve a **Actions → build-iso** en este repositorio.
 2. Descarga el artefacto `datherx-os-xfce` (contiene la ISO y `SHA256SUMS.txt`).
@@ -104,7 +104,8 @@ Sube el repo a GitHub y el workflow `.github/workflows/build-iso.yml` compila la
 
 - Procesador de 64 bits (x86_64)
 - 4 GB de RAM
-- USB de 4 GB o más
+- 20 GB de disco libres
+- USB de 4 GB o más (8 GB recomendado)
 - Arranque UEFI o BIOS; Secure Boot desactivado
 
 ---

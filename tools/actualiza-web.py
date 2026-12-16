@@ -91,10 +91,15 @@ def main() -> int:
     sumas = WEB / f"SHA256SUMS-{version}.txt"
     sumas.write_text(f"{suma}  {iso.name}\n", encoding="utf-8")
 
-    # 6) Fecha del sitemap.
+    # 6) Fecha de la portada en el sitemap (sin tocar las URLs de Academy).
     sitemap = WEB / "sitemap.xml"
     s = sitemap.read_text(encoding="utf-8")
-    s = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{dia.isoformat()}</lastmod>", s)
+    pat = re.compile(
+        r'(<loc>https://datherx\.github\.io/datherx/</loc>\s*<lastmod>)[^<]*(</lastmod>)'
+    )
+    s, n = pat.subn(rf"\g<1>{dia.isoformat()}\g<2>", s, count=1)
+    if n != 1:
+        print("aviso: no encontré la portada en el sitemap", file=sys.stderr)
     sitemap.write_text(s, encoding="utf-8")
 
     print(f"versión  : {version}")
