@@ -2,7 +2,7 @@
 titulo: Cómo usar Academy sin perderte
 slug: como-usar-academy
 tipo: fundamento
-disciplina: Metodología
+disciplina: Método y evidencia
 tema: Uso de Academy
 nivel: inicial
 estado: verificado

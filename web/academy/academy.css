@@ -185,6 +185,43 @@ h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -.02e
 }
 .oculto { display: none !important; }
 
+/* Tarjetas de disciplina */
+.rejilla-disciplinas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.disc-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(165deg, var(--panel-2), var(--panel) 58%);
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.disc-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, var(--oro), rgba(201, 162, 39, 0));
+  opacity: .7;
+}
+.disc-card:hover { border-color: rgba(201, 162, 39, .45); transform: translateY(-2px); }
+.disc-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.disc-icono {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, .35); background: rgba(201, 162, 39, .09);
+  color: var(--oro-claro);
+}
+.disc-icono svg { display: block; }
+.disc-cuenta {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gris); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 10px;
+}
+.disc-card h3 { margin: 4px 0 0; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; font-weight: 600; }
+.disc-desc { margin: 0; color: var(--gris); font-size: 14px; line-height: 1.55; }
+.disc-lista {
+  list-style: none; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.disc-lista li { display: flex; flex-direction: column; gap: 3px; margin: 0; }
+.disc-lista a, .disc-lista a.enlace { color: var(--hueso); font-size: 14.5px; line-height: 1.45; border-bottom: 0; }
+.disc-lista a:hover { color: var(--oro-claro); }
+.disc-sub { color: var(--gris); font-size: 11.5px; line-height: 1.4; }
+
 /* Insignias */
 .insignias { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 .badge {
@@ -354,9 +391,12 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
   h2 { font-size: 15pt; margin: 18px 0 8px; padding-top: 8px; border-top: 1px solid #bbb; }
   .entrada { color: #222; font-size: 12pt; margin-bottom: 12px; }
   .meta-grid { margin-top: 12px; }
-  .meta-item, .caja-lateral, .bloque, .tarjeta, .paso-ciclo, .indice-vision {
+  .meta-item, .caja-lateral, .bloque, .tarjeta, .disc-card, .paso-ciclo, .indice-vision {
     background: #fff; border-color: #bbb; color: #111;
   }
+  .disc-card::before { display: none; }
+  .disc-icono { color: #111; border-color: #777; background: none; }
+  .disc-desc, .disc-sub, .disc-cuenta { color: #444; border-color: #bbb; }
   .meta-item span, .caja-lateral h3, .titulo, .kicker, .rotulo,
   .bloque .rotulo, .paso-ciclo .num { color: #444; }
   .meta-item strong, .caja-lateral h3, h2, h3, strong, .bloque h3 { color: #111; }
@@ -367,12 +407,12 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
   article.contenido li, .bloque ul, .bloque ol, .bloque p, .parrafo { color: #111; }
   .caja-lateral a, .contenido a, .enlace { color: #111; border-bottom: 0; text-decoration: underline; }
   article.contenido h3 { color: #111; }
-  article.contenido h2, article.contenido h3, .tarjeta h3, .paso-ciclo h3 { break-after: avoid; }
+  article.contenido h2, article.contenido h3, .tarjeta h3, .disc-card h3, .paso-ciclo h3 { break-after: avoid; }
   article.contenido blockquote { background: #f5f5f5; border-left-color: #666; color: #111; }
   pre { background: #f5f5f5; border-color: #bbb; }
   pre code { color: #111; white-space: pre-wrap; }
   code { color: #111; }
-  pre, blockquote, table, .tarjeta, .bloque, .paso-ciclo, .caja-lateral, img { break-inside: avoid; }
+  pre, blockquote, table, .tarjeta, .disc-card, .bloque, .paso-ciclo, .caja-lateral, img { break-inside: avoid; }
   .tabla-env { border-color: #bbb; overflow: visible; }
   th { background: #eee; color: #111; }
   th, td { border-bottom-color: #bbb; }

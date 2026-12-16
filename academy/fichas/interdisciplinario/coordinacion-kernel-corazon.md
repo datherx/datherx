@@ -2,10 +2,10 @@
 titulo: Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)
 slug: coordinacion-kernel-corazon
 tipo: conexion
-disciplina: Pensamiento sistémico
+disciplina: Sistemas y kernel
 tema: Analogías y límites entre disciplinas
-origen: Sistemas operativos (Kernel)
-destino: Fisiología (Corazón)
+origen: Kernel de un sistema operativo
+destino: Corazón y circulación
 nivel: inicial
 estado: verificado
 fecha_revision: 2026-12-13

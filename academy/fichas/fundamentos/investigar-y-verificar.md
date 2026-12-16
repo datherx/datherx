@@ -2,7 +2,7 @@
 titulo: Investigar antes de asumir y distinguir qué sabes de verdad
 slug: investigar-y-verificar
 tipo: fundamento
-disciplina: Metodología
+disciplina: Método y evidencia
 tema: Investigación y verificación
 nivel: inicial
 estado: verificado

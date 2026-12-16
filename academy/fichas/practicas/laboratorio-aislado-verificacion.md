@@ -2,7 +2,7 @@
 titulo: Práctica aislada: probar una hipótesis sin tocar tu sistema real
 slug: laboratorio-aislado-verificacion
 tipo: practica
-disciplina: Metodología
+disciplina: Método y evidencia
 tema: Experimentación segura en entorno aislado
 nivel: inicial
 estado: verificado

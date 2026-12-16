@@ -48,6 +48,111 @@ ESTADOS_VALIDOS = {
     "propuesta": "Propuesta",
 }
 
+
+def _svg(contenido: str) -> str:
+    return (
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f"{contenido}</svg>"
+    )
+
+
+ICONO_DISCIPLINA_DEFECTO = _svg('<circle cx="12" cy="12" r="7"/>')
+
+# Orden, descripción e icono de cada disciplina. Las fichas siguen declarando
+# su disciplina en el frontmatter; aquí solo se decide cómo se presenta.
+DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
+    "Método y evidencia": {
+        "orden": 1,
+        "descripcion": "Investigar, comprobar y aprender sin perderte.",
+        "icono": _svg(
+            '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/>'
+            '<path d="m8.5 11 2 2 3.5-4"/>'
+        ),
+    },
+    "Matemáticas": {
+        "orden": 2,
+        "descripcion": "Razones, sombras y precios para comparar.",
+        "icono": _svg('<path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/>'),
+    },
+    "Física": {
+        "orden": 3,
+        "descripcion": "Ondas, sonido y densidad con medidas caseras.",
+        "icono": _svg(
+            '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>'
+        ),
+    },
+    "Química": {
+        "orden": 4,
+        "descripcion": "Acidez y mezclas que cambian de color.",
+        "icono": _svg(
+            '<path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/>'
+            '<path d="M7.5 15h9"/>'
+        ),
+    },
+    "Biología": {
+        "orden": 5,
+        "descripcion": "Semillas, pulso y lo que puedes comprobar en casa.",
+        "icono": _svg(
+            '<path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/>'
+            '<path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/>'
+        ),
+    },
+    "Cuerpo y salud": {
+        "orden": 6,
+        "descripcion": "Circulación y cómo leer lo que consumimos.",
+        "icono": _svg(
+            '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/>'
+        ),
+    },
+    "Música": {
+        "orden": 7,
+        "descripcion": "Pulso, compás y por qué una octava es el doble.",
+        "icono": _svg(
+            '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'
+        ),
+    },
+    "Sistemas y kernel": {
+        "orden": 8,
+        "descripcion": "Orden, arranque y recursos compartidos.",
+        "icono": _svg(
+            '<rect x="7" y="7" width="10" height="10" rx="2"/>'
+            '<path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>'
+            '<rect x="10" y="10" width="4" height="4" rx="1"/>'
+        ),
+    },
+    "Software y web": {
+        "orden": 9,
+        "descripcion": "Versiones, archivos y sitios sin backend.",
+        "icono": _svg(
+            '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>'
+        ),
+    },
+}
+
+
+def orden_disciplina(nombre: str) -> tuple[int, str]:
+    info = DISCIPLINAS_INFO.get(nombre)
+    return (int(info["orden"]) if info else 99, nombre)
+
+
+def tarjeta_disciplina(nombre: str, total: int, items_html: str) -> str:
+    info = DISCIPLINAS_INFO.get(nombre, {})
+    descripcion = str(info.get("descripcion", ""))
+    icono = str(info.get("icono", ICONO_DISCIPLINA_DEFECTO))
+    desc_html = f'\n  <p class="disc-desc">{html.escape(descripcion)}</p>' if descripcion else ""
+    cuenta = f"{total} {'ficha' if total == 1 else 'fichas'}"
+    return (
+        f'<article class="disc-card">\n'
+        f'  <div class="disc-cabeza">\n'
+        f'    <span class="disc-icono" aria-hidden="true">{icono}</span>\n'
+        f'    <span class="disc-cuenta">{cuenta}</span>\n'
+        f'  </div>\n'
+        f'  <h3>{html.escape(nombre)}</h3>{desc_html}\n'
+        f'  <ul class="disc-lista">{items_html}</ul>\n'
+        f'</article>'
+    )
+
 # Tipos de relación del grafo (spec: grafo de conocimiento). Se guardan en
 # snake_case; "relacionado_con" es el valor por defecto para `conexiones`.
 TIPOS_RELACION = {
@@ -634,7 +739,7 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
         d = str(f["meta"].get("disciplina", ""))
         por_disc.setdefault(d, []).append(f)
     bloques_disc = []
-    for disc in sorted(por_disc.keys()):
+    for disc in sorted(por_disc.keys(), key=orden_disciplina):
         fs = sorted(por_disc[disc], key=lambda x: str(x["meta"]["titulo"]))
         lis = []
         for f in fs:
@@ -644,12 +749,9 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
             entrantes = sum(1 for x in fichas for r in normalizar_relaciones(x["meta"]) if r["destino"] == m["slug"])
             lis.append(
                 f'<li><a class="enlace" href="{html.escape(m["slug"], quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
-                f' <span class="muted">({salientes} sale · {entrantes} entra)</span></li>'
+                f'<span class="disc-sub">{salientes} sale · {entrantes} entra</span></li>'
             )
-        bloques_disc.append(
-            f'<div class="tarjeta" style="padding:18px"><h3 style="margin:0 0 10px;font-size:1rem">{html.escape(disc)}</h3>'
-            f'<ul class="lista-relaciones">{"".join(lis)}</ul></div>'
-        )
+        bloques_disc.append(tarjeta_disciplina(disc, len(fs), "".join(lis)))
 
     # cadenas de prerrequisitos (declaradas)
     prereqs = [(a["origen"], a["destino"], a["origen_titulo"], a["destino_titulo"]) for a in por_tipo.get("prerrequisito", [])]
@@ -730,8 +832,8 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
       {''.join(tarjetas_tipo)}
     </div>
 
-    <h2 style="margin:0 0 12px">Por disciplina</h2>
-    <div class="cuadricula-2">
+    <h2 style="margin:28px 0 12px">Por disciplina</h2>
+    <div class="rejilla-disciplinas">
       {''.join(bloques_disc)}
     </div>
 
@@ -984,7 +1086,7 @@ def render_vision() -> str:
 
 
 def render_portada(fichas: list[dict[str, Any]]) -> str:
-    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas})
+    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
     guia = next((f["meta"]["slug"] for f in fichas if f["meta"]["slug"] == "como-usar-academy"), None)
     ruta = next((f["meta"]["slug"] for f in fichas if f["meta"]["slug"] == "ruta-de-entrada"), None)
     enlaces_inicio: list[str] = []
@@ -1111,16 +1213,11 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     for d in disciplinas:
         de_esa = [f for f in fichas if f["meta"]["disciplina"] == d]
         enlaces = "".join(
-            f'<li><a class="enlace" href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a> <span style="color:var(--gris);font-size:13px">({html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])})</span></li>'
+            f'<li><a class="enlace" href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
+            f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span></li>'
             for f in de_esa
         )
-        bloques_disc.append(
-            f"""        <div class="bloque">
-          <div class="rotulo">{html.escape(d)}</div>
-          <h3>{len(de_esa)} {'ficha' if len(de_esa) == 1 else 'fichas'}</h3>
-          <ul>{enlaces}</ul>
-        </div>"""
-        )
+        bloques_disc.append(tarjeta_disciplina(d, len(de_esa), enlaces))
 
     cuerpo = f"""
 <div class="hero">
@@ -1200,10 +1297,10 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
 
 <section id="disciplinas">
   <div class="env">
-    <p class="titulo">Por interés</p>
-    <h2>Empieza por donde quieras.</h2>
-    <p class="parrafo">No necesitas saber programación ni conocer DatherX para entrar a otra disciplina.</p>
-    <div class="dos">
+    <p class="titulo">Disciplinas</p>
+    <h2>Elige por dónde entrar.</h2>
+    <p class="parrafo">Cada tarjeta reúne las fichas de un área. No necesitas saber programación ni conocer DatherX para empezar por cualquiera.</p>
+    <div class="rejilla-disciplinas">
 {chr(10).join(bloques_disc)}
     </div>
     {bloque_rutas}

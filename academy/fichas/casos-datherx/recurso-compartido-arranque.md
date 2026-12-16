@@ -2,7 +2,7 @@
 titulo: Compartir un recurso común sin borrar el de otro
 slug: recurso-compartido-arranque
 tipo: caso
-disciplina: Diseño de sistemas
+disciplina: Sistemas y kernel
 tema: Convivencia en espacios compartidos
 nivel: intermedio
 estado: verificado
