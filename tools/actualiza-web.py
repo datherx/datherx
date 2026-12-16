@@ -39,6 +39,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("iso", type=Path)
     ap.add_argument("--fecha", help="AAAA-MM-DD (por omisión, hoy: el día en que se publica)")
+    ap.add_argument("--run", help="ID del run de GitHub Actions que construyó la ISO (opcional)")
     args = ap.parse_args()
 
     iso: Path = args.iso.expanduser()
@@ -71,6 +72,21 @@ def main() -> int:
     t, n = re.subn(r'Estable · x86_64 · [^<]*', ficha, t)
     if n != 1:
         print(f"aviso: no encontré la ficha de versión ({n})", file=sys.stderr)
+
+    # 2b) Fecha corta del pie y enlace al run de compilación.
+    meses = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    fecha_corta = f"{dia.day} {meses[dia.month - 1]} {dia.year}"
+    t, n = re.subn(
+        r'(Última compilación de la ISO: correcta · )[^·]+( ·)',
+        rf"\g<1>{fecha_corta}\g<2>",
+        t,
+    )
+    if n != 1:
+        print(f"aviso: no encontré la fecha de la última compilación ({n})", file=sys.stderr)
+    if args.run:
+        t, n = re.subn(r'(github\.com/datherx/datherx/actions/runs/)\d+', rf"\g<1>{args.run}", t)
+        if n != 1:
+            print(f"aviso: no encontré el enlace al run ({n})", file=sys.stderr)
 
     # 3) Marcadores de la primera vez.
     aprox = f"{tam / 1e9:.1f}".replace(".", ",") + " GB"
