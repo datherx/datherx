@@ -472,19 +472,44 @@ def envolver_pagina(
     canonical = f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
     if canonical_rel == "academy/index.html":
         canonical = f"{BASE_PUBLICA}/academy/"
+    titulo_attr = html.escape(titulo, quote=True)
+    descripcion_attr = html.escape(descripcion, quote=True)
+    canonical_attr = html.escape(canonical, quote=True)
+    imagen_og = html.escape(f"{BASE_PUBLICA}/assets/og.png", quote=True)
     return f"""<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
-<meta name="description" content="{html.escape(descripcion, quote=True)}">
+<meta name="description" content="{descripcion_attr}">
 <meta name="theme-color" content="#0B0B0C">
-<link rel="canonical" href="{html.escape(canonical, quote=True)}">
+<link rel="canonical" href="{canonical_attr}">
 <meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="{canonical_attr}">
+<meta property="og:title" content="{titulo_attr}">
+<meta property="og:description" content="{descripcion_attr}">
+<meta property="og:image" content="{imagen_og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{titulo_attr}">
+<meta name="twitter:description" content="{descripcion_attr}">
+<meta name="twitter:image" content="{imagen_og}">
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 860px) {{
+  .menu-btn {{ display: none !important; }}
+  header.barra .env {{ height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }}
+  nav {{ display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }}
+  nav a {{ padding: 4px 0; width: auto; font-size: 14px; }}
+}}
+</style></noscript>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>

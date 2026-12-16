@@ -22,9 +22,32 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 |---|---|
 | `distro/` | Perfil de `live-build`: paquetes, hooks, branding, tema de ventanas, fondo, menú de arranque. Ver [`distro/README.md`](distro/README.md). |
 | `brand/` | Isotipo, logotipo, paleta ónix/oro/hueso, fondos y hoja de marca. |
-| `web/` | Sitio público en GitHub Pages. `./serve.sh` levanta `http://127.0.0.1:8080` localmente. |
+| `academy/` | Fichas Markdown de DatherX Academy: `fichas/**/*.md`, `vision.md`, `esquema.md` y `plantilla.md`. |
+| `tools/genera-academy.py` | Generador y validador de Academy (Python estándar, sin Node). Regenera HTML, catálogo, grafo y sitemap; `--check` valida sin escribir. |
+| `tools/valida-web.py` | Valida enlaces internos, anclas, sitemap, canonical, descripciones y JSON-LD del sitio. |
+| `web/` | Sitio público en GitHub Pages (incluye `web/academy/` generado). `./serve.sh` levanta `http://127.0.0.1:8080` localmente. `web/_headers` solo lo aplica Cloudflare Pages; GitHub Pages lo ignora. |
 | `kernel/` | Esqueleto de kernel x86_64 para Limine. En pausa. |
 | `.github/workflows/build-iso.yml` | Compila la ISO gratis en GitHub Actions (contenedor Debian 13). |
+| `.github/workflows/pages.yml` | Valida y publica `web/` en GitHub Pages al hacer push a `main`. |
+| `.github/workflows/academy-check.yml` | Valida las fichas y el HTML generado de Academy en pushes y pull requests. |
+
+---
+
+## DatherX Academy
+
+Academy es una biblioteca estática de fichas verificables publicada en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y el cuaderno personal es opcional (vive en `localStorage`).
+
+Las fichas fuente están en `academy/fichas/**/*.md` y el HTML se genera con Python estándar:
+
+```sh
+python3 tools/genera-academy.py          # regenera web/academy/, catálogo, grafo y sitemap
+python3 tools/genera-academy.py --check  # valida fichas, enlaces interiores y HTML sincronizado
+python3 tools/valida-web.py             # valida enlaces internos, sitemap, canonical y JSON-LD
+```
+
+Para añadir una ficha, copia `academy/plantilla.md`, respeta `academy/esquema.md` y ejecuta el generador y el validador. El workflow `pages` ejecuta ambas comprobaciones antes de publicar; si algo falla, no se despliega.
+
+**Publicación:** los cambios se integran en `main` (fast-forward desde la rama de trabajo) y GitHub Pages publica `web/`. Al tocar la portada o `web/sitemap.xml`, conserva las URLs `/academy/` y el enlace a Academy: el sitemap se regenera con el generador y debe mantener las 25 URLs actuales (portada + Academy).
 
 ---
 

@@ -43,6 +43,8 @@ jobs:
           python-version: "3.12"
       - name: Comprobar fichas, enlaces y HTML sincronizado
         run: python3 tools/genera-academy.py --check
+      - name: Validar enlaces internos, sitemap, canonical y JSON-LD
+        run: python3 tools/valida-web.py
 
   deploy:
     name: Publicar en Pages

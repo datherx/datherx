@@ -19,7 +19,7 @@ relaciones:
   - fundamenta:investigar-y-verificar
 fuentes:
   - OpenStax (2022) — Anatomy and Physiology 2e, Capítulo 19: The Cardiovascular System: The Heart — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction
-  - National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart/how-the-heart-works
+  - National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart
 limites:
   - Material estrictamente de educación general. No sustituye evaluación médica, diagnóstico, interpretación clínica ni tratamiento profesional.
   - Describe el funcionamiento fisiológico típico en humanos adultos; existen variaciones anatómicas y condiciones médicas que requieren valoración especializada.

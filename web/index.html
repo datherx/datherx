@@ -82,7 +82,7 @@
       "name": "¿Por qué Debian y no desde cero?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Empezar desde cero es la meta a largo plazo con un kernel propio. Hoy usamos Debian estable para que funcione desde el primer día."
+        "text": "Empezar desde cero es el meta a largo plazo (kernel propio). Hoy usamos Debian estable para que funcione desde el primer día."
       }
     },
     {
@@ -90,7 +90,7 @@
       "name": "¿Funciona en mi laptop vieja?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Pide un procesador de 64 bits, 4 GB de RAM, 20 GB de disco y un USB de 4 GB. Secure Boot debe estar desactivado. Para trabajar cómodo se recomiendan 8 GB de RAM y 40 GB de disco."
+        "text": "Sí. Solo pide 4 GB de RAM, procesador de 64 bits y un USB de 4 GB. Secure Boot debe estar desactivado."
       }
     },
     {
@@ -98,7 +98,7 @@
       "name": "¿Tiene telemetría?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. No mide qué abres ni cuánto usas el equipo. La web tampoco usa cookies ni analítica."
+        "text": "No. No medimos qué abres ni cuánto usas el equipo. La web tampoco usa cookies ni analítica."
       }
     },
     {
@@ -106,7 +106,7 @@
       "name": "¿Dónde está el código?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Todo está en GitHub, en github.com/datherx/datherx. Cualquiera puede revisarlo, sugerir cambios o reportar fallos."
+        "text": "Todo en GitHub: github.com/datherx/datherx. Cualquiera puede revisarlo, sugerir cambios o reportar fallos."
       }
     }
   ]
@@ -361,6 +361,15 @@
     *{transition:none!important;animation:none!important}
   }
 </style>
+<noscript><style>
+  @media(max-width:860px){
+    .menu-btn{display:none!important}
+    .barra .env{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+    nav{display:flex!important;position:static;width:100%;flex-direction:row;flex-wrap:wrap;gap:6px 16px;padding:6px 0 0;background:none;border:0}
+    nav a{padding:4px 0;width:auto;font-size:14px}
+    nav .etiqueta{margin-top:0}
+  }
+</style></noscript>
 </head>
 <body>
 
