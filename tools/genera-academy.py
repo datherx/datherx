@@ -136,12 +136,25 @@ def orden_disciplina(nombre: str) -> tuple[int, str]:
     return (int(info["orden"]) if info else 99, nombre)
 
 
-def tarjeta_disciplina(nombre: str, total: int, items_html: str) -> str:
+DISC_VISTA_PREVIA = 3
+
+
+def tarjeta_disciplina(nombre: str, total: int, items: list[str]) -> str:
     info = DISCIPLINAS_INFO.get(nombre, {})
     descripcion = str(info.get("descripcion", ""))
     icono = str(info.get("icono", ICONO_DISCIPLINA_DEFECTO))
     desc_html = f'\n  <p class="disc-desc">{html.escape(descripcion)}</p>' if descripcion else ""
     cuenta = f"{total} {'ficha' if total == 1 else 'fichas'}"
+    vista = items[:DISC_VISTA_PREVIA]
+    resto = items[DISC_VISTA_PREVIA:]
+    listas = f'  <ul class="disc-lista disc-vista">{"".join(vista)}</ul>'
+    if resto:
+        listas += (
+            f'\n  <details class="disc-detalles">'
+            f'<summary>Ver las {total} fichas</summary>'
+            f'<ul class="disc-lista disc-resto">{"".join(resto)}</ul>'
+            f'</details>'
+        )
     return (
         f'<article class="disc-card">\n'
         f'  <div class="disc-cabeza">\n'
@@ -149,7 +162,7 @@ def tarjeta_disciplina(nombre: str, total: int, items_html: str) -> str:
         f'    <span class="disc-cuenta">{cuenta}</span>\n'
         f'  </div>\n'
         f'  <h3>{html.escape(nombre)}</h3>{desc_html}\n'
-        f'  <ul class="disc-lista">{items_html}</ul>\n'
+        f'{listas}\n'
         f'</article>'
     )
 
@@ -751,7 +764,7 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
                 f'<li><a class="enlace" href="{html.escape(m["slug"], quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
                 f'<span class="disc-sub">{salientes} sale · {entrantes} entra</span></li>'
             )
-        bloques_disc.append(tarjeta_disciplina(disc, len(fs), "".join(lis)))
+        bloques_disc.append(tarjeta_disciplina(disc, len(fs), lis))
 
     # cadenas de prerrequisitos (declaradas)
     prereqs = [(a["origen"], a["destino"], a["origen_titulo"], a["destino_titulo"]) for a in por_tipo.get("prerrequisito", [])]
@@ -1172,13 +1185,15 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
             (f for f in fichas if f["meta"]["disciplina"] == d),
             key=lambda x: str(x["meta"]["titulo"]),
         )
-        enlaces = "".join(
-            f'<li data-slug="{html.escape(f["meta"]["slug"], quote=True)}">'
-            f'<a href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
-            f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span>'
-            f'<span class="marca-local"></span></li>'
+        enlaces = [
+            (
+                f'<li data-slug="{html.escape(f["meta"]["slug"], quote=True)}">'
+                f'<a href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
+                f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span>'
+                f'<span class="marca-local"></span></li>'
+            )
             for f in de_esa
-        )
+        ]
         bloques_disc.append(tarjeta_disciplina(d, len(de_esa), enlaces))
 
     cuerpo = f"""

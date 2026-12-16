@@ -188,7 +188,7 @@ h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -.02e
 .oculto { display: none !important; }
 
 /* Tarjetas de disciplina */
-.rejilla-disciplinas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.rejilla-disciplinas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; }
 .disc-card {
   position: relative; overflow: hidden;
   background: linear-gradient(165deg, var(--panel-2), var(--panel) 58%);
@@ -225,6 +225,17 @@ h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -.02e
 .disc-sub { color: var(--gris); font-size: 11.5px; line-height: 1.4; }
 .disc-lista .marca-local { color: var(--oro-claro); font-size: 11.5px; line-height: 1.4; }
 .disc-lista .marca-local:empty { display: none; }
+.disc-detalles { margin-top: 2px; }
+.disc-detalles summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
+  margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--linea);
+  color: var(--oro-claro); font-size: 13px; font-weight: 600;
+}
+.disc-detalles summary::-webkit-details-marker { display: none; }
+.disc-detalles summary::after { content: "+"; margin-left: auto; font-size: 16px; line-height: 1; }
+.disc-detalles[open] summary::after { content: "−"; }
+.disc-detalles summary:hover { color: var(--hueso); }
+.disc-detalles .disc-lista { border-top: 0; padding-top: 8px; margin-top: 2px; }
 
 /* Insignias */
 .insignias { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
@@ -401,6 +412,8 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
   .disc-card::before { display: none; }
   .disc-icono { color: #111; border-color: #777; background: none; }
   .disc-desc, .disc-sub, .disc-cuenta { color: #444; border-color: #bbb; }
+  .disc-detalles > summary { display: none; }
+  .disc-detalles .disc-lista { display: flex !important; }
   .meta-item span, .caja-lateral h3, .titulo, .kicker, .rotulo,
   .bloque .rotulo, .paso-ciclo .num { color: #444; }
   .meta-item strong, .caja-lateral h3, h2, h3, strong, .bloque h3 { color: #111; }

@@ -129,18 +129,45 @@
       var q = normalizar(fDisc ? fDisc.value.trim() : '');
       var visibles = 0;
       tarjetas.forEach(function (card) {
-        var casa = q && normalizar(card.querySelector('h3') ? card.querySelector('h3').textContent + ' ' + (card.querySelector('.disc-desc') ? card.querySelector('.disc-desc').textContent : '') : '').indexOf(q) !== -1;
+        var h3 = card.querySelector('h3');
+        var desc = card.querySelector('.disc-desc');
+        var casa = q && normalizar((h3 ? h3.textContent : '') + ' ' + (desc ? desc.textContent : '')).indexOf(q) !== -1;
         var enCard = 0;
+        var detalles = card.querySelector('details.disc-detalles');
+        var hayEnDetalles = false;
+        var enTotal = 0;
         Array.prototype.slice.call(card.querySelectorAll('.disc-lista li[data-slug]')).forEach(function (li) {
+          enTotal++;
           var ok = !q || casa || normalizar(li.textContent).indexOf(q) !== -1;
           li.classList.toggle('oculto', !ok);
-          if (ok) { enCard++; visibles++; }
+          if (ok) {
+            enCard++;
+            visibles++;
+            if (detalles && detalles.contains(li)) hayEnDetalles = true;
+          }
         });
         card.classList.toggle('oculto', q !== '' && enCard === 0);
+        Array.prototype.slice.call(card.querySelectorAll('.disc-lista')).forEach(function (ul) {
+          var hay = Array.prototype.slice.call(ul.querySelectorAll('li[data-slug]')).some(function (li) {
+            return !li.classList.contains('oculto');
+          });
+          ul.classList.toggle('oculto', !hay);
+        });
+        if (detalles) {
+          detalles.open = q !== '' && hayEnDetalles;
+          detalles.classList.toggle('oculto', q !== '' && !hayEnDetalles);
+          var resumen = detalles.querySelector('summary');
+          if (resumen) {
+            var nRes = q ? enCard : enTotal;
+            resumen.textContent = q
+              ? nRes + (nRes === 1 ? ' coincidencia' : ' coincidencias')
+              : 'Ver las ' + enTotal + ' fichas';
+          }
+        }
         if (contador) {
           var cuenta = card.querySelector('.disc-cuenta');
           if (cuenta) {
-            var n = q ? enCard : card.querySelectorAll('.disc-lista li[data-slug]').length;
+            var n = q ? enCard : enTotal;
             cuenta.textContent = n + (n === 1 ? ' ficha' : ' fichas');
           }
         }
