@@ -119,6 +119,7 @@
     var fDisc = document.getElementById('filtro-disciplinas');
     var contador = document.getElementById('contador-fichas');
     var controles = document.getElementById('controles-disciplinas');
+    var sinResultados = document.getElementById('sin-resultados');
     if (controles && fDisc) controles.classList.remove('oculto');
 
     var tarjetas = Array.prototype.slice.call(rejillaDisc.querySelectorAll('.disc-card'));
@@ -177,8 +178,26 @@
           ? visibles + ' de ' + totalItems + ' fichas'
           : totalItems + ' fichas en ' + tarjetas.length + ' disciplinas';
       }
+      if (sinResultados) sinResultados.classList.toggle('oculto', !(q && visibles === 0));
     }
-    if (fDisc) fDisc.addEventListener('input', filtrar);
+    if (fDisc) {
+      fDisc.addEventListener('input', filtrar);
+      fDisc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && fDisc.value) {
+          fDisc.value = '';
+          filtrar();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (controles && controles.classList.contains('oculto')) return;
+        e.preventDefault();
+        fDisc.focus();
+        fDisc.select();
+      });
+    }
     filtrar();
 
     // Mostrar estado local en las fichas si existe y activar exportar/importar.
@@ -292,27 +311,87 @@
     }
   }
 
-  // En conexiones: filtro por tipo de relación (mejora progresiva).
+  // En conexiones: filtros por tipo y texto de relación (mejora progresiva).
   var listaTiposRel = document.getElementById('lista-tipos-rel');
   var filtroTipoRel = document.getElementById('filtro-tipo-rel');
+  var filtroTextoRel = document.getElementById('filtro-texto-rel');
   var wrapTipoRel = document.getElementById('filtro-tipo-rel-wrap');
+  var sinResultadosRel = document.getElementById('sin-resultados-rel');
   if (listaTiposRel && filtroTipoRel) {
     if (wrapTipoRel) wrapTipoRel.classList.remove('oculto');
     var tarjetasRel = Array.prototype.slice.call(listaTiposRel.querySelectorAll('[data-tipo-rel]'));
     var conteoTipoRel = document.getElementById('conteo-tipo-rel');
     function filtrarRel() {
       var v = filtroTipoRel.value;
+      var q = normalizar(filtroTextoRel ? filtroTextoRel.value.trim() : '');
       var visibles = 0;
       tarjetasRel.forEach(function (card) {
-        var ok = !v || card.dataset.tipoRel === v;
+        var okTipo = !v || card.dataset.tipoRel === v;
+        var okTexto = !q || normalizar(card.textContent).indexOf(q) !== -1;
+        var ok = okTipo && okTexto;
         card.classList.toggle('oculto', !ok);
         if (ok) visibles++;
       });
       if (conteoTipoRel) {
-        conteoTipoRel.textContent = v ? (visibles + ' de ' + tarjetasRel.length + ' tipos') : (tarjetasRel.length + ' tipos');
+        conteoTipoRel.textContent = (v || q)
+          ? (visibles + ' de ' + tarjetasRel.length + ' tipos')
+          : (tarjetasRel.length + ' tipos');
       }
+      if (sinResultadosRel) sinResultadosRel.classList.toggle('oculto', visibles !== 0);
     }
     filtroTipoRel.addEventListener('change', filtrarRel);
+    if (filtroTextoRel) filtroTextoRel.addEventListener('input', filtrarRel);
+    Array.prototype.slice.call(document.querySelectorAll('.filtros a[href^="#tipo-"]')).forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (filtroTipoRel.value || (filtroTextoRel && filtroTextoRel.value.trim())) {
+          filtroTipoRel.value = '';
+          if (filtroTextoRel) filtroTextoRel.value = '';
+          filtrarRel();
+        }
+      });
+    });
     filtrarRel();
   }
+
+  // Índice de ficha: resaltar la sección visible.
+  var indiceFicha = document.querySelector('.indice-ficha');
+  if (indiceFicha && 'IntersectionObserver' in window) {
+    var enlacesIndice = Array.prototype.slice.call(indiceFicha.querySelectorAll('a[href^="#"]'));
+    var porId = {};
+    var seccionesObs = [];
+    enlacesIndice.forEach(function (a) {
+      var id = decodeURIComponent((a.getAttribute('href') || '').slice(1));
+      var el = id ? document.getElementById(id) : null;
+      if (el) { porId[id] = a; seccionesObs.push(el); }
+    });
+    if (seccionesObs.length) {
+      var observador = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          enlacesIndice.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var act = porId[entry.target.id];
+          if (act) act.setAttribute('aria-current', 'location');
+        });
+      }, { rootMargin: '-92px 0px -70% 0px', threshold: 0 });
+      seccionesObs.forEach(function (s) { observador.observe(s); });
+    }
+  }
+
+  // Imprimir / guardar PDF (botones opcionales) y abrir detalles al imprimir.
+  Array.prototype.slice.call(document.querySelectorAll('[data-imprimir]')).forEach(function (btn) {
+    btn.classList.remove('oculto');
+    btn.addEventListener('click', function () { window.print(); });
+  });
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.slice.call(document.querySelectorAll('details.disc-detalles')).forEach(function (d) {
+      d.dataset.estabaAbierto = d.open ? '1' : '0';
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    Array.prototype.slice.call(document.querySelectorAll('details.disc-detalles')).forEach(function (d) {
+      if (d.dataset.estabaAbierto === '0') d.open = false;
+      delete d.dataset.estabaAbierto;
+    });
+  });
 })();

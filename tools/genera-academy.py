@@ -136,6 +136,13 @@ def orden_disciplina(nombre: str) -> tuple[int, str]:
     return (int(info["orden"]) if info else 99, nombre)
 
 
+def slug_disciplina(nombre: str) -> str:
+    base = unicodedata.normalize("NFD", nombre)
+    base = "".join(c for c in base if unicodedata.category(c) != "Mn")
+    base = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()
+    return f"disc-{base or 'disciplina'}"
+
+
 DISC_VISTA_PREVIA = 3
 
 
@@ -156,7 +163,7 @@ def tarjeta_disciplina(nombre: str, total: int, items: list[str]) -> str:
             f'</details>'
         )
     return (
-        f'<article class="disc-card">\n'
+        f'<article class="disc-card" id="{slug_disciplina(nombre)}">\n'
         f'  <div class="disc-cabeza">\n'
         f'    <span class="disc-icono" aria-hidden="true">{icono}</span>\n'
         f'    <span class="disc-cuenta">{cuenta}</span>\n'
@@ -624,8 +631,8 @@ def envolver_pagina(
 @media (max-width: 860px) {{
   .menu-btn {{ display: none !important; }}
   header.barra .env {{ height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }}
-  nav {{ display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }}
-  nav a {{ padding: 4px 0; width: auto; font-size: 14px; }}
+  .barra nav {{ display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }}
+  .barra nav a {{ padding: 4px 0; width: auto; font-size: 14px; }}
 }}
 </style></noscript>
 </head>
@@ -663,9 +670,11 @@ def envolver_pagina(
       <h3>Explorar</h3>
       <ul>
         <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
         <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="vision.html">Documento fundacional</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
       </ul>
     </div>
@@ -722,6 +731,7 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     # resumen
     total_aristas = sum(len(v) for v in por_tipo.values())
     total_nodos = len(fichas)
+    fecha_max_con = max((str(f["meta"].get("fecha_revision", "")) for f in fichas), default="")
     tipos_orden = [t for t in TIPOS_RELACION.keys() if t in por_tipo]
 
     tarjetas_tipo = []
@@ -739,10 +749,10 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
         nombre_tipo = html.escape(TIPOS_RELACION.get(tipo, tipo))
         toc_tipo.append(f'<a class="badge" href="#{ancla}">{nombre_tipo} ({len(items)})</a>')
         tarjetas_tipo.append(
-            f'<article class="tarjeta" id="{ancla}" data-tipo-rel="{html.escape(tipo, quote=True)}" style="padding:18px">'
+            f'<article class="tarjeta" id="{ancla}" data-tipo-rel="{html.escape(tipo, quote=True)}" style="padding:20px">'
             f'<div class="tarjeta-top"><span class="badge oro">{nombre_tipo}</span>'
             f'<span class="badge">{len(items)}</span></div>'
-            f'<ul class="lista-relaciones" style="margin-top:10px">{"".join(lis)}</ul>'
+            f'<ul class="lista-relaciones" style="margin-top:12px">{"".join(lis)}</ul>'
             f'</article>'
         )
 
@@ -779,8 +789,8 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     prereq_bloque = ""
     if prereq_items:
         prereq_bloque = (
-            '<h2 style="margin:28px 0 12px">Cadenas de prerrequisitos (declaradas)</h2>'
-            '<div class="tarjeta" style="padding:18px; margin-bottom:28px">'
+            '<h2 id="cadenas" style="margin:28px 0 12px">Cadenas de prerrequisitos (declaradas)</h2>'
+            '<div class="tarjeta" style="padding:20px; margin-bottom:28px">'
             '<p class="muted" style="margin-top:0">Calculado a partir de relaciones de tipo <code>prerrequisito</code>. '
             'Significa: conviene leer la primera antes de la segunda. Es una guía, no un bloqueo.</p>'
             '<ul class="lista-relaciones">' + "".join(prereq_items) + '</ul></div>'
@@ -797,8 +807,8 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
             f' <span class="muted">({html.escape(str(m.get("estado", "")))}, {html.escape(str(m.get("disciplina", "")))})</span></li>'
         )
     temporal_bloque = (
-        '<h2 style="margin:28px 0 12px">Línea temporal (por fecha de revisión)</h2>'
-        '<div class="tarjeta" style="padding:18px; margin-bottom:28px">'
+        '<h2 id="linea-temporal" style="margin:28px 0 12px">Línea temporal (por fecha de revisión)</h2>'
+        '<div class="tarjeta" style="padding:20px; margin-bottom:28px">'
         '<p class="muted" style="margin-top:0">Orden por <code>fecha_revision</code> declarada en cada ficha. '
         'No es un historial completo de cambios (eso vive en git); es una vista rápida de qué se revisó más recientemente.</p>'
         '<ul class="lista-relaciones">' + "".join(items_fecha) + '</ul></div>'
@@ -812,15 +822,34 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     <p>Vista generada a partir de las relaciones declaradas en cada ficha (<code>grafo.json</code> / <code>catalogo.json</code>).
     No es un ranking ni una ruta obligatoria: muestra qué fichas se enlazan y con qué tipo de relación.
     Funciona sin JavaScript.</p>
+    <nav class="subnav" aria-label="Secciones de conexiones">
+      <a href="#por-tipo">Por tipo de relación</a>
+      <a href="#por-disciplina">Por disciplina</a>
+      {'<a href="#cadenas">Prerrequisitos</a>' if prereq_items else ''}
+      <a href="#linea-temporal">Línea temporal</a>
+    </nav>
   </div>
 </section>
 
 <section>
   <div class="env">
-    <div class="cuadricula" style="margin-bottom:18px">
-      <div class="tarjeta" style="padding:18px"><div class="rotulo">Nodos (fichas)</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{total_nodos}</p></div>
-      <div class="tarjeta" style="padding:18px"><div class="rotulo">Relaciones</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{total_aristas}</p></div>
-      <div class="tarjeta" style="padding:18px"><div class="rotulo">Tipos usados</div><p style="margin:6px 0 0;font-size:1.6rem;color:var(--hueso)">{len(tipos_orden)}</p></div>
+    <div class="cuadricula" style="margin-bottom:22px">
+      <div class="tarjeta">
+        <div class="rotulo">Nodos (fichas)</div>
+        <p class="stat-num">{total_nodos}</p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Relaciones</div>
+        <p class="stat-num">{total_aristas}</p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Tipos usados</div>
+        <p class="stat-num">{len(tipos_orden)}</p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Última revisión</div>
+        <p class="stat-num fecha">{html.escape(fecha_max_con)}</p>
+      </div>
     </div>
 
     <div class="nota" style="margin-bottom:22px">
@@ -831,21 +860,26 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
 
     {prereq_bloque}
 
-    <h2 style="margin:0 0 12px">Por tipo de relación</h2>
-    <div id="filtro-tipo-rel-wrap" class="oculto" style="margin-bottom:14px">
-      <label for="filtro-tipo-rel" style="font-size:.9rem;color:var(--gris);margin-right:8px">Filtrar por tipo</label>
-      <select id="filtro-tipo-rel" style="max-width:320px">
-        <option value="">Todos los tipos</option>
-        {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_RELACION.get(t,t))}</option>' for t in tipos_orden)}
-      </select>
-      <span id="conteo-tipo-rel" class="muted" style="margin-left:10px"></span>
+    <h2 id="por-tipo" style="margin:0 0 12px">Por tipo de relación</h2>
+    <div id="filtro-tipo-rel-wrap" class="controles controles-filtro oculto">
+      <label for="filtro-tipo-rel">Filtrar por tipo
+        <select id="filtro-tipo-rel">
+          <option value="">Todos los tipos</option>
+          {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_RELACION.get(t,t))}</option>' for t in tipos_orden)}
+        </select>
+      </label>
+      <label for="filtro-texto-rel" class="controles-busqueda">Buscar en las relaciones
+        <input id="filtro-texto-rel" type="search" autocomplete="off" placeholder="Ej. pulso, evidencia, kernel...">
+      </label>
+      <span id="conteo-tipo-rel" class="contador" aria-live="polite"></span>
     </div>
     <div class="filtros" style="margin-bottom:16px">{''.join(toc_tipo)}</div>
     <div id="lista-tipos-rel" class="cuadricula-2" style="margin-bottom:28px">
       {''.join(tarjetas_tipo)}
     </div>
+    <p id="sin-resultados-rel" class="estado-vacio oculto" role="status">No hay relaciones que coincidan con ese filtro.</p>
 
-    <h2 style="margin:28px 0 12px">Por disciplina</h2>
+    <h2 id="por-disciplina" style="margin:28px 0 12px">Por disciplina</h2>
     <div class="rejilla-disciplinas">
       {''.join(bloques_disc)}
     </div>
@@ -888,30 +922,102 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
     fuentes = "".join(f"<li>{formatear_fuente(str(x))}</li>" for x in meta.get("fuentes", []))
     limites = "".join(f"<li>{html.escape(str(x))}</li>" for x in meta.get("limites", []))
 
-    conexiones_html = ""
+    # Relaciones salientes (declaradas) y entrantes (otras fichas que enlazan aquí).
     rels = normalizar_relaciones(meta)
-    if rels:
-        items_c: list[str] = []
-        for r in rels:
-            destino = r["destino"]
-            rtipo = r["tipo"]
-            etiqueta = TIPOS_RELACION.get(rtipo, rtipo)
-            pref = f'<span class="rel-tipo">{html.escape(etiqueta)}</span> '
-            if destino in mapa_slugs:
-                t_dest = html.escape(str(mapa_slugs[destino]["meta"]["titulo"]))
-                items_c.append(f'<li>{pref}<a class="enlace" href="{html.escape(destino, quote=True)}.html">{t_dest}</a></li>')
-            else:
-                items_c.append(f"<li>{pref}<code>{html.escape(destino)}</code></li>")
-        conexiones_html = f'<div class="caja-lateral"><h3>Relaciones</h3><ul class="lista-relaciones">{"".join(items_c)}</ul></div>'
+    entrantes: list[tuple[str, str, str]] = []
+    for otro_slug, otra in mapa_slugs.items():
+        if otro_slug == slug:
+            continue
+        for rel in normalizar_relaciones(otra["meta"]):
+            if rel["destino"] == slug:
+                etiqueta_ent = TIPOS_RELACION.get(rel["tipo"], rel["tipo"])
+                entrantes.append((otro_slug, str(otra["meta"]["titulo"]), etiqueta_ent))
+    entrantes.sort(key=lambda x: (x[1], x[2]))
+
+    conexiones_html = ""
+    if rels or entrantes:
+        partes_c: list[str] = []
+        if rels:
+            items_c: list[str] = []
+            for r in rels:
+                destino = r["destino"]
+                rtipo = r["tipo"]
+                etiqueta = TIPOS_RELACION.get(rtipo, rtipo)
+                pref = f'<span class="rel-tipo">{html.escape(etiqueta)}</span> '
+                if destino in mapa_slugs:
+                    t_dest = html.escape(str(mapa_slugs[destino]["meta"]["titulo"]))
+                    items_c.append(f'<li>{pref}<a class="enlace" href="{html.escape(destino, quote=True)}.html">{t_dest}</a></li>')
+                else:
+                    items_c.append(f"<li>{pref}<code>{html.escape(destino)}</code></li>")
+            if entrantes:
+                partes_c.append('<p class="caja-sub">Esta ficha enlaza a</p>')
+            partes_c.append(f'<ul class="lista-relaciones">{"".join(items_c)}</ul>')
+        if entrantes:
+            items_e = [
+                f'<li><span class="rel-tipo">{html.escape(et)}</span> '
+                f'<a class="enlace" href="{html.escape(otro_slug, quote=True)}.html">{html.escape(titulo)}</a></li>'
+                for otro_slug, titulo, et in entrantes
+            ]
+            if rels:
+                partes_c.append('<p class="caja-sub">Enlazan a esta ficha</p>')
+            partes_c.append(f'<ul class="lista-relaciones">{"".join(items_e)}</ul>')
+        conexiones_html = (
+            '<div class="caja-lateral"><h3>Conexiones</h3>'
+            + "".join(partes_c)
+            + '<p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>'
+        )
+
+    secciones_ficha = encabezados_h2(ficha["cuerpo"])
+    indice_ficha = ""
+    if len(secciones_ficha) >= 2:
+        items_indice = "".join(
+            f'<li><a href="#{html.escape(ancla, quote=True)}">{html.escape(titulo_sec)}</a></li>'
+            for ancla, titulo_sec in secciones_ficha
+        )
+        indice_ficha = (
+            '<nav class="indice-ficha" aria-label="Contenido de la ficha">'
+            '<h2>En esta ficha</h2>'
+            f'<ol>{items_indice}</ol>'
+            '</nav>\n      '
+        )
+
+    palabras = len(re.findall(r"\w+", ficha["cuerpo"]))
+    minutos = max(1, round(palabras / 200))
+    disciplina_txt = str(meta["disciplina"])
+    disciplina_esc = html.escape(disciplina_txt)
+    disc_anchor = html.escape(slug_disciplina(disciplina_txt), quote=True)
+
+    siguientes_items: list[str] = []
+    for r in rels:
+        destino = r["destino"]
+        if destino in mapa_slugs:
+            etiqueta = TIPOS_RELACION.get(r["tipo"], r["tipo"])
+            titulo_d = html.escape(str(mapa_slugs[destino]["meta"]["titulo"]))
+            siguientes_items.append(
+                f'<li><span class="rel-tipo">{html.escape(etiqueta)}</span> '
+                f'<a href="{html.escape(destino, quote=True)}.html">{titulo_d}</a></li>'
+            )
+    siguientes_html = (
+        '<nav class="ficha-siguientes" aria-label="Seguir explorando">\n'
+        '        <h2>Seguir explorando</h2>\n'
+        + (f'        <ul>{"".join(siguientes_items)}</ul>\n' if siguientes_items else "")
+        + '        <div class="subnav">\n'
+        + f'          <a href="index.html#{disc_anchor}">Más fichas de {disciplina_esc}</a>\n'
+        + '          <a href="conexiones.html">Mapa de conexiones</a>\n'
+        + '          <a href="como-usar-academy.html">Cómo usar Academy</a>\n'
+        + '          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>\n'
+        + '        </div>\n'
+        + '      </nav>'
+    )
 
     cuerpo_render = md_a_html(ficha["cuerpo"])
     cuerpo = f"""
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / {html.escape(str(meta['disciplina']))} / {html.escape(str(meta['tema']))}</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#{disc_anchor}">{disciplina_esc}</a> / {html.escape(str(meta['tema']))}</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">{html.escape(TIPOS_VALIDOS[tipo])}</span>
-      <span class="badge">{html.escape(str(meta['disciplina']))}</span>
+      <a class="badge" href="index.html#{disc_anchor}">{disciplina_esc}</a>
       <span class="badge">{html.escape(NIVELES_VALIDOS[nivel])}</span>
       <span class="badge estado-{html.escape(estado)}">{html.escape(ESTADOS_VALIDOS[estado])}</span>
     </div>
@@ -921,6 +1027,7 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
       <div class="meta-item"><span>Tema</span><strong>{html.escape(str(meta['tema']))}</strong></div>
       <div class="meta-item"><span>Última revisión</span><strong>{html.escape(str(meta['fecha_revision']))}</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>{html.escape(ESTADOS_VALIDOS[estado])}</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ {minutos} min</strong></div>
       {"".join(extras_meta)}
     </div>
   </div>
@@ -929,7 +1036,8 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      {cuerpo_render}
+      {indice_ficha}{cuerpo_render}
+      {siguientes_html}
     </article>
 
     <aside class="lateral">
@@ -1025,7 +1133,7 @@ def render_vision() -> str:
     md_cuerpo = "\n".join(resto[inicio:]).strip() + "\n"
     secciones = encabezados_h2(md_cuerpo)
     indice = "".join(
-        f'<li><a href="#{html.escape(ancla, quote=True)}">{html.escape(titulo_sec)}</a></li>'
+        f'<li><a href="#{html.escape(ancla, quote=True)}">{html.escape(re.sub(r"^\d+\.\s*", "", titulo_sec))}</a></li>'
         for ancla, titulo_sec in secciones
     )
     cuerpo_render = md_a_html(md_cuerpo)
@@ -1055,6 +1163,7 @@ def render_vision() -> str:
         <ol>{indice}</ol>
       </nav>
       {cuerpo_render}
+      <p class="subnav" style="margin-top:36px"><a href="#contenido">Volver arriba</a></p>
     </article>
 
     <aside class="lateral">
@@ -1065,6 +1174,7 @@ def render_vision() -> str:
           <li>No es una promesa de funciones ya implementadas.</li>
           <li>Las capacidades se incorporan por fases, con evidencia y aprobación.</li>
         </ul>
+        <p class="caja-pie"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
       </div>
 
       <div class="caja-lateral">
@@ -1082,6 +1192,7 @@ def render_vision() -> str:
         <ul>
           <li><a class="enlace" href="index.html#disciplinas">Explorar fichas por disciplina</a></li>
           <li><a class="enlace" href="index.html#ciclo">Ver el ciclo Academy ↔ DatherX</a></li>
+          <li><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a></li>
           <li><a class="enlace" href="../index.html">Sitio principal de DatherX</a></li>
         </ul>
       </div>
@@ -1179,6 +1290,33 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       <ul class="lista-relaciones" style="margin-top:10px">{''.join(rutas_html)}</ul>
     </div>"""
 
+    total_relaciones = sum(len(normalizar_relaciones(f["meta"])) for f in fichas)
+    total_fuentes = sum(len(f["meta"].get("fuentes", [])) for f in fichas)
+    fecha_max = max((str(f["meta"].get("fecha_revision", "")) for f in fichas), default="")
+    stats_html = f"""
+    <div class="cuadricula" style="margin-top:26px">
+      <div class="tarjeta">
+        <div class="rotulo">Fichas</div>
+        <p class="stat-num">{len(fichas)}</p>
+        <p class="muted" style="margin:0">en {len(disciplinas)} disciplinas</p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Relaciones declaradas</div>
+        <p class="stat-num">{total_relaciones}</p>
+        <p class="muted" style="margin:0"><a class="enlace" href="conexiones.html">Ver mapa de conexiones</a></p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Fuentes y evidencia</div>
+        <p class="stat-num">{total_fuentes}</p>
+        <p class="muted" style="margin:0">listadas en las fichas</p>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Última revisión</div>
+        <p class="stat-num fecha">{html.escape(fecha_max)}</p>
+        <p class="muted" style="margin:0">declarada por cada ficha</p>
+      </div>
+    </div>"""
+
     bloques_disc: list[str] = []
     for d in disciplinas:
         de_esa = sorted(
@@ -1201,7 +1339,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <div class="kicker">DatherX Academy · conocimiento abierto y verificable</div>
     <h1>Aprender para comprender. Construir para descubrir. <em>Descubrir para volver a aprender.</em></h1>
-    <p class="ciclo-lema">Aprender<span>→</span>Comprender<span>→</span>Construir<span>→</span>Descubrir<span>→</span><em>Aprender</em></p>
+    <p class="ciclo-lema">Aprender <span>→</span> Comprender <span>→</span> Construir <span>→</span> Descubrir <span>→</span> <em>Aprender</em></p>
     <p class="entrada">
       Fichas verificables, casos reales de DatherX y conexiones entre disciplinas.
       <strong>No es un curso</strong> y no hay ruta obligatoria: entra por cualquier ficha, mira sus fuentes y sus límites.
@@ -1230,14 +1368,18 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     <div id="controles-disciplinas" class="controles oculto">
       <label class="controles-busqueda">
         Buscar ficha, tema o disciplina
-        <input id="filtro-disciplinas" type="search" placeholder="Ej. pulso, idioma, densidad, evidencia...">
+        <input id="filtro-disciplinas" type="search" autocomplete="off" placeholder="Ej. pulso, idioma, densidad, evidencia...">
       </label>
-      <div id="contador-fichas" class="contador">{len(fichas)} fichas en {len(disciplinas)} disciplinas</div>
+      <div id="contador-fichas" class="contador" aria-live="polite">{len(fichas)} fichas en {len(disciplinas)} disciplinas</div>
+      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para enfocar la búsqueda.</span>
     </div>
+
+    <p id="sin-resultados" class="estado-vacio oculto" role="status">No hay fichas que coincidan con tu búsqueda. Prueba con otra palabra o borra el filtro.</p>
 
     <div class="rejilla-disciplinas">
 {chr(10).join(bloques_disc)}
     </div>
+    {stats_html}
     {bloque_rutas}
 
     <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
