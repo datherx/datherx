@@ -13,7 +13,10 @@ datherx-os-0.4.0-obsidiana-amd64.hybrid.iso
 ```
 
 Tamaño: 2 494 922 752 bytes (2,49 GB)
-SHA-256: `4e1edddd34ee0aea44ae26920fb48317da0f52c303be694350e73c42d55620c8`
+SHA-256: `fd6d6acee9c0a55a432d6c7cc9d8db4976bf146d13ee0a5dc8d9bdc55f8663e6`
+
+Build: commit `f857202`, run de GitHub Actions `49690134099`, artifact `16951104667`.
+Verificada el 15-12-2026 con `tools/verifica-iso.sh`: todo conforme.
 
 ## Título
 
@@ -51,7 +54,7 @@ Requisitos: procesador de 64 bits, 4 GB de RAM, 20 GB de disco y un USB de
 Licencia: GNU GPL v3 o posterior.
 
 Descarga y verificación:
-  SHA-256: 4e1edddd34ee0aea44ae26920fb48317da0f52c303be694350e73c42d55620c8
+  SHA-256: fd6d6acee9c0a55a432d6c7cc9d8db4976bf146d13ee0a5dc8d9bdc55f8663e6
   Tamaño:  2494922752 bytes
 
 Sitio: https://datherx.github.io/datherx
@@ -71,7 +74,8 @@ GPL-3.0-or-later (subir también `LICENSE.txt`).
 
 ## Pendiente antes de publicar
 
+- Subir la ISO y `LICENSE.txt` (el archivo `LICENSE` del repo) al item de Archive.org.
 - Confirmar la instalación en equipo real (partición junto a Arch); si sale
-  bien, agregar a la descripción: «Probada en hardware real el 12-12-2026».
-- Subir `LICENSE.txt` (el archivo `LICENSE` del repo).
-- Después de subir: pushear `web/**` (ya está parcheado con este SHA).
+  bien, agregar a la descripción la fecha real de prueba en hardware.
+- Después de subir y verificar tamaño/SHA en Archive: pushear `web/**` (ya está
+  parcheado con este SHA) y mergear `0.4.0-publicacion` sobre `main`.
