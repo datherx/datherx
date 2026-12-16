@@ -1,0 +1,45 @@
+#!/bin/sh
+# DatherX OS — limpieza posterior a la instalación (Calamares, shellprocess).
+#
+# El instalador solo tiene sentido en la sesión viva. Al copiar el sistema al
+# disco se copiaban también su icono del escritorio, su entrada del menú y el
+# botón del panel; este script los quita del sistema instalado.
+#
+# Uso normal (dentro del sistema destino): datherx-limpia-instalador
+# Para pruebas: datherx-limpia-instalador /ruta/raiz-simulada
+set -eu
+
+RAIZ="${1:-}"
+RAIZ="${RAIZ%/}"
+
+rm -f \
+  "$RAIZ/usr/share/applications/datherx-instalar.desktop" \
+  "$RAIZ/etc/skel/Escritorio/Instalar DatherX OS.desktop" \
+  "$RAIZ/etc/skel/Desktop/Instalar DatherX OS.desktop" \
+  "$RAIZ/usr/local/bin/datherx-instalar"
+
+limpia_panel() {
+  xml=$1
+  [ -f "$xml" ] || return 0
+  grep -q 'datherx-instalar.desktop' "$xml" 2>/dev/null || return 0
+  # En el panel de DatherX el instalador es el plugin-14:
+  #   <property name="plugin-14" type="string" value="launcher"> … </property>
+  # y su id está en la lista plugin-ids de panel-2.
+  sed -i '/<property name="plugin-14" type="string" value="launcher">/,/^    <\/property>/d' "$xml"
+  sed -i '/<value type="int" value="14"\/>/d' "$xml"
+}
+
+limpia_panel "$RAIZ/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+
+for casa in "$RAIZ"/home/*; do
+  [ -d "$casa" ] || continue
+  rm -f \
+    "$casa/Escritorio/Instalar DatherX OS.desktop" \
+    "$casa/Desktop/Instalar DatherX OS.desktop"
+  # Por si el usuario tiene otra carpeta de escritorio (user-dirs).
+  find "$casa" -maxdepth 2 -type f -name 'Instalar DatherX OS.desktop' \
+    -delete 2>/dev/null || true
+  limpia_panel "$casa/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+done
+
+exit 0

@@ -15,6 +15,15 @@ if [ -d "$BRAND" ]; then
   fi
 fi
 
+# El instalador solo tiene sentido en la sesión viva. Agregamos el trabajo
+# shellprocess (antes de umount) para que, al terminar de instalar, se quiten
+# del sistema destino el icono, la entrada del menú y el botón del panel.
+SETTINGS=/etc/calamares/settings.conf
+if [ -f "$SETTINGS" ] \
+   && ! grep -qE '^[[:space:]]*-[[:space:]]*shellprocess([[:space:]]|$)' "$SETTINGS"; then
+  sed -i '/^[[:space:]]*-[[:space:]]*umount[[:space:]]*$/i\  - shellprocess' "$SETTINGS"
+fi
+
 # Que el GRUB del sistema instalado vea a los otros sistemas y use el tema y
 # la tipografía de DatherX. Debian desactiva os-prober desde GRUB 2.06; sin
 # esto, al instalar junto a otro sistema el menú no lo muestra. Los paquetes

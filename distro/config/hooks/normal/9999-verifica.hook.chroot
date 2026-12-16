@@ -83,6 +83,62 @@ contiene /etc/calamares/modules/bootloader.conf 'installEFIFallback: false' \
 contiene /etc/calamares/modules/bootloader.conf 'efiBootloaderId: "DatherX_OS"' \
   "DatherX usa su propia carpeta de arranque"
 
+# El sistema instalado no debe conservar los accesos al instalador (icono,
+# menú, botón del panel ni script): Calamares los quita con shellprocess.
+requiere /etc/calamares/modules/shellprocess.conf \
+  "limpieza posterior a la instalación (shellprocess)"
+requiere /usr/local/bin/datherx-limpia-instalador \
+  "script que quita el instalador del sistema instalado"
+contiene /etc/calamares/modules/shellprocess.conf 'datherx-limpia-instalador' \
+  "shellprocess llama al limpiador del instalador"
+contiene /etc/calamares/modules/shellprocess.conf 'dontChroot: false' \
+  "la limpieza corre dentro del sistema instalado"
+if awk '
+  /^[[:space:]]*-[[:space:]]*shellprocess[[:space:]]*$/ { s = NR }
+  /^[[:space:]]*-[[:space:]]*umount[[:space:]]*$/ { u = NR }
+  END { exit !(s && u && s < u) }
+' /etc/calamares/settings.conf 2>/dev/null; then
+  printf '  ok    shellprocess va en la secuencia antes de umount\n'
+else
+  printf '  FALLA shellprocess no está antes de umount en settings.conf\n'
+  fallos=$((fallos + 1))
+fi
+
+# Prueba funcional del limpiador sobre una raíz simulada.
+PRUEBA=$(mktemp -d 2>/dev/null) || PRUEBA=""
+if [ -n "$PRUEBA" ]; then
+  mkdir -p "$PRUEBA/usr/share/applications" "$PRUEBA/usr/local/bin" \
+    "$PRUEBA/etc/skel/Escritorio" \
+    "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml" \
+    "$PRUEBA/home/prueba/Escritorio" \
+    "$PRUEBA/home/prueba/.config/xfce4/xfconf/xfce-perchannel-xml"
+  : > "$PRUEBA/usr/share/applications/datherx-instalar.desktop"
+  : > "$PRUEBA/usr/local/bin/datherx-instalar"
+  : > "$PRUEBA/etc/skel/Escritorio/Instalar DatherX OS.desktop"
+  : > "$PRUEBA/home/prueba/Escritorio/Instalar DatherX OS.desktop"
+  cp /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
+    "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/"
+  cp /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
+    "$PRUEBA/home/prueba/.config/xfce4/xfconf/xfce-perchannel-xml/"
+  if /usr/local/bin/datherx-limpia-instalador "$PRUEBA" \
+     && [ ! -e "$PRUEBA/usr/share/applications/datherx-instalar.desktop" ] \
+     && [ ! -e "$PRUEBA/usr/local/bin/datherx-instalar" ] \
+     && [ ! -e "$PRUEBA/etc/skel/Escritorio/Instalar DatherX OS.desktop" ] \
+     && [ ! -e "$PRUEBA/home/prueba/Escritorio/Instalar DatherX OS.desktop" ] \
+     && ! grep -q 'datherx-instalar.desktop' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+     && ! grep -q 'value="14"' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" \
+     && grep -q 'datherx-terminal.desktop' \
+          "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"; then
+    printf '  ok    prueba del limpiador: quita el instalador y conserva lo demás\n'
+  else
+    printf '  FALLA la prueba del limpiador del instalador\n'
+    fallos=$((fallos + 1))
+  fi
+  rm -rf "$PRUEBA"
+fi
+
 # Idioma y teclado del sistema instalado: todo en español de México.
 contiene /etc/locale.conf 'LANG=es_MX.UTF-8' "idioma del sistema en español de México"
 contiene /etc/locale.conf 'LC_NUMERIC=es_MX.UTF-8' "números y fechas en formato mexicano"

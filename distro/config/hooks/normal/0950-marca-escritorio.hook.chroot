@@ -55,8 +55,10 @@ mkdir -p "$SKEL"
 cp -f "$DEST/xfce4-desktop.xml" "$SKEL/xfce4-desktop.xml"
 chown -R 1000:1000 /etc/skel 2>/dev/null || true
 
-# 3) Unidades y permisos del lanzador del instalador.
+# 3) Unidades y permisos del lanzador del instalador y de su limpieza
+#    posterior a la instalación.
 chmod 0755 /usr/local/bin/datherx-instalar 2>/dev/null || true
+chmod 0755 /usr/local/bin/datherx-limpia-instalador 2>/dev/null || true
 chmod 0755 /usr/local/bin/datherx-diagnostico 2>/dev/null || true
 chmod 0755 "/etc/skel/Escritorio/Instalar DatherX OS.desktop" 2>/dev/null || true
 
