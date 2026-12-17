@@ -13,10 +13,10 @@ datherx-os-0.4.0-obsidiana-amd64.hybrid.iso
 ```
 
 Tamaño: 2 494 922 752 bytes (2,49 GB)
-SHA-256: `fd6d6acee9c0a55a432d6c7cc9d8db4976bf146d13ee0a5dc8d9bdc55f8663e6`
+SHA-256: `b96e4303833c6e37cfd3595b34ae53fbeeb9002e36ad2868fb1932768507b82e`
 
-Build: commit `f857202`, run de GitHub Actions `49690134099`, artifact `16951104667`.
-Verificada el 15-12-2026 con `tools/verifica-iso.sh`: todo conforme.
+Build: commit `224086c`, run de GitHub Actions `49712818134`, artifact `16960394531`.
+Verificada el 16-12-2026 con `tools/verifica-iso.sh`: todo conforme.
 
 ## Título
 
@@ -60,7 +60,7 @@ desactivado.
 Licencia: GNU GPL v3 o posterior.
 
 Descarga y verificación:
-  SHA-256: fd6d6acee9c0a55a432d6c7cc9d8db4976bf146d13ee0a5dc8d9bdc55f8663e6
+  SHA-256: b96e4303833c6e37cfd3595b34ae53fbeeb9002e36ad2868fb1932768507b82e
   Tamaño:  2494922752 bytes
 
 Sitio: https://datherx.github.io/datherx
