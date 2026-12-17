@@ -1,3 +1,6 @@
+# Academy sin conexión copiada al árbol de la ISO (la genera tools/sincroniza-academy-iso.py)
+distro/config/includes.chroot/usr/share/datherx/web/
+
 # build del kernel
 kernel/build/
 

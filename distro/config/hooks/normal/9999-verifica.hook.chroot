@@ -49,6 +49,14 @@ requiere /usr/local/bin/datherx-bienvenida "ventana de bienvenida"
 requiere /usr/local/bin/datherx-acerca "Acerca de DatherX"
 requiere /usr/share/doc/datherx-os/ayuda.html "ayuda en HTML"
 requiere /usr/share/applications/datherx-ayuda.desktop "lanzador de la ayuda"
+requiere /usr/share/datherx/web/academy/index.html "Academy sin conexión (portada)"
+requiere /usr/share/datherx/web/academy/catalogo.json "Academy sin conexión (catálogo)"
+requiere /usr/share/datherx/web/assets/isotipo.svg "recursos del sitio sin conexión"
+requiere /usr/share/applications/datherx-academy.desktop "lanzador de Academy"
+contiene /usr/share/applications/datherx-academy.desktop \
+  '/usr/share/datherx/web/academy/index.html' "el lanzador de Academy apunta a la copia local"
+contiene /usr/local/bin/datherx-bienvenida 'DatherX Academy' \
+  "la bienvenida ofrece abrir Academy"
 requiere /etc/X11/xorg.conf.d/40-datherx-touchpad.conf "touchpad: tocar = clic"
 # Sin esto el instalador copia el sistema y falla al final: Calamares sólo
 # arrastra grub-common, no los binarios para instalar el arranque.

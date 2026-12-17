@@ -18,7 +18,8 @@ selección de software. El sistema base se arma con los repos de Debian.
 | Panel, tema oscuro, tipografía y fondo propios | listo desde la 0.2.0 |
 | Splash Plymouth con isotipo y menú de arranque propio | listo desde la 0.2.0 |
 | Instalador Calamares | usa el de Debian, con branding propio |
-| ISO construida | sí: 0.1.0 a 0.3.4; 0.3.4 publicada en Archive.org |
+| ISO construida | sí: 0.1.0 a 0.4.0; 0.4.0 publicada en Archive.org |
+| Academy sin conexión | copia de `web/` en la ISO (menú y bienvenida), generada con `tools/sincroniza-academy-iso.py` |
 | Repo propio de paquetes / updates | pendiente (fase 2) |
 
 ## Estructura
@@ -29,6 +30,8 @@ config/package-lists/             paquetes base; `desktop.list.chroot` lo
                                    genera auto/config (edición activa)
 config/hooks/normal/              scripts que corren dentro del chroot
 config/includes.chroot/           archivos que se copian tal cual al sistema
+  usr/share/datherx/web/            Academy sin conexión (staging generado,
+                                     no se versiona; lo crea el build)
   etc/calamares/branding/datherx/   logo, fondo y branding.desc
   etc/xdg/xfce4/                    panel, fondo, tema GTK y xfwm4
   etc/skel/                         home inicial (carpetas en español, iconos)

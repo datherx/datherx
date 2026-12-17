@@ -49,6 +49,8 @@ Para añadir una ficha, copia `academy/plantilla.md`, respeta `academy/esquema.m
 
 **Publicación:** los cambios se integran en `main` (fast-forward desde la rama de trabajo) y GitHub Pages publica `web/`. Al tocar la portada o `web/sitemap.xml`, conserva las URLs `/academy/` y el enlace a Academy: el sitemap se regenera con el generador y debe mantener las 25 URLs actuales (portada + Academy).
 
+**Sin conexión:** la ISO incluye una copia de Academy en `/usr/share/datherx/web/academy/`, accesible desde **Aprende** en el menú y desde la bienvenida. `tools/sincroniza-academy-iso.py` la copia al árbol de la ISO antes de construir; no se versiona. Para actualizarla, regenera Academy y vuelve a ejecutar el script.
+
 ---
 
 ## Probar la ISO

@@ -5,6 +5,7 @@
 set -e
 
 AYUDA=/usr/share/doc/datherx-os/ayuda.html
+ACADEMY=/usr/share/datherx/web/academy/index.html
 SITIO="https://datherx.github.io/datherx"
 
 command -v zenity >/dev/null 2>&1 || exit 0
@@ -30,7 +31,7 @@ Puedes probar el sistema o instalarlo en el disco."
 
 Gracias por instalar DatherX. Esto es lo que puedes hacer ahora."
   fi
-  set -- "$@" "Ayuda de DatherX" "Buscar actualizaciones" "Acerca de DatherX" "Visitar el sitio"
+  set -- "$@" "Ayuda de DatherX" "DatherX Academy" "Buscar actualizaciones" "Acerca de DatherX" "Visitar el sitio"
 
   ELEGIDO=$(zenity --list --title="DatherX OS" --width=500 --height=440 \
                    --column="¿Qué quieres hacer?" --print-column=1 \
@@ -43,6 +44,9 @@ Gracias por instalar DatherX. Esto es lo que puedes hacer ahora."
       ;;
     "Ayuda de DatherX")
       xdg-open "$AYUDA" >/dev/null 2>&1 &
+      ;;
+    "DatherX Academy")
+      xdg-open "$ACADEMY" >/dev/null 2>&1 &
       ;;
     "Buscar actualizaciones")
       /usr/local/bin/datherx-actualizaciones >/dev/null 2>&1 &

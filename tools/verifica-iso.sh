@@ -83,6 +83,7 @@ hay usr/share/xsessions/datherx.desktop "sesión llamada DatherX"
 hay usr/share/applications/datherx-bienvenida.desktop "lanzador de bienvenida"
 hay usr/share/applications/datherx-acerca.desktop "lanzador de Acerca de"
 hay usr/share/applications/datherx-ayuda.desktop "lanzador de ayuda"
+hay usr/share/applications/datherx-academy.desktop "lanzador de Aprende (Academy)"
 if [ -f "$RAIZ/usr/share/xsessions/datherx.desktop" ]; then
   sed 's/^/  sesión: /' "$RAIZ/usr/share/xsessions/datherx.desktop"
 fi
@@ -93,6 +94,33 @@ hay usr/share/doc/datherx-os/LICENSE "licencia GPL-3 dentro del sistema"
 hay usr/share/doc/datherx-os/copyright "aviso de copyright"
 hay usr/share/doc/datherx-os/ayuda.html "guía rápida en HTML"
 dice usr/share/doc/datherx-os/LICENSE "GNU GENERAL PUBLIC LICENSE" "la licencia es la GPL"
+
+# Academy sin conexión: portada, catálogo, recursos y acceso desde el menú.
+# La 0.4.0 publicada no la traía; se exige a partir de la siguiente versión.
+case "$VERSION_ESPERADA" in
+  0.4.*) ;;
+  *)
+    for a in index.html catalogo.json grafo.json conexiones.html; do
+      hay "usr/share/datherx/web/academy/$a" "Academy sin conexión: $a"
+    done
+    if [ -f "$RAIZ/usr/share/datherx/web/academy/index.html" ] \
+       && [ -f "$RAIZ/usr/share/datherx/web/academy/catalogo.json" ]; then
+      if grep -q 'DatherX Academy' "$RAIZ/usr/share/datherx/web/academy/index.html"; then
+        ok "la portada sin conexión es la de Academy"
+      else
+        mal "la portada sin conexión no parece la de Academy"
+      fi
+    fi
+    if [ -f "$RAIZ/usr/share/applications/datherx-academy.desktop" ] \
+       && grep -q '/usr/share/datherx/web/academy/index.html' \
+            "$RAIZ/usr/share/applications/datherx-academy.desktop"; then
+      ok "el lanzador Aprende apunta a Academy sin conexión"
+    else
+      mal "el lanzador de Academy no apunta a la copia local"
+    fi
+    dice usr/share/doc/datherx-os/ayuda.html "Academy sin conexión" "la ayuda explica Academy sin conexión"
+    ;;
+esac
 
 echo
 echo "-- programas propios --"

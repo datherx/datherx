@@ -64,11 +64,13 @@ case "$ACCION" in
   clean)
     sudo lb clean --purge
     rm -rf cache binary chroot config/binary config/chroot config/bootstrap
+    rm -rf config/includes.chroot/usr/share/datherx/web
     echo "Limpieza lista."
     ;;
   build)
     echo "== DatherX OS · edición $EDITION · $(date +%F' '%T) =="
     sudo LB_EDITION="$EDITION" LB_EDUCACION="$EDUCACION" lb config
+    python3 ../tools/sincroniza-academy-iso.py
     sudo LB_EDITION="$EDITION" LB_EDUCACION="$EDUCACION" lb build
 
     ISO=$(ls -1t ./*.iso 2>/dev/null | head -1 || true)

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Aprende
+Name[es]=Aprende
+Comment=DatherX Academy: fichas de aprendizaje verificables, sin conexión
+Exec=xdg-open /usr/share/datherx/web/academy/index.html
+Icon=datherx
+Terminal=false
+Categories=Education;
+Keywords=aprender;academy;academia;fichas;estudiar;escuela;
