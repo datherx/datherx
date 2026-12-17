@@ -103,7 +103,7 @@ Sube el repo a GitHub y el workflow `.github/workflows/build-iso.yml` compila la
 ## Requisitos del sistema
 
 - Procesador de 64 bits (x86_64)
-- 4 GB de RAM
+- 2 GB de RAM (4 GB recomendados)
 - 20 GB de disco libres
 - USB de 4 GB o más (8 GB recomendado)
 - Arranque UEFI o BIOS; Secure Boot desactivado

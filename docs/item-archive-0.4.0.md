@@ -40,6 +40,8 @@ Novedades de la 0.4.0:
 - Instalador (Calamares) en español de México, con marca propia.
 - Menú y escritorio sin referencias al escritorio base: se presenta como
   DatherX OS.
+- El instalador solo aparece en la sesión viva: al instalar se quita del
+  escritorio, del menú y del panel.
 - Touchpad: un toque hace clic, dos dedos hacen clic derecho.
 - Si se instala junto a otro sistema (por ejemplo Arch Linux o Windows), el
   menú de arranque los muestra.
@@ -48,8 +50,12 @@ Novedades de la 0.4.0:
 - Herramientas propias: bienvenida, ayuda, «Acerca de DatherX», diagnóstico,
   apariencia y buscador de actualizaciones.
 
-Requisitos: procesador de 64 bits, 4 GB de RAM, 20 GB de disco y un USB de
-4 GB o más (su contenido se borra). Secure Boot debe estar desactivado.
+Probada en hardware real el 15-12-2026: Sempron 145, 2 GB de RAM, instalación
+en disco completo.
+
+Requisitos: procesador de 64 bits, 2 GB de RAM (4 GB recomendados), 20 GB de
+disco y un USB de 4 GB o más (su contenido se borra). Secure Boot debe estar
+desactivado.
 
 Licencia: GNU GPL v3 o posterior.
 
@@ -75,7 +81,8 @@ GPL-3.0-or-later (subir también `LICENSE.txt`).
 ## Pendiente antes de publicar
 
 - Subir la ISO y `LICENSE.txt` (el archivo `LICENSE` del repo) al item de Archive.org.
-- Confirmar la instalación en equipo real (partición junto a Arch); si sale
-  bien, agregar a la descripción la fecha real de prueba en hardware.
+- Instalación en hardware real: hecha el 15-12-2026 en un Sempron 145 con
+  2 GB (disco completo). Falta repetirla con la ISO final corregida para
+  comprobar que ya no aparece el instalador.
 - Después de subir y verificar tamaño/SHA en Archive: pushear `web/**` (ya está
   parcheado con este SHA) y mergear `0.4.0-publicacion` sobre `main`.
