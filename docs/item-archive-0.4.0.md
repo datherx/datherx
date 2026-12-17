@@ -78,11 +78,24 @@ Linux, debian, xfce, distro, live-cd, spanish, mexico, datherx
 
 GPL-3.0-or-later (subir también `LICENSE.txt`).
 
-## Pendiente antes de publicar
+## Estado de publicación
 
-- Subir la ISO y `LICENSE.txt` (el archivo `LICENSE` del repo) al item de Archive.org.
-- Instalación en hardware real: hecha el 15-12-2026 en un Sempron 145 con
-  2 GB (disco completo). Falta repetirla con la ISO final corregida para
-  comprobar que ya no aparece el instalador.
-- Después de subir y verificar tamaño/SHA en Archive: pushear `web/**` (ya está
-  parcheado con este SHA) y mergear `0.4.0-publicacion` sobre `main`.
+Publicado en Archive.org el 16-12-2026.
+
+- `datherx-os-0.4.0-obsidiana-amd64.hybrid.iso` subida y ensamblada:
+  2 494 922 752 bytes.
+- MD5 en Archive.org: `f254d0e117718ebba60b9d0748533681` (idéntico al local).
+- SHA-1 en Archive.org: `7708848b3c0df51a922652ce6a23e634397f3fa7` (idéntico al local).
+- SHA-256 local verificado: `b96e4303833c6e37cfd3595b34ae53fbeeb9002e36ad2868fb1932768507b82e`.
+- `LICENSE.txt` subido y verificado (35 149 bytes, MD5 `1ebbd3e34237af26da5dc08a4e440464`).
+- Etiquetas aplicadas: Linux, debian, xfce, distro, live-cd, spanish, mexico, datherx.
+- La descripción incluye la licencia GNU GPL v3 o posterior y la suma SHA-256.
+
+## Pendiente
+
+- Repetir la instalación en hardware real (Sempron 145, 2 GB, disco completo)
+  con esta ISO final corregida para comprobar que el instalador ya no aparece
+  en el sistema instalado; la PC estaba apagada al publicar.
+- Archive.org no muestra el campo `sha256` calculado por el servidor; la
+  integridad se comprueba con el MD5/SHA-1 del item (coinciden con el local) y
+  el SHA-256 publicado en la web.
