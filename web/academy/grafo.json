@@ -113,6 +113,18 @@
       "ruta": "academy/circulacion-y-corazon.html"
     },
     {
+      "id": "escalas-mayores-y-menores",
+      "slug": "escalas-mayores-y-menores",
+      "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
+      "tipo": "disciplina",
+      "disciplina": "Música",
+      "tema": "Escalas, grados y armaduras",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-16",
+      "ruta": "academy/escalas-mayores-y-menores.html"
+    },
+    {
       "id": "pulso-compas-y-subdivision",
       "slug": "pulso-compas-y-subdivision",
       "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
@@ -267,6 +279,18 @@
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
       "ruta": "academy/practica-precio-por-unidad.html"
+    },
+    {
+      "id": "practica-velocidad-disolucion",
+      "slug": "practica-velocidad-disolucion",
+      "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+      "tipo": "practica",
+      "disciplina": "Química",
+      "tema": "Velocidad de disolución y factores que la afectan",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-16",
+      "ruta": "academy/practica-velocidad-disolucion.html"
     }
   ],
   "aristas": [
@@ -422,6 +446,27 @@
       "destino": "investigar-y-verificar",
       "tipo": "fundamenta",
       "origen_slug": "circulacion-y-corazon",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "escalas-mayores-y-menores",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "relacionado_con",
+      "origen_slug": "escalas-mayores-y-menores",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "escalas-mayores-y-menores",
+      "destino": "musica-ondas-y-proporciones",
+      "tipo": "relacionado_con",
+      "origen_slug": "escalas-mayores-y-menores",
+      "destino_slug": "musica-ondas-y-proporciones"
+    },
+    {
+      "origen": "escalas-mayores-y-menores",
+      "destino": "investigar-y-verificar",
+      "tipo": "fundamenta",
+      "origen_slug": "escalas-mayores-y-menores",
       "destino_slug": "investigar-y-verificar"
     },
     {
@@ -668,6 +713,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-precio-por-unidad",
       "destino_slug": "practica-leer-etiqueta-nutricional"
+    },
+    {
+      "origen": "practica-velocidad-disolucion",
+      "destino": "investigar-y-verificar",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-velocidad-disolucion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-velocidad-disolucion",
+      "destino": "practica-acidez-con-col-morada",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-velocidad-disolucion",
+      "destino_slug": "practica-acidez-con-col-morada"
+    },
+    {
+      "origen": "practica-velocidad-disolucion",
+      "destino": "practica-densidad-con-agua",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-velocidad-disolucion",
+      "destino_slug": "practica-densidad-con-agua"
     }
   ]
 }

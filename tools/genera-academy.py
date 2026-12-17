@@ -84,7 +84,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Química": {
         "orden": 4,
-        "descripcion": "Acidez y mezclas que cambian de color.",
+        "descripcion": "Acidez, disolución y mezclas que cambian de color.",
         "icono": _svg(
             '<path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/>'
             '<path d="M7.5 15h9"/>'
@@ -107,7 +107,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Música": {
         "orden": 7,
-        "descripcion": "Pulso, compás y por qué una octava es el doble.",
+        "descripcion": "Pulso, escalas y por qué una octava es el doble.",
         "icono": _svg(
             '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'
         ),

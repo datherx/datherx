@@ -208,6 +208,33 @@
     ]
   },
   {
+    "id": "escalas-mayores-y-menores",
+    "slug": "escalas-mayores-y-menores",
+    "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
+    "tipo": "disciplina",
+    "disciplina": "Música",
+    "tema": "Escalas, grados y armaduras",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-16",
+    "resumen": "Cómo se construyen las escalas mayor y menor a partir de tonos y semitonos, qué son los grados y las armaduras, y cómo se relacionan las tonalidades relativas y paralelas.",
+    "ruta": "academy/escalas-mayores-y-menores.html",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "pulso-compas-y-subdivision"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "musica-ondas-y-proporciones"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "investigar-y-verificar"
+      }
+    ]
+  },
+  {
     "id": "pulso-compas-y-subdivision",
     "slug": "pulso-compas-y-subdivision",
     "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
@@ -539,6 +566,33 @@
       {
         "tipo": "relacionado_con",
         "destino": "practica-leer-etiqueta-nutricional"
+      }
+    ]
+  },
+  {
+    "id": "practica-velocidad-disolucion",
+    "slug": "practica-velocidad-disolucion",
+    "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+    "tipo": "practica",
+    "disciplina": "Química",
+    "tema": "Velocidad de disolución y factores que la afectan",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-16",
+    "resumen": "Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total.",
+    "ruta": "academy/practica-velocidad-disolucion.html",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-acidez-con-col-morada"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-densidad-con-agua"
       }
     ]
   }
