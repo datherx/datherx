@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Preparar Academy sin conexión
+      - name: Preparar Academia sin conexión
         run: python3 tools/sincroniza-academy-iso.py
 
       - name: Construir ISO en contenedor Debian 13

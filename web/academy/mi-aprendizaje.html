@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi aprendizaje — DatherX Academy</title>
-<meta name="description" content="Panel local de DatherX Academy: progreso, investigaciones, laboratorios y respaldo en JSON, sin cuentas ni sincronización.">
+<title>Mi aprendizaje — DatherX Academia</title>
+<meta name="description" content="Panel local de DatherX Academia: progreso, investigaciones, laboratorios, wiki local y respaldo en JSON, sin cuentas ni sincronización.">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="https://datherx.github.io/datherx/academy/mi-aprendizaje.html">
 <meta name="robots" content="index, follow">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="DatherX">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://datherx.github.io/datherx/academy/mi-aprendizaje.html">
-<meta property="og:title" content="Mi aprendizaje — DatherX Academy">
-<meta property="og:description" content="Panel local de DatherX Academy: progreso, investigaciones, laboratorios y respaldo en JSON, sin cuentas ni sincronización.">
+<meta property="og:title" content="Mi aprendizaje — DatherX Academia">
+<meta property="og:description" content="Panel local de DatherX Academia: progreso, investigaciones, laboratorios, wiki local y respaldo en JSON, sin cuentas ni sincronización.">
 <meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mi aprendizaje — DatherX Academy">
-<meta name="twitter:description" content="Panel local de DatherX Academy: progreso, investigaciones, laboratorios y respaldo en JSON, sin cuentas ni sincronización.">
+<meta name="twitter:title" content="Mi aprendizaje — DatherX Academia">
+<meta name="twitter:description" content="Panel local de DatherX Academia: progreso, investigaciones, laboratorios, wiki local y respaldo en JSON, sin cuentas ni sincronización.">
 <meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -38,7 +38,7 @@
 
 <header class="barra">
   <div class="env">
-    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academia</span></a>
     <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
       <span></span><span></span><span></span>
     </button>
@@ -65,12 +65,13 @@
   <div class="env">
     <div class="rotulo">Mi aprendizaje</div>
     <h1>Tu recorrido, guardado solo en tu navegador</h1>
-    <p>Aquí se reúnen las marcas de progreso, las investigaciones y los registros de laboratorio que hayas guardado. No hay cuentas, no hay servidores y no se sincroniza entre dispositivos. Si quieres conservarlo, exporta el respaldo.</p>
+    <p>Aquí se reúnen las marcas de progreso, las investigaciones, los registros de laboratorio y la mesa de trabajo de la Wiki que hayas guardado. No hay cuentas, no hay servidores y no se sincroniza entre dispositivos. Si quieres conservarlo, exporta el respaldo.</p>
     <nav class="subnav" aria-label="Secciones de mi aprendizaje">
       <a href="#resumen">Resumen</a>
       <a href="#progreso">Progreso por disciplina</a>
       <a href="#investigaciones">Investigaciones</a>
       <a href="#laboratorios">Laboratorios</a>
+      <a href="#wiki-local">Wiki local</a>
       <a href="#respaldo">Respaldo</a>
     </nav>
   </div>
@@ -85,10 +86,11 @@
       <div class="tarjeta"><div class="rotulo">Investigaciones</div><p class="stat-num" id="stat-investigaciones">0</p></div>
       <div class="tarjeta"><div class="rotulo">Laboratorios</div><p class="stat-num" id="stat-laboratorios">0</p></div>
       <div class="tarjeta"><div class="rotulo">Rutas guardadas</div><p class="stat-num" id="stat-rutas">0</p></div>
+      <div class="tarjeta"><div class="rotulo">Notas y borradores wiki</div><p class="stat-num" id="stat-wiki">0</p></div>
     </div>
-    <p id="resumen-vacio" class="estado-vacio" style="margin-top:20px">Todavía no hay datos guardados en este navegador. Abre un artículo y usa «Mi cuaderno local», o registra una investigación o un laboratorio.</p>
+    <p id="resumen-vacio" class="estado-vacio" style="margin-top:20px">Todavía no hay datos guardados en este navegador. Abre un artículo y usa «Mi cuaderno local», registra una investigación o un laboratorio, o trabaja en la <a class="enlace" href="wiki.html#mesa-de-trabajo">mesa de trabajo de la Wiki</a>.</p>
     <div class="nota" style="margin-top:20px">
-      <strong>Sin JavaScript no hay panel.</strong> El contenido de Academy se lee igual, pero este resumen y los cuadernos necesitan JavaScript porque viven en <code>localStorage</code>. No se envía nada a internet.
+      <strong>Sin JavaScript no hay panel.</strong> El contenido de Academia se lee igual, pero este resumen y los cuadernos necesitan JavaScript porque viven en <code>localStorage</code>. No se envía nada a internet.
     </div>
   </div>
 </section>
@@ -119,11 +121,21 @@
   </div>
 </section>
 
+<section id="wiki-local">
+  <div class="env">
+    <p class="titulo">Wiki local</p>
+    <h2>Notas y borradores de artículo</h2>
+    <p class="parrafo">Lo que guardaste en la mesa de trabajo de la Wiki. Son notas y borradores locales: no se publican ni se envían a ningún servidor.</p>
+    <div id="lista-wiki-personal" class="lista-investigaciones"></div>
+    <p style="margin-top:18px"><a class="boton secundario chico" href="wiki.html#mesa-de-trabajo">Abrir mesa de trabajo de la Wiki</a></p>
+  </div>
+</section>
+
 <section id="respaldo">
   <div class="env">
     <p class="titulo">Respaldo</p>
     <h2>Exportar, importar o borrar</h2>
-    <p class="parrafo">El respaldo incluye cuaderno de artículos, investigaciones, laboratorios y rutas. Es un JSON legible. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas.</p>
+    <p class="parrafo">El respaldo incluye cuaderno de artículos, investigaciones, laboratorios, rutas y la mesa de trabajo de la Wiki (notas libres y borradores). Es un JSON legible. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas.</p>
     <div class="acciones">
       <button id="btn-exportar-todo" class="boton" type="button">Exportar todo (JSON)</button>
       <button id="btn-importar-todo" class="boton secundario" type="button">Importar respaldo</button>
@@ -132,19 +144,19 @@
     </div>
     <p id="estado-respaldo" class="estado-guardado" aria-live="polite"></p>
     <div class="nota" style="margin-top:18px">
-      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code> y <code>datherx_academy_rutas_v1</code>. Si borras los datos del sitio, se pierden. Exporta antes de limpiar el navegador.
+      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code>, <code>datherx_academy_rutas_v1</code>, <code>datherx_academia_wiki_notas_v1</code> y <code>datherx_academia_wiki_borradores_v1</code>. Si borras los datos del sitio, se pierden. Exporta antes de limpiar el navegador.
     </div>
   </div>
 </section>
 
-<script type="application/json" id="datos-catalogo">[{"slug":"como-usar-academy","titulo":"Cómo usar Academy sin perderte","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"investigar-y-verificar","titulo":"Investigar antes de asumir y distinguir qué sabes de verdad","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"ruta-de-entrada","titulo":"Ruta de entrada: seis fichas en un orden que tiene sentido","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"academy-sin-backend","titulo":"Cómo se construyó Academy sin backend","disciplina":"Software y web","tipo":"caso","nivel":"intermedio"},{"slug":"dos-versiones-mismo-archivo","titulo":"Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas","disciplina":"Software y web","tipo":"caso","nivel":"intermedio"},{"slug":"orden-ejecucion-idioma","titulo":"Orden de ejecución: por qué el idioma volvía a inglés","disciplina":"Sistemas y kernel","tipo":"caso","nivel":"inicial"},{"slug":"recurso-compartido-arranque","titulo":"Compartir un recurso común sin borrar el de otro","disciplina":"Sistemas y kernel","tipo":"caso","nivel":"intermedio"},{"slug":"circulacion-y-corazon","titulo":"El corazón y la circulación sanguínea: fundamentos básicos","disciplina":"Cuerpo y salud","tipo":"disciplina","nivel":"inicial"},{"slug":"escalas-mayores-y-menores","titulo":"Escalas mayores y menores: dos patrones sobre la misma octava","disciplina":"Música","tipo":"disciplina","nivel":"inicial"},{"slug":"pulso-compas-y-subdivision","titulo":"Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4","disciplina":"Música","tipo":"disciplina","nivel":"inicial"},{"slug":"razones-y-fracciones-equivalentes","titulo":"Razones y fracciones equivalentes: el mismo valor escrito distinto","disciplina":"Matemáticas","tipo":"disciplina","nivel":"inicial"},{"slug":"coordinacion-kernel-corazon","titulo":"Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)","disciplina":"Sistemas y kernel","tipo":"conexion","nivel":"inicial"},{"slug":"musica-ondas-y-proporciones","titulo":"Música, ondas y proporciones: por qué una octava es el doble","disciplina":"Física","tipo":"conexion","nivel":"intermedio"},{"slug":"laboratorio-aislado-verificacion","titulo":"Práctica aislada: probar una hipótesis sin tocar tu sistema real","disciplina":"Método y evidencia","tipo":"practica","nivel":"inicial"},{"slug":"practica-acidez-con-col-morada","titulo":"Práctica — medir acidez con col morada","disciplina":"Química","tipo":"practica","nivel":"inicial"},{"slug":"practica-densidad-con-agua","titulo":"Práctica — medir densidad con agua y una balanza de cocina","disciplina":"Física","tipo":"practica","nivel":"inicial"},{"slug":"practica-germinacion-frijol","titulo":"Práctica — germinar un frijol y probar qué necesita una semilla","disciplina":"Biología","tipo":"practica","nivel":"inicial"},{"slug":"practica-leer-etiqueta-nutricional","titulo":"Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente","disciplina":"Cuerpo y salud","tipo":"practica","nivel":"inicial"},{"slug":"practica-medir-altura-con-sombra","titulo":"Práctica — medir una altura con sombra y triángulos semejantes","disciplina":"Matemáticas","tipo":"practica","nivel":"inicial"},{"slug":"practica-medir-tu-pulso","titulo":"Práctica — medir tu pulso en reposo y después de moverte","disciplina":"Biología","tipo":"practica","nivel":"inicial"},{"slug":"practica-octava-con-regla","titulo":"Práctica — comprobar una octava con una regla","disciplina":"Física","tipo":"practica","nivel":"inicial"},{"slug":"practica-precio-por-unidad","titulo":"Práctica — comparar precio por unidad en el súper","disciplina":"Matemáticas","tipo":"practica","nivel":"inicial"},{"slug":"practica-velocidad-disolucion","titulo":"Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura","disciplina":"Química","tipo":"practica","nivel":"inicial"}]</script>
+<script type="application/json" id="datos-catalogo">[{"slug":"como-usar-academy","titulo":"Cómo usar Academia sin perderte","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"investigar-y-verificar","titulo":"Investigar antes de asumir y distinguir qué sabes de verdad","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"ruta-de-entrada","titulo":"Ruta de entrada: seis fichas en un orden que tiene sentido","disciplina":"Método y evidencia","tipo":"fundamento","nivel":"inicial"},{"slug":"academy-sin-backend","titulo":"Cómo se construyó Academia sin backend","disciplina":"Software y web","tipo":"caso","nivel":"intermedio"},{"slug":"dos-versiones-mismo-archivo","titulo":"Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas","disciplina":"Software y web","tipo":"caso","nivel":"intermedio"},{"slug":"orden-ejecucion-idioma","titulo":"Orden de ejecución: por qué el idioma volvía a inglés","disciplina":"Sistemas y kernel","tipo":"caso","nivel":"inicial"},{"slug":"recurso-compartido-arranque","titulo":"Compartir un recurso común sin borrar el de otro","disciplina":"Sistemas y kernel","tipo":"caso","nivel":"intermedio"},{"slug":"circulacion-y-corazon","titulo":"El corazón y la circulación sanguínea: fundamentos básicos","disciplina":"Cuerpo y salud","tipo":"disciplina","nivel":"inicial"},{"slug":"escalas-mayores-y-menores","titulo":"Escalas mayores y menores: dos patrones sobre la misma octava","disciplina":"Música","tipo":"disciplina","nivel":"inicial"},{"slug":"pulso-compas-y-subdivision","titulo":"Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4","disciplina":"Música","tipo":"disciplina","nivel":"inicial"},{"slug":"razones-y-fracciones-equivalentes","titulo":"Razones y fracciones equivalentes: el mismo valor escrito distinto","disciplina":"Matemáticas","tipo":"disciplina","nivel":"inicial"},{"slug":"coordinacion-kernel-corazon","titulo":"Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)","disciplina":"Sistemas y kernel","tipo":"conexion","nivel":"inicial"},{"slug":"musica-ondas-y-proporciones","titulo":"Música, ondas y proporciones: por qué una octava es el doble","disciplina":"Física","tipo":"conexion","nivel":"intermedio"},{"slug":"laboratorio-aislado-verificacion","titulo":"Práctica aislada: probar una hipótesis sin tocar tu sistema real","disciplina":"Método y evidencia","tipo":"practica","nivel":"inicial"},{"slug":"practica-acidez-con-col-morada","titulo":"Práctica — medir acidez con col morada","disciplina":"Química","tipo":"practica","nivel":"inicial"},{"slug":"practica-densidad-con-agua","titulo":"Práctica — medir densidad con agua y una balanza de cocina","disciplina":"Física","tipo":"practica","nivel":"inicial"},{"slug":"practica-germinacion-frijol","titulo":"Práctica — germinar un frijol y probar qué necesita una semilla","disciplina":"Biología","tipo":"practica","nivel":"inicial"},{"slug":"practica-leer-etiqueta-nutricional","titulo":"Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente","disciplina":"Cuerpo y salud","tipo":"practica","nivel":"inicial"},{"slug":"practica-medir-altura-con-sombra","titulo":"Práctica — medir una altura con sombra y triángulos semejantes","disciplina":"Matemáticas","tipo":"practica","nivel":"inicial"},{"slug":"practica-medir-tu-pulso","titulo":"Práctica — medir tu pulso en reposo y después de moverte","disciplina":"Biología","tipo":"practica","nivel":"inicial"},{"slug":"practica-octava-con-regla","titulo":"Práctica — comprobar una octava con una regla","disciplina":"Física","tipo":"practica","nivel":"inicial"},{"slug":"practica-precio-por-unidad","titulo":"Práctica — comparar precio por unidad en el súper","disciplina":"Matemáticas","tipo":"practica","nivel":"inicial"},{"slug":"practica-velocidad-disolucion","titulo":"Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura","disciplina":"Química","tipo":"practica","nivel":"inicial"}]</script>
 
 </main>
 
 <footer>
   <div class="env">
     <div>
-      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academia</div>
       <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
@@ -165,12 +177,12 @@
         <li><a href="investigar.html">Investigar</a></li>
         <li><a href="laboratorios.html">Laboratorios</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
-        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academy y DatherX</h3>
+      <h3>Academia y DatherX</h3>
       <ul>
         <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
@@ -181,7 +193,8 @@
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>
 </footer>

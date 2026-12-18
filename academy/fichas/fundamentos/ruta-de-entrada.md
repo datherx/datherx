@@ -23,10 +23,10 @@ relaciones:
   - relacionado_con:circulacion-y-corazon
   - relacionado_con:dos-versiones-mismo-archivo
 fuentes:
-  - DatherX Academy (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json
-  - DatherX Academy (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html
+  - DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json
+  - DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html
 limites:
-  - Esta ruta es una propuesta de quien escribe Academy, no una regla. Si otro orden te funciona, úsalo y dilo.
+  - Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo.
   - No mide tu nivel ni certifica nada; no hay evaluación automática.
   - Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta.
   - El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica.
@@ -34,13 +34,13 @@ limites:
 
 ## Por qué existe esta ficha
 
-Academy no tiene un orden obligatorio, y eso es a propósito: la visión dice que el futuro de cada persona le pertenece. Pero «sin orden obligatorio» no significa «sin ninguna ayuda»: trece fichas abiertas a la vez pueden paralizar más que orientar.
+Academia no tiene un orden obligatorio, y eso es a propósito: la visión dice que el futuro de cada persona le pertenece. Pero «sin orden obligatorio» no significa «sin ninguna ayuda»: trece fichas abiertas a la vez pueden paralizar más que orientar.
 
 Esta es **una** ruta posible. Sirve para empezar sin perderte y para ver qué se espera de ti en cada paso. Si la sigues completa, al final deberías poder escribir tu propia ficha; si la abandonas en el paso 2, igual te llevas algo.
 
 ## Los seis pasos
 
-### 1. [Cómo usar Academy](como-usar-academy.html) — entender el formato antes que el contenido
+### 1. [Cómo usar Academia](como-usar-academy.html) — entender el formato antes que el contenido
 
 **Por qué primero:** cada ficha trae estado (`verificado`, `experiencia`, `simulacion`, `propuesta`), fuentes y límites. Si no sabes leer eso, una propuesta te parecerá un hecho.
 
@@ -72,7 +72,7 @@ Esta es **una** ruta posible. Sirve para empezar sin perderte y para ver qué se
 
 ### 6. [Dos versiones, un archivo](dos-versiones-mismo-archivo.html) — un caso real, con el error incluido
 
-**Por qué al final:** los cinco pasos anteriores están ordenados. Este no: es el registro de algo que salió mal y todavía no se resuelve. Cierra la ruta mostrando de dónde sale el material de Academy, que no es de libros sino de construir y equivocarse con evidencia.
+**Por qué al final:** los cinco pasos anteriores están ordenados. Este no: es el registro de algo que salió mal y todavía no se resuelve. Cierra la ruta mostrando de dónde sale el material de Academia, que no es de libros sino de construir y equivocarse con evidencia.
 
 **Al terminar deberías poder:** explicar por qué dos copias de un mismo archivo pueden producir un resultado incompleto sin que nada avise.
 
@@ -86,7 +86,7 @@ No hay paso siete. A partir de aquí conviene elegir por interés, no por orden:
 
 ## La ruta frente a las secciones nuevas
 
-Esta ruta se escribió cuando Academy tenía trece fichas. Desde el 2026-12-17 existen más secciones y artículos, pero la idea sigue igual: es una entrada posible, no un requisito.
+Esta ruta se escribió cuando Academia tenía trece fichas. Desde el 2026-12-17 existen más secciones y artículos, pero la idea sigue igual: es una entrada posible, no un requisito.
 
 - **Explorar (`explorar.html`)** y **Wiki (`wiki.html`)** muestran el catálogo completo por disciplina, tipo y estado.
 - **Aprender (`aprender.html`)** calcula rutas con los prerrequisitos declarados; esta ruta de seis pasos puede servir como calentamiento, pero no reemplaza esa guía.

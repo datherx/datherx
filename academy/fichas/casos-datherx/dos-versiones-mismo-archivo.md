@@ -7,10 +7,10 @@ tema: Conflictos entre copias de trabajo y archivos generados
 nivel: intermedio
 estado: experiencia
 fecha_revision: 2026-12-13
-proyecto: DatherX OS y DatherX Academy
-version: 0.4.0 «Obsidiana» (en preparación) y Academy (13-12)
+proyecto: DatherX OS y DatherX Academia
+version: 0.4.0 «Obsidiana» (en preparación) y Academia (13-12)
 commit: 92603cb
-resumen: La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.
+resumen: La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.
 prerrequisitos:
   - Saber que un repositorio guarda versiones de archivos
   - Haber visto alguna vez un archivo XML o una lista de direcciones
@@ -37,7 +37,7 @@ limites:
 
 ## Qué pertenece a DatherX y qué puedes llevarte
 
-- **Contexto original (DatherX):** la web del sistema operativo se actualizaba en una copia de trabajo detenida en el tiempo, mientras Academy, en otra rama, agregaba páginas y reescribía el mapa del sitio.
+- **Contexto original (DatherX):** la web del sistema operativo se actualizaba en una copia de trabajo detenida en el tiempo, mientras Academia, en otra rama, agregaba páginas y reescribía el mapa del sitio.
 - **Idea transferible:** cuando dos trabajos distintos escriben **el mismo archivo generado**, el resultado no depende de quién tuvo mejor intención, sino de qué copia se publique al final. Y si la copia es vieja, el archivo no sale con error: sale incompleto.
 
 ## Qué es un mapa del sitio y por qué importa
@@ -55,7 +55,7 @@ El 2026-12-13, al revisar el estado de la copia de trabajo del OS antes de conti
 | Rama publicada (`origin/main`) | 15 |
 | Copia de trabajo del OS | 1 |
 
-La copia de trabajo estaba **siete commits atrás**: no tenía ninguno de los cambios de Academy. Su archivo no estaba «roto»; era el archivo correcto de una versión anterior, cuando el sitio todavía tenía una sola página. El problema es que, al commitear esa copia tal como estaba, el mapa habría vuelto a una sola dirección y las catorce páginas de Academy habrían desaparecido del mapa aunque siguieran existiendo y respondiendo.
+La copia de trabajo estaba **siete commits atrás**: no tenía ninguno de los cambios de Academia. Su archivo no estaba «roto»; era el archivo correcto de una versión anterior, cuando el sitio todavía tenía una sola página. El problema es que, al commitear esa copia tal como estaba, el mapa habría vuelto a una sola dirección y las catorce páginas de Academia habrían desaparecido del mapa aunque siguieran existiendo y respondiendo.
 
 ## La parte que casi nadie mira
 
@@ -71,7 +71,7 @@ No es un error de sintaxis: el programa no se rompe. Es un programa que fue corr
 
 ## La decisión propuesta (todavía sin ejecutar)
 
-Antes de publicar la 0.4.0, la copia de trabajo tiene que **traer primero los siete commits de Academy** y luego aplicar sus propios cambios. El mapa no se resuelve eligiendo una de las dos versiones: se resuelve dejando que el generador lo reescriba con todas las fichas y comprobando que la fecha de la portada sea la correcta.
+Antes de publicar la 0.4.0, la copia de trabajo tiene que **traer primero los siete commits de Academia** y luego aplicar sus propios cambios. El mapa no se resuelve eligiendo una de las dos versiones: se resuelve dejando que el generador lo reescriba con todas las fichas y comprobando que la fecha de la portada sea la correcta.
 
 Además, el script del OS debería dejar de suponer cuántos registros hay. La forma sana es que la fecha solo se cambie en la entrada de la portada, o que el mapa lo genere un solo programa para todas las páginas.
 

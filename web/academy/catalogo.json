@@ -2,14 +2,14 @@
   {
     "id": "como-usar-academy",
     "slug": "como-usar-academy",
-    "titulo": "Cómo usar Academy sin perderte",
+    "titulo": "Cómo usar Academia sin perderte",
     "tipo": "fundamento",
     "disciplina": "Método y evidencia",
-    "tema": "Uso de Academy",
+    "tema": "Uso de Academia",
     "nivel": "inicial",
     "estado": "verificado",
     "fecha_revision": "2026-12-17",
-    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
+    "resumen": "Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
     "ruta": "academy/como-usar-academy.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md",
     "relaciones": [
@@ -36,7 +36,7 @@
       "Usar el cuaderno local solo si te sirve"
     ],
     "fuentes": [
-      "Especificación fundacional de DatherX Academy (secciones 21 y 22) — https://github.com/datherx/datherx",
+      "Especificación fundacional de DatherX Academia (secciones 21 y 22) — https://github.com/datherx/datherx",
       "Archivo en el repositorio — academy/esquema.md",
       "Archivo en el repositorio — academy/vision.md"
     ],
@@ -79,7 +79,7 @@
       "Niveles reales de aprendizaje"
     ],
     "fuentes": [
-      "Especificación fundacional de DatherX Academy (Secciones 2, 7 y 15) — https://github.com/datherx/datherx"
+      "Especificación fundacional de DatherX Academia (Secciones 2, 7 y 15) — https://github.com/datherx/datherx"
     ],
     "limites": [
       "Es una guía general de método; cada disciplina (como medicina, derecho o física experimental) tiene protocolos propios más estrictos que deben respetarse aparte."
@@ -134,11 +134,11 @@
       "Un caso real enseña lo que una explicación ordenada no muestra"
     ],
     "fuentes": [
-      "DatherX Academy (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json",
-      "DatherX Academy (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html"
+      "DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json",
+      "DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html"
     ],
     "limites": [
-      "Esta ruta es una propuesta de quien escribe Academy, no una regla. Si otro orden te funciona, úsalo y dilo.",
+      "Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo.",
       "No mide tu nivel ni certifica nada; no hay evaluación automática.",
       "Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta.",
       "El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica."
@@ -147,14 +147,14 @@
   {
     "id": "academy-sin-backend",
     "slug": "academy-sin-backend",
-    "titulo": "Cómo se construyó Academy sin backend",
+    "titulo": "Cómo se construyó Academia sin backend",
     "tipo": "caso",
     "disciplina": "Software y web",
     "tema": "Sitios estáticos y mejora progresiva",
     "nivel": "intermedio",
     "estado": "experiencia",
     "fecha_revision": "2026-12-13",
-    "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+    "resumen": "Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
     "ruta": "academy/academy-sin-backend.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md",
     "relaciones": [
@@ -190,7 +190,7 @@
       "El cuaderno personal vive en el navegador; si se borran los datos del sitio, se pierde.",
       "GitHub Pages solo entrega archivos estáticos: no ejecuta código del servidor ni procesos en segundo plano."
     ],
-    "proyecto": "DatherX Academy",
+    "proyecto": "DatherX Academia",
     "version": "primera versión pública",
     "commit": "8552e16"
   },
@@ -204,7 +204,7 @@
     "nivel": "intermedio",
     "estado": "experiencia",
     "fecha_revision": "2026-12-13",
-    "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+    "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
     "ruta": "academy/dos-versiones-mismo-archivo.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/dos-versiones-mismo-archivo.md",
     "relaciones": [
@@ -243,8 +243,8 @@
       "Los detalles de git y de GitHub Pages no se generalizan a otros sistemas sin revisar cómo guardan versiones.",
       "No se publica ninguna ruta local ni credencial; solo nombres de archivo y commits del repositorio."
     ],
-    "proyecto": "DatherX OS y DatherX Academy",
-    "version": "0.4.0 «Obsidiana» (en preparación) y Academy (13-12)",
+    "proyecto": "DatherX OS y DatherX Academia",
+    "version": "0.4.0 «Obsidiana» (en preparación) y Academia (13-12)",
     "commit": "92603cb"
   },
   {
@@ -548,7 +548,7 @@
       "Límites explícitos de toda comparación"
     ],
     "fuentes": [
-      "Especificación fundacional de DatherX Academy (Sección 6) — https://github.com/datherx/datherx",
+      "Especificación fundacional de DatherX Academia (Sección 6) — https://github.com/datherx/datherx",
       "OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction"
     ],
     "limites": [
@@ -644,7 +644,7 @@
       "Limpieza al terminar un experimento"
     ],
     "fuentes": [
-      "Especificación fundacional de DatherX Academy (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx"
+      "Especificación fundacional de DatherX Academia (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx"
     ],
     "limites": [
       "Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo.",

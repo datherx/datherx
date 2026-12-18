@@ -18,7 +18,7 @@ relaciones:
   - aplicacion_de:investigar-y-verificar
   - relacionado_con:recurso-compartido-arranque
 fuentes:
-  - Especificación fundacional de DatherX Academy (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx
+  - Especificación fundacional de DatherX Academia (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx
 limites:
   - Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo.
   - No requiere permisos de administrador (sudo).
@@ -44,7 +44,7 @@ cd /tmp/practica-academy
 Escribe una frase sencilla en un archivo y calcula su suma SHA-256:
 
 ```sh
-printf 'Hola Academy\n' > prueba.txt
+printf 'Hola Academia\n' > prueba.txt
 sha256sum prueba.txt
 ```
 

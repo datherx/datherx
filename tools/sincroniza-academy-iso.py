@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DatherX OS — copia DatherX Academy al árbol de la ISO (uso sin conexión).
+"""DatherX OS — copia DatherX Academia al árbol de la ISO (uso sin conexión).
 
 Uso:
     tools/sincroniza-academy-iso.py          copia web/ al staging de la ISO
@@ -62,12 +62,12 @@ def main() -> int:
     copias = elementos()
     for origen in copias:
         if not origen.exists():
-            print(f"ERROR: falta {origen.relative_to(RAIZ)} (¿faltó generar Academy?)", file=sys.stderr)
+            print(f"ERROR: falta {origen.relative_to(RAIZ)} (¿faltó generar Academia?)", file=sys.stderr)
             return 1
 
     indice = ORIGEN / "academy" / "index.html"
-    if "DatherX Academy" not in indice.read_text(encoding="utf-8"):
-        print("ERROR: web/academy/index.html no parece la portada de Academy", file=sys.stderr)
+    if "DatherX Academia" not in indice.read_text(encoding="utf-8"):
+        print("ERROR: web/academy/index.html no parece la portada de Academia", file=sys.stderr)
         return 1
 
     if args.check:
@@ -80,7 +80,7 @@ def main() -> int:
                 print(f"DESACTUALIZADO: {p}", file=sys.stderr)
             print("Ejecuta tools/sincroniza-academy-iso.py para actualizar el staging.", file=sys.stderr)
             return 1
-        print("OK: Academy de la ISO sincronizada con web/")
+        print("OK: Academia de la ISO sincronizada con web/")
         return 0
 
     if DESTINO.exists():
@@ -96,7 +96,7 @@ def main() -> int:
     archivos = [p for p in DESTINO.rglob("*") if p.is_file()]
     bytes_totales = sum(p.stat().st_size for p in archivos)
     print(
-        f"Academy para la ISO: {len(archivos)} archivos, "
+        f"Academia para la ISO: {len(archivos)} archivos, "
         f"{bytes_totales / 1024:.0f} KB en {DESTINO.relative_to(RAIZ)}"
     )
     return 0

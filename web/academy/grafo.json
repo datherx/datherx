@@ -19,14 +19,14 @@
     {
       "id": "como-usar-academy",
       "slug": "como-usar-academy",
-      "titulo": "Cómo usar Academy sin perderte",
+      "titulo": "Cómo usar Academia sin perderte",
       "tipo": "fundamento",
       "disciplina": "Método y evidencia",
-      "tema": "Uso de Academy",
+      "tema": "Uso de Academia",
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-17",
-      "resumen": "Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
+      "resumen": "Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
       "conceptos": [
         "Empezar por un interés real, no por un orden impuesto",
         "Leer el estado, las fuentes y los límites de cada ficha",
@@ -75,14 +75,14 @@
     {
       "id": "academy-sin-backend",
       "slug": "academy-sin-backend",
-      "titulo": "Cómo se construyó Academy sin backend",
+      "titulo": "Cómo se construyó Academia sin backend",
       "tipo": "caso",
       "disciplina": "Software y web",
       "tema": "Sitios estáticos y mejora progresiva",
       "nivel": "intermedio",
       "estado": "experiencia",
       "fecha_revision": "2026-12-13",
-      "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+      "resumen": "Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
       "conceptos": [
         "Contenido versionable separado de la presentación",
         "Generación estática a partir de Markdown",
@@ -102,7 +102,7 @@
       "nivel": "intermedio",
       "estado": "experiencia",
       "fecha_revision": "2026-12-13",
-      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
       "conceptos": [
         "Un archivo generado por dos herramientas distintas se pelea consigo mismo",
         "Trabajar en una copia vieja no da error; da una versión incompleta",

@@ -6,12 +6,12 @@
     {
       "id": "academy-sin-backend",
       "slug": "academy-sin-backend",
-      "titulo": "Cómo se construyó Academy sin backend",
+      "titulo": "Cómo se construyó Academia sin backend",
       "disciplina": "Software y web",
       "tema": "Sitios estáticos y mejora progresiva",
       "nivel": "intermedio",
       "estado": "experiencia",
-      "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+      "resumen": "Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
       "fundamentos": [
         "Contenido versionable separado de la presentación",
         "Generación estática a partir de Markdown",
@@ -31,7 +31,7 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md",
       "ruta": "academy/academy-sin-backend.html",
-      "proyecto": "DatherX Academy",
+      "proyecto": "DatherX Academia",
       "version": "primera versión pública",
       "commit": "8552e16",
       "commit_url": "https://github.com/datherx/datherx/commit/8552e16"
@@ -44,7 +44,7 @@
       "tema": "Conflictos entre copias de trabajo y archivos generados",
       "nivel": "intermedio",
       "estado": "experiencia",
-      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
       "fundamentos": [
         "Un archivo generado por dos herramientas distintas se pelea consigo mismo",
         "Trabajar en una copia vieja no da error; da una versión incompleta",
@@ -67,8 +67,8 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/dos-versiones-mismo-archivo.md",
       "ruta": "academy/dos-versiones-mismo-archivo.html",
-      "proyecto": "DatherX OS y DatherX Academy",
-      "version": "0.4.0 «Obsidiana» (en preparación) y Academy (13-12)",
+      "proyecto": "DatherX OS y DatherX Academia",
+      "version": "0.4.0 «Obsidiana» (en preparación) y Academia (13-12)",
       "commit": "92603cb",
       "commit_url": "https://github.com/datherx/datherx/commit/92603cb"
     },

@@ -105,10 +105,10 @@ case "$VERSION_ESPERADA" in
     done
     if [ -f "$RAIZ/usr/share/datherx/web/academy/index.html" ] \
        && [ -f "$RAIZ/usr/share/datherx/web/academy/catalogo.json" ]; then
-      if grep -q 'DatherX Academy' "$RAIZ/usr/share/datherx/web/academy/index.html"; then
-        ok "la portada sin conexión es la de Academy"
+      if grep -Eq 'DatherX (Academia|Academy)' "$RAIZ/usr/share/datherx/web/academy/index.html"; then
+        ok "la portada sin conexión es la de Academia"
       else
-        mal "la portada sin conexión no parece la de Academy"
+        mal "la portada sin conexión no parece la de Academia"
       fi
     fi
     if [ -f "$RAIZ/usr/share/applications/datherx-academy.desktop" ] \

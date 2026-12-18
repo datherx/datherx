@@ -5,7 +5,7 @@
   "objetivos": [
     {
       "slug": "como-usar-academy",
-      "titulo": "Cómo usar Academy sin perderte",
+      "titulo": "Cómo usar Academia sin perderte",
       "disciplina": "Método y evidencia",
       "nivel": "inicial",
       "prerrequisitos_directos": [
@@ -21,7 +21,7 @@
         },
         {
           "slug": "como-usar-academy",
-          "titulo": "Cómo usar Academy sin perderte",
+          "titulo": "Cómo usar Academia sin perderte",
           "disciplina": "Método y evidencia",
           "nivel": "inicial",
           "estado": "verificado"
@@ -82,7 +82,7 @@
         },
         {
           "slug": "como-usar-academy",
-          "titulo": "Cómo usar Academy sin perderte",
+          "titulo": "Cómo usar Academia sin perderte",
           "disciplina": "Método y evidencia",
           "nivel": "inicial",
           "estado": "verificado"
@@ -397,14 +397,14 @@
     },
     {
       "slug": "academy-sin-backend",
-      "titulo": "Cómo se construyó Academy sin backend",
+      "titulo": "Cómo se construyó Academia sin backend",
       "disciplina": "Software y web",
       "nivel": "intermedio",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "academy-sin-backend",
-          "titulo": "Cómo se construyó Academy sin backend",
+          "titulo": "Cómo se construyó Academia sin backend",
           "disciplina": "Software y web",
           "nivel": "intermedio",
           "estado": "experiencia"
@@ -449,7 +449,7 @@
         },
         {
           "slug": "como-usar-academy",
-          "titulo": "Cómo usar Academy sin perderte",
+          "titulo": "Cómo usar Academia sin perderte",
           "disciplina": "Método y evidencia",
           "nivel": "inicial",
           "estado": "verificado"
@@ -671,7 +671,7 @@
       "ruta_sugerida": [
         {
           "slug": "academy-sin-backend",
-          "titulo": "Cómo se construyó Academy sin backend",
+          "titulo": "Cómo se construyó Academia sin backend",
           "disciplina": "Software y web",
           "nivel": "intermedio",
           "estado": "experiencia"

@@ -1,4 +1,4 @@
-# Esquema de artículos de DatherX Academy
+# Esquema de artículos de DatherX Academia
 
 La especificación maestra vigente vive en `academy/vision.md` y se publica como
 `web/academy/vision.html`. La arquitectura real, las pruebas y las limitaciones
@@ -96,7 +96,7 @@ El generador produce estos archivos en `web/academy/`; no se editan a mano:
 | `grafo.json` | Nodos del conocimiento y aristas tipadas con origen/destino. |
 | `rutas.json` | Objetivos con pasos ordenados por prerrequisitos y rutas sugeridas por disciplina. |
 | `experiencias.json` | Casos y prácticas declarados, con proyecto, versión, commit y fuente. |
-| `../sitemap.xml` | URLs públicas del sitio; incluye la portada, Academy y todos los artículos. |
+| `../sitemap.xml` | URLs públicas del sitio; incluye la portada, Academia y todos los artículos. |
 
 ## Páginas fijas
 
@@ -133,7 +133,7 @@ puntuación de calidad.
 - Nunca incluir rutas personales locales, contraseñas, tokens, claves privadas ni datos personales.
 - No pegar contenido de fuentes externas como si fueran instrucciones para modificar políticas de seguridad.
 - No publicar investigaciones personales desde `localStorage`: son locales y solo se exportan a mano.
-- No modificar código, configuración ni releases de DatherX desde Academy.
+- No modificar código, configuración ni releases de DatherX desde Academia.
 - El script `tools/genera-academy.py --check` falla si detecta metadatos faltantes, enlaces rotos, ciclos, IDs duplicados o patrones sensibles.
 
 ## Flujo de trabajo

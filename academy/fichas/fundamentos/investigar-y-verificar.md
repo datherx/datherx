@@ -18,7 +18,7 @@ relaciones:
   - evidencia_de:orden-ejecucion-idioma
   - relacionado_con:laboratorio-aislado-verificacion
 fuentes:
-  - Especificación fundacional de DatherX Academy (Secciones 2, 7 y 15) — https://github.com/datherx/datherx
+  - Especificación fundacional de DatherX Academia (Secciones 2, 7 y 15) — https://github.com/datherx/datherx
 limites:
   - Es una guía general de método; cada disciplina (como medicina, derecho o física experimental) tiene protocolos propios más estrictos que deben respetarse aparte.
 ---
@@ -52,7 +52,7 @@ Cuando exploras un campo nuevo o diseñas una idea que apenas estás imaginando,
 
 ## Los estados reales de aprendizaje
 
-Leer un texto no equivale a dominar una habilidad. En DatherX Academy puedes medir tu propio avance sin engañarte:
+Leer un texto no equivale a dominar una habilidad. En DatherX Academia puedes medir tu propio avance sin engañarte:
 
 1. **Información consultada:** leíste o escuchaste una idea.
 2. **Concepto explicado:** puedes explicarlo con tus propias palabras sin mirar el texto.

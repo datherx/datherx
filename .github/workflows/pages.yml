@@ -4,7 +4,7 @@ name: pages
 # URL: https://<usuario>.github.io/datherx/  ·  o dominio propio después.
 #
 # El trabajo «validar» corre antes del despliegue: si el contenido de
-# Academy está desincronizado, tiene enlaces rotos o cita commits que no
+# Academia está desincronizado, tiene enlaces rotos o cita commits que no
 # existen, no se publica nada. Para saltarlo en una emergencia, ejecuta
 # el workflow a mano y revisa el error en la pestaña Actions.
 

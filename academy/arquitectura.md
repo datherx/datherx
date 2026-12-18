@@ -1,4 +1,4 @@
-# Arquitectura de DatherX Academy
+# Arquitectura de DatherX Academia
 
 Arquitectura real, modelo de datos, pipeline, seguridad, pruebas y limitaciones conocidas
 
@@ -6,7 +6,7 @@ Documento de mantenimiento. Describe lo que existe y lo que falta; no es una pro
 
 ## 1. Alcance y principios
 
-DatherX Academy es un sistema estático de conocimiento, aprendizaje e investigación publicado dentro del sitio de DatherX en GitHub Pages. Esta arquitectura sigue la especificación maestra de `academy/vision.md` (56 secciones) con una regla práctica: **primero se implementa y se prueba lo que funciona sin backend, sin cuentas y sin IA obligatoria**.
+DatherX Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado dentro del sitio de DatherX en GitHub Pages. Esta arquitectura sigue la especificación maestra de `academy/vision.md` (56 secciones) con una regla práctica: **primero se implementa y se prueba lo que funciona sin backend, sin cuentas y sin IA obligatoria**.
 
 Principios aplicados:
 
@@ -15,7 +15,7 @@ Principios aplicados:
 - **Sin backend ni rastreo.** No hay servidor propio, base de datos, cookies, analítica ni cuentas.
 - **Contenido versionado.** La fuente es Markdown con metadatos; el HTML y los JSON derivados se regeneran.
 - **Trazabilidad.** Cada artículo enlaza a su archivo fuente y a su historial en Git; cada `caso` declara proyecto, versión y commit verificado.
-- **No modificar DatherX automáticamente.** Academy lee y documenta experiencias autorizadas; no escribe código, configuración ni releases de DatherX OS.
+- **No modificar DatherX automáticamente.** Academia lee y documenta experiencias autorizadas; no escribe código, configuración ni releases de DatherX OS.
 
 ## 2. Inventario del repositorio
 
@@ -31,15 +31,16 @@ Principios aplicados:
 | `tools/valida-web.py` | Valida enlaces internos, anclas, sitemap, canonical, descripciones, JSON-LD y FAQ del sitio. |
 | `tools/sincroniza-academy-iso.py` | Copia `web/academy` y recursos al staging de la ISO. No versiona la copia. |
 | `web/academy/` | Salida generada y recursos estáticos (`academy.css`, `academy.js`, imágenes). |
-| `web/sitemap.xml` | Sitemap del sitio; incluye la portada, Academy y todos los artículos. |
+| `web/sitemap.xml` | Sitemap del sitio; incluye la portada, Academia y todos los artículos. |
 | `.github/workflows/pages.yml` | Ejecuta validaciones y publica `web/` en GitHub Pages al hacer push a `main`. |
-| `.github/workflows/academy-check.yml` | Vuelve a validar Academy en pushes y pull requests. |
+| `.github/workflows/academy-check.yml` | Vuelve a validar Academia en pushes y pull requests. |
 
 Inventario de funciones de la interfaz:
 
 - Portada (`index.html`), `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html`, `linea-temporal.html`, `aprender.html`, `investigar.html`, `laboratorios.html`, `mi-aprendizaje.html`, `vision.html`, `arquitectura.html` y una página por artículo.
 - Datos derivados: `catalogo.json`, `grafo.json`, `rutas.json` y `experiencias.json`.
-- Cuadernos locales en `localStorage` para progreso por artículo, investigaciones, laboratorios yrutas.
+- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable, disciplinas, estados, procedencia y mesa de trabajo local para notas libres y borradores de artículo con vista previa Markdown. La marca visible del sitio es «DatherX Academia»; se conservan slugs, URLs y claves internas `datherx_academy_*`.
+- Cuadernos locales en `localStorage` para progreso por artículo, investigaciones, laboratorios, rutas, notas libres (`datherx_academia_wiki_notas_v1`) y borradores de artículo (`datherx_academia_wiki_borradores_v1`).
 
 ## 3. Arquitectura por capas
 
@@ -75,7 +76,7 @@ La separación es deliberada: el contenido no depende de JavaScript; los datos d
 - `calcular_requiere`, `detectar_ciclos`, `ruta_hasta`, `construir_rutas`: orientan las relaciones `prerrequisito`, rechazan ciclos y producen rutas topológicas deterministas.
 - `render_*`: construyen las páginas sin usar plantillas externas ni dependencias.
 - `construir_experiencias`: deriva el catálogo de experiencias y prácticas declaradas.
-- `actualizar_sitemap`: conserva las URLs del sitio que no son de Academy y añade las de Academy.
+- `actualizar_sitemap`: conserva las URLs del sitio que no son de Academia y añade las de Academia.
 
 ## 4. Modelo de datos
 
@@ -97,7 +98,7 @@ Cada relación tiene `tipo` y `destino` (slug). Tipos válidos: `prerrequisito`,
 | Grafo | `grafo.json` | Nodos con conceptos y aristas tipadas con origen/destino. |
 | Rutas | `rutas.json` | Objetivos con pasos ordenados y rutas sugeridas por disciplina. |
 | Experiencias | `experiencias.json` | Casos y prácticas declarados, con commit, fuente y relaciones. |
-| Estado personal | `localStorage` | Cuaderno, investigaciones, laboratorios y rutas marcadas. |
+| Estado personal | `localStorage` | Cuaderno, investigaciones, laboratorios, rutas marcadas, notas libres y borradores de la Wiki. |
 
 No existen tablas separadas para genealogía, conexiones y línea temporal: las tres vistas leen las mismas fichas y relaciones. Esto evita inconsistencias entre vistas.
 
@@ -125,9 +126,9 @@ El pipeline es idempotente: ejecutar el generador dos veces con las mismas fuent
 - **Detección de secretos y rutas locales.** `PATRONES_SENSIBLES` rechaza rutas personales, tokens de GitHub, contraseñas de prueba y rutas de montaje locales en fichas y documentos.
 - **Enlaces internos validados.** Las fichas solo pueden enlazar a slugs existentes o a páginas fijas conocidas. Los enlaces externos se abren con `rel="noopener noreferrer"`.
 - **Contenido externo no confiable.** Las fuentes se citan como texto; el generador no ejecuta instrucciones ni código de fuentes externas. Las fichas no pueden modificar políticas de seguridad.
-- **Sin ejecución arbitraria.** Los laboratorios son prácticas de bajo riesgo; las que implican código se hacen en VM o contenedor aislado. Academy no expone un ejecutor de código.
-- **Aislamiento de datos personales.** El cuaderno, las investigaciones y los laboratorios viven en `localStorage`; no se envían al sitio ni se publican. La exportación es manual.
-- **Separación DatherX/Academy.** Academy consume el historial y la documentación; no escribe en `distro/`, releases, configuración de producción ni infraestructura.
+- **Sin ejecución arbitraria.** Los laboratorios son prácticas de bajo riesgo; las que implican código se hacen en VM o contenedor aislado. Academia no expone un ejecutor de código.
+- **Aislamiento de datos personales.** El cuaderno, las investigaciones, los laboratorios, las rutas, las notas libres y los borradores de la Wiki viven en `localStorage`; no se envían al sitio ni se publican. La exportación es manual y la mesa de trabajo no publica nada por sí sola.
+- **Separación DatherX/Academia.** Academia consume el historial y la documentación; no escribe en `distro/`, releases, configuración de producción ni infraestructura.
 - **Reversibilidad.** Todo cambio de contenido queda en Git y puede revertirse. Los datos derivados se regeneran; no hay estado oculto.
 
 ## 7. Pruebas y validaciones
@@ -138,14 +139,17 @@ El pipeline es idempotente: ejecutar el generador dos veces con las mismas fuent
 | `python3 tools/valida-web.py` | Enlaces internos, anclas, sitemap, canonical, descripciones, JSON-LD y FAQ del sitio. |
 | `tidy -qe web/academy/*.html` | Errores de marcado HTML. |
 | `node --check web/academy/academy.js` | Sintaxis del JavaScript. |
-| `python3 tools/sincroniza-academy-iso.py --check` | Staging de Academy para la ISO sincronizado. |
+| `python3 tools/sincroniza-academy-iso.py --check` | Staging de Academia para la ISO sincronizado. |
 
 Pruebas funcionales que se hacen a mano después de cada entrega:
 
 - Abrir la portada, `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html`, `linea-temporal.html`, `aprender.html`, `investigar.html`, `laboratorios.html`, `mi-aprendizaje.html`, `vision.html` y `arquitectura.html`.
 - Probar filtros en Explorar y Wiki; construir una ruta en Aprender; guardar una investigación y un laboratorio; exportar e importar en Mi aprendizaje.
+- En la Wiki: crear y editar una nota libre, usarla en un borrador, comprobar la vista previa Markdown, guardar y editar el borrador, y ver el conteo y la lista en Mi aprendizaje.
 - Revisar que el sitio siga siendo legible con JavaScript desactivado.
-- Comprobar enlace de «Cómo usar Academy» y navegación desde la portada.
+- Comprobar enlace de «Cómo usar Academia» y navegación desde la portada.
+
+Prueba de humo automatizada con Firefox headless (2026-12-17, sobre `http://127.0.0.1`): **47 de 47 comprobaciones correctas**. Cubrió filtros y orden de la Wiki, creación/edición de notas y borradores, generación de Markdown con frontmatter y validación de relaciones, marcas locales en Explorar, constructor de rutas con casillas de conocidos, alta y edición/cancelación en Investigar y Laboratorios, estadísticas y lista de la Wiki en Mi aprendizaje, y carga sin errores de las vistas nuevas.
 
 Escenarios de la especificación (sección 50):
 
@@ -167,7 +171,7 @@ Escenarios de la especificación (sección 50):
 | 2. Modelo de conocimiento | Cumplida en lo esencial | Grafo, relaciones tipadas, genealogía, conexiones, línea temporal, datos derivados. | Visualizaciones más ricas y filtros del grafo. |
 | 3. Guía adaptativa | Parcial | Rutas por prerrequisitos, constructor de rutas, marcas de «ya lo sé», cuaderno personal. | Evaluación de comprensión, adaptación según ejercicios y detección de lagunas. |
 | 4. Transferencia de experiencias | Parcial | Catálogo de casos y prácticas, conexiones interdisciplinarias, ejemplos por plantilla. | Captura incremental desde repositorios y generación algorítmica de ejemplos. |
-| 5. Investigación y automatización | Inicial | Registro local de investigaciones, estados y fuentes; validaciones reproducibles. | Búsqueda externa, contraste de fuentes, pipeline de propuestas y publicación supervisada. |
+| 5. Investigación y automatización | Inicial | Registro local de investigaciones, estados y fuentes; mesa de trabajo de la Wiki con notas libres y borradores convertibles a plantilla; validaciones reproducibles. | Búsqueda externa, contraste de fuentes, pipeline de propuestas y publicación supervisada. |
 | 6. Consolidación | Parcial | Pruebas automáticas, documentación, accesibilidad básica y respaldo local. | Pruebas con personas reales, auditoría de accesibilidad y rendimiento a mayor escala. |
 
 ## 9. Limitaciones conocidas
@@ -177,9 +181,10 @@ Escenarios de la especificación (sección 50):
 - **No hay evaluación de comprensión.** El progreso es una marca personal (`consultado`, `explicado`, `ejercitado`, `verificado`), no una medición automática.
 - **No hay captura incremental desde DatherX.** Las experiencias son fichas `caso` con commit verificado; el pipeline no lee commits nuevos por sí solo.
 - **No hay backend ni sincronización.** El estado personal vive en un navegador. Exportar/importar es manual.
-- **Búsqueda local limitada.** Los filtros recorren el DOM; no hay índice invertido ni búsqueda difusa.
+- **Búsqueda local limitada.** Los filtros recorren el DOM; no hay índice invertido ni búsqueda difusa. Buscar en la Wiki no incluye notas locales ni consulta internet.
+- **Mesa de trabajo Wiki local.** Las notas y borradores viven solo en el navegador; el borrador se copia o descarga como `.md`, pero no se valida ni se publica desde la página (el paso siguiente es `genera-academy.py --check` y un cambio por Git). No rellena contenido automáticamente.
 - **Contenido pequeño.** El catálogo es todavía una muestra; no cubre todas las disciplinas ni reemplaza fuentes especializadas.
-- **Disciplinas de alto riesgo.** Medicina, química, ingeniería, derecho o seguridad requieren fuentes profesionales y supervisión. Academy solo ofrece educación general y límites explícitos.
+- **Disciplinas de alto riesgo.** Medicina, química, ingeniería, derecho o seguridad requieren fuentes profesionales y supervisión. Academia solo ofrece educación general y límites explícitos.
 - **Accesibilidad y rendimiento.** Hay navegación por teclado, contraste y alternativas textuales básicas; falta auditoría formal con lectores de pantalla y pruebas en dispositivos de gama baja.
 - **ISO 0.4.x.** La copia sin conexión se integra en la ISO actual basada en Debian. El reinicio de DatherX OS sobre LFS es una decisión posterior y no cambia esta arquitectura web.
 
@@ -223,8 +228,8 @@ Escenarios de la especificación (sección 50):
 - **D-004. Un solo modelo de conocimiento.** Genealogía, conexiones y línea temporal se derivan de las mismas fichas; no hay bases paralelas.
 - **D-005. Estado personal local.** El cuaderno vive en `localStorage` con exportación JSON; no hay cuentas ni sincronización.
 - **D-006. Visión anterior archivada.** La especificación de 27 secciones se conserva en `academy/historial/` para no perder trazabilidad.
-- **D-007. Academy no toca DatherX OS.** La integración es de lectura y documentación; las propuestas educativas no modifican producción.
-- **D-008. Reinicio de DatherX OS fuera de esta capa.** El paso a LFS y el nuevo propósito del sistema operativo se planifican aparte; Academy web sigue siendo el núcleo de conocimiento.
+- **D-007. Academia no toca DatherX OS.** La integración es de lectura y documentación; las propuestas educativas no modifican producción.
+- **D-008. Reinicio de DatherX OS fuera de esta capa.** El paso a LFS y el nuevo propósito del sistema operativo se planifican aparte; Academia web sigue siendo el núcleo de conocimiento.
 
 ## 12. Criterios de aceptación
 
@@ -255,3 +260,4 @@ Escenarios de la especificación (sección 50):
 ## 13. Registro de cambios de esta documentación
 
 - **2026-12-17.** Se documenta la arquitectura tras añadir las secciones Explorar, Wiki, Genealogía, Línea temporal, Aprender, Investigar, Laboratorios y Mi aprendizaje, los datos derivados `rutas.json` y `experiencias.json`, la validación de ciclos e IDs duplicados y el cuaderno local ampliado a investigaciones y laboratorios.
+- **2026-12-17.** Se añade la mesa de trabajo de la Wiki (notas libres, borradores con vista previa Markdown, importación desde Investigar, exportación JSON), filtros y orden de la tabla Wiki con marcas locales, cancelación de edición en Investigar y Laboratorios, panel de la Wiki en Mi aprendizaje, y el renombrado visible a «DatherX Academia». Validado con 23 fichas, 37 páginas, 2293 enlaces internos, 47/47 pruebas de humo en Firefox headless y staging de la ISO sincronizado.

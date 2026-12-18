@@ -1,6 +1,6 @@
 name: academy-check
 
-# Valida las fichas y el HTML generado de DatherX Academy.
+# Valida las fichas y el HTML generado de DatherX Academia.
 # No publica nada: solo avisa si el contenido está desincronizado,
 # tiene enlaces rotos, commits inexistentes o datos sensibles.
 
@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   validar:
-    name: Validar Academy
+    name: Validar Academia
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio con historial

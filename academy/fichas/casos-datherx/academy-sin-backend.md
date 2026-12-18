@@ -1,5 +1,5 @@
 ---
-titulo: Cómo se construyó Academy sin backend
+titulo: Cómo se construyó Academia sin backend
 slug: academy-sin-backend
 tipo: caso
 disciplina: Software y web
@@ -7,10 +7,10 @@ tema: Sitios estáticos y mejora progresiva
 nivel: intermedio
 estado: experiencia
 fecha_revision: 2026-12-13
-proyecto: DatherX Academy
+proyecto: DatherX Academia
 version: primera versión pública
 commit: 8552e16
-resumen: Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.
+resumen: Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.
 prerrequisitos:
   - Saber que una página web se descarga como archivos HTML, CSS y JavaScript
   - No se requiere servidor propio ni experiencia con bases de datos
@@ -37,14 +37,14 @@ limites:
 
 ## Qué pertenece a DatherX y qué puedes llevarte
 
-- **Contexto original:** publicar Academy dentro de la web de DatherX usando GitHub Pages, sin backend y sin cuentas.
+- **Contexto original:** publicar Academia dentro de la web de DatherX usando GitHub Pages, sin backend y sin cuentas.
 - **Idea transferable:** separar el contenido de su presentación, generar archivos estáticos y comprobar automáticamente que lo publicado coincide con la fuente.
 
 ## El problema
 
-Academy necesitaba publicar fichas, casos y referencias verificables, pero no quería arrastrar infraestructura desde el primer día. Tampoco podía depender de una IA, de una base de datos remota ni de un servicio que hubiera que mantener aparte.
+Academia necesitaba publicar fichas, casos y referencias verificables, pero no quería arrastrar infraestructura desde el primer día. Tampoco podía depender de una IA, de una base de datos remota ni de un servicio que hubiera que mantener aparte.
 
-Al mismo tiempo, la web de DatherX ya se publicaba como sitio estático en GitHub Pages. Añadir un servidor solo para Academy habría creado dos sistemas que mantener, dos formas de autenticación y un costo innecesario para una primera versión.
+Al mismo tiempo, la web de DatherX ya se publicaba como sitio estático en GitHub Pages. Añadir un servidor solo para Academia habría creado dos sistemas que mantener, dos formas de autenticación y un costo innecesario para una primera versión.
 
 ## La decisión
 
@@ -78,18 +78,18 @@ Ese modo no escribe nada: compara lo que debería generarse con lo que está gua
 - Que no haya rutas personales, tokens ni contraseñas.
 - Que no queden páginas HTML huérfanas en `web/academy/`.
 
-La primera publicación llevó seis fichas. Esta es la séptima. El flujo de GitHub Actions `academy-check` repite la validación cuando cambian las fichas, el generador o el HTML de Academy, con el historial completo del repositorio para poder comprobar los commits citados.
+La primera publicación llevó seis fichas. Esta es la séptima. El flujo de GitHub Actions `academy-check` repite la validación cuando cambian las fichas, el generador o el HTML de Academia, con el historial completo del repositorio para poder comprobar los commits citados.
 
 ## Por qué no hay backend (todavía)
 
-Un backend tendría sentido si Academy necesitara cuentas, sincronización entre dispositivos, búsqueda sobre miles de fichas o contenido que cambia sin volver a publicar. Nada de eso era necesario para la primera versión.
+Un backend tendría sentido si Academia necesitara cuentas, sincronización entre dispositivos, búsqueda sobre miles de fichas o contenido que cambia sin volver a publicar. Nada de eso era necesario para la primera versión.
 
 La decisión tiene límites claros:
 
 - **No hay cuentas ni progreso en la nube.** El cuaderno es local y se puede exportar, pero no se sincroniza solo.
 - **No hay búsqueda de texto completo en el servidor.** Los filtros actuales trabajan sobre las tarjetas ya cargadas.
 - **No hay actualización automática de fuentes externas.** Cada ficha declara su fecha de revisión y sus límites.
-- **No hay IA integrada.** Academy se lee y se usa sin ella.
+- **No hay IA integrada.** Academia se lee y se usa sin ella.
 
 Si alguna de esas necesidades aparece de verdad, se puede evaluar una solución. Agregarla antes de tener la necesidad sería construir una promesa, no una capacidad.
 
@@ -103,11 +103,11 @@ Piensa en un catálogo impreso de una biblioteca:
 
 Un catálogo en línea con base de datos se actualiza al instante, pero necesita servidor, respaldo, permisos y alguien que lo mantenga. Ninguno de los dos es mejor en abstracto: depende de cuánto cambie la información, quién la use y qué recursos haya.
 
-Academy eligió el catálogo reproducible para empezar. La comparación se rompe si se usa para afirmar que un sitio estático «siempre es mejor»: para ventas en tiempo real, mensajería o datos médicos críticos, un sistema estático no alcanza.
+Academia eligió el catálogo reproducible para empezar. La comparación se rompe si se usa para afirmar que un sitio estático «siempre es mejor»: para ventas en tiempo real, mensajería o datos médicos críticos, un sistema estático no alcanza.
 
 ## Cómo comprobar lo aprendido
 
-1. Abre Academy y desactiva JavaScript en el navegador. Comprueba que las fichas siguen leyéndose y que solo desaparecen los filtros y el cuaderno.
+1. Abre Academia y desactiva JavaScript en el navegador. Comprueba que las fichas siguen leyéndose y que solo desaparecen los filtros y el cuaderno.
 2. Toma una nota breve y conviértela en HTML sin backend, a mano o con un script pequeño. Ábrela en el navegador y revisa que sus enlaces funcionen.
 3. Explica por qué guardar el HTML generado ayuda a GitHub Pages y qué riesgo crea. Después, explica cómo lo resuelve `--check`.
 

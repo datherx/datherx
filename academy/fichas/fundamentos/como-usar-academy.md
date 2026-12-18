@@ -1,13 +1,13 @@
 ---
-titulo: Cómo usar Academy sin perderte
+titulo: Cómo usar Academia sin perderte
 slug: como-usar-academy
 tipo: fundamento
 disciplina: Método y evidencia
-tema: Uso de Academy
+tema: Uso de Academia
 nivel: inicial
 estado: verificado
 fecha_revision: 2026-12-17
-resumen: Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
+resumen: Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
 fundamentos:
@@ -20,7 +20,7 @@ relaciones:
   - relacionado_con:laboratorio-aislado-verificacion
   - relacionado_con:ruta-de-entrada
 fuentes:
-  - Especificación fundacional de DatherX Academy (secciones 21 y 22) — https://github.com/datherx/datherx
+  - Especificación fundacional de DatherX Academia (secciones 21 y 22) — https://github.com/datherx/datherx
   - Archivo en el repositorio — academy/esquema.md
   - Archivo en el repositorio — academy/vision.md
 limites:
@@ -32,7 +32,7 @@ limites:
 
 ## No hay un orden obligatorio
 
-Academy no te pide empezar por informática ni terminar todas las fichas. Puedes entrar por donde tengas una pregunta real:
+Academia no te pide empezar por informática ni terminar todas las fichas. Puedes entrar por donde tengas una pregunta real:
 
 - **Por interés:** busca una disciplina o un tema que ya te llame la atención.
 - **Por caso:** empieza por un problema real de DatherX y sigue las conexiones hacia otras áreas.
@@ -40,9 +40,9 @@ Academy no te pide empezar por informática ni terminar todas las fichas. Puedes
 
 Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cambiarla.
 
-## Las secciones de Academy
+## Las secciones de Academia
 
-Academy tiene varias formas de recorrer el mismo conocimiento. No son sitios distintos ni bases de datos separadas: todas leen los mismos artículos y relaciones.
+Academia tiene varias formas de recorrer el mismo conocimiento. No son sitios distintos ni bases de datos separadas: todas leen los mismos artículos y relaciones.
 
 - **Inicio (`index.html`):** portada con disciplinas, ciclo de aprendizaje y estado general.
 - **Explorar (`explorar.html`):** catálogo con filtros por texto, disciplina, tipo y nivel; incluye un índice de temas y fundamentos.
@@ -98,7 +98,7 @@ Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado 
 
 Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de JavaScript.
 
-## Atajos para moverte por Academy
+## Atajos para moverte por Academia
 
 - **Índice en cada artículo:** si tiene varias secciones, al inicio aparece «En este artículo» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.
 - **Seguir explorando:** al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina, la genealogía, el mapa de conexiones y esta guía.
@@ -133,7 +133,7 @@ Leer una ficha te deja en el primer estado. No es poco, pero no es lo mismo que 
 
 ## Si algo falta o está mal
 
-Academy se corrige con evidencia. Si una fuente no existe, una fecha no coincide o una explicación te parece incompleta, abre un issue en el repositorio de DatherX con:
+Academia se corrige con evidencia. Si una fuente no existe, una fecha no coincide o una explicación te parece incompleta, abre un issue en el repositorio de DatherX con:
 
 - El nombre o enlace de la ficha.
 - La parte exacta que quieres corregir.
@@ -141,9 +141,9 @@ Academy se corrige con evidencia. Si una fuente no existe, una fecha no coincide
 
 No incluyas datos personales, contraseñas ni información privada.
 
-## Lo que Academy no decide por ti
+## Lo que Academia no decide por ti
 
-Academy no elige tu profesión, tu proyecto ni qué significa tener éxito. Tampoco convierte el recorrido de quien construye DatherX en una regla para ti.
+Academia no elige tu profesión, tu proyecto ni qué significa tener éxito. Tampoco convierte el recorrido de quien construye DatherX en una regla para ti.
 
 Puedes usar una ficha para aprender algo y terminar construyendo algo que no tenga ninguna relación con DatherX. Eso no es desviarse: es el punto.
 
@@ -152,8 +152,8 @@ Puedes usar una ficha para aprender algo y terminar construyendo algo que no ten
 Haz este ejercicio con un tema que quieras aprender esta semana:
 
 1. Escribe qué quieres entender y por qué.
-2. Busca una ficha de Academy o una fuente confiable que lo aborde.
+2. Busca una ficha de Academia o una fuente confiable que lo aborde.
 3. Anota un límite de esa fuente y una pregunta que todavía no responda.
 4. Diseña una comprobación pequeña que puedas hacer sin arriesgar nada real.
 
-Si puedes completar esos cuatro pasos, ya estás usando Academy como entorno de investigación, no solo como lista de lecturas.
+Si puedes completar esos cuatro pasos, ya estás usando Academia como entorno de investigación, no solo como lista de lecturas.
