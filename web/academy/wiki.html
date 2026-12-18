@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki — DatherX Academy</title>
+<meta name="description" content="Wiki viva de DatherX Academy: artículos con procedencia, fuentes, límites, estado e historial, agrupados por disciplina.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/wiki.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/wiki.html">
+<meta property="og:title" content="Wiki — DatherX Academy">
+<meta property="og:description" content="Wiki viva de DatherX Academy: artículos con procedencia, fuentes, límites, estado e historial, agrupados por disciplina.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wiki — DatherX Academy">
+<meta name="twitter:description" content="Wiki viva de DatherX Academy: artículos con procedencia, fuentes, límites, estado e historial, agrupados por disciplina.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1080px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 14px; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academy</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html" class="activo" aria-current="page">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Wiki viva</div>
+    <h1>El conocimiento compartido, artículo por artículo</h1>
+    <p>La wiki reúne los artículos de Academy y conserva su identificador, procedencia, fuentes, límites, estado e historial. Las fichas existentes se migran a este formato sin borrar contenido: cambia la presentación y el modelo de relaciones, no lo que ya sabías.</p>
+    <nav class="subnav" aria-label="Secciones de la wiki">
+      <a href="#indice">Índice completo</a>
+      <a href="#por-disciplina">Por disciplina</a>
+      <a href="#estados">Estados</a>
+      <a href="#procedencia">Procedencia e historial</a>
+    </nav>
+  </div>
+</section>
+
+<section>
+  <div class="env">
+    <div class="cuadricula" style="margin-bottom:24px">
+      <div class="tarjeta"><div class="rotulo">Artículos</div><p class="stat-num">23</p><p class="muted" style="margin:0">en 9 disciplinas</p></div>
+      <div class="tarjeta"><div class="rotulo">Relaciones</div><p class="stat-num">63</p><p class="muted" style="margin:0"><a class="enlace" href="conexiones.html">Ver el grafo</a></p></div>
+      <div class="tarjeta"><div class="rotulo">Fuentes</div><p class="stat-num">58</p><p class="muted" style="margin:0">citadas en los artículos</p></div>
+      <div class="tarjeta"><div class="rotulo">Última revisión</div><p class="stat-num fecha">2026-12-17</p><p class="muted" style="margin:0">según <code>fecha_revision</code></p></div>
+    </div>
+
+    <h2 id="indice">Índice completo</h2>
+    <p class="parrafo">Filtra por texto, disciplina, tipo, nivel o estado. La tabla se lee completa sin JavaScript; los controles solo ocultan filas en tu navegador.</p>
+
+    <div id="controles-wiki" class="controles oculto">
+      <label class="controles-busqueda">Buscar en la wiki
+        <input id="filtro-wiki" type="search" autocomplete="off" placeholder="Ej. pulso, kernel, germinación, evidencia...">
+      </label>
+      <label>Disciplina
+        <select id="filtro-disciplina-wiki"><option value="">Todas las disciplinas</option><option value="Método y evidencia">Método y evidencia</option><option value="Matemáticas">Matemáticas</option><option value="Física">Física</option><option value="Química">Química</option><option value="Biología">Biología</option><option value="Cuerpo y salud">Cuerpo y salud</option><option value="Música">Música</option><option value="Sistemas y kernel">Sistemas y kernel</option><option value="Software y web">Software y web</option></select>
+      </label>
+      <label>Tipo
+        <select id="filtro-tipo-wiki">
+          <option value="">Todos los tipos</option>
+          <option value="fundamento">Fundamento</option><option value="caso">Caso de estudio</option><option value="disciplina">Disciplina</option><option value="conexion">Conexión interdisciplinaria</option><option value="practica">Práctica aislada</option>
+        </select>
+      </label>
+      <label>Estado
+        <select id="filtro-estado-wiki">
+          <option value="">Todos los estados</option>
+          <option value="verificado">Verificado</option><option value="experiencia">Experiencia registrada</option><option value="propuesta">Propuesta</option>
+        </select>
+      </label>
+      <div id="contador-wiki" class="contador" aria-live="polite">23 artículos</div>
+    </div>
+
+    <p id="sin-resultados-wiki" class="estado-vacio oculto" role="status">No hay artículos que coincidan con esos filtros.</p>
+
+    <div class="tabla-env">
+      <table class="tabla-wiki">
+        <thead>
+          <tr><th>Artículo</th><th>Disciplina</th><th>Tipo</th><th>Nivel</th><th>Estado</th><th>Revisión</th></tr>
+        </thead>
+        <tbody>
+          <tr data-disciplina="Método y evidencia" data-tipo="fundamento" data-nivel="inicial" data-estado="verificado" data-texto="Cómo usar Academy sin perderte Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio. Uso de Academy Método y evidencia Empezar por un interés real, no por un orden impuesto Leer el estado, las fuentes y los límites de cada ficha Distinguir consultar de comprender y de verificar Usar el cuaderno local solo si te sirve"><td><a class="enlace" href="como-usar-academy.html">Cómo usar Academy sin perderte</a><br><span class="wiki-resumen">Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.</span></td><td>Método y evidencia</td><td>Fundamento</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-17</td></tr><tr data-disciplina="Método y evidencia" data-tipo="fundamento" data-nivel="inicial" data-estado="verificado" data-texto="Investigar antes de asumir y distinguir qué sabes de verdad Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo. Investigación y verificación Método y evidencia Investigar antes de asumir Distinguir hecho, hipótesis e interpretación Niveles reales de aprendizaje"><td><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><br><span class="wiki-resumen">Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo.</span></td><td>Método y evidencia</td><td>Fundamento</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Método y evidencia" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica aislada: probar una hipótesis sin tocar tu sistema real Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales. Experimentación segura en entorno aislado Método y evidencia Aislamiento del entorno de pruebas antes de experimentar Evidencia reproducible mediante suma SHA-256 Limpieza al terminar un experimento"><td><a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><br><span class="wiki-resumen">Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.</span></td><td>Método y evidencia</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Método y evidencia" data-tipo="fundamento" data-nivel="inicial" data-estado="propuesta" data-texto="Ruta de entrada: seis fichas en un orden que tiene sentido Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito. Recorrido inicial sugerido Método y evidencia Un orden ayuda a no perderse, pero no define qué debes aprender Primero el método, después el contenido, después la medición Una disciplina de riesgo se lee distinto que una de cálculo Un caso real enseña lo que una explicación ordenada no muestra"><td><a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><br><span class="wiki-resumen">Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.</span></td><td>Método y evidencia</td><td>Fundamento</td><td>Inicial</td><td><span class="badge estado-propuesta">Propuesta</span></td><td>2026-12-17</td></tr><tr data-disciplina="Matemáticas" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — comparar precio por unidad en el súper Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase. Razón, tasa unitaria y precio por unidad Matemáticas Una tasa compara cantidades con unidades distintas (pesos y gramos) Una tasa unitaria lleva el denominador a 1 unidad (o a una base común como 100 g) El precio por unidad permite comparar ofertas de tamaños distintos con la misma base La cuenta solo compara precio; no decide por ti calidad, necesidad o desperdicio"><td><a class="enlace" href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a><br><span class="wiki-resumen">Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.</span></td><td>Matemáticas</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-15</td></tr><tr data-disciplina="Matemáticas" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — medir una altura con sombra y triángulos semejantes Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales. Triángulos semejantes y medición indirecta Matemáticas Dos triángulos semejantes tienen la misma forma: ángulos iguales y lados en la misma proporción Si el sol pega con el mismo ángulo, el objeto y su sombra forman triángulos semejantes Una medición indirecta se calcula; conviene comprobar si el resultado tiene sentido Un error de medición pequeño se multiplica al escalar"><td><a class="enlace" href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a><br><span class="wiki-resumen">Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales.</span></td><td>Matemáticas</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-15</td></tr><tr data-disciplina="Matemáticas" data-tipo="disciplina" data-nivel="inicial" data-estado="verificado" data-texto="Razones y fracciones equivalentes: el mismo valor escrito distinto Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica. Fracciones equivalentes, razones y tasas unitarias Matemáticas Una fracción representa partes de un entero Multiplicar numerador y denominador por el mismo número no cambia el valor Simplificar es quitar factores comunes, no cambiar la cantidad Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas La tasa unitaria permite comparar precios o velocidades de forma justa"><td><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a><br><span class="wiki-resumen">Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica.</span></td><td>Matemáticas</td><td>Disciplina</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Física" data-tipo="conexion" data-nivel="intermedio" data-estado="verificado" data-texto="Música, ondas y proporciones: por qué una octava es el doble Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas. Frecuencia, proporciones e intervalos musicales Física El sonido es una onda longitudinal con frecuencia, longitud de onda y rapidez La rapidez, la frecuencia y la longitud de onda se relacionan con v = f·λ Una octava corresponde a duplicar la frecuencia Al encadenar intervalos, las proporciones se multiplican, no se suman La afinación moderna (temperamento igual) divide la octava en 12 pasos iguales en proporción, no en frecuencia"><td><a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a><br><span class="wiki-resumen">Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas.</span></td><td>Física</td><td>Conexión interdisciplinaria</td><td>Intermedio</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Física" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — comprobar una octava con una regla Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada. Ondas estacionarias en una cuerda Física La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L) Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f Una octava corresponde a duplicar la frecuencia Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»"><td><a class="enlace" href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a><br><span class="wiki-resumen">Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.</span></td><td>Física</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Física" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — medir densidad con agua y una balanza de cocina Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden. Densidad, volumen por desplazamiento y medición Física La densidad es masa por unidad de volumen (ρ = m/V) El volumen de un objeto irregular se puede medir por desplazamiento de agua Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde Medir con instrumentos caseros da aproximaciones; hay que declarar el error"><td><a class="enlace" href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a><br><span class="wiki-resumen">Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden.</span></td><td>Física</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-15</td></tr><tr data-disciplina="Química" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — medir acidez con col morada Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros. Ácidos, bases e indicadores naturales Química El pH mide la concentración de iones hidronio en una escala de 0 a 14 Las antocianinas cambian de color según el pH porque son ácidos débiles Un indicador no da un valor exacto; da un intervalo Una práctica se juzga por su registro y sus límites, no por lo bonito del color"><td><a class="enlace" href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a><br><span class="wiki-resumen">Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.</span></td><td>Química</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-14</td></tr><tr data-disciplina="Química" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total. Velocidad de disolución y factores que la afectan Química Disolución es el proceso en que un soluto se dispersa en un solvente hasta formar una mezcla homogénea La velocidad de disolución aumenta con más superficie expuesta, agitación o temperatura La velocidad no es lo mismo que la solubilidad: cuánto se disuelve no es cuánto tarda Una comparación justa cambia una variable a la vez y mantiene iguales las demás"><td><a class="enlace" href="practica-velocidad-disolucion.html">Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura</a><br><span class="wiki-resumen">Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total.</span></td><td>Química</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-16</td></tr><tr data-disciplina="Biología" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — germinar un frijol y probar qué necesita una semilla Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste. Germinación, dormancia y variables Biología Una semilla puede estar en dormancia (metabolismo muy bajo) hasta que las condiciones sean favorables Germinar no es «echarle agua y ya»: la humedad, la temperatura y la luz pueden importar según la especie Una comparación justa cambia una sola condición a la vez (variable) y mantiene las demás iguales Registrar fechas y cambios es la evidencia; la memoria sola se equivoca"><td><a class="enlace" href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><br><span class="wiki-resumen">Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.</span></td><td>Biología</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-14</td></tr><tr data-disciplina="Biología" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — medir tu pulso en reposo y después de moverte Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición. Pulso, frecuencia cardiaca y medición Biología El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel La frecuencia se expresa como una tasa: latidos por minuto El pulso en reposo cambia con edad, condición física, emociones y medicamentos Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado"><td><a class="enlace" href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><br><span class="wiki-resumen">Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.</span></td><td>Biología</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-15</td></tr><tr data-disciplina="Cuerpo y salud" data-tipo="disciplina" data-nivel="inicial" data-estado="verificado" data-texto="El corazón y la circulación sanguínea: fundamentos básicos Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano. Sistema cardiovascular Cuerpo y salud Estructura en cuatro cámaras y válvulas unidireccionales Doble circuito: pulmonar y sistémico Conducción eléctrica propia desde el nodo sinoauricular"><td><a class="enlace" href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><br><span class="wiki-resumen">Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano.</span></td><td>Cuerpo y salud</td><td>Disciplina</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Cuerpo y salud" data-tipo="practica" data-nivel="inicial" data-estado="verificado" data-texto="Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque. Lectura crítica de etiquetas nutricionales Cuerpo y salud La información clave empieza por la porción (serving size) y las porciones por envase Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)"><td><a class="enlace" href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><br><span class="wiki-resumen">Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.</span></td><td>Cuerpo y salud</td><td>Práctica aislada</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-15</td></tr><tr data-disciplina="Música" data-tipo="disciplina" data-nivel="inicial" data-estado="verificado" data-texto="Escalas mayores y menores: dos patrones sobre la misma octava Cómo se construyen las escalas mayor y menor a partir de tonos y semitonos, qué son los grados y las armaduras, y cómo se relacionan las tonalidades relativas y paralelas. Escalas, grados y armaduras Música Un semitono es la distancia entre dos teclas contiguas del piano; un tono son dos semitonos La escala mayor asciende con el patrón T-T-S-T-T-T-S (W-W-H-W-W-W-H) La escala menor natural sigue T-S-T-T-S-T-T; la armónica y la melódica son variantes de ella Cada grado de la escala tiene un número, un nombre y una función Las tonalidades relativas comparten armadura; las paralelas comparten tónica"><td><a class="enlace" href="escalas-mayores-y-menores.html">Escalas mayores y menores: dos patrones sobre la misma octava</a><br><span class="wiki-resumen">Cómo se construyen las escalas mayor y menor a partir de tonos y semitonos, qué son los grados y las armaduras, y cómo se relacionan las tonalidades relativas y paralelas.</span></td><td>Música</td><td>Disciplina</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-16</td></tr><tr data-disciplina="Música" data-tipo="disciplina" data-nivel="inicial" data-estado="verificado" data-texto="Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4 Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos. Métrica y compás en la notación occidental Música El pulso es la referencia sobre la que se mide el tiempo El compás agrupa pulsos; la subdivisión parte cada pulso El número de arriba indica la agrupación; el de abajo, qué figura cuenta Dos compases distintos pueden tener el mismo número de corcheas"><td><a class="enlace" href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><br><span class="wiki-resumen">Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos.</span></td><td>Música</td><td>Disciplina</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Sistemas y kernel" data-tipo="caso" data-nivel="intermedio" data-estado="verificado" data-texto="Compartir un recurso común sin borrar el de otro Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos. Convivencia en espacios compartidos Sistemas y kernel Separación por espacios de nombres (carpetas propias) No tocar rutas genéricas cuando ya están ocupadas Pruebas de no regresión con sumas de verificación"><td><a class="enlace" href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><br><span class="wiki-resumen">Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.</span></td><td>Sistemas y kernel</td><td>Caso de estudio</td><td>Intermedio</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Sistemas y kernel" data-tipo="conexion" data-nivel="inicial" data-estado="verificado" data-texto="Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía) Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica. Analogías y límites entre disciplinas Sistemas y kernel Una analogía sirve para formular preguntas, no para sustituir fundamentos Semejanzas funcionales vs mecanismos físicos reales Límites explícitos de toda comparación"><td><a class="enlace" href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><br><span class="wiki-resumen">Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica.</span></td><td>Sistemas y kernel</td><td>Conexión interdisciplinaria</td><td>Inicial</td><td><span class="badge estado-verificado">Verificado</span></td><td>2026-12-13</td></tr><tr data-disciplina="Sistemas y kernel" data-tipo="caso" data-nivel="inicial" data-estado="experiencia" data-texto="Orden de ejecución: por qué el idioma volvía a inglés Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden. Procesos en cadena y estado compartido Sistemas y kernel El orden en que ocurren los pasos cambia el resultado final Estado compartido y sobrescritura silenciosa Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste"><td><a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><br><span class="wiki-resumen">Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.</span></td><td>Sistemas y kernel</td><td>Caso de estudio</td><td>Inicial</td><td><span class="badge estado-experiencia">Experiencia registrada</span></td><td>2026-12-13</td></tr><tr data-disciplina="Software y web" data-tipo="caso" data-nivel="intermedio" data-estado="experiencia" data-texto="Cómo se construyó Academy sin backend Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados. Sitios estáticos y mejora progresiva Software y web Contenido versionable separado de la presentación Generación estática a partir de Markdown Validación automática antes de publicar Mejora progresiva: primero HTML, después JavaScript Independencia de servicios obligatorios y de IA"><td><a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a><br><span class="wiki-resumen">Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.</span></td><td>Software y web</td><td>Caso de estudio</td><td>Intermedio</td><td><span class="badge estado-experiencia">Experiencia registrada</span></td><td>2026-12-13</td></tr><tr data-disciplina="Software y web" data-tipo="caso" data-nivel="intermedio" data-estado="experiencia" data-texto="Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una. Conflictos entre copias de trabajo y archivos generados Software y web Un archivo generado por dos herramientas distintas se pelea consigo mismo Trabajar en una copia vieja no da error; da una versión incompleta Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince Antes de publicar hay que comparar con la versión remota, no solo con la propia"><td><a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><br><span class="wiki-resumen">La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.</span></td><td>Software y web</td><td>Caso de estudio</td><td>Intermedio</td><td><span class="badge estado-experiencia">Experiencia registrada</span></td><td>2026-12-13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:10px">Datos: <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="grafo.json">grafo.json</a>.</p>
+  </div>
+</section>
+
+<section id="por-disciplina">
+  <div class="env">
+    <p class="titulo">Por disciplina</p>
+    <h2>El mismo conocimiento, agrupado para explorar</h2>
+    <div class="rejilla-disciplinas">
+      <article class="disc-card" id="disc-metodo-y-evidencia">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 2 2 3.5-4"/></svg></span>
+    <span class="disc-cuenta">4 artículos</span>
+  </div>
+  <h3>Método y evidencia</h3>
+  <p class="disc-desc">Investigar, comprobar y aprender sin perderte.</p>
+  <ul class="disc-lista disc-vista"><li><a href="como-usar-academy.html">Cómo usar Academy sin perderte</a><span class="disc-sub">Fundamento · Verificado</span></li><li><a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><span class="disc-sub">Fundamento · Verificado</span></li><li><a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><span class="disc-sub">Práctica aislada · Verificado</span></li></ul>
+  <details class="disc-detalles"><summary>Ver los 4 artículos</summary><ul class="disc-lista disc-resto"><li><a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><span class="disc-sub">Fundamento · Propuesta</span></li></ul></details>
+</article><article class="disc-card" id="disc-matematicas">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/></svg></span>
+    <span class="disc-cuenta">3 artículos</span>
+  </div>
+  <h3>Matemáticas</h3>
+  <p class="disc-desc">Razones, sombras y precios para comparar.</p>
+  <ul class="disc-lista disc-vista"><li><a href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a><span class="disc-sub">Práctica aislada · Verificado</span></li><li><a href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a><span class="disc-sub">Práctica aislada · Verificado</span></li><li><a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a><span class="disc-sub">Disciplina · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-fisica">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
+    <span class="disc-cuenta">3 artículos</span>
+  </div>
+  <h3>Física</h3>
+  <p class="disc-desc">Ondas, sonido y densidad con medidas caseras.</p>
+  <ul class="disc-lista disc-vista"><li><a href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a><span class="disc-sub">Conexión interdisciplinaria · Verificado</span></li><li><a href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a><span class="disc-sub">Práctica aislada · Verificado</span></li><li><a href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a><span class="disc-sub">Práctica aislada · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-quimica">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg></span>
+    <span class="disc-cuenta">2 artículos</span>
+  </div>
+  <h3>Química</h3>
+  <p class="disc-desc">Acidez, disolución y mezclas que cambian de color.</p>
+  <ul class="disc-lista disc-vista"><li><a href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a><span class="disc-sub">Práctica aislada · Verificado</span></li><li><a href="practica-velocidad-disolucion.html">Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura</a><span class="disc-sub">Práctica aislada · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-biologia">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/><path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/></svg></span>
+    <span class="disc-cuenta">2 artículos</span>
+  </div>
+  <h3>Biología</h3>
+  <p class="disc-desc">Semillas, pulso y lo que puedes comprobar en casa.</p>
+  <ul class="disc-lista disc-vista"><li><a href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><span class="disc-sub">Práctica aislada · Verificado</span></li><li><a href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><span class="disc-sub">Práctica aislada · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-cuerpo-y-salud">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span>
+    <span class="disc-cuenta">2 artículos</span>
+  </div>
+  <h3>Cuerpo y salud</h3>
+  <p class="disc-desc">Circulación y cómo leer lo que consumimos.</p>
+  <ul class="disc-lista disc-vista"><li><a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><span class="disc-sub">Disciplina · Verificado</span></li><li><a href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><span class="disc-sub">Práctica aislada · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-musica">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>
+    <span class="disc-cuenta">2 artículos</span>
+  </div>
+  <h3>Música</h3>
+  <p class="disc-desc">Pulso, escalas y por qué una octava es el doble.</p>
+  <ul class="disc-lista disc-vista"><li><a href="escalas-mayores-y-menores.html">Escalas mayores y menores: dos patrones sobre la misma octava</a><span class="disc-sub">Disciplina · Verificado</span></li><li><a href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><span class="disc-sub">Disciplina · Verificado</span></li></ul>
+</article><article class="disc-card" id="disc-sistemas-y-kernel">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>
+    <span class="disc-cuenta">3 artículos</span>
+  </div>
+  <h3>Sistemas y kernel</h3>
+  <p class="disc-desc">Orden, arranque y recursos compartidos.</p>
+  <ul class="disc-lista disc-vista"><li><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio · Verificado</span></li><li><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria · Verificado</span></li><li><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio · Experiencia registrada</span></li></ul>
+</article><article class="disc-card" id="disc-software-y-web">
+  <div class="disc-cabeza">
+    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg></span>
+    <span class="disc-cuenta">2 artículos</span>
+  </div>
+  <h3>Software y web</h3>
+  <p class="disc-desc">Versiones, archivos y sitios sin backend.</p>
+  <ul class="disc-lista disc-vista"><li><a href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a><span class="disc-sub">Caso de estudio · Experiencia registrada</span></li><li><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio · Experiencia registrada</span></li></ul>
+</article>
+    </div>
+  </div>
+</section>
+
+<section id="estados">
+  <div class="env">
+    <p class="titulo">Estados y confianza</p>
+    <h2>No todo lo que está escrito está verificado</h2>
+    <div class="dos">
+      <div class="bloque">
+        <div class="rotulo">Qué significa cada estado</div>
+        <ul>
+          <li><strong>Verificado:</strong> contrastado con fuentes externas o con una comprobación reproducible.</li>
+          <li><strong>Experiencia registrada:</strong> ocurrió en el desarrollo de DatherX, con contexto y evidencia.</li>
+          <li><strong>Simulación:</strong> escenario construido para practicar; no es un resultado real.</li>
+          <li><strong>Propuesta:</strong> idea todavía no implementada ni comprobada.</li>
+        </ul>
+      </div>
+      <div class="bloque oro">
+        <div class="rotulo">Regla de lectura</div>
+        <p>Un estado no es una medalla: es una advertencia sobre cuánto puedes confiar en lo que lees. Si una afirmación no tiene fuente, trátala como pregunta pendiente. Si una simulación se presenta como experiencia, es un error.</p>
+        <p style="margin:14px 0 0"><a class="enlace" href="investigar-y-verificar.html">Cómo investigar y verificar →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="procedencia">
+  <div class="env">
+    <p class="titulo">Procedencia e historial</p>
+    <h2>De dónde sale cada artículo y cómo cambia</h2>
+    <p class="parrafo">Cada artículo declara su archivo fuente, su fecha de revisión, sus fuentes y sus límites. El historial completo vive en Git: puedes ver quién cambió qué, cuándo y con qué justificación. La wiki no sustituye al repositorio; lo hace legible.</p>
+    <div class="dos">
+      <div class="bloque">
+        <h3>Qué conserva un artículo</h3>
+        <ul>
+          <li>Identificador estable y slug.</li>
+          <li>Título, resumen, disciplina, tema y nivel.</li>
+          <li>Prerrequisitos, fundamentos, fuentes y límites.</li>
+          <li>Relaciones tipadas con otros artículos.</li>
+          <li>Estado de verificación y fecha de revisión.</li>
+          <li>Enlace al archivo fuente y a su historial de cambios.</li>
+        </ul>
+      </div>
+      <div class="bloque">
+        <h3>Cómo se mantiene</h3>
+        <ul>
+          <li>El Markdown es la fuente; el HTML se genera y no se edita a mano.</li>
+          <li><code>tools/genera-academy.py --check</code> valida metadatos, enlaces, ciclos y seguridad.</li>
+          <li>Los datos derivados (<code>catalogo.json</code>, <code>grafo.json</code>, <code>rutas.json</code>, <code>experiencias.json</code>) se reconstruyen desde las fichas.</li>
+          <li>Los cambios se publican por Git y quedan auditables.</li>
+        </ul>
+        <p style="margin:14px 0 0"><a class="enlace" href="arquitectura.html">Arquitectura y limitaciones →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academy</div>
+      <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academy y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

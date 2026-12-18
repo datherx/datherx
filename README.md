@@ -35,19 +35,33 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 ## DatherX Academy
 
-Academy es una biblioteca estática de fichas verificables publicada en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y el cuaderno personal es opcional (vive en `localStorage`).
+Academy es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación maestra de `academy/vision.md` (56 secciones) con el principio **algorithm-first, AI-optional**.
 
-Las fichas fuente están en `academy/fichas/**/*.md` y el HTML se genera con Python estándar:
+Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
+
+- **Explorar** (`explorar.html`): catálogo filtrable e índice de conceptos.
+- **Wiki** (`wiki.html`): tabla completa, disciplinas, estados y procedencia.
+- **Genealogía** (`genealogia.html`): raíces, ramas y cruces entre disciplinas.
+- **Conexiones** (`conexiones.html`): relaciones tipadas del grafo.
+- **Línea temporal** (`linea-temporal.html`): fechas de revisión e historial en Git.
+- **Aprender** (`aprender.html`): rutas calculadas con prerrequisitos declarados.
+- **Investigar** (`investigar.html`) y **Laboratorios** (`laboratorios.html`): método y cuadernos locales.
+- **Mi aprendizaje** (`mi-aprendizaje.html`): progreso, investigaciones, laboratorios y respaldo JSON.
+- **Visión** (`vision.html`) y **Arquitectura** (`arquitectura.html`): especificación, estado real, pruebas y limitaciones.
+
+El HTML se genera con Python estándar:
 
 ```sh
-python3 tools/genera-academy.py          # regenera web/academy/, catálogo, grafo y sitemap
-python3 tools/genera-academy.py --check  # valida fichas, enlaces interiores y HTML sincronizado
+python3 tools/genera-academy.py          # regenera web/academy/, catálogo, grafo, rutas, experiencias y sitemap
+python3 tools/genera-academy.py --check  # valida fichas, enlaces, ciclos, IDs, seguridad y HTML sincronizado
 python3 tools/valida-web.py             # valida enlaces internos, sitemap, canonical y JSON-LD
+node --check web/academy/academy.js      # sintaxis del JavaScript progresivo
+tidy -qe web/academy/*.html              # errores de marcado HTML
 ```
 
-Para añadir una ficha, copia `academy/plantilla.md`, respeta `academy/esquema.md` y ejecuta el generador y el validador. El workflow `pages` ejecuta ambas comprobaciones antes de publicar; si algo falla, no se despliega.
+Para añadir un artículo, copia `academy/plantilla.md`, respeta `academy/esquema.md` y ejecuta el generador y los validadores. La arquitectura, el modelo de datos, las etapas y las limitaciones conocidas están en [`academy/arquitectura.md`](academy/arquitectura.md). El workflow `pages` ejecuta las validaciones antes de publicar; si algo falla, no se despliega.
 
-**Publicación:** los cambios se integran en `main` (fast-forward desde la rama de trabajo) y GitHub Pages publica `web/`. Al tocar la portada o `web/sitemap.xml`, conserva las URLs `/academy/` y el enlace a Academy: el sitemap se regenera con el generador y debe mantener las 25 URLs actuales (portada + Academy).
+**Publicación:** los cambios se integran en `main` y GitHub Pages publica `web/`. Al tocar la portada o `web/sitemap.xml`, conserva las URLs `/academy/` y el enlace a Academy: el sitemap se regenera con el generador y debe mantener las URLs actuales del sitio más las nuevas páginas de Academy.
 
 **Sin conexión:** la ISO incluye una copia de Academy en `/usr/share/datherx/web/academy/`, accesible desde **Aprende** en el menú y desde la bienvenida. `tools/sincroniza-academy-iso.py` la copia al árbol de la ISO antes de construir; no se versiona. Para actualizarla, regenera Academy y vuelve a ejecutar el script.
 

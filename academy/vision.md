@@ -1,74 +1,115 @@
 # DatherX Academy
 
-Visión, filosofía, propósito y especificación fundacional
+Especificación maestra definitiva
 
-Aprender para comprender. Comprender para construir. Construir para descubrir.
+Visión, filosofía, arquitectura, funcionamiento, automatización, experiencia de aprendizaje y criterios de aceptación
 
-Aprender siendo quien soy, para descubrir todo aquello que todavía puedo llegar a comprender, crear y ser.
+Aprender para comprender. Comprender para construir. Construir para descubrir. Descubrir para aprender.
+
+Evolucionar sin dejar de descubrir.
+
+Documento fundacional y especificación de implementación para OpenCode.
 
 ---
 
-## 1. Propósito
+## PARTE I. IDENTIDAD Y PROPÓSITO
 
-DatherX Academy nace de una idea: aprender y construir no deberían ser actividades separadas.
+### 1. ¿Qué es DatherX Academy?
 
-Mi objetivo personal es realizar dos actividades:
+DatherX Academy es un sistema evolutivo de conocimiento, investigación, aprendizaje y experimentación.
 
-1. Aprender en DatherX Academy para adquirir los conocimientos que necesito para construir DatherX.
-2. Construir, experimentar y evolucionar DatherX utilizando lo que voy aprendiendo.
+No es simplemente una plataforma de cursos, una documentación técnica, una wiki convencional ni una inteligencia artificial educativa.
 
-Todo lo que suceda durante esas dos actividades puede regresar a Academy.
+Es un entorno que permite a cualquier persona explorar conocimientos, comprender sus fundamentos, investigar preguntas, descubrir relaciones, experimentar con lo aprendido y desarrollar sus propias capacidades.
 
-Los conocimientos, investigaciones, decisiones, experimentos, errores, soluciones y resultados obtenidos durante la construcción de DatherX pueden convertirse en ejemplos, explicaciones, ejercicios, laboratorios y nuevas oportunidades de aprendizaje.
+Academy debe permitir comenzar desde cero en cualquier disciplina y acompañar el proceso hasta alcanzar niveles de comprensión cada vez más profundos.
 
-De esta manera, mi actividad principal no consiste en crear cursos para todas las disciplinas ni en convertirme en profesor de cada materia que alguien quiera estudiar.
+No debe limitarse a enseñar información previamente preparada. Debe ser capaz de investigar, organizar, relacionar, adaptar y transformar el conocimiento disponible en experiencias de aprendizaje.
 
-Mi actividad es aprender para construir DatherX y construir DatherX.
+Su conocimiento debe evolucionar con las investigaciones, las experiencias reales, los descubrimientos y las nuevas evidencias.
 
-Academy aprovecha las experiencias y los conocimientos generados durante ese proceso, junto con investigaciones y fuentes externas verificables, para permitir que otras personas aprendan lo que quieran explorar.
+Su funcionamiento esencial no debe depender de una IA, de OpenCode ni de un proveedor externo.
 
-DatherX es mi proyecto de construcción. Academy es el entorno donde aprendo y donde las experiencias de esa construcción se convierten en conocimiento reutilizable.
+### 2. Filosofía fundamental
 
-Sin embargo, Academy no debe limitarse a enseñar DatherX ni informática. Su propósito es mucho más amplio: permitir aprender cualquier disciplina, investigar lo desconocido y descubrir posibilidades que todavía no habíamos considerado.
+La filosofía de DatherX Academy se resume en:
 
-## 2. Filosofía
+Aprender para comprender. Comprender para construir. Construir para descubrir. Descubrir para aprender.
 
-La filosofía de DatherX Academy se fundamenta en comprender, experimentar, crear y evolucionar.
+Cada parte representa una dimensión de un ciclo continuo:
 
-No se trata simplemente de acumular información, memorizar instrucciones o seguir tutoriales. Se trata de entender por qué existen las cosas, cómo funcionan, qué problemas resuelven, cuáles son sus limitaciones y cómo podemos utilizarlas para construir algo nuevo.
+- **Aprender:** adquirir conocimientos, explorar conceptos y descubrir información.
+- **Comprender:** encontrar sentido, reconocer relaciones y entender fundamentos.
+- **Construir:** aplicar lo comprendido para crear, experimentar y comprobar.
+- **Descubrir:** encontrar posibilidades, formular preguntas y ampliar lo conocido.
+- **Aprender nuevamente:** utilizar lo descubierto para iniciar otro ciclo de comprensión y evolución.
 
-Principios fundamentales:
+Este ciclo no tiene un final definitivo. Siempre pueden aparecer nuevas preguntas, relaciones, conocimientos y posibilidades.
+
+La perfección no es un estado final, sino una mejora continua.
+
+Academy debe fomentar:
 
 - Investigar antes de asumir.
 - Verificar antes de afirmar.
-- Comprender antes de reproducir.
-- Experimentar para descubrir.
-- Construir para comprobar.
-- Documentar para conservar y compartir.
-- Aprender de los errores.
-- Reconocer las limitaciones.
-- No confundir una hipótesis con un resultado demostrado.
+- Comprender antes de memorizar.
+- Experimentar antes de concluir.
+- Documentar antes de olvidar.
+- Reconocer los errores como evidencia para evolucionar.
+- Mantener la autonomía intelectual.
 - No imponer límites artificiales al aprendizaje.
-- Mantener la curiosidad y la autonomía.
-- Evolucionar continuamente.
 
-La perfección no es un estado final. Es un proceso de mejora continua.
+### 3. Aprender sin límites artificiales
 
-Un error no representa necesariamente un fracaso: puede ser evidencia que permita comprender qué ocurrió, por qué ocurrió y cómo mejorar.
+Academy no debe limitarse a informática, programación, sistemas operativos ni disciplinas relacionadas con DatherX.
 
-## 3. El aprendizaje comprende mucho más que conocimientos técnicos
+Una persona puede querer aprender medicina, física, matemáticas, biología, química, arquitectura, ingeniería, música, filosofía, historia, astronomía, arte, economía, psicología o cualquier otra disciplina o campo de conocimiento.
 
-Academy no debe reducir el aprendizaje a informática, programación o ingeniería.
+Academy debe poder acompañar estos recorridos.
 
-Aprender puede involucrar:
+No debe exigir aprender informática antes de estudiar medicina ni exigir matemáticas avanzadas antes de explorar un tema cuando todavía no sean necesarias.
+
+Debe identificar los fundamentos y prerrequisitos reales de cada disciplina.
+
+Cuando una persona no conozca los conceptos iniciales, Academy debe comenzar desde ellos.
+
+No debe asumir que la persona conoce algo simplemente porque el sistema lo considera básico.
+
+### 4. Aprender para comprender, no solamente memorizar
+
+El objetivo no es acumular información, completar cursos o memorizar definiciones. El objetivo es comprender.
+
+Academy debe ayudar a cada persona a:
+
+- Entender qué significa un concepto.
+- Reconocer por qué existe.
+- Comprender cómo funciona.
+- Identificar de qué depende.
+- Descubrir sus relaciones.
+- Reconocer dónde y cuándo se aplica.
+- Identificar sus limitaciones.
+- Experimentar con sus principios.
+- Explicar lo aprendido con sus propias palabras.
+- Aplicar el conocimiento en situaciones nuevas.
+
+Una persona no debe considerarse competente únicamente porque ha leído una explicación o respondido correctamente una pregunta.
+
+Academy debe buscar evidencias de comprensión mediante explicaciones, ejercicios, resolución de problemas, experimentación y transferencia del conocimiento.
+
+### 5. Las dimensiones del aprendizaje
+
+El aprendizaje no debe reducirse a una secuencia rígida ni exclusivamente a la adquisición de conocimientos técnicos.
+
+Academy debe reconocer distintas dimensiones:
 
 - Ser.
 - Conocer.
 - Saber.
 - Pensar.
+- Comprender.
 - Investigar.
-- Imaginar.
 - Experimentar.
+- Hacer.
 - Crear.
 - Sentir.
 - Convivir.
@@ -77,700 +118,1318 @@ Aprender puede involucrar:
 - Reflexionar.
 - Evolucionar.
 
-Estas dimensiones no constituyen una secuencia obligatoria. Se relacionan y pueden aparecer de diferentes maneras según la experiencia de cada persona.
+Estas dimensiones pueden coexistir y desarrollarse de diferentes maneras.
 
-Una persona puede aprender leyendo, observando, investigando, conversando, construyendo, descansando, dibujando, experimentando o relacionando ideas.
+Academy no debe imponer un único modelo de aprendizaje ni una definición universal de éxito, inteligencia o capacidad.
 
-Academy debe permitir diferentes formas de aprendizaje sin imponer una única metodología.
+---
 
-## 4. Mi «yo» y la identidad de quien aprende
+## PARTE II. CONOCIMIENTO Y EXPLORACIÓN
 
-Mi manera de aprender y construir es parte de lo que quiero expresar mediante DatherX Academy.
+### 6. El Árbol Genealógico del Conocimiento
 
-Mi «yo» no se limita a lo que conozco actualmente, a mi profesión, a mis herramientas o a los proyectos que he construido.
+Una de las características principales de Academy será representar el conocimiento mediante un Árbol Genealógico del Conocimiento.
 
-También se manifiesta en cómo:
+Su propósito es permitir explorar:
 
-- Formulo preguntas.
-- Investigo lo que desconozco.
-- Relaciono conocimientos.
-- Encuentro posibilidades en cosas cotidianas.
-- Transformo una idea en otra.
-- Experimento sin conocer necesariamente el resultado.
-- Construyo para comprobar lo que comprendo.
-- Reconozco mis errores.
-- Descubro nuevos intereses.
-- Evoluciono mientras aprendo.
+- De dónde procede un conocimiento.
+- Qué fundamentos lo hicieron posible.
+- Qué conceptos lo preceden.
+- Cómo evolucionó.
+- Qué conocimientos se derivaron de él.
+- Qué aplicaciones tiene.
+- Qué relaciones mantiene con otras disciplinas.
+- Qué evidencias respaldan sus afirmaciones.
 
-No quiero que Academy convierta mi manera de pensar en una regla que los demás deban seguir.
+La representación podrá mostrar:
 
-Quiero que puedan conocer, experimentar y comprender ese proceso, pero conservando su propia identidad.
+- **Raíces:** fundamentos, antecedentes y conocimientos necesarios.
+- **Ramas:** áreas de desarrollo y especializaciones.
+- **Descendientes:** conceptos derivados, aplicaciones y desarrollos posteriores.
+- **Evolución:** cambios, revisiones y nuevas interpretaciones.
+- **Relaciones:** conexiones con otros campos.
+- **Evidencias:** fuentes y referencias que respaldan los conocimientos.
+- **Contradicciones:** afirmaciones incompatibles que requieren análisis.
 
-Cada persona debe poder aprender desde lo que es, desarrollar su propia metodología, formular sus propias preguntas y construir sus propias conclusiones.
+El árbol no debe representar relaciones genealógicas ficticias.
 
-Academy no debe enseñar a las personas a convertirse en mí. Debe permitirles descubrir su propia manera de aprender, comprender, crear y evolucionar.
+Una relación entre dos conocimientos no significa necesariamente que uno haya originado al otro.
 
-## 5. Aprender con lo que quieres y descubrir lo que no sabías que querías aprender
+Por eso, el modelo de datos debe ser un grafo de conocimiento y la vista genealógica debe ser una de sus representaciones.
 
-Academy debe permitir empezar por cualquier interés.
+### 7. Grafo de conocimiento
 
-Una persona puede querer estudiar medicina, matemáticas, física, biología, arquitectura, música, filosofía, informática o cualquier otra disciplina.
+El grafo será el modelo central para representar las relaciones.
 
-No debe necesitar estudiar informática primero ni aprender DatherX para acceder a otros campos.
+Cada nodo podrá representar:
 
-El aprendizaje debe comenzar desde los fundamentos que realmente necesita cada disciplina.
-
-Academy debe poder:
-
-1. Identificar qué quiere aprender la persona.
-2. Determinar qué conocimientos previos son necesarios.
-3. Reconocer los conocimientos que ya posee.
-4. Identificar posibles lagunas.
-5. Explicar los fundamentos.
-6. Proponer investigaciones, ejercicios y experiencias.
-7. Comprobar la comprensión.
-8. Adaptar el recorrido según los resultados.
-9. Identificar nuevas preguntas e intereses que aparezcan durante el aprendizaje.
-
-Pero también debe permitir algo más: descubrir conocimientos que inicialmente no se buscaban.
-
-Una persona puede comenzar estudiando un tema y encontrar una conexión inesperada con otra disciplina. Esa conexión puede despertar una curiosidad que no existía antes.
-
-Por tanto, Academy no debe limitarse a responder preguntas. También debe ayudar a descubrir preguntas que todavía no sabíamos formular.
-
-No enseñar únicamente lo que sabemos, sino también permitir aprender aquello que todavía queremos descubrir.
-
-## 6. Aprendizaje interdisciplinario
-
-Una de las características fundamentales de Academy será su capacidad para relacionar disciplinas diferentes.
-
-El conocimiento no existe necesariamente en compartimentos aislados.
-
-Un concepto aprendido en un campo puede servir como punto de entrada para comprender otro.
-
-Por ejemplo, una persona que conoce la función general de un kernel puede utilizar ese conocimiento como primera aproximación para investigar la función del corazón.
-
-Puede comenzar comparando algunas funciones:
-
-- Un kernel coordina recursos y procesos de un sistema informático.
-- El corazón impulsa la circulación sanguínea dentro de un organismo.
-
-La comparación puede ayudar a iniciar una pregunta sobre coordinación, funcionamiento e interdependencia.
-
-Sin embargo, no significa que un kernel y un corazón sean equivalentes. Sus mecanismos, estructuras y fundamentos son diferentes.
-
-Academy debe explicar tanto las semejanzas útiles como las diferencias y los límites de cada analogía.
-
-Una analogía es una puerta de entrada al conocimiento, nunca un sustituto de los fundamentos científicos de una disciplina.
-
-Este mecanismo debe permitir que un ejemplo nacido de DatherX pueda servir para comenzar a aprender otros temas.
-
-También debe funcionar en sentido contrario: conocimientos procedentes de otras disciplinas pueden ayudar a generar nuevas preguntas, ideas y posibilidades para DatherX.
-
-Las conexiones interdisciplinarias deben ser opcionales. Nadie debe estar obligado a aprender un campo mediante otro.
-
-## 7. Aprender con cualquier cosa: encontrar posibilidades en lo cotidiano
-
-Academy debe comprender que un mismo objeto, actividad o experiencia puede utilizarse para aprender cosas diferentes.
-
-Por ejemplo, una simple hoja de papel puede servir para:
-
-- Relajarse, dibujar o escribir.
-- Crear un libro.
-- Registrar investigaciones.
-- Organizar información.
-- Representar conceptos matemáticos.
-- Diseñar un sistema.
-- Conservar recuerdos.
-- Formular preguntas.
-- Crear historias.
-- Documentar experimentos.
-
-El objeto no necesita cambiar para que aparezcan nuevas posibilidades. Cambian el contexto, la intención, la experiencia y la relación que establecemos con él.
-
-Esta idea debe reflejarse en Academy: no limitar las posibilidades de aprendizaje a categorías rígidas ni asumir que cada objeto o actividad tiene una sola finalidad.
-
-También significa aprender a convivir con lo que todavía no existe de manera concreta:
-
-- Una idea que aún no se ha desarrollado.
-- Una pregunta que todavía no tiene respuesta.
-- Una posibilidad que no se ha experimentado.
-- Una disciplina que todavía no conocemos.
-- Una creación que por ahora solo existe como concepto.
-
-Academy debe permitir explorar esas posibilidades sin confundir imaginación con realidad.
-
-Debe ayudar a formular hipótesis, investigar, experimentar, comprobar y distinguir lo conocido de lo desconocido.
-
-Aprender a coexistir con lo que todavía no existe es aprender a explorar posibilidades sin fingir que ya las conocemos.
-
-## 8. Las dos actividades principales: aprender y construir DatherX
-
-El funcionamiento de mi propio proceso debe ser sencillo.
-
-Actividad 1: aprender para construir DatherX
-
-Utilizo Academy para estudiar los conocimientos que necesito.
-
-Puedo comenzar desde cero, investigar fundamentos, aprender herramientas, comprender tecnologías, realizar ejercicios y experimentar en laboratorios.
-
-No debo depender de conocimientos que todavía no tengo.
-
-Academy debe acompañarme desde los fundamentos hasta la capacidad de aplicar y verificar lo aprendido.
-
-Actividad 2: construir DatherX
-
-Utilizo lo aprendido para desarrollar DatherX.
-
-Durante el desarrollo investigo problemas reales, tomo decisiones, implemento soluciones, realizo pruebas, encuentro errores y descubro nuevos conocimientos.
-
-Cuando encuentro algo que todavía no comprendo, regreso a Academy para aprenderlo.
-
-No necesito conocer todo antes de comenzar a construir. Puedo aprender progresivamente según las necesidades reales del proyecto.
-
-Estas dos actividades se alimentan mutuamente.
-
-No necesito convertir mi actividad principal en administrar una academia de todas las disciplinas. Necesito aprender y construir DatherX. El conocimiento generado puede tener otros destinos que no me corresponde decidir.
-
-## 9. DatherX como experiencia real de construcción
-
-DatherX es el proyecto en el que aplico los conocimientos que voy adquiriendo.
-
-Actualmente, DatherX es una distribución basada en Debian 13 (Trixie), con XFCE y Calamares, orientada inicialmente al entorno educativo.
-
-Su desarrollo puede proporcionar experiencias reales sobre:
-
-- Linux.
-- Kernel.
-- Debian.
-- Sistemas de archivos.
-- Arquitectura de sistemas operativos.
-- Programación.
-- Shell scripting.
-- Empaquetado.
-- Gestión de dependencias.
-- Construcción de imágenes.
-- Instalación de sistemas.
-- Entornos gráficos.
-- Seguridad.
-- Secure Boot.
-- TPM2.
-- dm-verity.
-- Automatización.
-- Reproducibilidad.
-- Ingeniería de software.
-- Documentación.
-- Pruebas y validación.
-
-Estos temas no deben convertirse en límites para Academy.
-
-Son áreas de conocimiento que pueden aparecer durante la construcción de DatherX, pero Academy debe poder enseñar cualquier otro campo que una persona quiera investigar.
-
-## 10. El ciclo de conocimiento entre Academy y DatherX
-
-El ciclo principal es:
-
-Academy → Aprendizaje → Construcción de DatherX → Experiencia real → Evidencia → Academy.
-
-Cada etapa tiene una responsabilidad.
-
-Academy
-
-Proporciona fundamentos, explicaciones, investigaciones, ejercicios y laboratorios.
-
-Aprendizaje
-
-Permite comprender los conceptos y adquirir capacidades para aplicarlos.
-
-Construcción de DatherX
-
-Convierte el aprendizaje en trabajo práctico y experiencias reales.
-
-Experiencia real
-
-Genera decisiones, problemas, hipótesis, errores, soluciones y descubrimientos.
-
-Evidencia
-
-Conserva los resultados verificables del trabajo realizado.
-
-Regreso a Academy
-
-Transforma esa evidencia en material reutilizable para nuevos aprendizajes.
-
-El ciclo no termina. Cada nueva experiencia puede generar nuevas preguntas y necesidades de aprendizaje.
-
-## 11. Todo lo que se construye puede regresar como ejemplo
-
-Una característica esencial es que los ejemplos generados durante el desarrollo de DatherX no deben quedar restringidos a enseñar DatherX.
-
-Pueden utilizarse para enseñar otros temas.
-
-Por ejemplo, durante el desarrollo se crea un mecanismo para almacenar y recuperar información.
-
-La experiencia puede documentarse como un caso de estudio sobre:
-
-- Diseño de sistemas.
-- Organización de información.
-- Estructuras de datos.
-- Sistemas de archivos.
-- Investigación.
-- Clasificación documental.
-- Recuperación de información.
-- Modelado de procesos.
-
-Una persona podría utilizar ese ejemplo para estudiar informática. Otra podría utilizarlo como punto de partida para investigar biblioteconomía o matemáticas.
-
-Academy debe explicar qué parte del ejemplo pertenece al contexto original y qué parte puede transferirse a otro campo.
-
-No debe presentar una analogía como una equivalencia científica ni convertir un ejemplo técnico en una explicación insuficiente de otra disciplina.
-
-Los ejemplos son recursos reutilizables, no fronteras.
-
-DatherX puede producir experiencias que ayuden a aprender cosas que ni siquiera están relacionadas con construir sistemas operativos.
-
-## 12. El futuro de cada persona pertenece a esa persona
-
-Este es uno de los principios fundamentales de DatherX Academy.
-
-Mi trabajo consiste en aprender para construir DatherX y construir DatherX.
-
-No me corresponde decidir qué harán otras personas con los conocimientos que se generen durante ese proceso.
-
-No se trata de que yo no pueda imaginar sus posibles creaciones porque me falte conocimiento. Se trata de que sus futuros no son mi responsabilidad ni tienen que seguir mi imaginación.
-
-Cada persona tiene sus propios intereses, necesidades, preguntas, capacidades, experiencias y objetivos.
-
-Una persona puede utilizar un ejemplo de DatherX para aprender informática. Otra puede utilizarlo para investigar matemáticas. Otra puede descubrir una relación con la biología. Otra puede utilizar ese aprendizaje para crear algo completamente diferente.
-
-Incluso pueden construir proyectos que no tengan ninguna relación con DatherX, con mis intereses o con mi manera de pensar.
-
-Y eso es precisamente lo que Academy debe permitir.
-
-Mi recorrido
-
-Aprendo para construir DatherX.
-
-Construyo DatherX con lo que aprendo.
-
-Las experiencias que genero regresan a Academy.
-
-El recorrido de otras personas
-
-Cada persona puede utilizar ese conocimiento para comenzar su propio recorrido.
-
-Puede aprender algo que le interese, descubrir otros campos, investigar, experimentar y construir lo que considere importante.
-
-No tiene que continuar mi proyecto, adoptar mis objetivos ni reproducir mis decisiones.
-
-El papel de Academy
-
-Academy proporciona conocimientos, herramientas educativas, experiencias documentadas, referencias y oportunidades para explorar.
-
-No debe imponer el destino de quien aprende.
-
-No debe decidir qué profesión debe elegir, qué proyecto debe construir ni qué significa tener éxito.
-
-Debe ofrecer posibilidades sin apropiarse de las decisiones personales.
-
-Yo construyo DatherX. Lo que construyo regresa a Academy. Academy comparte ese conocimiento para que otras personas puedan construir un futuro que les pertenece a ellas, no a mí.
-
-## 13. Academy debe poder enseñar disciplinas que no proceden de DatherX
-
-No todo el conocimiento de Academy debe generarse durante el desarrollo de DatherX.
-
-Si una persona quiere aprender medicina, física, biología, arquitectura, música o cualquier otro campo, Academy debe poder acompañarla mediante investigación y fuentes externas confiables.
-
-Esto implica:
-
-- Consultar fuentes adecuadas a cada disciplina.
-- Priorizar publicaciones científicas, documentación profesional y materiales educativos reconocidos cuando corresponda.
-- Identificar autores, instituciones, referencias y fechas.
-- Distinguir hechos, hipótesis, interpretaciones y opiniones.
-- Reconocer desacuerdos científicos.
-- Identificar cuándo una fuente puede estar desactualizada.
-- Explicar el nivel de evidencia disponible.
-- Actualizar el contenido cuando aparezca nueva información.
-
-En disciplinas de alto riesgo, como medicina, Academy debe establecer límites específicos.
-
-Debe distinguir claramente la educación general de la evaluación clínica, el diagnóstico y el tratamiento. No debe presentar ejercicios o simulaciones como experiencia profesional real.
-
-La autonomía para aprender no elimina la responsabilidad de verificar lo aprendido ni las limitaciones propias de cada disciplina.
-
-Academy no necesita saberlo todo de antemano. Debe ser capaz de investigar, reconocer lo que desconoce y acompañar el proceso de construir conocimiento confiable.
-
-## 14. Laboratorios y experimentación
-
-Academy debe ofrecer entornos donde sea posible practicar sin comprometer sistemas reales.
-
-Los laboratorios deben permitir:
-
-- Ejecutar ejercicios.
-- Modificar configuraciones.
-- Probar código.
-- Simular escenarios.
-- Experimentar con herramientas.
-- Cometer errores de forma controlada.
-- Observar resultados.
-- Comparar alternativas.
-- Repetir experimentos.
-- Documentar conclusiones.
-
-La experimentación debe adaptarse a cada disciplina.
-
-Un laboratorio de programación no es igual que una experiencia de física, una práctica de biología o una simulación médica.
-
-Cada actividad debe establecer sus requisitos, límites y condiciones de seguridad.
-
-En el caso de DatherX, los laboratorios deben estar separados del entorno de producción.
-
-Ningún cambio experimental debe incorporarse automáticamente al sistema real.
-
-Las propuestas procedentes de Academy deben revisarse, probarse y aprobarse antes de convertirse en modificaciones de DatherX.
-
-## 15. Evaluación: comprender y demostrar, no memorizar
-
-Academy debe distinguir diferentes estados de aprendizaje.
-
-Por ejemplo:
-
-1. Información consultada.
-2. Concepto explicado.
-3. Comprensión demostrada.
-4. Ejercicio realizado.
-5. Habilidad practicada.
-6. Capacidad demostrada.
-7. Implementación realizada.
-8. Resultado verificado.
-
-Estos estados no deben confundirse.
-
-Leer una explicación no demuestra necesariamente comprensión. Ejecutar un comando no demuestra necesariamente que se comprenda su funcionamiento.
-
-Academy debe utilizar preguntas, ejercicios, proyectos, experimentos y comprobaciones para identificar lo que una persona realmente comprende.
-
-También debe reconocer las lagunas y adaptar el recorrido.
-
-No debe imponer una definición universal de inteligencia, éxito o capacidad.
-
-El propósito de evaluar es ayudar a comprender qué se sabe, qué se puede hacer y qué todavía necesita aprenderse.
-
-## 16. Evidencia, trazabilidad y conocimiento verificable
-
-La experiencia real de DatherX debe documentarse de manera que Academy pueda reutilizarla sin inventar información.
-
-Cada caso de estudio debería identificar, cuando corresponda:
-
-- Proyecto de origen.
-- Versión de DatherX.
-- Fecha.
-- Commit o release relacionado.
-- Problema original.
-- Contexto.
-- Alternativas consideradas.
-- Decisión tomada.
-- Implementación.
-- Pruebas realizadas.
-- Resultados.
-- Errores conocidos.
-- Limitaciones.
-- Estado de mantenimiento.
-- Referencias de evidencia.
-
-Academy debe diferenciar entre:
-
-- Documentación verificada.
-- Experiencia registrada.
-- Reconstrucción retrospectiva.
-- Tutorial educativo.
-- Ejercicio práctico.
-- Simulación.
-- Propuesta todavía no implementada.
-
-Nunca debe atribuirme decisiones, pensamientos o conclusiones que no estén respaldados por evidencia.
-
-Tampoco debe presentar una implementación histórica como recomendación vigente sin comprobar su contexto y compatibilidad.
-
-Los repositorios de DatherX deben continuar siendo las fuentes de verdad del código y del historial de desarrollo.
-
-Academy debe referenciar esas fuentes, evitando duplicar información sin trazabilidad.
-
-Antes de publicar material deben filtrarse secretos, credenciales, claves privadas, datos personales y cualquier otra información sensible.
-
-## 17. Academy también aprende de su propia construcción
-
-La construcción de Academy puede generar conocimiento reutilizable.
-
-Su arquitectura, decisiones, problemas, pruebas, errores y mejoras pueden documentarse como experiencias.
-
-De esta manera, Academy no solo utiliza el conocimiento generado por DatherX OS y la web, sino también el conocimiento de su propio desarrollo.
-
-Debe distinguir claramente qué está implementado, qué está probado, qué es una propuesta y qué todavía está pendiente.
-
-No debe fingir capacidades que aún no existen.
-
-## 18. Independencia de OpenCode y de la inteligencia artificial
-
-OpenCode y otras herramientas de inteligencia artificial pueden ayudar durante la construcción inicial de Academy y durante el desarrollo de DatherX.
-
-Sin embargo, Academy no debe depender de ellas para funcionar.
-
-Debe ser posible:
-
-- Consultar contenidos sin inteligencia artificial.
-- Estudiar fundamentos de manera independiente.
-- Realizar ejercicios.
-- Utilizar laboratorios.
-- Consultar referencias.
-- Revisar ejemplos.
-- Seguir recorridos de aprendizaje.
-- Documentar resultados.
-- Construir proyectos.
-
-La inteligencia artificial puede ser una herramienta opcional para investigar, explicar, proponer conexiones o ayudar a formular preguntas.
-
-Pero no debe sustituir la comprensión, la verificación ni la autonomía de quien aprende.
-
-Academy debe seguir siendo útil incluso cuando no exista conexión con un servicio de inteligencia artificial.
-
-## 19. Integración con el ecosistema DatherX
-
-Academy debe integrarse orgánicamente en la web existente de DatherX.
-
-No debe convertirse por defecto en una marca, proyecto o sitio independiente.
-
-La arquitectura debe respetar el ecosistema actual:
-
-- DatherX OS.
-- Web de DatherX.
-- DatherX Academy.
-- Documentación.
-- Repositorios.
-- Material educativo.
-- Casos de estudio.
-- Laboratorios.
-
-Los repositorios del sistema operativo y de la web deben mantener sus responsabilidades y fuentes de verdad.
-
-Academy debe consumir y organizar información de esas fuentes mediante referencias verificables.
-
-La integración debe evitar dependencias innecesarias y mecanismos peligrosos de sincronización bidireccional.
-
-## 20. Arquitectura técnica y evolución
-
-La arquitectura de Academy debe diseñarse después de inspeccionar el estado real de la web y los repositorios.
-
-La web existente utiliza GitHub Pages, por lo que la primera propuesta debe priorizar una arquitectura compatible con alojamiento estático.
-
-No debe asumirse que se necesita un backend, una base de datos remota o infraestructura cloud.
-
-Se deben evaluar las capacidades reales antes de introducir dependencias.
-
-Principios técnicos:
-
-- Arquitectura sencilla y mantenible.
-- Contenidos versionables.
-- Compatibilidad con GitHub Pages cuando sea viable.
-- Separación entre contenido, presentación y lógica.
-- Trazabilidad de las fuentes.
-- Laboratorios aislados.
-- Seguridad por defecto.
-- Accesibilidad.
-- Diseño adaptable.
-- Rendimiento.
-- Reproducibilidad.
-- Independencia de proveedores.
-- Ausencia de servicios obligatorios innecesarios.
-
-La primera versión debe priorizar una base funcional, clara y verificable.
-
-No es necesario automatizar desde el principio todas las conexiones entre repositorios, construir un motor de conocimiento complejo o implementar sincronizaciones avanzadas.
-
-Es preferible comenzar con casos seleccionados y metadatos sencillos, verificables y mantenibles.
-
-## 21. Organización del conocimiento
-
-Academy debe poder representar conocimientos de diferentes disciplinas sin imponer una jerarquía rígida.
-
-Cada contenido debería poder relacionarse con:
-
-- Disciplina.
-- Tema.
 - Conceptos.
+- Artículos.
+- Disciplinas.
+- Investigaciones.
+- Experiencias.
+- Evidencias.
+- Hipótesis.
+- Aplicaciones.
+- Experimentos.
+
+Cada relación deberá tener un tipo explícito.
+
+Relaciones iniciales:
+
+- Prerrequisito.
+- Parte de.
+- Derivado de.
+- Fundamenta.
+- Evidencia de.
+- Aplicación de.
+- Analogía con.
+- Contradice.
+- Relacionado con.
+- Amplía.
+- Sustituye.
+- Revisa.
+
+Cada relación debe conservar su procedencia, dirección y justificación cuando corresponda.
+
+El sistema debe permitir conexiones entre disciplinas sin obligar a que todas pertenezcan a una misma jerarquía.
+
+### 8. Vistas del conocimiento
+
+Academy debe ofrecer al menos tres representaciones complementarias:
+
+- **Vista genealógica:** permite recorrer raíces, ramas, antecedentes y descendientes.
+- **Vista de conexiones:** permite descubrir relaciones cruzadas entre disciplinas, conceptos y aplicaciones.
+- **Vista temporal:** permite observar cómo evoluciona un conocimiento, qué cambios experimenta y qué versiones existen.
+
+Estas vistas deben utilizar el mismo modelo de conocimiento.
+
+No deben mantener bases de datos independientes que produzcan inconsistencias.
+
+### 9. Wiki viva
+
+La wiki será el espacio donde se organiza y conserva el conocimiento compartido.
+
+Las fichas existentes de Academy deben migrarse progresivamente hacia artículos, conservando identificadores, contenido, autoría, procedencia, referencias y metadatos disponibles.
+
+No deben eliminarse conocimientos existentes simplemente para implementar una estructura nueva.
+
+Los artículos podrán contener:
+
+- Identificador estable.
+- Título.
+- Descripción.
+- Disciplina.
 - Fundamentos.
-- Prerrequisitos.
-- Nivel de profundidad.
+- Explicaciones.
+- Conceptos relacionados.
+- Ejemplos.
+- Aplicaciones.
+- Experimentos.
+- Ejercicios.
 - Fuentes.
+- Evidencias.
+- Limitaciones.
+- Estado de verificación.
+- Procedencia.
+- Historial.
+- Relaciones con otros artículos.
+
+Las disciplinas, categorías, tipos, estados y procedencias deben ser metadatos independientes.
+
+Los filtros deben servir para explorar, no para limitar el conocimiento a estructuras rígidas.
+
+No debe crearse una categoría por cada búsqueda.
+
+### 10. Investigación y descubrimiento
+
+Academy no debe depender exclusivamente de su propia wiki.
+
+Cuando una persona quiera aprender algo que todavía no está documentado, debe poder iniciar una investigación.
+
+El proceso incluirá:
+
+1. Comprender la pregunta.
+2. Identificar el campo de conocimiento.
+3. Determinar los fundamentos necesarios.
+4. Localizar fuentes pertinentes.
+5. Evaluar autoridad, calidad y actualidad.
+6. Contrastar explicaciones.
+7. Identificar acuerdos y contradicciones.
+8. Construir una explicación fundamentada.
+9. Registrar referencias y procedencia.
+10. Proponer conocimientos nuevos para la wiki cuando corresponda.
+
+Academy debe distinguir:
+
+- Descubierto.
+- Investigado.
+- Contrastado.
+- Verificado.
+- Publicado.
+
+Una búsqueda no equivale a una verificación.
+
+Una hipótesis no equivale a un hecho.
+
+Una simulación no equivale a una experiencia real.
+
+Una reconstrucción no equivale a un registro histórico.
+
+Cuando no existan fuentes suficientes, Academy debe reconocerlo.
+
+No debe fingir que investigó ni inventar referencias.
+
+### 11. Conocimiento en evolución
+
+Los artículos deben conservar su historial.
+
+Cada actualización importante deberá permitir identificar:
+
+- Qué cambió.
+- Cuándo cambió.
+- Qué versión fue modificada.
+- Qué fuente motivó el cambio.
+- Qué evidencia se añadió.
+- Qué afirmaciones fueron corregidas.
+- Qué relaciones se incorporaron o eliminaron.
+
+El conocimiento histórico no debe presentarse automáticamente como recomendación vigente.
+
+Academy debe distinguir el contexto temporal y técnico de cada información.
+
+---
+
+## PARTE III. APRENDIZAJE ADAPTATIVO
+
+### 12. Guía de aprendizaje
+
+Academy incorporará una guía que acompañará a cada persona durante su aprendizaje.
+
+La persona podrá expresar qué quiere comprender, incluso si todavía no sabe formular correctamente su pregunta.
+
+Academy debe ayudar a convertir esa intención en una ruta de investigación y aprendizaje.
+
+Sus funciones incluirán:
+
+- Identificación del objetivo.
+- Evaluación inicial.
+- Reconocimiento de conocimientos previos.
+- Detección de conceptos desconocidos.
+- Identificación de prerrequisitos.
+- Construcción de rutas.
+- Explicaciones progresivas.
+- Ejemplos contextualizados.
 - Ejercicios.
 - Experimentos.
-- Casos de estudio.
-- Aplicaciones.
-- Conexiones interdisciplinarias.
-- Límites y advertencias.
-- Fecha de revisión.
-- Estado de verificación.
+- Evaluación de comprensión.
+- Detección de lagunas.
+- Adaptación del recorrido.
+- Registro de descubrimientos y preguntas.
 
-Las conexiones deben ser explícitas y justificadas.
+La ruta no debe ser rígida.
 
-Una relación entre dos conceptos debe explicar por qué existe, qué permite comprender y dónde deja de ser válida.
+Si una persona comprende rápidamente un fundamento, puede avanzar.
 
-Academy debe permitir recorridos personalizados sin obligar a todos a seguir una misma estructura.
+Si encuentra dificultades, Academy debe ofrecer otras explicaciones, ejemplos o actividades.
 
-## 22. Experiencia de usuario
+La persona debe conservar el control de su aprendizaje.
 
-La interfaz debe facilitar que una persona pueda comenzar desde cualquier interés.
+### 13. Adaptación individual
 
-No debe sentirse obligada a conocer previamente la estructura de Academy.
+Academy debe reconocer que cada persona tiene conocimientos, intereses, experiencias y ritmos diferentes.
 
-Debe poder:
+La adaptación podrá considerar:
 
-- Explorar disciplinas.
-- Formular preguntas.
-- Comenzar desde los fundamentos.
-- Consultar ejemplos.
-- Seguir recorridos.
-- Experimentar.
-- Registrar aprendizajes.
-- Revisar su evolución.
-- Descubrir conexiones.
-- Investigar nuevos temas.
+- Conocimientos demostrados.
+- Conceptos que todavía no comprende.
+- Objetivos.
+- Intereses.
+- Preferencias de explicación.
+- Resultados de ejercicios.
+- Experimentos realizados.
+- Preguntas anteriores.
+- Contexto de aprendizaje.
 
-La experiencia debe evitar presentar el conocimiento como una lista interminable de cursos que deben completarse en orden.
+No debe asumir que dos personas necesitan la misma explicación.
 
-Academy debe facilitar la exploración sin perder claridad, organización ni rigor.
+Tampoco debe confundir el progreso registrado con una comprensión demostrada.
 
-También debe permitir que cada persona decida qué hacer con lo aprendido. Los recorridos sugeridos son orientaciones, no destinos obligatorios.
+La persona debe poder corregir, modificar o reiniciar su recorrido.
 
-## 23. Construcción progresiva de Academy
+### 14. Evaluación de comprensión
 
-La visión es amplia, pero la implementación debe ser progresiva.
+Academy no debe medir únicamente porcentajes, lecciones completadas o respuestas memorizadas.
 
-Antes de modificar la arquitectura existente se debe:
+Debe evaluar la capacidad de comprender y aplicar conocimientos.
 
-1. Inspeccionar el repositorio de la web.
-2. Identificar tecnologías, estructura y dependencias.
-3. Revisar el proceso de construcción y publicación.
-4. Identificar las limitaciones de GitHub Pages.
-5. Analizar cómo se integraría Academy.
-6. Identificar riesgos de seguridad y mantenimiento.
-7. Presentar una arquitectura propuesta.
-8. Justificar las decisiones técnicas.
-9. Establecer fases de implementación.
-10. Esperar aprobación antes de realizar cambios estructurales.
+Podrá utilizar:
 
-Después se puede construir una primera versión funcional que incluya:
+- Explicaciones con palabras propias.
+- Resolución de problemas.
+- Ejercicios prácticos.
+- Experimentación.
+- Aplicaciones nuevas.
+- Comparación de conceptos.
+- Identificación de errores.
+- Justificación de resultados.
+- Formulación de preguntas.
 
-- Fundamentos de aprendizaje.
-- Organización de disciplinas.
-- Recorridos de aprendizaje.
-- Contenidos documentados.
+Cuando no existan evidencias suficientes, Academy debe reconocer la incertidumbre.
+
+No debe inventar una puntuación de comprensión.
+
+### 15. Árbol personal de aprendizaje
+
+Cada persona tendrá un espacio individual para organizar su recorrido.
+
+Podrá conservar:
+
+- Temas investigados.
+- Conocimientos adquiridos.
+- Preguntas.
+- Descubrimientos.
+- Relaciones.
 - Ejercicios.
-- Casos de estudio de DatherX.
-- Referencias verificables.
-- Un mecanismo sencillo de evolución y actualización.
+- Resultados.
+- Proyectos.
+- Intereses.
+- Reflexiones.
+- Rutas recorridas.
 
-Las funciones avanzadas deben incorporarse cuando exista una necesidad demostrada.
+El árbol personal podrá mostrar cómo evoluciona su comprensión y qué conexiones ha descubierto.
 
-## 24. Instrucciones fundamentales para la construcción con OpenCode
+Este árbol no modificará automáticamente el conocimiento compartido.
 
-OpenCode puede ayudar a desarrollar Academy, pero debe respetar la visión y no asumir decisiones que todavía no se han aprobado.
+Las aportaciones podrán proponerse para incorporarse a la wiki después de pasar controles de procedencia y verificación.
 
-Su trabajo debe seguir estas reglas:
+Cada persona conservará su autonomía.
 
-- Inspeccionar antes de modificar.
-- Comprender la arquitectura existente.
-- No inventar funcionalidades.
-- No duplicar fuentes de verdad.
-- No introducir dependencias innecesarias.
-- No realizar cambios destructivos sin autorización.
-- No mezclar laboratorios con producción.
-- No publicar información sensible.
-- No presentar propuestas como implementaciones terminadas.
-- Validar los cambios realizados.
-- Documentar decisiones y resultados.
-- Mantener la posibilidad de desarrollar y mantener Academy sin OpenCode.
+---
 
-La construcción debe avanzar por fases revisables.
+## PARTE IV. TRANSFERENCIA DE EXPERIENCIAS
 
-El objetivo no es producir rápidamente una plataforma enorme, sino construir una base correcta que pueda evolucionar sin perder su propósito.
+### 16. DatherX como fuente de experiencias reales
 
-## 25. Criterio de éxito
+DatherX será una fuente fundamental de experiencias para Academy.
 
-DatherX Academy habrá cumplido su propósito cuando:
+Mi actividad principal será:
 
-- Pueda utilizarla para aprender lo que necesito para construir DatherX.
-- Pueda aplicar lo aprendido en el desarrollo real.
-- Las experiencias de DatherX regresen a Academy como conocimiento verificable.
-- Los ejemplos puedan reutilizarse en otras disciplinas.
-- Una persona pueda comenzar a aprender cualquier campo desde sus fundamentos.
-- Academy pueda investigar temas que todavía no tiene documentados.
-- Las conexiones interdisciplinarias sean útiles y rigurosas.
-- Cada persona conserve su autonomía.
-- La plataforma no imponga el futuro de quien aprende.
-- El aprendizaje no dependa obligatoriamente de inteligencia artificial.
-- El conocimiento pueda evolucionar sin perder su trazabilidad.
-- La plataforma permita descubrir nuevas preguntas, intereses y posibilidades.
-- Las personas puedan utilizar lo aprendido para construir proyectos que no tengan relación con DatherX.
+1. Aprender los conocimientos necesarios para construir DatherX.
+2. Construir DatherX.
 
-El éxito no consiste en que Academy tenga todos los conocimientos existentes desde el primer día.
+No quiero que mi trabajo se convierta en preparar continuamente cursos, redactar ejemplos para todas las disciplinas o mantener manualmente cada apartado educativo.
 
-Consiste en que tenga una estructura capaz de aprender, investigar, organizar, verificar y evolucionar continuamente, respetando la autonomía de cada persona.
+Quiero concentrarme en aprender y construir.
 
-## 26. Principio rector
+Academy debe aprovechar las experiencias que surjan durante ese proceso.
 
-Mi actividad principal es aprender para construir DatherX y construir DatherX.
+DatherX proporcionará evidencias relacionadas con:
 
-No necesito convertir cada conocimiento en un curso ni estudiar todas las disciplinas que otras personas quieran explorar.
+- Investigación.
+- Diseño.
+- Arquitectura.
+- Programación.
+- Sistemas operativos.
+- Kernel.
+- Seguridad.
+- Compilación.
+- Empaquetado.
+- Automatización.
+- Infraestructura.
+- Pruebas.
+- Resolución de problemas.
+- Decisiones técnicas.
+- Errores.
+- Mejoras.
+- Construcción de proyectos.
 
-Lo que aprendo me permite construir. Lo que construyo produce experiencias. Las experiencias generan evidencia. La evidencia regresa a Academy y se convierte en conocimiento que otras personas pueden utilizar para aprender, investigar y crear.
+Estas experiencias permitirán enseñar conceptos mediante situaciones reales, no únicamente mediante explicaciones abstractas.
 
-Academy también debe poder investigar conocimientos externos, descubrir relaciones entre disciplinas y acompañar a las personas hacia temas que todavía no conocen.
+### 17. Captura de experiencias
 
-Así, algo construido para DatherX puede servir para aprender medicina, matemáticas, física, arquitectura, música, filosofía o cualquier otro campo, siempre respetando sus fundamentos y límites.
+Academy debe consumir información de fuentes autorizadas.
 
-Una persona puede comenzar con un ejemplo de DatherX y terminar creando algo que nunca estuvo relacionado con DatherX.
+Entre ellas:
 
-Otra puede utilizar ese mismo ejemplo para descubrir una pregunta completamente diferente.
+- Repositorios de DatherX.
+- Código fuente.
+- Historial de cambios.
+- Commits.
+- Releases.
+- Documentación.
+- Pruebas.
+- Resultados.
+- Decisiones registradas.
+- Informes de errores.
+- Experiencias documentadas.
 
-No existe un único recorrido obligatorio.
+La captura debe ser incremental.
 
-No existe una única manera de aprender.
+No debe procesar repetidamente todo el historial cuando solo existen cambios nuevos.
 
-No existe una única finalidad para el conocimiento.
+Cada evidencia debe conservar:
 
-Y no debemos fingir que conocemos aquello que todavía estamos intentando descubrir.
+- Fuente.
+- Identificador.
+- Fecha o versión.
+- Contexto.
+- Procedencia.
+- Estado de procesamiento.
+- Referencia al contenido original.
 
-Tampoco debemos decidir por otras personas qué deben hacer con lo que aprenden.
+Academy no debe inventar decisiones ni atribuir razonamientos que no estén documentados.
 
-El conocimiento se comparte; el futuro de quien lo recibe le pertenece a esa persona.
+### 18. Transferencia adaptativa de experiencias
 
-## 27. Declaración final
+Este es uno de los principios centrales de la nueva Academy.
 
-Aprender para comprender. Comprender para construir. Construir para descubrir.
+Academy debe transformar experiencias reales de construcción en explicaciones adaptadas a cualquier disciplina en la que puedan aportar valor.
 
-Aprendo para crear DatherX. Construyo DatherX con lo que voy comprendiendo. Cada experiencia, cada investigación, cada error y cada descubrimiento puede regresar a Academy.
+No consiste en convertir todas las disciplinas en informática. Consiste en utilizar experiencias conocidas como puntos de entrada para comprender conceptos nuevos.
 
-Academy transforma ese conocimiento en nuevas oportunidades para aprender. Lo conecta con otros campos, lo investiga, lo organiza y permite que otras personas lo utilicen para descubrir aquello que quieren conocer.
+**Ejemplo: medicina.** Una persona quiere comprender el corazón humano. Academy puede partir de una experiencia documentada de DatherX relacionada con la coordinación de recursos y procesos para introducir una intuición sobre funciones esenciales e interdependencia. Después debe explicar la anatomía, fisiología, circulación sanguínea y fundamentos biológicos mediante fuentes científicas apropiadas. La analogía facilita la comprensión inicial, pero no sustituye los fundamentos médicos.
 
-Mi trabajo no necesita abarcar todas las disciplinas. Mi trabajo es aprender y construir. De ese proceso nace conocimiento que puede viajar mucho más lejos que el proyecto que lo originó.
+**Ejemplo: arquitectura.** Academy puede utilizar experiencias de modularidad, dependencias y organización de sistemas para introducir conceptos de organización y diseño. Después debe investigar los fundamentos propios de arquitectura: estructuras, materiales, espacios, construcción y diseño.
 
-No me corresponde imaginar ni decidir todo lo que otras personas construirán. No porque sus posibilidades estén fuera de mi capacidad de imaginar, sino porque sus futuros les pertenecen a ellas.
+**Ejemplo: física.** Academy puede utilizar experiencias sobre procesamiento y recursos computacionales para introducir determinadas preguntas. Después debe desarrollar los fundamentos físicos y matemáticos correspondientes.
 
-Una persona puede utilizar el conocimiento de Academy para desarrollar una profesión, investigar una disciplina, crear una herramienta, escribir un libro, resolver un problema o descubrir un camino completamente diferente.
+Las analogías deben incluir:
 
-Otra puede construir algo que todavía no existe.
+- Finalidad educativa.
+- Relación conceptual fundamentada.
+- Semejanzas.
+- Diferencias.
+- Límites.
+- Transición hacia los fundamentos reales.
 
-Y otra puede encontrar una finalidad que nadie había considerado.
+Cuando una experiencia de DatherX no aporte valor, Academy no debe forzar su utilización.
 
-No tienen que continuar DatherX. No tienen que compartir mis intereses. No tienen que convertirse en mí.
+### 19. Generación de ejemplos
 
-Pueden aprender lo que quieran, con lo que encuentren, desde donde estén y para construir aquello que tenga sentido para ellas.
+Los ejemplos no deben depender de mi trabajo manual.
+
+Academy debe poder combinar tres fuentes:
+
+- **A. Experiencias reales:** experiencias documentadas durante la construcción de DatherX.
+- **B. Conocimiento investigado:** información procedente de investigaciones, publicaciones, documentación y fuentes especializadas.
+- **C. Situaciones cotidianas:** objetos, actividades, experiencias y situaciones que permitan comprender conceptos.
+
+A partir de ellas podrá crear:
+
+- Ejemplos sencillos.
+- Analogías.
+- Comparaciones.
+- Casos prácticos.
+- Ejercicios.
+- Experimentos.
+- Simulaciones.
+- Problemas.
+- Proyectos.
+- Explicaciones alternativas.
+
+Los ejemplos deben adaptarse al tema, nivel de comprensión, contexto y objetivos de cada persona.
+
+Academy no debe repetir siempre el mismo ejemplo para todos.
+
+Debe poder presentar diferentes representaciones de un mismo concepto.
+
+También debe identificar cuándo un ejemplo puede inducir a error y explicar sus límites.
+
+### 20. Aprender con lo cotidiano
+
+Cualquier elemento cotidiano puede convertirse en una oportunidad para aprender.
+
+Una hoja de papel puede servir para escribir, dibujar, investigar, organizar información, almacenar ideas o experimentar.
+
+El objeto no cambia necesariamente. Lo que cambia es la intención, el contexto y las posibilidades que descubrimos.
+
+Academy debe aprovechar esta perspectiva.
+
+Puede relacionar conocimientos con situaciones comunes y ayudar a descubrir conceptos que inicialmente parecían no tener relación.
+
+### 21. Coexistir con lo que todavía no existe
+
+Academy debe permitir explorar posibilidades aún no concretadas:
+
+- Preguntas sin respuesta.
+- Hipótesis.
+- Ideas nuevas.
+- Tecnologías imaginadas.
+- Diseños conceptuales.
+- Disciplinas desconocidas.
+- Posibilidades científicas.
+- Proyectos que todavía no existen.
+
+La imaginación puede iniciar una investigación, pero no debe confundirse con evidencia.
+
+Academy debe ayudar a formular hipótesis, investigar fundamentos, diseñar experimentos y distinguir lo posible, lo desconocido, lo demostrado y lo refutado.
+
+No debe limitar preguntas por el simple hecho de que todavía no exista una respuesta.
+
+### 22. Aprendizaje interdisciplinario
+
+Academy debe reconocer que los conocimientos pueden relacionarse entre disciplinas.
+
+Una persona puede comenzar aprendiendo informática y descubrir interés por biología. Otra puede comenzar con matemáticas y terminar explorando arquitectura. Otra puede estudiar medicina sin interés previo por tecnología.
+
+Academy debe permitir todos estos recorridos.
+
+Las conexiones interdisciplinarias son oportunidades, no requisitos.
+
+El aprendizaje no solo sigue intereses: también puede descubrirlos, ampliarlos y transformarlos.
+
+---
+
+## PARTE V. ARQUITECTURA ALGORITHM-FIRST, AI-OPTIONAL
+
+### 23. Principio arquitectónico fundamental
+
+Algorithm-first, AI-optional.
+
+Academy debe construirse priorizando algoritmos, estructuras de datos, reglas explícitas, procesamiento reproducible y sistemas deterministas siempre que sea posible.
+
+No debe confundirse un sistema inteligente con una inteligencia artificial.
+
+Academy puede organizar, relacionar, adaptar, validar y procesar conocimiento mediante algoritmos convencionales.
+
+La IA será una capacidad adicional e intercambiable, nunca el fundamento obligatorio.
+
+### 24. Núcleo algorítmico
+
+El núcleo de Academy debe proporcionar sus capacidades esenciales sin depender de modelos de IA.
+
+Debe contemplar:
+
+- **Gestión del conocimiento:** artículos, metadatos, fuentes, versiones y relaciones.
+- **Grafos:** representación de conceptos, relaciones, dependencias y genealogías.
+- **Búsqueda:** índices locales, búsqueda textual, filtros y recuperación de información.
+- **Adaptación:** reglas para seleccionar fundamentos, rutas, ejercicios y explicaciones.
+- **Planificación:** algoritmos para construir recorridos de aprendizaje según prerrequisitos y objetivos.
+- **Validación:** reglas para comprobar estructuras, referencias, metadatos y consistencia.
+- **Procesamiento:** ingesta incremental, clasificación, normalización y actualización.
+- **Detección de duplicados:** comparación textual y algoritmos de similitud.
+- **Trazabilidad:** registro de procedencia, transformaciones y versiones.
+- **Evaluación:** análisis de resultados de ejercicios y evidencias de comprensión.
+
+Estas capacidades deben ser implementables y comprobables mediante pruebas.
+
+### 25. Ejemplos adaptativos mediante algoritmos
+
+Academy debe poder generar una parte importante de los ejemplos sin utilizar IA.
+
+Para ello podrá utilizar:
+
+- Catálogos de experiencias.
+- Plantillas.
+- Reglas de correspondencia.
+- Metadatos semánticos.
+- Relaciones conceptuales.
+- Contextos cotidianos.
+- Clasificación por dificultad.
+- Selección basada en prerrequisitos.
+- Transformaciones estructuradas.
+- Composición de explicaciones.
+
+El sistema debe distinguir entre seleccionar un ejemplo existente, adaptar una plantilla y generar una analogía nueva.
+
+No debe presentar una plantilla como una investigación original.
+
+Cuando no exista una correspondencia válida, debe reconocer que necesita investigar o utilizar otro método.
+
+### 26. IA opcional e intercambiable
+
+La IA podrá complementar el núcleo en tareas que se beneficien de modelos generativos o interpretativos.
+
+Usos posibles:
+
+- Interpretar preguntas ambiguas.
+- Proponer explicaciones alternativas.
+- Crear analogías nuevas.
+- Ayudar a sintetizar investigaciones.
+- Identificar posibles relaciones.
+- Generar ejercicios.
+- Detectar patrones complejos.
+- Apoyar la investigación.
+- Proponer contenidos para revisión.
+
+La IA no debe ser necesaria para:
+
+- Abrir la wiki.
+- Consultar artículos.
+- Recorrer el grafo.
+- Buscar localmente.
+- Consultar el historial.
+- Explorar el árbol genealógico.
+- Utilizar rutas algorítmicas.
+- Consultar el cuaderno personal.
+- Ejecutar laboratorios que no dependan de servicios externos.
+
+Los proveedores de IA deben ser intercambiables.
+
+La ausencia de un proveedor no debe impedir el funcionamiento esencial.
+
+### 27. Separación de responsabilidades
+
+Academy debe separar claramente:
+
+- Núcleo de conocimiento.
+- Motor de grafos.
+- Motor de búsqueda.
+- Motor de aprendizaje.
+- Motor de ejemplos.
+- Motor de validación.
+- Motor de investigación.
+- Capa de automatización.
+- Adaptadores de IA.
+- Interfaz de usuario.
+
+Los módulos deben comunicarse mediante interfaces definidas.
+
+No debe existir una dependencia circular entre el núcleo y los proveedores externos.
+
+La sustitución de un motor no debe exigir reconstruir toda Academy.
+
+---
+
+## PARTE VI. AUTOMATIZACIÓN Y AUTONOMÍA
+
+### 28. Academy debe mantener su conocimiento con poca intervención manual
+
+No quiero tener que preparar personalmente cada ejemplo, crear cada artículo, clasificar cada investigación o actualizar cada relación.
+
+Academy debe automatizar progresivamente las tareas rutinarias.
+
+Sus responsabilidades serán:
+
+- **Captura:** detectar nuevas evidencias en fuentes autorizadas.
+- **Procesamiento:** identificar conceptos, decisiones, experiencias y relaciones.
+- **Investigación:** buscar y contrastar información externa cuando corresponda.
+- **Adaptación:** crear explicaciones, ejemplos, ejercicios y analogías.
+- **Organización:** actualizar artículos, metadatos, relaciones, índices y vistas.
+- **Trazabilidad:** conservar referencias, procedencia, versiones y estados.
+- **Mantenimiento:** detectar duplicaciones, enlaces rotos, información obsoleta y problemas de consistencia.
+- **Supervisión:** solicitar intervención humana cuando una decisión requiera revisión.
+
+El objetivo es que Academy gestione el trabajo rutinario y solicite intervención únicamente cuando sea necesaria.
+
+### 29. Pipeline de conocimiento
+
+El procesamiento automatizado debe organizarse en etapas:
+
+1. Descubrimiento de fuentes autorizadas.
+2. Captura de cambios.
+3. Normalización.
+4. Extracción de información.
+5. Identificación de conceptos.
+6. Detección de duplicados.
+7. Clasificación.
+8. Construcción de relaciones propuestas.
+9. Verificación de procedencia.
+10. Validación estructural.
+11. Evaluación de calidad.
+12. Generación de propuestas.
+13. Publicación según políticas.
+14. Indexación.
+15. Registro de resultados.
+
+Cada etapa debe poder ejecutarse, repetirse y verificarse de forma independiente.
+
+El procesamiento debe ser idempotente: repetir una operación no debe producir duplicaciones ni corrupción.
+
+Los fallos deben quedar registrados y poder recuperarse sin perder el estado anterior.
+
+### 30. Estados y políticas de publicación
+
+El conocimiento generado no debe publicarse indiscriminadamente.
+
+Estados posibles:
+
+- Capturado.
+- Pendiente de procesamiento.
+- Procesado.
+- Pendiente de verificación.
+- Verificado.
+- Pendiente de revisión.
+- Publicado.
+- Desactualizado.
+- Rechazado.
+- Archivado.
+
+Las reglas de publicación deben depender del tipo de contenido y su nivel de riesgo.
+
+Los contenidos estructurales, de alto impacto o con afirmaciones sensibles deben requerir revisión apropiada.
+
+La IA no debe aprobar por sí sola sus propias afirmaciones.
+
+Los cambios automáticos deben ser reversibles y conservar el historial.
+
+### 31. Mantenimiento por excepciones
+
+Academy debe priorizar la automatización y utilizar supervisión basada en excepciones.
+
+Ejemplos de situaciones que requieren intervención:
+
+- Fuentes contradictorias.
+- Evidencias insuficientes.
+- Relaciones ambiguas.
+- Cambios estructurales importantes.
+- Posible exposición de información sensible.
+- Contenidos de alto riesgo.
+- Fallos repetidos de procesamiento.
+- Cambios que puedan afectar a la integridad de los repositorios.
+
+El sistema debe generar informes comprensibles sobre los problemas detectados.
+
+No debe solicitar intervención humana para cada operación rutinaria.
+
+### 32. Independencia operativa
+
+Academy debe poder funcionar sin OpenCode.
+
+OpenCode puede utilizarse para construirla, mejorarla y mantenerla durante su desarrollo, pero no debe ser una dependencia de ejecución.
+
+Una vez publicada, Academy debe poder operar con sus propios componentes.
+
+Tampoco debe requerir una IA para mantener las funciones esenciales.
+
+---
+
+## PARTE VII. SEGURIDAD, CALIDAD Y CONFIANZA
+
+### 33. Seguridad por diseño
+
+La seguridad debe formar parte de la arquitectura desde el principio.
+
+Requisitos:
+
+- Principio de mínimo privilegio.
+- Separación de entornos.
+- Validación de entradas.
+- Protección de datos personales.
+- Filtrado de secretos y credenciales.
+- Control de permisos.
+- Registro de acciones.
+- Versionado.
+- Recuperación ante errores.
+- Validación antes de publicar.
+- Posibilidad de revertir cambios.
+- Aislamiento de laboratorios.
+
+Las fuentes externas y los contenidos importados deben tratarse como información no confiable.
+
+Los documentos y repositorios no deben poder introducir instrucciones que modifiquen las políticas de seguridad de Academy.
+
+### 34. Separación de DatherX y Academy
+
+DatherX y Academy estarán conectados, pero deben conservar responsabilidades independientes.
+
+DatherX será una fuente de experiencias y evidencias.
+
+Academy consumirá información autorizada y generará recursos educativos.
+
+Academy no debe modificar automáticamente:
+
+- Código de DatherX.
+- Configuraciones de producción.
+- Repositorios originales.
+- Releases.
+- Sistemas de compilación.
+- Infraestructura.
+
+Las propuestas educativas no deben convertirse en cambios de producción.
+
+La integración debe ser de lectura por defecto.
+
+### 35. Protección de información sensible
+
+Antes de procesar o publicar contenido, Academy debe identificar y excluir:
+
+- Claves privadas.
+- Tokens.
+- Contraseñas.
+- Credenciales.
+- Datos personales.
+- Información privada.
+- Secretos de infraestructura.
+- Datos que no deban divulgarse.
+
+El filtrado debe ocurrir antes de que los contenidos se envíen a proveedores externos.
+
+Los laboratorios deben estar aislados y no ejecutar código arbitrario con privilegios de producción.
+
+### 36. Disciplinas de alto riesgo
+
+Academy debe reconocer que no todas las disciplinas tienen los mismos riesgos.
+
+En medicina, por ejemplo:
+
+- Utilizar fuentes científicas y profesionales.
+- Diferenciar educación de diagnóstico y tratamiento.
+- No presentar simulaciones como experiencias clínicas reales.
+- No inventar resultados.
+- Identificar incertidumbres.
+- Mostrar limitaciones.
+- Recomendar atención profesional cuando corresponda.
+
+Principios similares deben aplicarse a otros campos sensibles, como ingeniería estructural, química, seguridad y asesoramiento jurídico.
+
+---
+
+## PARTE VIII. EXPERIENCIA DE USUARIO
+
+### 37. Organización principal
+
+La experiencia debe permitir explorar el conocimiento de distintas maneras.
+
+Secciones principales:
+
+1. **Inicio:** acceso al entorno y descubrimiento.
+2. **Explorar:** disciplinas, conceptos y temas.
+3. **Wiki:** artículos y conocimiento compartido.
+4. **Genealogía:** raíces, ramas y descendientes.
+5. **Conexiones:** relaciones entre disciplinas.
+6. **Línea temporal:** evolución del conocimiento.
+7. **Aprender:** guía adaptativa.
+8. **Investigar:** exploración de preguntas y fuentes.
+9. **Laboratorios:** experimentación y construcción.
+10. **Mi aprendizaje:** árbol y progreso personal.
+
+La interfaz debe ser clara, coherente y progresiva.
+
+La visualización del conocimiento no debe sustituir los artículos, las fuentes ni las explicaciones.
+
+### 38. Experiencia de aprendizaje
+
+La persona debe poder iniciar el aprendizaje con una pregunta sencilla.
+
+Ejemplos:
+
+- Quiero comprender cómo funciona el corazón.
+- Quiero aprender física desde cero.
+- Quiero comprender qué es un kernel.
+- Quiero investigar cómo se construyen los edificios.
+- Quiero aprender a tocar un instrumento.
+- Quiero descubrir cómo funciona el universo.
+
+Academy debe reconocer el objetivo, investigar los fundamentos necesarios y proponer una ruta comprensible.
+
+La persona debe poder explorar libremente, cambiar de dirección y formular nuevas preguntas.
+
+No debe quedar atrapada en una ruta predefinida.
+
+### 39. Accesibilidad y claridad
+
+Academy debe ofrecer:
+
+- Navegación comprensible.
+- Diseño adaptable a distintos tamaños de pantalla.
+- Contenido legible.
+- Jerarquía visual clara.
+- Contraste adecuado.
+- Navegación mediante teclado.
+- Estados accesibles.
+- Alternativas textuales para visualizaciones.
+- Explicaciones progresivas.
+- Representaciones visuales que no dependan exclusivamente del color.
+
+La complejidad técnica no debe convertirse en una barrera para aprender.
+
+---
+
+## PARTE IX. ARQUITECTURA TÉCNICA E IMPLEMENTACIÓN
+
+### 40. Principio de integración con DatherX
+
+Academy forma parte del ecosistema DatherX.
+
+Debe integrarse en la web existente y conservar su identidad.
+
+No debe crearse una marca, sitio o repositorio independiente sin una necesidad técnica justificada y autorización.
+
+La implementación debe respetar la arquitectura real del proyecto existente.
+
+Antes de modificar archivos, OpenCode debe inspeccionar:
+
+- Estructura del repositorio.
+- Framework o generador utilizado.
+- Sistema de compilación.
+- Rutas actuales.
+- Componentes existentes.
+- Estilos.
+- Navegación.
+- Funciones ya implementadas.
+- Mecanismo de publicación.
+- Compatibilidad con GitHub Pages.
+
+No debe asumir tecnologías ni inventar componentes que no existan.
+
+### 41. Arquitectura estática como primera opción
+
+La primera implementación debe conservar la compatibilidad con GitHub Pages siempre que sea viable.
+
+El núcleo podrá utilizar:
+
+- Artículos en formatos versionables.
+- Metadatos estructurados.
+- Grafo de conocimiento.
+- Índices generados durante la compilación.
+- Búsqueda local.
+- Historial versionado.
+- Cuadernos personales locales.
+- Visualizaciones interactivas.
+- Laboratorios aislados.
+
+La investigación externa y los servicios de IA podrán añadirse mediante módulos independientes cuando exista una necesidad real.
+
+No introducir backend, proveedores, cuentas, costes o servicios externos sin justificar su necesidad y evaluar sus implicaciones.
+
+### 42. Persistencia
+
+El sistema debe separar:
+
+- **Conocimiento compartido:** contenido versionado, artículos, metadatos, fuentes y relaciones.
+- **Estado individual:** preferencias, progreso, preguntas y árbol personal.
+- **Estado de automatización:** procesamientos, colas, registros, errores y resultados.
+
+La información personal no debe publicarse automáticamente ni incorporarse al conocimiento compartido.
+
+La persistencia local debe tener mecanismos de exportación y recuperación cuando corresponda.
+
+Si en el futuro se incorpora sincronización externa, deberá diseñarse como una capacidad independiente.
+
+### 43. Modelo de datos
+
+El modelo debe ser extensible y conservar identificadores estables.
+
+Entidades iniciales:
+
+- Article.
+- Concept.
+- Discipline.
+- Source.
+- Evidence.
+- Experience.
+- Relation.
+- Investigation.
+- Experiment.
+- LearningPath.
+- Exercise.
+- PersonLearningState.
+- ProcessingJob.
+- Version.
+
+Las relaciones deben ser tipadas y verificables.
+
+El modelo debe evitar duplicar información que ya exista en las fuentes originales.
+
+Los artículos y conceptos deben conservar referencias a sus fuentes.
+
+### 44. Automatización reproducible
+
+Los procesos de construcción e indexación deben ser reproducibles siempre que sea posible.
+
+Los generadores de contenido deben producir resultados verificables.
+
+Los índices deben poder reconstruirse desde las fuentes.
+
+Los procesos deben registrar errores y permitir recuperación.
+
+La automatización no debe depender de modificaciones manuales ocultas ni de estados imposibles de reproducir.
+
+### 45. Arquitectura modular
+
+Los componentes deben tener responsabilidades claras.
+
+La implementación debe separar:
+
+- Interfaz.
+- Contenido.
+- Metadatos.
+- Grafo.
+- Búsqueda.
+- Aprendizaje.
+- Adaptación.
+- Ejemplos.
+- Investigación.
+- Automatización.
+- Validación.
+- Persistencia.
+- Integraciones externas.
+
+No construir un sistema monolítico que mezcle todas las responsabilidades.
+
+Tampoco introducir abstracciones innecesarias antes de demostrar su utilidad.
+
+---
+
+## PARTE X. EVOLUCIÓN Y CONSTRUCCIÓN
+
+### 46. Construcción progresiva
+
+Academy debe evolucionar por etapas verificables.
+
+**Etapa 1. Consolidación**
+
+- Inspeccionar la implementación actual.
+- Conservar las funciones existentes.
+- Migrar las fichas a artículos.
+- Establecer metadatos.
+- Implementar identificadores estables.
+- Mantener búsqueda y navegación.
+
+**Etapa 2. Modelo de conocimiento**
+
+- Construir el grafo.
+- Incorporar relaciones tipadas.
+- Implementar genealogía.
+- Añadir conexiones cruzadas.
+- Incorporar vista temporal.
+
+**Etapa 3. Guía adaptativa**
+
+- Identificar objetivos.
+- Reconocer prerrequisitos.
+- Construir rutas.
+- Incorporar ejercicios.
+- Evaluar comprensión.
+- Crear el árbol personal.
+
+**Etapa 4. Transferencia de experiencias**
+
+- Integrar fuentes autorizadas de DatherX.
+- Capturar evidencias.
+- Clasificar experiencias.
+- Construir relaciones.
+- Generar ejemplos.
+- Incorporar analogías fundamentadas.
+
+**Etapa 5. Investigación y automatización**
+
+- Investigar fuentes externas.
+- Contrastar información.
+- Procesar cambios.
+- Generar propuestas.
+- Validar contenidos.
+- Automatizar publicaciones permitidas.
+
+**Etapa 6. Consolidación**
+
+- Pruebas completas.
+- Seguridad.
+- Accesibilidad.
+- Rendimiento.
+- Recuperación.
+- Documentación.
+- Validación con personas reales.
+
+Cada etapa debe tener criterios de aceptación verificables.
+
+### 47. No reconstruir innecesariamente
+
+OpenCode debe partir de la implementación existente.
+
+No debe eliminar funciones actuales para sustituirlas por una versión nueva sin justificarlo.
+
+Debe preservar:
+
+- Identidad visual.
+- Contenido existente.
+- Rutas útiles.
+- Enlaces.
+- Identificadores.
+- Funciones operativas.
+- Compatibilidad con la web principal.
+
+Las migraciones deben ser reversibles cuando sea posible.
+
+No debe declarar una función terminada únicamente porque existe una interfaz visual.
+
+Debe comprobar su funcionamiento real.
+
+### 48. Documentación técnica
+
+Cada componente importante debe disponer de documentación suficiente para comprender:
+
+- Qué responsabilidad tiene.
+- Cómo funciona.
+- Qué datos utiliza.
+- Qué dependencias tiene.
+- Qué entradas y salidas maneja.
+- Cómo se prueba.
+- Qué limitaciones tiene.
+- Cómo se mantiene.
+- Cómo se recupera ante fallos.
+
+También deben registrarse decisiones arquitectónicas importantes.
+
+La documentación debe permitir que Academy pueda mantenerse sin depender de la memoria de OpenCode ni de una persona específica.
+
+---
+
+## PARTE XI. CRITERIOS DE ACEPTACIÓN
+
+### 49. Funcionamiento esencial
+
+Academy no podrá considerarse funcionalmente completa hasta demostrar:
+
+- Que permite explorar conocimientos y disciplinas diferentes.
+- Que permite comenzar desde cero.
+- Que conserva y presenta artículos.
+- Que permite navegar por el grafo.
+- Que representa genealogías de conocimiento.
+- Que muestra conexiones entre disciplinas.
+- Que conserva procedencia y referencias.
+- Que permite explorar la evolución temporal.
+- Que ofrece rutas de aprendizaje.
+- Que identifica prerrequisitos.
+- Que permite evaluar comprensión.
+- Que mantiene árboles personales.
+- Que permite utilizar ejemplos adaptativos.
+- Que aprovecha experiencias autorizadas de DatherX.
+- Que puede investigar fuentes externas cuando dispone de conectividad y herramientas.
+- Que distingue conocimiento verificado de propuestas.
+- Que conserva el historial.
+- Que funciona sin IA obligatoria.
+- Que funciona sin OpenCode.
+- Que no modifica DatherX automáticamente.
+- Que mantiene controles de seguridad.
+
+### 50. Pruebas de adaptación
+
+Deben probarse escenarios reales.
+
+**Escenario A: comenzar desde cero.** Una persona quiere aprender física sin conocimientos previos. Academy identifica fundamentos y construye una ruta progresiva.
+
+**Escenario B: aprendizaje interdisciplinario.** Una persona utiliza una experiencia de DatherX como punto de entrada para aprender un concepto de biología. Academy explica la analogía, sus límites y los fundamentos científicos.
+
+**Escenario C: tema no documentado.** Una persona quiere investigar un campo que no existe en la wiki. Academy busca fuentes, contrasta información y prepara una propuesta sin inventar conocimientos.
+
+**Escenario D: conocimiento contradictorio.** Dos fuentes presentan afirmaciones incompatibles. Academy registra la contradicción y evita publicar una conclusión injustificada.
+
+**Escenario E: nueva experiencia de DatherX.** Se incorpora una evidencia autorizada. Academy la procesa incrementalmente, identifica relaciones potenciales y genera una propuesta educativa.
+
+**Escenario F: ausencia de IA.** Se desactivan todos los proveedores de IA. La wiki, el grafo, la búsqueda, las rutas algorítmicas y las funciones esenciales continúan operando.
+
+**Escenario G: error de automatización.** Un proceso falla durante una actualización. Academy conserva el estado anterior, registra el fallo y permite recuperarse.
+
+### 51. Validación con personas reales
+
+Antes de declarar Academy lista para promoción, debe probarse con personas que tengan diferentes niveles de conocimiento.
+
+Se debe comprobar:
+
+- Si entienden cómo comenzar.
+- Si pueden aprender desde cero.
+- Si las explicaciones son claras.
+- Si los ejemplos ayudan.
+- Si las analogías no confunden.
+- Si pueden explorar libremente.
+- Si el árbol de conocimiento es comprensible.
+- Si pueden reconocer las fuentes.
+- Si identifican correctamente los límites de la información.
+- Si pueden utilizar Academy sin asistencia técnica.
+
+La aceptación no debe basarse exclusivamente en pruebas realizadas por quien construyó el sistema.
+
+---
+
+## PARTE XII. RESPONSABILIDAD Y FUTURO
+
+### 52. Mi responsabilidad
+
+Mi responsabilidad será aprender los conocimientos necesarios para construir DatherX y desarrollar el propio sistema.
+
+No quiero convertir mi actividad principal en crear cursos, preparar ejemplos para todas las disciplinas o administrar permanentemente Academy.
+
+Quiero concentrarme en:
+
+1. Aprender en Academy.
+2. Construir DatherX.
+
+Academy deberá aprovechar las experiencias que surjan de mi trabajo.
+
+También deberá investigar lo que todavía no conoce, encontrar fuentes, establecer relaciones y generar nuevas formas de explicar.
+
+Mi experiencia será una fuente de conocimiento, no el límite del conocimiento de Academy.
+
+### 53. La responsabilidad de Academy
+
+Academy debe:
+
+- Compartir conocimiento.
+- Facilitar el aprendizaje.
+- Investigar.
+- Relacionar disciplinas.
+- Adaptar explicaciones.
+- Generar ejemplos.
+- Permitir experimentar.
+- Conservar evidencias.
+- Reconocer incertidumbres.
+- Reducir el mantenimiento manual.
+- Evolucionar continuamente.
+
+No debe decidir qué futuro debe construir cada persona.
+
+Debe ofrecer conocimientos y herramientas para que cada una pueda decidir.
+
+### 54. El futuro de cada persona
+
+No quiero que Academy produzca personas que sigan mi camino.
+
+Una persona puede utilizar experiencias de DatherX para aprender medicina. Otra puede aprender física. Otra puede investigar arquitectura. Otra puede desarrollar una tecnología completamente ajena a DatherX. Otra puede descubrir intereses que todavía no conocía.
+
+Todo ello forma parte del propósito de Academy.
+
+No necesito definir ni imaginar los futuros de los demás.
+
+El futuro de cada persona le pertenece a esa persona.
+
+### 55. Principio rector
+
+No enseñar únicamente lo que sabemos, sino permitir aprender aquello que todavía queremos descubrir.
+
+Academy debe aprovechar experiencias reales, conocimiento científico, situaciones cotidianas e investigaciones para crear nuevas formas de comprender.
+
+Debe aprender de lo que construimos, pero no limitar a nadie a construir lo mismo.
+
+Debe acompañar a las personas, pero no decidir por ellas.
+
+Debe ofrecer conocimiento, no imponer destinos.
+
+Debe facilitar autonomía, no crear dependencia.
+
+Debe permitir explorar lo conocido y coexistir con aquello que todavía no existe.
+
+### 56. Declaración final
+
+DatherX Academy no existe para enseñar a todos a construir DatherX.
+
+Existe para compartir el conocimiento que nace de aprender, investigar y construir, y permitir que cada persona lo utilice para descubrir su propio camino.
+
+Yo no necesito preparar manualmente todos los ejemplos ni imaginar todos los futuros posibles.
+
+Mi trabajo es aprender y construir DatherX.
+
+Lo que construyo genera experiencias y evidencias.
+
+Academy transforma esas experiencias en conocimiento compartido, investiga lo que todavía no conoce y adapta ese conocimiento a las necesidades de aprendizaje de cada persona.
+
+El conocimiento puede viajar entre disciplinas sin obligar a nadie a seguir una ruta determinada.
+
+Academy debe evolucionar sin convertirse en una carga permanente para quien la construye.
+
+Su inteligencia no depende de una IA: su fundamento es la organización, el procesamiento, la investigación, la adaptación y la verificación del conocimiento mediante algoritmos. La IA puede ampliar sus capacidades, pero nunca debe ser una dependencia obligatoria.
+
+Cada persona decide qué quiere aprender, comprender, investigar, experimentar, crear y construir.
 
 Yo construyo DatherX. Lo que construyo regresa a Academy. Academy comparte ese conocimiento para que cada persona pueda descubrir y construir su propio futuro.
 
-No se trata únicamente de aprender lo que existe, sino de desarrollar la capacidad de investigar, comprender y crear aquello que todavía no existe.
+---
 
-Aprender siendo quien soy, para descubrir todo aquello que todavía puedo llegar a comprender, crear y ser.
+## INSTRUCCIONES FINALES PARA OPENCODE
 
-Ese es mi yo. Ese es el propósito de DatherX Academy.
+Este documento es la especificación fundacional y funcional de la nueva DatherX Academy.
+
+No debe interpretarse como una solicitud para crear únicamente una maqueta, una página visual o una demostración.
+
+Debe implementarse un sistema funcional, verificable, mantenible y progresivamente automatizado.
+
+### A. Antes de modificar
+
+1. Inspeccionar el repositorio y la web existente.
+2. Identificar la arquitectura real.
+3. Inventariar las funciones actuales.
+4. Identificar las limitaciones de GitHub Pages.
+5. Determinar qué puede conservarse.
+6. Detectar dependencias y riesgos.
+7. Proponer una estrategia de migración sin pérdida de contenido.
+
+No inventar archivos, tecnologías ni capacidades.
+
+### B. Principios obligatorios
+
+- Algorithm-first, AI-optional.
+- Núcleo funcional independiente de IA.
+- Independencia de OpenCode en ejecución.
+- Compatibilidad con la infraestructura existente cuando sea viable.
+- Integración orgánica con DatherX.
+- Seguridad por diseño.
+- Trazabilidad de conocimiento.
+- Reproducibilidad.
+- Automatización incremental.
+- Mantenimiento humano por excepciones.
+- No modificar DatherX automáticamente.
+- No eliminar contenido existente sin justificación.
+- No publicar conocimiento sin controles apropiados.
+
+### C. Método de implementación
+
+1. Analizar el estado actual.
+2. Preparar un inventario.
+3. Diseñar la arquitectura.
+4. Definir modelos de datos e interfaces.
+5. Establecer pruebas.
+6. Implementar por etapas.
+7. Migrar contenido.
+8. Validar cada componente.
+9. Probar integración.
+10. Documentar resultados y limitaciones.
+
+No implementar todas las funciones de manera monolítica.
+
+No sustituir pruebas por afirmaciones.
+
+No declarar una capacidad funcional si solamente existe su interfaz.
+
+### D. Entregables obligatorios
+
+- Arquitectura documentada.
+- Modelo de datos.
+- Modelo de relaciones.
+- Wiki migrada.
+- Árbol genealógico funcional.
+- Grafo de conocimiento.
+- Búsqueda.
+- Guía de aprendizaje.
+- Adaptación algorítmica.
+- Generación de ejemplos.
+- Integración de experiencias autorizadas de DatherX.
+- Investigación y referencias.
+- Cuaderno personal.
+- Automatización.
+- Validaciones.
+- Pruebas.
+- Documentación de mantenimiento.
+- Informe de limitaciones conocidas.
+
+### E. Condiciones para declarar Academy lista
+
+Academy solo podrá declararse lista para promoción cuando:
+
+- Los criterios de aceptación estén cumplidos.
+- Las funciones esenciales hayan sido probadas.
+- No existan errores críticos conocidos.
+- Las funciones sin IA operen correctamente.
+- La integración con DatherX sea segura.
+- Las fuentes y referencias sean trazables.
+- Las migraciones no hayan perdido información.
+- La experiencia de usuario haya sido validada.
+- La documentación permita mantener el sistema.
+- Se hayan identificado y documentado las limitaciones restantes.
+
+### F. Resultado esperado
+
+Construir una DatherX Academy que pueda organizar y explorar conocimiento, acompañar aprendizajes, investigar fuentes, adaptar ejemplos, aprovechar experiencias reales, construir relaciones y evolucionar con una intervención humana reducida.
+
+No construir una IA obligatoria.
+
+No construir una simple wiki.
+
+No construir únicamente una plataforma de cursos.
+
+Construir un sistema de conocimiento y aprendizaje evolutivo, algorítmico por naturaleza, adaptable por diseño y ampliable mediante IA opcional.
+
+DatherX Academy: aprender para comprender, comprender para construir, construir para descubrir y descubrir para aprender.
+
+

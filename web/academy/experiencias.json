@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "generado_desde": "academy/fichas/**/*.md",
+  "nota": "Solo incluye experiencias y prácticas declaradas en las fichas. No inventa decisiones, resultados ni relaciones.",
+  "experiencias": [
+    {
+      "id": "academy-sin-backend",
+      "slug": "academy-sin-backend",
+      "titulo": "Cómo se construyó Academy sin backend",
+      "disciplina": "Software y web",
+      "tema": "Sitios estáticos y mejora progresiva",
+      "nivel": "intermedio",
+      "estado": "experiencia",
+      "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+      "fundamentos": [
+        "Contenido versionable separado de la presentación",
+        "Generación estática a partir de Markdown",
+        "Validación automática antes de publicar",
+        "Mejora progresiva: primero HTML, después JavaScript",
+        "Independencia de servicios obligatorios y de IA"
+      ],
+      "relaciones": [
+        {
+          "tipo": "evidencia_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "recurso-compartido-arranque"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md",
+      "ruta": "academy/academy-sin-backend.html",
+      "proyecto": "DatherX Academy",
+      "version": "primera versión pública",
+      "commit": "8552e16",
+      "commit_url": "https://github.com/datherx/datherx/commit/8552e16"
+    },
+    {
+      "id": "dos-versiones-mismo-archivo",
+      "slug": "dos-versiones-mismo-archivo",
+      "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+      "disciplina": "Software y web",
+      "tema": "Conflictos entre copias de trabajo y archivos generados",
+      "nivel": "intermedio",
+      "estado": "experiencia",
+      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+      "fundamentos": [
+        "Un archivo generado por dos herramientas distintas se pelea consigo mismo",
+        "Trabajar en una copia vieja no da error; da una versión incompleta",
+        "Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince",
+        "Antes de publicar hay que comparar con la versión remota, no solo con la propia"
+      ],
+      "relaciones": [
+        {
+          "tipo": "evidencia_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "orden-ejecucion-idioma"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "academy-sin-backend"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/dos-versiones-mismo-archivo.md",
+      "ruta": "academy/dos-versiones-mismo-archivo.html",
+      "proyecto": "DatherX OS y DatherX Academy",
+      "version": "0.4.0 «Obsidiana» (en preparación) y Academy (13-12)",
+      "commit": "92603cb",
+      "commit_url": "https://github.com/datherx/datherx/commit/92603cb"
+    },
+    {
+      "id": "orden-ejecucion-idioma",
+      "slug": "orden-ejecucion-idioma",
+      "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+      "disciplina": "Sistemas y kernel",
+      "tema": "Procesos en cadena y estado compartido",
+      "nivel": "inicial",
+      "estado": "experiencia",
+      "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.",
+      "fundamentos": [
+        "El orden en que ocurren los pasos cambia el resultado final",
+        "Estado compartido y sobrescritura silenciosa",
+        "Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste"
+      ],
+      "relaciones": [
+        {
+          "tipo": "evidencia_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "recurso-compartido-arranque"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/orden-ejecucion-idioma.md",
+      "ruta": "academy/orden-ejecucion-idioma.html",
+      "proyecto": "DatherX OS",
+      "version": "0.4.0 «Obsidiana»",
+      "commit": "498fb26",
+      "commit_url": "https://github.com/datherx/datherx/commit/498fb26"
+    },
+    {
+      "id": "recurso-compartido-arranque",
+      "slug": "recurso-compartido-arranque",
+      "titulo": "Compartir un recurso común sin borrar el de otro",
+      "disciplina": "Sistemas y kernel",
+      "tema": "Convivencia en espacios compartidos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.",
+      "fundamentos": [
+        "Separación por espacios de nombres (carpetas propias)",
+        "No tocar rutas genéricas cuando ya están ocupadas",
+        "Pruebas de no regresión con sumas de verificación"
+      ],
+      "relaciones": [
+        {
+          "tipo": "evidencia_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "orden-ejecucion-idioma"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/recurso-compartido-arranque.md",
+      "ruta": "academy/recurso-compartido-arranque.html",
+      "proyecto": "DatherX OS",
+      "version": "0.4.0 «Obsidiana»",
+      "commit": "472e967",
+      "commit_url": "https://github.com/datherx/datherx/commit/472e967"
+    }
+  ],
+  "practicas": [
+    {
+      "id": "laboratorio-aislado-verificacion",
+      "slug": "laboratorio-aislado-verificacion",
+      "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+      "disciplina": "Método y evidencia",
+      "tema": "Experimentación segura en entorno aislado",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.",
+      "fundamentos": [
+        "Aislamiento del entorno de pruebas antes de experimentar",
+        "Evidencia reproducible mediante suma SHA-256",
+        "Limpieza al terminar un experimento"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "recurso-compartido-arranque"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/laboratorio-aislado-verificacion.md",
+      "ruta": "academy/laboratorio-aislado-verificacion.html"
+    },
+    {
+      "id": "practica-acidez-con-col-morada",
+      "slug": "practica-acidez-con-col-morada",
+      "titulo": "Práctica — medir acidez con col morada",
+      "disciplina": "Química",
+      "tema": "Ácidos, bases e indicadores naturales",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.",
+      "fundamentos": [
+        "El pH mide la concentración de iones hidronio en una escala de 0 a 14",
+        "Las antocianinas cambian de color según el pH porque son ácidos débiles",
+        "Un indicador no da un valor exacto; da un intervalo",
+        "Una práctica se juzga por su registro y sus límites, no por lo bonito del color"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "laboratorio-aislado-verificacion"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "ruta-de-entrada"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-acidez-con-col-morada.md",
+      "ruta": "academy/practica-acidez-con-col-morada.html"
+    },
+    {
+      "id": "practica-densidad-con-agua",
+      "slug": "practica-densidad-con-agua",
+      "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
+      "disciplina": "Física",
+      "tema": "Densidad, volumen por desplazamiento y medición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden.",
+      "fundamentos": [
+        "La densidad es masa por unidad de volumen (ρ = m/V)",
+        "El volumen de un objeto irregular se puede medir por desplazamiento de agua",
+        "Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde",
+        "Medir con instrumentos caseros da aproximaciones; hay que declarar el error"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-medir-altura-con-sombra"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-densidad-con-agua.md",
+      "ruta": "academy/practica-densidad-con-agua.html"
+    },
+    {
+      "id": "practica-germinacion-frijol",
+      "slug": "practica-germinacion-frijol",
+      "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+      "disciplina": "Biología",
+      "tema": "Germinación, dormancia y variables",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.",
+      "fundamentos": [
+        "Una semilla puede estar en dormancia (metabolismo muy bajo) hasta que las condiciones sean favorables",
+        "Germinar no es «echarle agua y ya»: la humedad, la temperatura y la luz pueden importar según la especie",
+        "Una comparación justa cambia una sola condición a la vez (variable) y mantiene las demás iguales",
+        "Registrar fechas y cambios es la evidencia; la memoria sola se equivoca"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "laboratorio-aislado-verificacion"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-acidez-con-col-morada"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-germinacion-frijol.md",
+      "ruta": "academy/practica-germinacion-frijol.html"
+    },
+    {
+      "id": "practica-leer-etiqueta-nutricional",
+      "slug": "practica-leer-etiqueta-nutricional",
+      "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+      "disciplina": "Cuerpo y salud",
+      "tema": "Lectura crítica de etiquetas nutricionales",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.",
+      "fundamentos": [
+        "La información clave empieza por la porción (serving size) y las porciones por envase",
+        "Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo",
+        "El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia",
+        "Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-densidad-con-agua"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-etiqueta-nutricional.md",
+      "ruta": "academy/practica-leer-etiqueta-nutricional.html"
+    },
+    {
+      "id": "practica-medir-altura-con-sombra",
+      "slug": "practica-medir-altura-con-sombra",
+      "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
+      "disciplina": "Matemáticas",
+      "tema": "Triángulos semejantes y medición indirecta",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales.",
+      "fundamentos": [
+        "Dos triángulos semejantes tienen la misma forma: ángulos iguales y lados en la misma proporción",
+        "Si el sol pega con el mismo ángulo, el objeto y su sombra forman triángulos semejantes",
+        "Una medición indirecta se calcula; conviene comprobar si el resultado tiene sentido",
+        "Un error de medición pequeño se multiplica al escalar"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-octava-con-regla"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-altura-con-sombra.md",
+      "ruta": "academy/practica-medir-altura-con-sombra.html"
+    },
+    {
+      "id": "practica-medir-tu-pulso",
+      "slug": "practica-medir-tu-pulso",
+      "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+      "disciplina": "Biología",
+      "tema": "Pulso, frecuencia cardiaca y medición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.",
+      "fundamentos": [
+        "El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel",
+        "La frecuencia se expresa como una tasa: latidos por minuto",
+        "El pulso en reposo cambia con edad, condición física, emociones y medicamentos",
+        "Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "circulacion-y-corazon"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-tu-pulso.md",
+      "ruta": "academy/practica-medir-tu-pulso.html"
+    },
+    {
+      "id": "practica-octava-con-regla",
+      "slug": "practica-octava-con-regla",
+      "titulo": "Práctica — comprobar una octava con una regla",
+      "disciplina": "Física",
+      "tema": "Ondas estacionarias en una cuerda",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.",
+      "fundamentos": [
+        "La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L)",
+        "Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f",
+        "Una octava corresponde a duplicar la frecuencia",
+        "Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "musica-ondas-y-proporciones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-octava-con-regla.md",
+      "ruta": "academy/practica-octava-con-regla.html"
+    },
+    {
+      "id": "practica-precio-por-unidad",
+      "slug": "practica-precio-por-unidad",
+      "titulo": "Práctica — comparar precio por unidad en el súper",
+      "disciplina": "Matemáticas",
+      "tema": "Razón, tasa unitaria y precio por unidad",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.",
+      "fundamentos": [
+        "Una tasa compara cantidades con unidades distintas (pesos y gramos)",
+        "Una tasa unitaria lleva el denominador a 1 unidad (o a una base común como 100 g)",
+        "El precio por unidad permite comparar ofertas de tamaños distintos con la misma base",
+        "La cuenta solo compara precio; no decide por ti calidad, necesidad o desperdicio"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-leer-etiqueta-nutricional"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-precio-por-unidad.md",
+      "ruta": "academy/practica-precio-por-unidad.html"
+    },
+    {
+      "id": "practica-velocidad-disolucion",
+      "slug": "practica-velocidad-disolucion",
+      "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+      "disciplina": "Química",
+      "tema": "Velocidad de disolución y factores que la afectan",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total.",
+      "fundamentos": [
+        "Disolución es el proceso en que un soluto se dispersa en un solvente hasta formar una mezcla homogénea",
+        "La velocidad de disolución aumenta con más superficie expuesta, agitación o temperatura",
+        "La velocidad no es lo mismo que la solubilidad: cuánto se disuelve no es cuánto tarda",
+        "Una comparación justa cambia una variable a la vez y mantiene iguales las demás"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-acidez-con-col-morada"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-densidad-con-agua"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-velocidad-disolucion.md",
+      "ruta": "academy/practica-velocidad-disolucion.html"
+    }
+  ]
+}

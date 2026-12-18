@@ -8,9 +8,10 @@
     "tema": "Uso de Academy",
     "nivel": "inicial",
     "estado": "verificado",
-    "fecha_revision": "2026-12-15",
-    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.",
+    "fecha_revision": "2026-12-17",
+    "resumen": "Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
     "ruta": "academy/como-usar-academy.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md",
     "relaciones": [
       {
         "tipo": "prerrequisito",
@@ -24,6 +25,26 @@
         "tipo": "relacionado_con",
         "destino": "ruta-de-entrada"
       }
+    ],
+    "prerrequisitos": [
+      "Ninguno (puedes empezar por cualquier ficha)"
+    ],
+    "fundamentos": [
+      "Empezar por un interés real, no por un orden impuesto",
+      "Leer el estado, las fuentes y los límites de cada ficha",
+      "Distinguir consultar de comprender y de verificar",
+      "Usar el cuaderno local solo si te sirve"
+    ],
+    "fuentes": [
+      "Especificación fundacional de DatherX Academy (secciones 21 y 22) — https://github.com/datherx/datherx",
+      "Archivo en el repositorio — academy/esquema.md",
+      "Archivo en el repositorio — academy/vision.md"
+    ],
+    "limites": [
+      "No es un curso con certificación ni una ruta obligatoria.",
+      "No crea cuentas ni sincroniza tu progreso entre dispositivos.",
+      "No sustituye educación formal, atención médica, asesoría legal ni práctica profesional supervisada.",
+      "Las fichas pueden cambiar; revisa siempre su fecha de revisión y sus fuentes."
     ]
   },
   {
@@ -38,6 +59,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo.",
     "ruta": "academy/investigar-y-verificar.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/investigar-y-verificar.md",
     "relaciones": [
       {
         "tipo": "evidencia_de",
@@ -47,6 +69,20 @@
         "tipo": "relacionado_con",
         "destino": "laboratorio-aislado-verificacion"
       }
+    ],
+    "prerrequisitos": [
+      "Ninguno (parte desde cero)"
+    ],
+    "fundamentos": [
+      "Investigar antes de asumir",
+      "Distinguir hecho, hipótesis e interpretación",
+      "Niveles reales de aprendizaje"
+    ],
+    "fuentes": [
+      "Especificación fundacional de DatherX Academy (Secciones 2, 7 y 15) — https://github.com/datherx/datherx"
+    ],
+    "limites": [
+      "Es una guía general de método; cada disciplina (como medicina, derecho o física experimental) tiene protocolos propios más estrictos que deben respetarse aparte."
     ]
   },
   {
@@ -58,9 +94,10 @@
     "tema": "Recorrido inicial sugerido",
     "nivel": "inicial",
     "estado": "propuesta",
-    "fecha_revision": "2026-12-13",
+    "fecha_revision": "2026-12-17",
     "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.",
     "ruta": "academy/ruta-de-entrada.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/ruta-de-entrada.md",
     "relaciones": [
       {
         "tipo": "prerrequisito",
@@ -86,6 +123,25 @@
         "tipo": "relacionado_con",
         "destino": "dos-versiones-mismo-archivo"
       }
+    ],
+    "prerrequisitos": [
+      "Ninguno. No hace falta saber programar ni tener equipo especial."
+    ],
+    "fundamentos": [
+      "Un orden ayuda a no perderse, pero no define qué debes aprender",
+      "Primero el método, después el contenido, después la medición",
+      "Una disciplina de riesgo se lee distinto que una de cálculo",
+      "Un caso real enseña lo que una explicación ordenada no muestra"
+    ],
+    "fuentes": [
+      "DatherX Academy (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json",
+      "DatherX Academy (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html"
+    ],
+    "limites": [
+      "Esta ruta es una propuesta de quien escribe Academy, no una regla. Si otro orden te funciona, úsalo y dilo.",
+      "No mide tu nivel ni certifica nada; no hay evaluación automática.",
+      "Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta.",
+      "El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica."
     ]
   },
   {
@@ -100,6 +156,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
     "ruta": "academy/academy-sin-backend.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md",
     "relaciones": [
       {
         "tipo": "evidencia_de",
@@ -109,7 +166,33 @@
         "tipo": "relacionado_con",
         "destino": "recurso-compartido-arranque"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Saber que una página web se descarga como archivos HTML, CSS y JavaScript",
+      "No se requiere servidor propio ni experiencia con bases de datos"
+    ],
+    "fundamentos": [
+      "Contenido versionable separado de la presentación",
+      "Generación estática a partir de Markdown",
+      "Validación automática antes de publicar",
+      "Mejora progresiva: primero HTML, después JavaScript",
+      "Independencia de servicios obligatorios y de IA"
+    ],
+    "fuentes": [
+      "DatherX (2026-12-13) — Commit 8552e16 — https://github.com/datherx/datherx/commit/8552e16",
+      "Archivo en el repositorio — tools/genera-academy.py",
+      "Archivo en el repositorio — academy/esquema.md",
+      "Registro de publicación — https://github.com/datherx/datherx/actions/runs/49191182521"
+    ],
+    "limites": [
+      "Describe únicamente la primera versión publicada. No existen buscador con índice, cuentas, base de datos, comentarios ni IA integrada.",
+      "Las cifras y funciones corresponden al 2026-12-13 y pueden cambiar con las siguientes fichas.",
+      "El cuaderno personal vive en el navegador; si se borran los datos del sitio, se pierde.",
+      "GitHub Pages solo entrega archivos estáticos: no ejecuta código del servidor ni procesos en segundo plano."
+    ],
+    "proyecto": "DatherX Academy",
+    "version": "primera versión pública",
+    "commit": "8552e16"
   },
   {
     "id": "dos-versiones-mismo-archivo",
@@ -123,6 +206,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
     "ruta": "academy/dos-versiones-mismo-archivo.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/dos-versiones-mismo-archivo.md",
     "relaciones": [
       {
         "tipo": "evidencia_de",
@@ -136,7 +220,32 @@
         "tipo": "relacionado_con",
         "destino": "academy-sin-backend"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Saber que un repositorio guarda versiones de archivos",
+      "Haber visto alguna vez un archivo XML o una lista de direcciones"
+    ],
+    "fundamentos": [
+      "Un archivo generado por dos herramientas distintas se pelea consigo mismo",
+      "Trabajar en una copia vieja no da error; da una versión incompleta",
+      "Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince",
+      "Antes de publicar hay que comparar con la versión remota, no solo con la propia"
+    ],
+    "fuentes": [
+      "DatherX (2026-12-13) — Commit 92603cb, mapa del sitio con quince direcciones — https://github.com/datherx/datherx/commit/92603cb",
+      "DatherX (2026-12-13) — Commit dc8acdf, validación obligatoria antes de publicar — https://github.com/datherx/datherx/commit/dc8acdf",
+      "Archivo generado — web/sitemap.xml en la rama academy del repositorio",
+      "Archivo del repositorio — tools/actualiza-web.py (copia de trabajo del OS, sin publicar al 2026-12-13)"
+    ],
+    "limites": [
+      "Este caso quedó abierto el 2026-12-13. Describe lo observado y la solución propuesta; no afirma que ya esté resuelto.",
+      "Los números (una URL frente a quince, siete commits de diferencia) son de ese día y cambian con cada publicación.",
+      "Los detalles de git y de GitHub Pages no se generalizan a otros sistemas sin revisar cómo guardan versiones.",
+      "No se publica ninguna ruta local ni credencial; solo nombres de archivo y commits del repositorio."
+    ],
+    "proyecto": "DatherX OS y DatherX Academy",
+    "version": "0.4.0 «Obsidiana» (en preparación) y Academy (13-12)",
+    "commit": "92603cb"
   },
   {
     "id": "orden-ejecucion-idioma",
@@ -150,6 +259,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.",
     "ruta": "academy/orden-ejecucion-idioma.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/orden-ejecucion-idioma.md",
     "relaciones": [
       {
         "tipo": "evidencia_de",
@@ -159,7 +269,26 @@
         "tipo": "relacionado_con",
         "destino": "recurso-compartido-arranque"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Saber leer instrucciones paso a paso (no requiere programar)"
+    ],
+    "fundamentos": [
+      "El orden en que ocurren los pasos cambia el resultado final",
+      "Estado compartido y sobrescritura silenciosa",
+      "Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste"
+    ],
+    "fuentes": [
+      "DatherX (2026-12-12) — Commit 498fb26 — https://github.com/datherx/datherx/commit/498fb26",
+      "Archivo en el repositorio — distro/config/hooks/normal/9100-locale.hook.chroot"
+    ],
+    "limites": [
+      "La numeración de hooks (1000–9020 vs 9100) es específica de live-build en Debian; otros constructores de sistemas usan mecanismos distintos.",
+      "En la fecha de este registro (2026-12-13), el cambio quedó en el repositorio y la ISO terminó de compilarse, pero la imagen nueva todavía estaba pendiente de prueba de arranque tras este ajuste."
+    ],
+    "proyecto": "DatherX OS",
+    "version": "0.4.0 «Obsidiana»",
+    "commit": "498fb26"
   },
   {
     "id": "recurso-compartido-arranque",
@@ -173,6 +302,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.",
     "ruta": "academy/recurso-compartido-arranque.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/recurso-compartido-arranque.md",
     "relaciones": [
       {
         "tipo": "evidencia_de",
@@ -182,7 +312,27 @@
         "tipo": "relacionado_con",
         "destino": "orden-ejecucion-idioma"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Saber que una computadora guarda archivos en particiones de disco"
+    ],
+    "fundamentos": [
+      "Separación por espacios de nombres (carpetas propias)",
+      "No tocar rutas genéricas cuando ya están ocupadas",
+      "Pruebas de no regresión con sumas de verificación"
+    ],
+    "fuentes": [
+      "DatherX (2026-12-11) — Commit 472e967 — https://github.com/datherx/datherx/commit/472e967",
+      "Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot",
+      "Verificación documentada en VM UEFI sobre disco compartido (md5 del cargador previo conservado)"
+    ],
+    "limites": [
+      "La configuración concreta (installEFIFallback y efiBootloaderId) pertenece a Calamares en sistemas UEFI.",
+      "Que la carpeta de archivos no se toque no sustituye que la persona usuaria elija «Conservar» en el particionado manual durante la instalación."
+    ],
+    "proyecto": "DatherX OS",
+    "version": "0.4.0 «Obsidiana»",
+    "commit": "472e967"
   },
   {
     "id": "circulacion-y-corazon",
@@ -196,6 +346,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano.",
     "ruta": "academy/circulacion-y-corazon.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/circulacion-y-corazon.md",
     "relaciones": [
       {
         "tipo": "relacionado_con",
@@ -205,6 +356,22 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
+    ],
+    "prerrequisitos": [
+      "Ninguno (parte desde cero)"
+    ],
+    "fundamentos": [
+      "Estructura en cuatro cámaras y válvulas unidireccionales",
+      "Doble circuito: pulmonar y sistémico",
+      "Conducción eléctrica propia desde el nodo sinoauricular"
+    ],
+    "fuentes": [
+      "OpenStax (2022) — Anatomy and Physiology 2e, Capítulo 19: The Cardiovascular System: The Heart — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction",
+      "National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart"
+    ],
+    "limites": [
+      "Material estrictamente de educación general. No sustituye evaluación médica, diagnóstico, interpretación clínica ni tratamiento profesional.",
+      "Describe el funcionamiento fisiológico típico en humanos adultos; existen variaciones anatómicas y condiciones médicas que requieren valoración especializada."
     ]
   },
   {
@@ -219,6 +386,7 @@
     "fecha_revision": "2026-12-16",
     "resumen": "Cómo se construyen las escalas mayor y menor a partir de tonos y semitonos, qué son los grados y las armaduras, y cómo se relacionan las tonalidades relativas y paralelas.",
     "ruta": "academy/escalas-mayores-y-menores.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/escalas-mayores-y-menores.md",
     "relaciones": [
       {
         "tipo": "relacionado_con",
@@ -232,6 +400,28 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
+    ],
+    "prerrequisitos": [
+      "Saber contar del 1 al 12",
+      "Reconocer las siete notas musicales; no hace falta leer partituras ni tocar un instrumento"
+    ],
+    "fundamentos": [
+      "Un semitono es la distancia entre dos teclas contiguas del piano; un tono son dos semitonos",
+      "La escala mayor asciende con el patrón T-T-S-T-T-T-S (W-W-H-W-W-W-H)",
+      "La escala menor natural sigue T-S-T-T-S-T-T; la armónica y la melódica son variantes de ella",
+      "Cada grado de la escala tiene un número, un nombre y una función",
+      "Las tonalidades relativas comparten armadura; las paralelas comparten tónica"
+    ],
+    "fuentes": [
+      "Open Music Theory, versión 2 (2023) — «Half Steps, Whole Steps, and Accidentals», Chelsey Hamm — https://viva.pressbooks.pub/openmusictheory/chapter/half-and-whole-steps/",
+      "Open Music Theory, versión 2 (2023) — «Major Scales, Scale Degrees, and Key Signatures», Chelsey Hamm y Bryn Hughes — https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/",
+      "Open Music Theory, versión 2 (2023) — «Minor Scales, Scale Degrees, and Key Signatures», Chelsey Hamm y Bryn Hughes — https://viva.pressbooks.pub/openmusictheory/chapter/minor-scales/"
+    ],
+    "limites": [
+      "Explica la construcción de escalas y armaduras en la notación occidental y su terminología. No cubre modos, escalas pentatónicas, escala de blues ni sistemas de afinación de otras tradiciones.",
+      "No enseña a leer una partitura ni a tocar un instrumento: los ejemplos se pueden seguir contando semitonos o con un teclado.",
+      "La asociación «mayor = alegre, menor = triste» es una convención cultural frecuente en la música occidental, no una regla psicológica universal.",
+      "Las distancias se cuentan en semitonos del temperamento igual; la explicación física de por qué la octava es 2:1 está en la ficha de ondas y proporciones."
     ]
   },
   {
@@ -246,6 +436,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos.",
     "ruta": "academy/pulso-compas-y-subdivision.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/pulso-compas-y-subdivision.md",
     "relaciones": [
       {
         "tipo": "fundamenta",
@@ -255,6 +446,28 @@
         "tipo": "relacionado_con",
         "destino": "coordinacion-kernel-corazon"
       }
+    ],
+    "prerrequisitos": [
+      "Saber contar del 1 al 12",
+      "No hace falta saber leer partituras ni tocar un instrumento"
+    ],
+    "fundamentos": [
+      "El pulso es la referencia sobre la que se mide el tiempo",
+      "El compás agrupa pulsos; la subdivisión parte cada pulso",
+      "El número de arriba indica la agrupación; el de abajo, qué figura cuenta",
+      "Dos compases distintos pueden tener el mismo número de corcheas"
+    ],
+    "fuentes": [
+      "Open Music Theory, versión 2 (2023) — «Simple Meter and Time Signatures», Mark Gotham, Chelsey Hamm y Kris Shaffer — https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/",
+      "Open Music Theory, versión 2 (2023) — «Compound Meter and Time Signatures», Mark Gotham y Chelsey Hamm — https://viva.pressbooks.pub/openmusictheory/chapter/compound-meters-and-time-signatures/",
+      "Open Music Theory, versión 2 (2023) — «Notating Rhythm», Mark Gotham, Chelsey Hamm y Bryn Hughes — https://viva.pressbooks.pub/openmusictheory/chapter/notating-rhythm/",
+      "Open Music Theory, primera edición — «Meter and time signatures» — http://openmusictheory.github.io/meter.html (licencia CC BY-SA 4.0)"
+    ],
+    "limites": [
+      "Cubre la métrica de la tradición escrita occidental (métrica regular simple y compuesta). No explica métricas asimétricas, amétricas ni polimetrías, que la misma fuente trata aparte.",
+      "No enseña a tocar, cantar ni afinar; describe cómo se organiza el tiempo, no cómo se interpreta una obra.",
+      "No afirma que esta forma de contar sea universal: otras tradiciones musicales organizan el tiempo de manera distinta y con otros nombres.",
+      "Las cifras y ejemplos provienen de las fuentes citadas y de la versión revisada el 2026-12-13."
     ]
   },
   {
@@ -269,6 +482,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica.",
     "ruta": "academy/razones-y-fracciones-equivalentes.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/razones-y-fracciones-equivalentes.md",
     "relaciones": [
       {
         "tipo": "relacionado_con",
@@ -278,6 +492,28 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
+    ],
+    "prerrequisitos": [
+      "Saber multiplicar y dividir números enteros",
+      "No se requiere álgebra"
+    ],
+    "fundamentos": [
+      "Una fracción representa partes de un entero",
+      "Multiplicar numerador y denominador por el mismo número no cambia el valor",
+      "Simplificar es quitar factores comunes, no cambiar la cantidad",
+      "Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas",
+      "La tasa unitaria permite comparar precios o velocidades de forma justa"
+    ],
+    "fuentes": [
+      "OpenStax Prealgebra 2e (2020) — «4.1 Visualize Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions",
+      "OpenStax Prealgebra 2e (2020) — «4.2 Multiply and Divide Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions",
+      "OpenStax Prealgebra 2e (2020) — «5.6 Ratios and Rate» — https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"
+    ],
+    "limites": [
+      "Cubre fracciones, razones y tasas unitarias a nivel inicial. No enseña a resolver ecuaciones con fracciones, proporciones algebraicas ni porcentajes.",
+      "Los ejemplos de salud que aparecen en la fuente (como la razón de colesterol) se usan aquí solo como práctica de cálculo. Esta ficha no evalúa salud ni sustituye una consulta médica.",
+      "Comparar precios por unidad ignora factores como calidad, duración o garantía; es una herramienta, no una decisión completa.",
+      "Las cifras de los ejercicios son inventadas para practicar; no describen una tienda real."
     ]
   },
   {
@@ -292,6 +528,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica.",
     "ruta": "academy/coordinacion-kernel-corazon.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/interdisciplinario/coordinacion-kernel-corazon.md",
     "relaciones": [
       {
         "tipo": "analogia_con",
@@ -301,7 +538,25 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Tener nociones básicas o haber leído sobre circulación o sistemas"
+    ],
+    "fundamentos": [
+      "Una analogía sirve para formular preguntas, no para sustituir fundamentos",
+      "Semejanzas funcionales vs mecanismos físicos reales",
+      "Límites explícitos de toda comparación"
+    ],
+    "fuentes": [
+      "Especificación fundacional de DatherX Academy (Sección 6) — https://github.com/datherx/datherx",
+      "OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction"
+    ],
+    "limites": [
+      "Un kernel y un corazón NO son equivalentes ni funcionan bajo las mismas leyes.",
+      "Esta comparación jamás sustituye el estudio formal de anatomía, fisiología ni medicina, ni sirve para razonar sobre diagnósticos reales."
+    ],
+    "origen": "Kernel de un sistema operativo",
+    "destino": "Corazón y circulación"
   },
   {
     "id": "musica-ondas-y-proporciones",
@@ -315,6 +570,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas.",
     "ruta": "academy/musica-ondas-y-proporciones.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/interdisciplinario/musica-ondas-y-proporciones.md",
     "relaciones": [
       {
         "tipo": "analogia_con",
@@ -328,7 +584,33 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
-    ]
+    ],
+    "prerrequisitos": [
+      "Conocer qué es una fracción y qué es una razón",
+      "Saber que el sonido es una vibración que se propaga"
+    ],
+    "fundamentos": [
+      "El sonido es una onda longitudinal con frecuencia, longitud de onda y rapidez",
+      "La rapidez, la frecuencia y la longitud de onda se relacionan con v = f·λ",
+      "Una octava corresponde a duplicar la frecuencia",
+      "Al encadenar intervalos, las proporciones se multiplican, no se suman",
+      "La afinación moderna (temperamento igual) divide la octava en 12 pasos iguales en proporción, no en frecuencia"
+    ],
+    "fuentes": [
+      "OpenStax College Physics 2e (2022) — «17.2 Speed of Sound, Frequency, and Wavelength» — https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength",
+      "OpenStax College Physics 2e (2022) — «17.1 Sound» — https://openstax.org/books/college-physics-2e/pages/17-1-sound",
+      "Abbott, Understanding Sound (Physics LibreTexts) — «2.4 Musical intervals and temperament» — https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Understanding_Sound_(Abbot)/02%3A_Perception_of_sound/2.04%3A_Musical_intervals_and_temperament",
+      "Forinash y Christian, Sound: An Interactive eBook (Physics LibreTexts) — «14.1.1 The Pythagorean Scale» — https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Sound_-_An_Interactive_eBook_(Forinash_and_Christian)/14%3A_Musical_Scales/14.01%3A_Musical_Scales/14.1.01%3A_The_Pythagorean_Scale"
+    ],
+    "limites": [
+      "Explica la relación entre frecuencia e intervalos en la tradición occidental. No afirma que las mismas proporciones definan la música de otras culturas.",
+      "No cubre timbre, armonía, ritmo, psicoacústica ni acústica de salas; cada uno es un tema aparte.",
+      "Las fórmulas describen casos ideales (aire a una temperatura dada, cuerda ideal). Un instrumento real tiene resonancias, materiales e imperfecciones.",
+      "El temperamento igual es una convención histórica, no una verdad física; hay otros sistemas de afinación y siguen usándose.",
+      "No se abordan niveles de volumen, audición ni protección auditiva; esta ficha no evalúa salud."
+    ],
+    "origen": "Música",
+    "destino": "Física (acústica) y matemáticas"
   },
   {
     "id": "laboratorio-aislado-verificacion",
@@ -342,6 +624,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.",
     "ruta": "academy/laboratorio-aislado-verificacion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/laboratorio-aislado-verificacion.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -351,6 +634,21 @@
         "tipo": "relacionado_con",
         "destino": "recurso-compartido-arranque"
       }
+    ],
+    "prerrequisitos": [
+      "Tener acceso a una terminal Linux (puede ser la sesión viva desde USB)"
+    ],
+    "fundamentos": [
+      "Aislamiento del entorno de pruebas antes de experimentar",
+      "Evidencia reproducible mediante suma SHA-256",
+      "Limpieza al terminar un experimento"
+    ],
+    "fuentes": [
+      "Especificación fundacional de DatherX Academy (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx"
+    ],
+    "limites": [
+      "Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo.",
+      "No requiere permisos de administrador (sudo)."
     ]
   },
   {
@@ -365,6 +663,7 @@
     "fecha_revision": "2026-12-14",
     "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.",
     "ruta": "academy/practica-acidez-con-col-morada.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-acidez-con-col-morada.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -378,6 +677,29 @@
         "tipo": "relacionado_con",
         "destino": "ruta-de-entrada"
       }
+    ],
+    "prerrequisitos": [
+      "Saber que una sustancia puede ser ácida, neutra o básica",
+      "Tener acceso a una cocina con supervisión de un adulto"
+    ],
+    "fundamentos": [
+      "El pH mide la concentración de iones hidronio en una escala de 0 a 14",
+      "Las antocianinas cambian de color según el pH porque son ácidos débiles",
+      "Un indicador no da un valor exacto; da un intervalo",
+      "Una práctica se juzga por su registro y sus límites, no por lo bonito del color"
+    ],
+    "fuentes": [
+      "OpenStax Chemistry 2e — «14.2 pH and pOH» — https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+      "Vitz et al., Chemistry LibreTexts — «Indicators in Foods» — https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Indicators_in_Foods",
+      "CK-12, Chemistry LibreTexts — «21.20 Indicators» — https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.20%3A_Indicators",
+      "American River College, Chemistry LibreTexts — «Procedure: Prepare Red Cabbage Juice Indicator» — https://chem.libretexts.org/Courses/American_River_College/Lab_Manual_for_General_Organic_and_Biological_Chemistry-1-semester/06%3A_Acids_and_Bases_(Project)/6.02%3A_Directions/6.2.03%3A_Procedure-Prepare_Red_Cabbage_Juice_Indicator"
+    ],
+    "limites": [
+      "Esta práctica no mide pH exacto. Un indicador natural da un intervalo de color, no un número confiable.",
+      "La tabla de colores de la fuente es aproximada y depende de la concentración del pigmento y de la luz. Otro repollo puede dar tonos distintos.",
+      "No sirve para decidir si un alimento está en buen estado ni para evaluar salud. Eso requiere mediciones y criterio profesional.",
+      "Solo se usan vinagre, agua y bicarbonato de cocina. No mezclar limpiadores, cloro ni amoniaco: pueden liberar gases peligrosos.",
+      "La cocción implica agua caliente; un adulto debe supervisar y manipular la olla."
     ]
   },
   {
@@ -392,6 +714,7 @@
     "fecha_revision": "2026-12-15",
     "resumen": "Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden.",
     "ruta": "academy/practica-densidad-con-agua.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-densidad-con-agua.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -405,6 +728,26 @@
         "tipo": "relacionado_con",
         "destino": "practica-medir-altura-con-sombra"
       }
+    ],
+    "prerrequisitos": [
+      "Saber multiplicar y dividir (la densidad es una razón masa/volumen)",
+      "Una balanza de cocina y un vaso medidor (o jeringa medidora)"
+    ],
+    "fundamentos": [
+      "La densidad es masa por unidad de volumen (ρ = m/V)",
+      "El volumen de un objeto irregular se puede medir por desplazamiento de agua",
+      "Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde",
+      "Medir con instrumentos caseros da aproximaciones; hay que declarar el error"
+    ],
+    "fuentes": [
+      "OpenStax, College Physics 2e (Urone & Hinrichs, 2022) — «11.2 Density» (definición ρ = m/V y unidades) — https://openstax.org/books/college-physics-2e/pages/11-2-density",
+      "OpenStax, Chemistry 2e (Flowers et al., 2019) — «1.4 Measurements» (densidad = masa/volumen; agua ≈ 1.000 g/mL) — https://openstax.org/books/chemistry-2e/pages/1-4-measurements"
+    ],
+    "limites": [
+      "Una balanza de cocina y un vaso medidor dan aproximaciones (resolución típica 1 g y 5–10 mL). No es un resultado de laboratorio.",
+      "Burbujas atrapadas, objetos porosos que absorben agua o que flotan cambian la lectura del volumen.",
+      "La densidad depende un poco de la temperatura; aquí se desprecia (agua a temperatura ambiente).",
+      "No uses objetos peligrosos (mercurio, baterías rotas, químicos). Usa objetos sólidos cotidianos e inertes."
     ]
   },
   {
@@ -419,6 +762,7 @@
     "fecha_revision": "2026-12-14",
     "resumen": "Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.",
     "ruta": "academy/practica-germinacion-frijol.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-germinacion-frijol.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -432,6 +776,26 @@
         "tipo": "relacionado_con",
         "destino": "practica-acidez-con-col-morada"
       }
+    ],
+    "prerrequisitos": [
+      "Ninguno; conviene leer antes «Investigar antes de asumir»",
+      "Un lugar donde dejar la bolsa unos días"
+    ],
+    "fundamentos": [
+      "Una semilla puede estar en dormancia (metabolismo muy bajo) hasta que las condiciones sean favorables",
+      "Germinar no es «echarle agua y ya»: la humedad, la temperatura y la luz pueden importar según la especie",
+      "Una comparación justa cambia una sola condición a la vez (variable) y mantiene las demás iguales",
+      "Registrar fechas y cambios es la evidencia; la memoria sola se equivoca"
+    ],
+    "fuentes": [
+      "OpenStax (2018/2025) — Biology 2e, «32.2 Pollination and Fertilization» (sección Seed Germination) — https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization",
+      "WVU Extension — «Bean in a Bag» (actividad de germinación) — https://extension.wvu.edu/youth-family/youth-family-learning-activities/bean-in-a-bag"
+    ],
+    "limites": [
+      "Esta práctica muestra la germinación de unos pocos frijoles; no representa a todas las semillas. Algunas necesitan frío, fuego, pasar por un ácido o escarificación (abrir la cubierta) antes de germinar.",
+      "No mide con precisión humedad, temperatura ni oxígeno. Si quieres conclusiones fuertes, necesitas controlar y medir esas variables.",
+      "Un frijol que no germina no «prueba» que el agua no sirve: pudo estar dañado, viejo o en dormancia.",
+      "No es una práctica agrícola ni un consejo de cultivo; es una observación controlada a pequeña escala."
     ]
   },
   {
@@ -446,6 +810,7 @@
     "fecha_revision": "2026-12-15",
     "resumen": "Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.",
     "ruta": "academy/practica-leer-etiqueta-nutricional.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-etiqueta-nutricional.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -459,6 +824,26 @@
         "tipo": "relacionado_con",
         "destino": "practica-densidad-con-agua"
       }
+    ],
+    "prerrequisitos": [
+      "Saber leer porcentajes y comparar números (ver «Razones y fracciones equivalentes»)",
+      "Tener dos empaques de comida con etiqueta nutricional"
+    ],
+    "fundamentos": [
+      "La información clave empieza por la porción (serving size) y las porciones por envase",
+      "Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo",
+      "El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia",
+      "Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)"
+    ],
+    "fuentes": [
+      "U.S. Food and Drug Administration (FDA) — «How to Understand and Use the Nutrition Facts Label» (actualizado 2024-03-05) — https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+      "FDA — «The Lows and Highs of Percent Daily Value on the Nutrition Facts Label» — https://www.fda.gov/food/nutrition-facts-label/lows-and-highs-percent-daily-value-nutrition-facts-label"
+    ],
+    "limites": [
+      "Esta práctica enseña a leer la etiqueta; no es consejo médico ni dieta personalizada.",
+      "Los %DV usan una dieta de referencia general (2,000 calorías). Las necesidades reales varían por edad, actividad y salud.",
+      "Las etiquetas cambian por país (por ejemplo NOM-051 en México usa sellos de advertencia distintos). Aquí se usan los conceptos de porción/calorías/%DV; verifica las reglas de tu país en su fuente oficial.",
+      "Un producto \"con menos de algo\" puede compensar con más de otra cosa (azúcar por grasa, sodio por sabor). La etiqueta se lee completa."
     ]
   },
   {
@@ -473,6 +858,7 @@
     "fecha_revision": "2026-12-15",
     "resumen": "Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales.",
     "ruta": "academy/practica-medir-altura-con-sombra.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-altura-con-sombra.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -486,6 +872,26 @@
         "tipo": "relacionado_con",
         "destino": "practica-octava-con-regla"
       }
+    ],
+    "prerrequisitos": [
+      "Saber multiplicar y dividir",
+      "Conocer la idea de razón/proporción (ver «Razones y fracciones equivalentes»)"
+    ],
+    "fundamentos": [
+      "Dos triángulos semejantes tienen la misma forma: ángulos iguales y lados en la misma proporción",
+      "Si el sol pega con el mismo ángulo, el objeto y su sombra forman triángulos semejantes",
+      "Una medición indirecta se calcula; conviene comprobar si el resultado tiene sentido",
+      "Un error de medición pequeño se multiplica al escalar"
+    ],
+    "fuentes": [
+      "OpenStax, Prealgebra 2e (Marecek, Anthony-Smith, Mathis, 2020) — «9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem» (Similar Triangles) — https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem",
+      "CK-12 / LibreTexts (K12 Geometry) — «7.6: Indirect Measurement Applications» (similar triangles and shadows) — https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/07%3A_Similarity/7.06%3A_Indirect_Measurement_Applications"
+    ],
+    "limites": [
+      "Funciona cuando el suelo es razonablemente plano y el sol produce sombras claras. Con nubes, sombra difusa o terreno inclinado, la medida se vuelve poco confiable.",
+      "Asume que el objeto está vertical y que la sombra se mide en línea recta desde su base.",
+      "El resultado es una aproximación. Unos centímetros de error al medir la sombra chica se amplifican en el objeto grande.",
+      "No uses esta técnica para decisiones de seguridad (distancias eléctricas, construcción, poda cerca de cables). Para eso se requieren instrumentos y personal calificado."
     ]
   },
   {
@@ -500,6 +906,7 @@
     "fecha_revision": "2026-12-15",
     "resumen": "Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.",
     "ruta": "academy/practica-medir-tu-pulso.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-tu-pulso.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -513,6 +920,26 @@
         "tipo": "relacionado_con",
         "destino": "razones-y-fracciones-equivalentes"
       }
+    ],
+    "prerrequisitos": [
+      "Saber contar y multiplicar (latidos en 30 s × 2)",
+      "Un reloj con segundero o cronómetro"
+    ],
+    "fundamentos": [
+      "El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel",
+      "La frecuencia se expresa como una tasa: latidos por minuto",
+      "El pulso en reposo cambia con edad, condición física, emociones y medicamentos",
+      "Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado"
+    ],
+    "fuentes": [
+      "MedlinePlus Medical Encyclopedia (NIH) — «Pulse» (revisado 2025-01-01, Vorvick) — https://medlineplus.gov/ency/article/003399.htm",
+      "American Heart Association — «Target Heart Rates Chart» (2024) — https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates"
+    ],
+    "limites": [
+      "Esta práctica es observación personal, no diagnóstico médico. Si tienes mareo, dolor en el pecho, desmayo o latidos muy irregulares, pide ayuda a un adulto y busca atención médica.",
+      "No presiones ambos lados del cuello al mismo tiempo y no aprietes fuerte el cuello: puede causar mareo o desmayo (advertencia de MedlinePlus). La muñeca es la opción más segura para empezar.",
+      "Los rangos \"normales\" son referencias generales; varían por persona, edad y condición. Un valor fuera de rango no es por sí solo una conclusión.",
+      "No uses esta práctica para decidir ejercicio intenso si tienes una condición cardiaca; sigue indicaciones de un profesional de salud."
     ]
   },
   {
@@ -527,6 +954,7 @@
     "fecha_revision": "2026-12-13",
     "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.",
     "ruta": "academy/practica-octava-con-regla.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-octava-con-regla.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -540,6 +968,28 @@
         "tipo": "fundamenta",
         "destino": "investigar-y-verificar"
       }
+    ],
+    "prerrequisitos": [
+      "Saber dividir entre dos y calcular un porcentaje",
+      "Tener una regla y algo de cuerda: un instrumento de cuerda o una liga gruesa"
+    ],
+    "fundamentos": [
+      "La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L)",
+      "Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f",
+      "Una octava corresponde a duplicar la frecuencia",
+      "Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»"
+    ],
+    "fuentes": [
+      "OpenStax College Physics 2e (2022) — «16.10 Superposition and Interference» — https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference",
+      "OpenStax University Physics Volume 1 (2023) — «16.6 Standing Waves and Resonance» — https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+      "Forinash y Christian, Sound: An Interactive eBook (Physics LibreTexts) — «14.1.1 The Pythagorean Scale» — https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Sound_-_An_Interactive_eBook_(Forinash_and_Christian)/14%3A_Musical_Scales/14.01%3A_Musical_Scales/14.1.01%3A_The_Pythagorean_Scale"
+    ],
+    "limites": [
+      "Esta práctica comprueba una relación física conocida; no descubre nada nuevo. Lo que varía es la calidad de tu medición.",
+      "Comparar dos notas de oído no es medir frecuencia. Con una regla verificas longitudes, no hercios.",
+      "Las cuerdas reales no son ideales: tienen rigidez, y al pisarlas cambias un poco la tensión. Por eso la octava real se desvía unos milímetros de la mitad exacta.",
+      "La diferencia entre una quinta temperada y una quinta pura es de unos 2 cents; en una cuerda de 65 cm son menos de 0,5 mm, así que una regla no alcanza para distinguirlas.",
+      "No desarmes el instrumento, no ajustes el alma ni tense la liga al límite. No uses recipientes de vidrio ni herramientas filosas."
     ]
   },
   {
@@ -554,6 +1004,7 @@
     "fecha_revision": "2026-12-15",
     "resumen": "Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.",
     "ruta": "academy/practica-precio-por-unidad.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-precio-por-unidad.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -567,6 +1018,25 @@
         "tipo": "relacionado_con",
         "destino": "practica-leer-etiqueta-nutricional"
       }
+    ],
+    "prerrequisitos": [
+      "Saber dividir y comparar decimales",
+      "Conocer la idea de razón/tasa (ver «Razones y fracciones equivalentes»)"
+    ],
+    "fundamentos": [
+      "Una tasa compara cantidades con unidades distintas (pesos y gramos)",
+      "Una tasa unitaria lleva el denominador a 1 unidad (o a una base común como 100 g)",
+      "El precio por unidad permite comparar ofertas de tamaños distintos con la misma base",
+      "La cuenta solo compara precio; no decide por ti calidad, necesidad o desperdicio"
+    ],
+    "fuentes": [
+      "OpenStax, Prealgebra 2e (Marecek, Anthony-Smith, Mathis, 2020) — «5.6 Ratios and Rate» (unit rate / unit price) — https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"
+    ],
+    "limites": [
+      "El precio por unidad compara costo, no calidad, sabor, ingredientes, fecha de caducidad ni si de verdad lo vas a usar.",
+      "Un paquete grande puede ser más barato por unidad pero salir más caro si se desperdicia. La \"mejor compra\" depende también de eso.",
+      "Compara la misma categoría y unidad (mL con mL, g con g). Si uno es sólido y otro líquido, o si el peso es neto vs. escurrido, la comparación se contamina.",
+      "Esta práctica es matemática cotidiana, no consejo financiero ni de consumo obligatorio."
     ]
   },
   {
@@ -581,6 +1051,7 @@
     "fecha_revision": "2026-12-16",
     "resumen": "Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total.",
     "ruta": "academy/practica-velocidad-disolucion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-velocidad-disolucion.md",
     "relaciones": [
       {
         "tipo": "aplicacion_de",
@@ -594,6 +1065,28 @@
         "tipo": "relacionado_con",
         "destino": "practica-densidad-con-agua"
       }
+    ],
+    "prerrequisitos": [
+      "Saber que el azúcar se disuelve en agua",
+      "Poder cronometrar con reloj o celular",
+      "Un adulto presente si se usa agua caliente"
+    ],
+    "fundamentos": [
+      "Disolución es el proceso en que un soluto se dispersa en un solvente hasta formar una mezcla homogénea",
+      "La velocidad de disolución aumenta con más superficie expuesta, agitación o temperatura",
+      "La velocidad no es lo mismo que la solubilidad: cuánto se disuelve no es cuánto tarda",
+      "Una comparación justa cambia una variable a la vez y mantiene iguales las demás"
+    ],
+    "fuentes": [
+      "CK-12 Foundation, Introductory Chemistry (LibreTexts) — «16.2: Rate of Dissolution» (superficie, agitación y temperatura) — https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/16%253A_Solutions/16.02%253A_Rate_of_Dissolving",
+      "OpenStax, Chemistry 2e (Flowers, Theopold, Langley y Robinson, 2019) — «11.1 The Dissolution Process» (soluto, solvente y disolución homogénea; agitar acelera el proceso) — https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+    ],
+    "limites": [
+      "Mide el tiempo hasta que desaparece el último cristal visible, no la concentración. El punto final es aproximado y depende de la luz, el fondo del vaso y la vista.",
+      "Usa solo azúcar y agua potable. No pruebes las mezclas ni uses productos de limpieza.",
+      "El agua caliente y el vidrio pueden quemar; un adulto debe preparar y supervisar esa parte.",
+      "No mide solubilidad. Si queda azúcar al fondo, se alcanzó el límite de solubilidad en esas condiciones, no necesariamente una velocidad lenta.",
+      "Es una demostración cualitativa: sirve para ordenar «más rápido que» y «más lento que», no para calcular velocidades exactas ni constantes."
     ]
   }
 ]

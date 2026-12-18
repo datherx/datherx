@@ -25,7 +25,14 @@
       "tema": "Uso de Academy",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-15",
+      "fecha_revision": "2026-12-17",
+      "resumen": "Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
+      "conceptos": [
+        "Empezar por un interés real, no por un orden impuesto",
+        "Leer el estado, las fuentes y los límites de cada ficha",
+        "Distinguir consultar de comprender y de verificar",
+        "Usar el cuaderno local solo si te sirve"
+      ],
       "ruta": "academy/como-usar-academy.html"
     },
     {
@@ -38,6 +45,12 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo.",
+      "conceptos": [
+        "Investigar antes de asumir",
+        "Distinguir hecho, hipótesis e interpretación",
+        "Niveles reales de aprendizaje"
+      ],
       "ruta": "academy/investigar-y-verificar.html"
     },
     {
@@ -49,7 +62,14 @@
       "tema": "Recorrido inicial sugerido",
       "nivel": "inicial",
       "estado": "propuesta",
-      "fecha_revision": "2026-12-13",
+      "fecha_revision": "2026-12-17",
+      "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.",
+      "conceptos": [
+        "Un orden ayuda a no perderse, pero no define qué debes aprender",
+        "Primero el método, después el contenido, después la medición",
+        "Una disciplina de riesgo se lee distinto que una de cálculo",
+        "Un caso real enseña lo que una explicación ordenada no muestra"
+      ],
       "ruta": "academy/ruta-de-entrada.html"
     },
     {
@@ -62,6 +82,14 @@
       "nivel": "intermedio",
       "estado": "experiencia",
       "fecha_revision": "2026-12-13",
+      "resumen": "Qué decisiones permitieron publicar Academy como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.",
+      "conceptos": [
+        "Contenido versionable separado de la presentación",
+        "Generación estática a partir de Markdown",
+        "Validación automática antes de publicar",
+        "Mejora progresiva: primero HTML, después JavaScript",
+        "Independencia de servicios obligatorios y de IA"
+      ],
       "ruta": "academy/academy-sin-backend.html"
     },
     {
@@ -74,6 +102,13 @@
       "nivel": "intermedio",
       "estado": "experiencia",
       "fecha_revision": "2026-12-13",
+      "resumen": "La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academy añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una.",
+      "conceptos": [
+        "Un archivo generado por dos herramientas distintas se pelea consigo mismo",
+        "Trabajar en una copia vieja no da error; da una versión incompleta",
+        "Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince",
+        "Antes de publicar hay que comparar con la versión remota, no solo con la propia"
+      ],
       "ruta": "academy/dos-versiones-mismo-archivo.html"
     },
     {
@@ -86,6 +121,12 @@
       "nivel": "inicial",
       "estado": "experiencia",
       "fecha_revision": "2026-12-13",
+      "resumen": "Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden.",
+      "conceptos": [
+        "El orden en que ocurren los pasos cambia el resultado final",
+        "Estado compartido y sobrescritura silenciosa",
+        "Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste"
+      ],
       "ruta": "academy/orden-ejecucion-idioma.html"
     },
     {
@@ -98,6 +139,12 @@
       "nivel": "intermedio",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos.",
+      "conceptos": [
+        "Separación por espacios de nombres (carpetas propias)",
+        "No tocar rutas genéricas cuando ya están ocupadas",
+        "Pruebas de no regresión con sumas de verificación"
+      ],
       "ruta": "academy/recurso-compartido-arranque.html"
     },
     {
@@ -110,6 +157,12 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano.",
+      "conceptos": [
+        "Estructura en cuatro cámaras y válvulas unidireccionales",
+        "Doble circuito: pulmonar y sistémico",
+        "Conducción eléctrica propia desde el nodo sinoauricular"
+      ],
       "ruta": "academy/circulacion-y-corazon.html"
     },
     {
@@ -122,6 +175,14 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-16",
+      "resumen": "Cómo se construyen las escalas mayor y menor a partir de tonos y semitonos, qué son los grados y las armaduras, y cómo se relacionan las tonalidades relativas y paralelas.",
+      "conceptos": [
+        "Un semitono es la distancia entre dos teclas contiguas del piano; un tono son dos semitonos",
+        "La escala mayor asciende con el patrón T-T-S-T-T-T-S (W-W-H-W-W-W-H)",
+        "La escala menor natural sigue T-S-T-T-S-T-T; la armónica y la melódica son variantes de ella",
+        "Cada grado de la escala tiene un número, un nombre y una función",
+        "Las tonalidades relativas comparten armadura; las paralelas comparten tónica"
+      ],
       "ruta": "academy/escalas-mayores-y-menores.html"
     },
     {
@@ -134,6 +195,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Cómo se organiza el tiempo en la notación musical occidental, por qué el número de arriba del compás no lo dice todo, y cómo comprobarlo contando y marcando el pulso sin instrumentos.",
+      "conceptos": [
+        "El pulso es la referencia sobre la que se mide el tiempo",
+        "El compás agrupa pulsos; la subdivisión parte cada pulso",
+        "El número de arriba indica la agrupación; el de abajo, qué figura cuenta",
+        "Dos compases distintos pueden tener el mismo número de corcheas"
+      ],
       "ruta": "academy/pulso-compas-y-subdivision.html"
     },
     {
@@ -146,6 +214,14 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica.",
+      "conceptos": [
+        "Una fracción representa partes de un entero",
+        "Multiplicar numerador y denominador por el mismo número no cambia el valor",
+        "Simplificar es quitar factores comunes, no cambiar la cantidad",
+        "Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas",
+        "La tasa unitaria permite comparar precios o velocidades de forma justa"
+      ],
       "ruta": "academy/razones-y-fracciones-equivalentes.html"
     },
     {
@@ -158,6 +234,12 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica.",
+      "conceptos": [
+        "Una analogía sirve para formular preguntas, no para sustituir fundamentos",
+        "Semejanzas funcionales vs mecanismos físicos reales",
+        "Límites explícitos de toda comparación"
+      ],
       "ruta": "academy/coordinacion-kernel-corazon.html"
     },
     {
@@ -170,6 +252,14 @@
       "nivel": "intermedio",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Cómo una idea musical (la octava) se explica con una proporción matemática (2:1) y una magnitud física (la frecuencia), y por qué el sistema de afinación moderno no usa proporciones exactas.",
+      "conceptos": [
+        "El sonido es una onda longitudinal con frecuencia, longitud de onda y rapidez",
+        "La rapidez, la frecuencia y la longitud de onda se relacionan con v = f·λ",
+        "Una octava corresponde a duplicar la frecuencia",
+        "Al encadenar intervalos, las proporciones se multiplican, no se suman",
+        "La afinación moderna (temperamento igual) divide la octava en 12 pasos iguales en proporción, no en frecuencia"
+      ],
       "ruta": "academy/musica-ondas-y-proporciones.html"
     },
     {
@@ -182,6 +272,12 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales.",
+      "conceptos": [
+        "Aislamiento del entorno de pruebas antes de experimentar",
+        "Evidencia reproducible mediante suma SHA-256",
+        "Limpieza al terminar un experimento"
+      ],
       "ruta": "academy/laboratorio-aislado-verificacion.html"
     },
     {
@@ -194,6 +290,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-14",
+      "resumen": "Extraer el pigmento de la col morada y usarlo como indicador casero para clasificar vinagre, agua y bicarbonato como ácido, neutro o base, con tabla de colores y límites claros.",
+      "conceptos": [
+        "El pH mide la concentración de iones hidronio en una escala de 0 a 14",
+        "Las antocianinas cambian de color según el pH porque son ácidos débiles",
+        "Un indicador no da un valor exacto; da un intervalo",
+        "Una práctica se juzga por su registro y sus límites, no por lo bonito del color"
+      ],
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
@@ -206,6 +309,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
+      "resumen": "Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden.",
+      "conceptos": [
+        "La densidad es masa por unidad de volumen (ρ = m/V)",
+        "El volumen de un objeto irregular se puede medir por desplazamiento de agua",
+        "Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde",
+        "Medir con instrumentos caseros da aproximaciones; hay que declarar el error"
+      ],
       "ruta": "academy/practica-densidad-con-agua.html"
     },
     {
@@ -218,6 +328,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-14",
+      "resumen": "Germinar frijoles en una bolsa con toalla húmeda y comparar condiciones (agua, luz, calor) para distinguir qué observaste de lo que asumiste.",
+      "conceptos": [
+        "Una semilla puede estar en dormancia (metabolismo muy bajo) hasta que las condiciones sean favorables",
+        "Germinar no es «echarle agua y ya»: la humedad, la temperatura y la luz pueden importar según la especie",
+        "Una comparación justa cambia una sola condición a la vez (variable) y mantiene las demás iguales",
+        "Registrar fechas y cambios es la evidencia; la memoria sola se equivoca"
+      ],
       "ruta": "academy/practica-germinacion-frijol.html"
     },
     {
@@ -230,6 +347,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
+      "resumen": "Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque.",
+      "conceptos": [
+        "La información clave empieza por la porción (serving size) y las porciones por envase",
+        "Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo",
+        "El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia",
+        "Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)"
+      ],
       "ruta": "academy/practica-leer-etiqueta-nutricional.html"
     },
     {
@@ -242,6 +366,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
+      "resumen": "Calcular la altura de un poste o árbol usando su sombra, una regla y una proporción, sin subirte ni usar instrumentos especiales.",
+      "conceptos": [
+        "Dos triángulos semejantes tienen la misma forma: ángulos iguales y lados en la misma proporción",
+        "Si el sol pega con el mismo ángulo, el objeto y su sombra forman triángulos semejantes",
+        "Una medición indirecta se calcula; conviene comprobar si el resultado tiene sentido",
+        "Un error de medición pequeño se multiplica al escalar"
+      ],
       "ruta": "academy/practica-medir-altura-con-sombra.html"
     },
     {
@@ -254,6 +385,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
+      "resumen": "Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición.",
+      "conceptos": [
+        "El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel",
+        "La frecuencia se expresa como una tasa: latidos por minuto",
+        "El pulso en reposo cambia con edad, condición física, emociones y medicamentos",
+        "Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado"
+      ],
       "ruta": "academy/practica-medir-tu-pulso.html"
     },
     {
@@ -266,6 +404,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-13",
+      "resumen": "Un experimento de mesa para comprobar que al reducir a la mitad la longitud vibrante de una cuerda su frecuencia se duplica, usando una regla y un instrumento de cuerda o una liga estirada.",
+      "conceptos": [
+        "La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L)",
+        "Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f",
+        "Una octava corresponde a duplicar la frecuencia",
+        "Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»"
+      ],
       "ruta": "academy/practica-octava-con-regla.html"
     },
     {
@@ -278,6 +423,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-15",
+      "resumen": "Calcular el precio por unidad (por 100 g, por litro, por pieza) para comparar dos productos de distinto tamaño sin dejarte engañar por el envase.",
+      "conceptos": [
+        "Una tasa compara cantidades con unidades distintas (pesos y gramos)",
+        "Una tasa unitaria lleva el denominador a 1 unidad (o a una base común como 100 g)",
+        "El precio por unidad permite comparar ofertas de tamaños distintos con la misma base",
+        "La cuenta solo compara precio; no decide por ti calidad, necesidad o desperdicio"
+      ],
       "ruta": "academy/practica-precio-por-unidad.html"
     },
     {
@@ -290,6 +442,13 @@
       "nivel": "inicial",
       "estado": "verificado",
       "fecha_revision": "2026-12-16",
+      "resumen": "Comparar en casa cómo el tamaño de partícula, la agitación y la temperatura cambian la velocidad con que se disuelve el azúcar en agua, cambiando una sola variable a la vez y distinguiendo velocidad de cantidad total.",
+      "conceptos": [
+        "Disolución es el proceso en que un soluto se dispersa en un solvente hasta formar una mezcla homogénea",
+        "La velocidad de disolución aumenta con más superficie expuesta, agitación o temperatura",
+        "La velocidad no es lo mismo que la solubilidad: cuánto se disuelve no es cuánto tarda",
+        "Una comparación justa cambia una variable a la vez y mantiene iguales las demás"
+      ],
       "ruta": "academy/practica-velocidad-disolucion.html"
     }
   ],

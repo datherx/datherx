@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="academy.css">
 <noscript><style>
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
@@ -43,12 +43,18 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo" aria-current="page">Academy</a>
-      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html" class="activo" aria-current="page">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
       <a href="conexiones.html">Conexiones</a>
-      <a href="vision.html">Visión (27)</a>
-      <a href="../index.html#descarga">DatherX OS</a>
-      <a class="etiqueta" href="../index.html">Sitio principal</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
   </div>
 </header>
@@ -57,7 +63,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-fisica">Física</a> / Ondas estacionarias en una cuerda</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-fisica">Física</a> / Ondas estacionarias en una cuerda</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
       <a class="badge" href="index.html#disc-fisica">Física</a>
@@ -71,7 +77,7 @@
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
       <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
-      
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-octava-con-regla.md" rel="noopener noreferrer">academy/fichas/practicas/practica-octava-con-regla.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-octava-con-regla.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
     </div>
   </div>
 </div>
@@ -79,7 +85,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#la-hipotesis-escrita-antes-de-empezar">La hipótesis, escrita antes de empezar</a></li><li><a href="#materiales">Materiales</a></li><li><a href="#procedimiento-a-el-traste-12">Procedimiento A: el traste 12</a></li><li><a href="#procedimiento-b-la-liga">Procedimiento B: la liga</a></li><li><a href="#registro-de-datos">Registro de datos</a></li><li><a href="#como-saber-si-funciono">Cómo saber si funcionó</a></li><li><a href="#si-no-coincide">Si no coincide</a></li><li><a href="#extension-la-quinta">Extensión: la quinta</a></li><li><a href="#lo-que-esta-practica-no-demuestra">Lo que esta práctica no demuestra</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#la-hipotesis-escrita-antes-de-empezar">La hipótesis, escrita antes de empezar</a></li><li><a href="#materiales">Materiales</a></li><li><a href="#procedimiento-a-el-traste-12">Procedimiento A: el traste 12</a></li><li><a href="#procedimiento-b-la-liga">Procedimiento B: la liga</a></li><li><a href="#registro-de-datos">Registro de datos</a></li><li><a href="#como-saber-si-funciono">Cómo saber si funcionó</a></li><li><a href="#si-no-coincide">Si no coincide</a></li><li><a href="#extension-la-quinta">Extensión: la quinta</a></li><li><a href="#lo-que-esta-practica-no-demuestra">Lo que esta práctica no demuestra</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
       <h2 id="la-hipotesis-escrita-antes-de-empezar">La hipótesis, escrita antes de empezar</h2>
 <p>Si una cuerda vibra con una frecuencia fundamental <code>f = v / (2L)</code>, y la tensión y la cuerda no cambian, entonces al reducir la longitud vibrante a la mitad la frecuencia debe duplicarse. Duplicar la frecuencia es exactamente subir una octava.</p>
 <p>Dicho de forma comprobable: <strong>el traste 12 de una guitarra debe quedar a la mitad de la distancia entre el puente y la cejuela, y sonar como la misma nota al aire, una octava más aguda.</strong></p>
@@ -144,8 +150,10 @@ diferencia:          0,05 cm ≈ 0,5 mm</code></pre>
         <h2>Seguir explorando</h2>
         <ul><li><span class="rel-tipo">Aplicación de</span> <a href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul>
         <div class="subnav">
-          <a href="index.html#disc-fisica">Más fichas de Física</a>
+          <a href="index.html#disc-fisica">Más artículos de Física</a>
+          <a href="genealogia.html">Genealogía</a>
           <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
           <a href="como-usar-academy.html">Cómo usar Academy</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -163,6 +171,8 @@ diferencia:          0,05 cm ≈ 0,5 mm</code></pre>
         <ul><li>Saber dividir entre dos y calcular un porcentaje</li><li>Tener una regla y algo de cuerda: un instrumento de cuerda o una liga gruesa</li></ul>
       </div>
 
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
       <div class="caja-lateral">
         <h3>Fundamentos</h3>
         <ul><li>La frecuencia fundamental de una cuerda fija en ambos extremos es f = v / (2L)</li><li>Si la tensión y la cuerda no cambian, reducir L a la mitad duplica f</li><li>Una octava corresponde a duplicar la frecuencia</li><li>Una medición se juzga por su desviación respecto al valor esperado, no por si «se siente bien»</li></ul>
@@ -173,7 +183,7 @@ diferencia:          0,05 cm ≈ 0,5 mm</code></pre>
         <ul><li>OpenStax College Physics 2e (2022) — «16.10 Superposition and Interference» — <a class="enlace" href="https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference" rel="noopener noreferrer">https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference</a></li><li>OpenStax University Physics Volume 1 (2023) — «16.6 Standing Waves and Resonance» — <a class="enlace" href="https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance" rel="noopener noreferrer">https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance</a></li><li>Forinash y Christian, Sound: An Interactive eBook (Physics LibreTexts) — «14.1.1 The Pythagorean Scale» — <a class="enlace" href="https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Sound_-_An_Interactive_eBook_(Forinash_and_Christian)/14%3A_Musical_Scales/14.01%3A_Musical_Scales/14.1.01%3A_The_Pythagorean_Scale" rel="noopener noreferrer">https://phys.libretexts.org/Bookshelves/Waves_and_Acoustics/Sound_-_An_Interactive_eBook_(Forinash_and_Christian)/14%3A_Musical_Scales/14.01%3A_Musical_Scales/14.1.01%3A_The_Pythagorean_Scale</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-octava-con-regla">
         <h3>Mi cuaderno local</h3>
@@ -203,27 +213,40 @@ diferencia:          0,05 cm ≈ 0,5 mm</code></pre>
       <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Explorar</h3>
+      <h3>Conocimiento</h3>
       <ul>
-        <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
-        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
-        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
       </ul>
     </div>
     <div>
-      <h3>Código y dudas</h3>
+      <h3>Aprender e investigar</h3>
       <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academy y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
         <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
     </div>
   </div>
 </footer>

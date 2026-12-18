@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "generado_desde": "relaciones prerrequisito de academy/fichas/**/*.md",
+  "nota": "Rutas deterministas calculadas con relaciones declaradas. No miden conocimientos previos ni sustituyen una evaluación.",
+  "objetivos": [
+    {
+      "slug": "como-usar-academy",
+      "titulo": "Cómo usar Academy sin perderte",
+      "disciplina": "Método y evidencia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [
+        "investigar-y-verificar"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "como-usar-academy",
+          "titulo": "Cómo usar Academy sin perderte",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "investigar-y-verificar",
+      "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+      "disciplina": "Método y evidencia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "laboratorio-aislado-verificacion",
+      "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+      "disciplina": "Método y evidencia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "laboratorio-aislado-verificacion",
+          "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "ruta-de-entrada",
+      "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
+      "disciplina": "Método y evidencia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [
+        "como-usar-academy",
+        "investigar-y-verificar"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "como-usar-academy",
+          "titulo": "Cómo usar Academy sin perderte",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "ruta-de-entrada",
+          "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "propuesta"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "practica-precio-por-unidad",
+      "titulo": "Práctica — comparar precio por unidad en el súper",
+      "disciplina": "Matemáticas",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-precio-por-unidad",
+          "titulo": "Práctica — comparar precio por unidad en el súper",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-medir-altura-con-sombra",
+      "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
+      "disciplina": "Matemáticas",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-medir-altura-con-sombra",
+          "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "razones-y-fracciones-equivalentes",
+      "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+      "disciplina": "Matemáticas",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "razones-y-fracciones-equivalentes",
+          "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "musica-ondas-y-proporciones",
+      "titulo": "Música, ondas y proporciones: por qué una octava es el doble",
+      "disciplina": "Física",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "razones-y-fracciones-equivalentes"
+      ],
+      "pasos": [
+        {
+          "slug": "razones-y-fracciones-equivalentes",
+          "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "musica-ondas-y-proporciones",
+          "titulo": "Música, ondas y proporciones: por qué una octava es el doble",
+          "disciplina": "Física",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "practica-octava-con-regla",
+      "titulo": "Práctica — comprobar una octava con una regla",
+      "disciplina": "Física",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-octava-con-regla",
+          "titulo": "Práctica — comprobar una octava con una regla",
+          "disciplina": "Física",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-densidad-con-agua",
+      "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
+      "disciplina": "Física",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-densidad-con-agua",
+          "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
+          "disciplina": "Física",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-acidez-con-col-morada",
+      "titulo": "Práctica — medir acidez con col morada",
+      "disciplina": "Química",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-acidez-con-col-morada",
+          "titulo": "Práctica — medir acidez con col morada",
+          "disciplina": "Química",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-velocidad-disolucion",
+      "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+      "disciplina": "Química",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-velocidad-disolucion",
+          "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+          "disciplina": "Química",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-germinacion-frijol",
+      "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+      "disciplina": "Biología",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-germinacion-frijol",
+          "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+          "disciplina": "Biología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-medir-tu-pulso",
+      "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+      "disciplina": "Biología",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-medir-tu-pulso",
+          "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+          "disciplina": "Biología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "circulacion-y-corazon",
+      "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
+      "disciplina": "Cuerpo y salud",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "circulacion-y-corazon",
+          "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
+          "disciplina": "Cuerpo y salud",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-leer-etiqueta-nutricional",
+      "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+      "disciplina": "Cuerpo y salud",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-leer-etiqueta-nutricional",
+          "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+          "disciplina": "Cuerpo y salud",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "escalas-mayores-y-menores",
+      "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
+      "disciplina": "Música",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "escalas-mayores-y-menores",
+          "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
+          "disciplina": "Música",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "pulso-compas-y-subdivision",
+      "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
+      "disciplina": "Música",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "pulso-compas-y-subdivision",
+          "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
+          "disciplina": "Música",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "recurso-compartido-arranque",
+      "titulo": "Compartir un recurso común sin borrar el de otro",
+      "disciplina": "Sistemas y kernel",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "recurso-compartido-arranque",
+          "titulo": "Compartir un recurso común sin borrar el de otro",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "coordinacion-kernel-corazon",
+      "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
+      "disciplina": "Sistemas y kernel",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "coordinacion-kernel-corazon",
+          "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "orden-ejecucion-idioma",
+      "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+      "disciplina": "Sistemas y kernel",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "orden-ejecucion-idioma",
+          "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "inicial",
+          "estado": "experiencia"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "academy-sin-backend",
+      "titulo": "Cómo se construyó Academy sin backend",
+      "disciplina": "Software y web",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "academy-sin-backend",
+          "titulo": "Cómo se construyó Academy sin backend",
+          "disciplina": "Software y web",
+          "nivel": "intermedio",
+          "estado": "experiencia"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "dos-versiones-mismo-archivo",
+      "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+      "disciplina": "Software y web",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "dos-versiones-mismo-archivo",
+          "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+          "disciplina": "Software y web",
+          "nivel": "intermedio",
+          "estado": "experiencia"
+        }
+      ],
+      "directo": true
+    }
+  ],
+  "por_disciplina": [
+    {
+      "disciplina": "Método y evidencia",
+      "articulos": [
+        "como-usar-academy",
+        "investigar-y-verificar",
+        "laboratorio-aislado-verificacion",
+        "ruta-de-entrada"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "como-usar-academy",
+          "titulo": "Cómo usar Academy sin perderte",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "laboratorio-aislado-verificacion",
+          "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "ruta-de-entrada",
+          "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
+          "disciplina": "Método y evidencia",
+          "nivel": "inicial",
+          "estado": "propuesta"
+        }
+      ]
+    },
+    {
+      "disciplina": "Matemáticas",
+      "articulos": [
+        "practica-precio-por-unidad",
+        "practica-medir-altura-con-sombra",
+        "razones-y-fracciones-equivalentes"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "practica-precio-por-unidad",
+          "titulo": "Práctica — comparar precio por unidad en el súper",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-medir-altura-con-sombra",
+          "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "razones-y-fracciones-equivalentes",
+          "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Física",
+      "articulos": [
+        "practica-octava-con-regla",
+        "practica-densidad-con-agua",
+        "musica-ondas-y-proporciones"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "practica-octava-con-regla",
+          "titulo": "Práctica — comprobar una octava con una regla",
+          "disciplina": "Física",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-densidad-con-agua",
+          "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
+          "disciplina": "Física",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "razones-y-fracciones-equivalentes",
+          "titulo": "Razones y fracciones equivalentes: el mismo valor escrito distinto",
+          "disciplina": "Matemáticas",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "musica-ondas-y-proporciones",
+          "titulo": "Música, ondas y proporciones: por qué una octava es el doble",
+          "disciplina": "Física",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Química",
+      "articulos": [
+        "practica-acidez-con-col-morada",
+        "practica-velocidad-disolucion"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "practica-acidez-con-col-morada",
+          "titulo": "Práctica — medir acidez con col morada",
+          "disciplina": "Química",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-velocidad-disolucion",
+          "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
+          "disciplina": "Química",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Biología",
+      "articulos": [
+        "practica-germinacion-frijol",
+        "practica-medir-tu-pulso"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "practica-germinacion-frijol",
+          "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
+          "disciplina": "Biología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-medir-tu-pulso",
+          "titulo": "Práctica — medir tu pulso en reposo y después de moverte",
+          "disciplina": "Biología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Cuerpo y salud",
+      "articulos": [
+        "circulacion-y-corazon",
+        "practica-leer-etiqueta-nutricional"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "circulacion-y-corazon",
+          "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
+          "disciplina": "Cuerpo y salud",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-leer-etiqueta-nutricional",
+          "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
+          "disciplina": "Cuerpo y salud",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Música",
+      "articulos": [
+        "escalas-mayores-y-menores",
+        "pulso-compas-y-subdivision"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "escalas-mayores-y-menores",
+          "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
+          "disciplina": "Música",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "pulso-compas-y-subdivision",
+          "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
+          "disciplina": "Música",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Sistemas y kernel",
+      "articulos": [
+        "coordinacion-kernel-corazon",
+        "orden-ejecucion-idioma",
+        "recurso-compartido-arranque"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "coordinacion-kernel-corazon",
+          "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "orden-ejecucion-idioma",
+          "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "inicial",
+          "estado": "experiencia"
+        },
+        {
+          "slug": "recurso-compartido-arranque",
+          "titulo": "Compartir un recurso común sin borrar el de otro",
+          "disciplina": "Sistemas y kernel",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Software y web",
+      "articulos": [
+        "academy-sin-backend",
+        "dos-versiones-mismo-archivo"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "academy-sin-backend",
+          "titulo": "Cómo se construyó Academy sin backend",
+          "disciplina": "Software y web",
+          "nivel": "intermedio",
+          "estado": "experiencia"
+        },
+        {
+          "slug": "dos-versiones-mismo-archivo",
+          "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
+          "disciplina": "Software y web",
+          "nivel": "intermedio",
+          "estado": "experiencia"
+        }
+      ]
+    }
+  ]
+}

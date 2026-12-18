@@ -6,7 +6,7 @@ disciplina: Método y evidencia
 tema: Recorrido inicial sugerido
 nivel: inicial
 estado: propuesta
-fecha_revision: 2026-12-13
+fecha_revision: 2026-12-17
 resumen: Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.
 prerrequisitos:
   - Ninguno. No hace falta saber programar ni tener equipo especial.
@@ -83,6 +83,16 @@ No hay paso siete. A partir de aquí conviene elegir por interés, no por orden:
 - **Si te gustó calcular y medir:** sigue por las conexiones, como [Música, ondas y proporciones](musica-ondas-y-proporciones.html), que usa los pasos 3 y 4 a la vez.
 - **Si te interesa cómo funciona un sistema por dentro:** los casos de DatherX muestran decisiones con fecha y commit.
 - **Si quieres escribir tu propia ficha:** copia `academy/plantilla.md` y llena los campos. Es la mejor prueba de que entendiste el formato.
+
+## La ruta frente a las secciones nuevas
+
+Esta ruta se escribió cuando Academy tenía trece fichas. Desde el 2026-12-17 existen más secciones y artículos, pero la idea sigue igual: es una entrada posible, no un requisito.
+
+- **Explorar (`explorar.html`)** y **Wiki (`wiki.html`)** muestran el catálogo completo por disciplina, tipo y estado.
+- **Aprender (`aprender.html`)** calcula rutas con los prerrequisitos declarados; esta ruta de seis pasos puede servir como calentamiento, pero no reemplaza esa guía.
+- **Genealogía (`genealogia.html`)** y **Conexiones (`conexiones.html`)** muestran por qué un artículo se apoya en otro.
+- **Investigar (`investigar.html`)** y **Laboratorios (`laboratorios.html`)** añaden cuadernos locales para preguntas y prácticas.
+- **Visión (`vision.html`)** contiene la especificación maestra vigente de 56 secciones; **Arquitectura (`arquitectura.html`)** dice qué está implementado y qué falta.
 
 ## La analogía y su límite
 

@@ -6,8 +6,8 @@ disciplina: Método y evidencia
 tema: Uso de Academy
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-15
-resumen: Una guía breve para entrar a Academy desde cualquier interés, leer una ficha con criterio y comprobar tu avance sin depender de un orden obligatorio.
+fecha_revision: 2026-12-17
+resumen: Una guía breve para entrar a Academy desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
 fundamentos:
@@ -40,7 +40,24 @@ Academy no te pide empezar por informática ni terminar todas las fichas. Puedes
 
 Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cambiarla.
 
-## Cómo leer una ficha
+## Las secciones de Academy
+
+Academy tiene varias formas de recorrer el mismo conocimiento. No son sitios distintos ni bases de datos separadas: todas leen los mismos artículos y relaciones.
+
+- **Inicio (`index.html`):** portada con disciplinas, ciclo de aprendizaje y estado general.
+- **Explorar (`explorar.html`):** catálogo con filtros por texto, disciplina, tipo y nivel; incluye un índice de temas y fundamentos.
+- **Wiki (`wiki.html`):** índice completo en tabla, agrupado por disciplina, con estados y procedencia.
+- **Genealogía (`genealogia.html`):** raíces, ramas y descendientes según los prerrequisitos declarados.
+- **Conexiones (`conexiones.html`):** relaciones tipadas entre artículos y cruces entre disciplinas.
+- **Línea temporal (`linea-temporal.html`):** fechas de revisión y enlace al historial en Git de cada artículo.
+- **Aprender (`aprender.html`):** constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.
+- **Investigar (`investigar.html`):** proceso de diez pasos y cuaderno local para registrar preguntas, fuentes y conclusiones.
+- **Laboratorios (`laboratorios.html`):** prácticas de bajo riesgo y cuaderno local de experimentos.
+- **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, laboratorios y respaldo.
+- **Visión (`vision.html`):** especificación maestra de 56 secciones.
+- **Arquitectura (`arquitectura.html`):** qué existe de verdad, cómo se prueba y qué limitaciones quedan.
+
+## Cómo leer un artículo
 
 Cada ficha muestra cuatro insignias:
 
@@ -72,22 +89,25 @@ Confundir una propuesta con una función terminada es uno de los errores más f�
 
 ## El cuaderno local es opcional
 
-Si activas JavaScript, cada ficha muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Se guarda **solo en tu navegador**, no en un servidor.
+Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Las secciones Investigar y Laboratorios añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda **solo en tu navegador**, no en un servidor.
 
 - No hay cuentas ni inicio de sesión.
 - No se sincroniza entre dispositivos.
-- Puedes exportarlo como JSON e importarlo en otro navegador.
+- Puedes exportar un respaldo JSON e importarlo en otro navegador desde `mi-aprendizaje.html`.
 - Si borras los datos del sitio, se pierde. Exporta si quieres conservarlo.
 
-Si prefieres no usarlo, la ficha se lee igual. Nada del contenido depende de JavaScript.
+Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de JavaScript.
 
 ## Atajos para moverte por Academy
 
-- **Índice en cada ficha:** si una ficha tiene varias secciones, al inicio aparece «En esta ficha» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.
-- **Seguir explorando:** al final de cada ficha se reúnen sus relaciones declaradas, el acceso a las demás fichas de su disciplina, el mapa de conexiones y esta guía.
-- **Conexiones de la ficha:** el panel lateral muestra tanto las relaciones que la ficha declara como las fichas que enlazan hacia ella.
-- **Buscar en la portada:** el campo de búsqueda filtra fichas, temas y disciplinas en tu navegador. Si JavaScript está activo, pulsa `/` para enfocar la búsqueda y `Esc` para limpiarla.
+- **Índice en cada artículo:** si tiene varias secciones, al inicio aparece «En este artículo» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.
+- **Seguir explorando:** al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina, la genealogía, el mapa de conexiones y esta guía.
+- **Conexiones del artículo:** el panel lateral muestra tanto las relaciones que el artículo declara como los artículos que enlazan hacia él.
+- **Buscar en Explorar:** el campo de búsqueda filtra por título, tema, fundamento, disciplina, tipo y nivel en tu navegador. En la Wiki hay una tabla filtrable equivalente.
+- **Rutas de aprendizaje:** en Aprender eliges un artículo y ves el orden de prerrequisitos. Cada paso se puede marcar como conocido; la marca se guarda localmente.
+- **Investigar y Laboratorios:** puedes guardar investigaciones y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.
 - **Mapa de conexiones:** `conexiones.html` agrupa relaciones por tipo, por disciplina, cadenas de prerrequisitos y línea temporal; los filtros por tipo y texto también funcionan sin conexión.
+- **Mi aprendizaje:** `mi-aprendizaje.html` reúne tu progreso, investigaciones, laboratorios y el respaldo JSON.
 - **Imprimir o guardar PDF:** las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.
 
 ## Una primera sesión de 30 minutos

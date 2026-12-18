@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="academy.css">
 <noscript><style>
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .menu-btn { display: none !important; }
   header.barra .env { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }
@@ -43,12 +43,18 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu-principal" aria-label="Principal">
-      <a href="index.html" class="activo" aria-current="page">Academy</a>
-      <a href="index.html#disciplinas">Disciplinas</a>
+      <a href="index.html" class="activo" aria-current="page">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
       <a href="conexiones.html">Conexiones</a>
-      <a href="vision.html">Visión (27)</a>
-      <a href="../index.html#descarga">DatherX OS</a>
-      <a class="etiqueta" href="../index.html">Sitio principal</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
   </div>
 </header>
@@ -57,7 +63,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academy</a> / <a href="index.html#disc-sistemas-y-kernel">Sistemas y kernel</a> / Convivencia en espacios compartidos</div>
+    <div class="migas"><a href="index.html">Academy</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-sistemas-y-kernel">Sistemas y kernel</a> / Convivencia en espacios compartidos</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Caso de estudio</span>
       <a class="badge" href="index.html#disc-sistemas-y-kernel">Sistemas y kernel</a>
@@ -71,7 +77,7 @@
       <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
       <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 2 min</strong></div>
-      <div class="meta-item"><span>Origen verificable</span><strong>DatherX OS · 0.4.0 «Obsidiana» (<a class="enlace" href="https://github.com/datherx/datherx/commit/472e967" rel="noopener noreferrer">472e967</a>)</strong></div>
+      <div class="meta-item"><span>Origen verificable</span><strong>DatherX OS · 0.4.0 «Obsidiana» (<a class="enlace" href="https://github.com/datherx/datherx/commit/472e967" rel="noopener noreferrer">472e967</a>)</strong></div><div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/recurso-compartido-arranque.md" rel="noopener noreferrer">academy/fichas/casos-datherx/recurso-compartido-arranque.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/casos-datherx/recurso-compartido-arranque.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
     </div>
   </div>
 </div>
@@ -79,7 +85,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <nav class="indice-ficha" aria-label="Contenido de la ficha"><h2>En esta ficha</h2><ol><li><a href="#que-pertenece-a-datherx-y-que-es-transferible">Qué pertenece a DatherX y qué es transferible</a></li><li><a href="#el-problema-real-al-instalar-junto-a-otro-sistema">El problema real al instalar junto a otro sistema</a></li><li><a href="#que-se-hizo-y-como-se-comprobo">Qué se hizo y cómo se comprobó</a></li><li><a href="#la-idea-mas-alla-de-los-sistemas-operativos">La idea más allá de los sistemas operativos</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-pertenece-a-datherx-y-que-es-transferible">Qué pertenece a DatherX y qué es transferible</a></li><li><a href="#el-problema-real-al-instalar-junto-a-otro-sistema">El problema real al instalar junto a otro sistema</a></li><li><a href="#que-se-hizo-y-como-se-comprobo">Qué se hizo y cómo se comprobó</a></li><li><a href="#la-idea-mas-alla-de-los-sistemas-operativos">La idea más allá de los sistemas operativos</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
       <h2 id="que-pertenece-a-datherx-y-que-es-transferible">Qué pertenece a DatherX y qué es transferible</h2>
 <ul>
 <li><strong>Contexto original:</strong> cómo funciona la partición EFI (ESP) cuando conviven dos sistemas operativos en el mismo disco.</li>
@@ -116,8 +122,10 @@
         <h2>Seguir explorando</h2>
         <ul><li><span class="rel-tipo">Evidencia de</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li></ul>
         <div class="subnav">
-          <a href="index.html#disc-sistemas-y-kernel">Más fichas de Sistemas y kernel</a>
+          <a href="index.html#disc-sistemas-y-kernel">Más artículos de Sistemas y kernel</a>
+          <a href="genealogia.html">Genealogía</a>
           <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
           <a href="como-usar-academy.html">Cómo usar Academy</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -135,6 +143,8 @@
         <ul><li>Saber que una computadora guarda archivos en particiones de disco</li></ul>
       </div>
 
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
       <div class="caja-lateral">
         <h3>Fundamentos</h3>
         <ul><li>Separación por espacios de nombres (carpetas propias)</li><li>No tocar rutas genéricas cuando ya están ocupadas</li><li>Pruebas de no regresión con sumas de verificación</li></ul>
@@ -145,7 +155,7 @@
         <ul><li>DatherX (2026-12-11) — Commit 472e967 — <a class="enlace" href="https://github.com/datherx/datherx/commit/472e967" rel="noopener noreferrer">https://github.com/datherx/datherx/commit/472e967</a></li><li>Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot</li><li>Verificación documentada en VM UEFI sobre disco compartido (md5 del cargador previo conservado)</li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Esta ficha enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Evidencia de</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li></ul><p class="caja-sub">Enlazan a esta ficha</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Evidencia de</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="academy-sin-backend.html">Cómo se construyó Academy sin backend</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="recurso-compartido-arranque">
         <h3>Mi cuaderno local</h3>
@@ -175,27 +185,40 @@
       <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Explorar</h3>
+      <h3>Conocimiento</h3>
       <ul>
-        <li><a href="index.html">Portada de Academy</a></li>
-        <li><a href="index.html#disciplinas">Fichas por disciplina</a></li>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
         <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="vision.html">Documento fundacional</a></li>
-        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
-        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
-        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
       </ul>
     </div>
     <div>
-      <h3>Código y dudas</h3>
+      <h3>Aprender e investigar</h3>
       <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academy</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academy y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
         <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>DatherX Academy funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
     </div>
   </div>
 </footer>
