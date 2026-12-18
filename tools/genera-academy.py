@@ -62,7 +62,7 @@ ICONO_DISCIPLINA_DEFECTO = _svg('<circle cx="12" cy="12" r="7"/>')
 # Orden, descripción e icono de cada disciplina. Las fichas siguen declarando
 # su disciplina en el frontmatter; aquí solo se decide cómo se presenta.
 DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
-    "Método y evidencia": {
+    "Metodología de la investigación": {
         "orden": 1,
         "descripcion": "Investigar, comprobar y aprender sin perderte.",
         "icono": _svg(
@@ -98,7 +98,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
             '<path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/>'
         ),
     },
-    "Cuerpo y salud": {
+    "Ciencias de la Salud": {
         "orden": 6,
         "descripcion": "Circulación y cómo leer lo que consumimos.",
         "icono": _svg(
@@ -112,20 +112,13 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
             '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'
         ),
     },
-    "Sistemas y kernel": {
+    "Informática": {
         "orden": 8,
-        "descripcion": "Orden, arranque y recursos compartidos.",
+        "descripcion": "Sistemas, arranque, versiones y sitios sin backend.",
         "icono": _svg(
             '<rect x="7" y="7" width="10" height="10" rx="2"/>'
             '<path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>'
             '<rect x="10" y="10" width="4" height="4" rx="1"/>'
-        ),
-    },
-    "Software y web": {
-        "orden": 9,
-        "descripcion": "Versiones, archivos y sitios sin backend.",
-        "icono": _svg(
-            '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>'
         ),
     },
 }

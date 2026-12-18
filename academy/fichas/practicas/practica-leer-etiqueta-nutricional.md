@@ -2,7 +2,7 @@
 titulo: Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente
 slug: practica-leer-etiqueta-nutricional
 tipo: practica
-disciplina: Cuerpo y salud
+disciplina: Ciencias de la Salud
 tema: Lectura crítica de etiquetas nutricionales
 nivel: inicial
 estado: verificado

@@ -6,7 +6,7 @@
     {
       "slug": "como-usar-academy",
       "titulo": "Cómo usar Academia sin perderte",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "nivel": "inicial",
       "prerrequisitos_directos": [
         "investigar-y-verificar"
@@ -15,14 +15,14 @@
         {
           "slug": "investigar-y-verificar",
           "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "como-usar-academy",
           "titulo": "Cómo usar Academia sin perderte",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -32,14 +32,14 @@
     {
       "slug": "investigar-y-verificar",
       "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "nivel": "inicial",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "investigar-y-verificar",
           "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -49,14 +49,14 @@
     {
       "slug": "laboratorio-aislado-verificacion",
       "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "nivel": "inicial",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "laboratorio-aislado-verificacion",
           "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -66,7 +66,7 @@
     {
       "slug": "ruta-de-entrada",
       "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "nivel": "inicial",
       "prerrequisitos_directos": [
         "como-usar-academy",
@@ -76,21 +76,21 @@
         {
           "slug": "investigar-y-verificar",
           "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "como-usar-academy",
           "titulo": "Cómo usar Academia sin perderte",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "ruta-de-entrada",
           "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "propuesta"
         }
@@ -279,14 +279,14 @@
     {
       "slug": "circulacion-y-corazon",
       "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
-      "disciplina": "Cuerpo y salud",
+      "disciplina": "Ciencias de la Salud",
       "nivel": "inicial",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "circulacion-y-corazon",
           "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
-          "disciplina": "Cuerpo y salud",
+          "disciplina": "Ciencias de la Salud",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -296,14 +296,14 @@
     {
       "slug": "practica-leer-etiqueta-nutricional",
       "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
-      "disciplina": "Cuerpo y salud",
+      "disciplina": "Ciencias de la Salud",
       "nivel": "inicial",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "practica-leer-etiqueta-nutricional",
           "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
-          "disciplina": "Cuerpo y salud",
+          "disciplina": "Ciencias de la Salud",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -347,14 +347,14 @@
     {
       "slug": "recurso-compartido-arranque",
       "titulo": "Compartir un recurso común sin borrar el de otro",
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "nivel": "intermedio",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "recurso-compartido-arranque",
           "titulo": "Compartir un recurso común sin borrar el de otro",
-          "disciplina": "Sistemas y kernel",
+          "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "verificado"
         }
@@ -364,14 +364,14 @@
     {
       "slug": "coordinacion-kernel-corazon",
       "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "nivel": "inicial",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "coordinacion-kernel-corazon",
           "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
-          "disciplina": "Sistemas y kernel",
+          "disciplina": "Informática",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -379,33 +379,16 @@
       "directo": true
     },
     {
-      "slug": "orden-ejecucion-idioma",
-      "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
-      "disciplina": "Sistemas y kernel",
-      "nivel": "inicial",
-      "prerrequisitos_directos": [],
-      "pasos": [
-        {
-          "slug": "orden-ejecucion-idioma",
-          "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
-          "disciplina": "Sistemas y kernel",
-          "nivel": "inicial",
-          "estado": "experiencia"
-        }
-      ],
-      "directo": true
-    },
-    {
       "slug": "academy-sin-backend",
       "titulo": "Cómo se construyó Academia sin backend",
-      "disciplina": "Software y web",
+      "disciplina": "Informática",
       "nivel": "intermedio",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "academy-sin-backend",
           "titulo": "Cómo se construyó Academia sin backend",
-          "disciplina": "Software y web",
+          "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "experiencia"
         }
@@ -415,15 +398,32 @@
     {
       "slug": "dos-versiones-mismo-archivo",
       "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
-      "disciplina": "Software y web",
+      "disciplina": "Informática",
       "nivel": "intermedio",
       "prerrequisitos_directos": [],
       "pasos": [
         {
           "slug": "dos-versiones-mismo-archivo",
           "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
-          "disciplina": "Software y web",
+          "disciplina": "Informática",
           "nivel": "intermedio",
+          "estado": "experiencia"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "orden-ejecucion-idioma",
+      "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+      "disciplina": "Informática",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "orden-ejecucion-idioma",
+          "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
+          "disciplina": "Informática",
+          "nivel": "inicial",
           "estado": "experiencia"
         }
       ],
@@ -432,7 +432,7 @@
   ],
   "por_disciplina": [
     {
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "articulos": [
         "como-usar-academy",
         "investigar-y-verificar",
@@ -443,28 +443,28 @@
         {
           "slug": "investigar-y-verificar",
           "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "como-usar-academy",
           "titulo": "Cómo usar Academia sin perderte",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "laboratorio-aislado-verificacion",
           "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "ruta-de-entrada",
           "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
-          "disciplina": "Método y evidencia",
+          "disciplina": "Metodología de la investigación",
           "nivel": "inicial",
           "estado": "propuesta"
         }
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "disciplina": "Cuerpo y salud",
+      "disciplina": "Ciencias de la Salud",
       "articulos": [
         "circulacion-y-corazon",
         "practica-leer-etiqueta-nutricional"
@@ -595,14 +595,14 @@
         {
           "slug": "circulacion-y-corazon",
           "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
-          "disciplina": "Cuerpo y salud",
+          "disciplina": "Ciencias de la Salud",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "practica-leer-etiqueta-nutricional",
           "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
-          "disciplina": "Cuerpo y salud",
+          "disciplina": "Ciencias de la Salud",
           "nivel": "inicial",
           "estado": "verificado"
         }
@@ -632,54 +632,47 @@
       ]
     },
     {
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "articulos": [
         "coordinacion-kernel-corazon",
         "orden-ejecucion-idioma",
-        "recurso-compartido-arranque"
+        "recurso-compartido-arranque",
+        "academy-sin-backend",
+        "dos-versiones-mismo-archivo"
       ],
       "ruta_sugerida": [
         {
           "slug": "coordinacion-kernel-corazon",
           "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
-          "disciplina": "Sistemas y kernel",
+          "disciplina": "Informática",
           "nivel": "inicial",
           "estado": "verificado"
         },
         {
           "slug": "orden-ejecucion-idioma",
           "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
-          "disciplina": "Sistemas y kernel",
+          "disciplina": "Informática",
           "nivel": "inicial",
           "estado": "experiencia"
         },
         {
           "slug": "recurso-compartido-arranque",
           "titulo": "Compartir un recurso común sin borrar el de otro",
-          "disciplina": "Sistemas y kernel",
+          "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "verificado"
-        }
-      ]
-    },
-    {
-      "disciplina": "Software y web",
-      "articulos": [
-        "academy-sin-backend",
-        "dos-versiones-mismo-archivo"
-      ],
-      "ruta_sugerida": [
+        },
         {
           "slug": "academy-sin-backend",
           "titulo": "Cómo se construyó Academia sin backend",
-          "disciplina": "Software y web",
+          "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "experiencia"
         },
         {
           "slug": "dos-versiones-mismo-archivo",
           "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
-          "disciplina": "Software y web",
+          "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "experiencia"
         }

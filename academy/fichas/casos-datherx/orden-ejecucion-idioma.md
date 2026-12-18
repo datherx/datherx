@@ -2,7 +2,7 @@
 titulo: Orden de ejecución: por qué el idioma volvía a inglés
 slug: orden-ejecucion-idioma
 tipo: caso
-disciplina: Sistemas y kernel
+disciplina: Informática
 tema: Procesos en cadena y estado compartido
 nivel: inicial
 estado: experiencia

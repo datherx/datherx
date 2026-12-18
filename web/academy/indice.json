@@ -8,7 +8,7 @@
       "slug": "academy-sin-backend",
       "titulo": "Cómo se construyó Academia sin backend",
       "tipo": "caso",
-      "disciplina": "Software y web",
+      "disciplina": "Informática",
       "tema": "Sitios estáticos y mejora progresiva",
       "nivel": "intermedio",
       "estado": "experiencia",
@@ -43,7 +43,7 @@
           "destino": "recurso-compartido-arranque"
         }
       ],
-      "busqueda": "Cómo se construyó Academia sin backend Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados. Sitios estáticos y mejora progresiva Software y web Contenido versionable separado de la presentación Generación estática a partir de Markdown Validación automática antes de publicar Mejora progresiva: primero HTML, después JavaScript Independencia de servicios obligatorios y de IA Caso de estudio Intermedio Experiencia registrada DatherX (2026-12-13) — Commit 8552e16 — https://github.com/datherx/datherx/commit/8552e16 Archivo en el repositorio — tools/genera-academy.py Archivo en el repositorio — academy/esquema.md Registro de publicación — https://github.com/datherx/datherx/actions/runs/49191182521 Describe únicamente la primera versión publicada. No existen buscador con índice, cuentas, base de datos, comentarios ni IA integrada. Las cifras y funciones corresponden al 2026-12-13 y pueden cambiar con las siguientes fichas. El cuaderno personal vive en el navegador; si se borran los datos del sitio, se pierde. GitHub Pages solo entrega archivos estáticos: no ejecuta código del servidor ni procesos en segundo plano. academy-sin-backend",
+      "busqueda": "Cómo se construyó Academia sin backend Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados. Sitios estáticos y mejora progresiva Informática Contenido versionable separado de la presentación Generación estática a partir de Markdown Validación automática antes de publicar Mejora progresiva: primero HTML, después JavaScript Independencia de servicios obligatorios y de IA Caso de estudio Intermedio Experiencia registrada DatherX (2026-12-13) — Commit 8552e16 — https://github.com/datherx/datherx/commit/8552e16 Archivo en el repositorio — tools/genera-academy.py Archivo en el repositorio — academy/esquema.md Registro de publicación — https://github.com/datherx/datherx/actions/runs/49191182521 Describe únicamente la primera versión publicada. No existen buscador con índice, cuentas, base de datos, comentarios ni IA integrada. Las cifras y funciones corresponden al 2026-12-13 y pueden cambiar con las siguientes fichas. El cuaderno personal vive en el navegador; si se borran los datos del sitio, se pierde. GitHub Pages solo entrega archivos estáticos: no ejecuta código del servidor ni procesos en segundo plano. academy-sin-backend",
       "url": "academy-sin-backend.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md"
     },
@@ -52,7 +52,7 @@
       "slug": "circulacion-y-corazon",
       "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
       "tipo": "disciplina",
-      "disciplina": "Cuerpo y salud",
+      "disciplina": "Ciencias de la Salud",
       "tema": "Sistema cardiovascular",
       "nivel": "inicial",
       "estado": "verificado",
@@ -81,7 +81,7 @@
           "destino": "investigar-y-verificar"
         }
       ],
-      "busqueda": "El corazón y la circulación sanguínea: fundamentos básicos Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano. Sistema cardiovascular Cuerpo y salud Estructura en cuatro cámaras y válvulas unidireccionales Doble circuito: pulmonar y sistémico Conducción eléctrica propia desde el nodo sinoauricular Disciplina Inicial Verificado OpenStax (2022) — Anatomy and Physiology 2e, Capítulo 19: The Cardiovascular System: The Heart — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart Material estrictamente de educación general. No sustituye evaluación médica, diagnóstico, interpretación clínica ni tratamiento profesional. Describe el funcionamiento fisiológico típico en humanos adultos; existen variaciones anatómicas y condiciones médicas que requieren valoración especializada. circulacion-y-corazon",
+      "busqueda": "El corazón y la circulación sanguínea: fundamentos básicos Qué hace el corazón, cómo se dividen los dos circuitos de la sangre y cómo se genera cada latido de manera automática en un organismo sano. Sistema cardiovascular Ciencias de la Salud Estructura en cuatro cámaras y válvulas unidireccionales Doble circuito: pulmonar y sistémico Conducción eléctrica propia desde el nodo sinoauricular Disciplina Inicial Verificado OpenStax (2022) — Anatomy and Physiology 2e, Capítulo 19: The Cardiovascular System: The Heart — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction National Heart, Lung, and Blood Institute (NIH) — How the Heart Works — https://www.nhlbi.nih.gov/health/heart Material estrictamente de educación general. No sustituye evaluación médica, diagnóstico, interpretación clínica ni tratamiento profesional. Describe el funcionamiento fisiológico típico en humanos adultos; existen variaciones anatómicas y condiciones médicas que requieren valoración especializada. circulacion-y-corazon",
       "url": "circulacion-y-corazon.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/circulacion-y-corazon.md"
     },
@@ -90,7 +90,7 @@
       "slug": "como-usar-academy",
       "titulo": "Cómo usar Academia sin perderte",
       "tipo": "fundamento",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "tema": "Uso de Academia",
       "nivel": "inicial",
       "estado": "verificado",
@@ -127,7 +127,7 @@
           "destino": "ruta-de-entrada"
         }
       ],
-      "busqueda": "Cómo usar Academia sin perderte Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio. Uso de Academia Método y evidencia Empezar por un interés real, no por un orden impuesto Leer el estado, las fuentes y los límites de cada ficha Distinguir consultar de comprender y de verificar Usar el cuaderno local solo si te sirve Fundamento Inicial Verificado Especificación fundacional de DatherX Academia (secciones 21 y 22) — https://github.com/datherx/datherx Archivo en el repositorio — academy/esquema.md Archivo en el repositorio — academy/vision.md No es un curso con certificación ni una ruta obligatoria. No crea cuentas ni sincroniza tu progreso entre dispositivos. No sustituye educación formal, atención médica, asesoría legal ni práctica profesional supervisada. Las fichas pueden cambiar; revisa siempre su fecha de revisión y sus fuentes. como-usar-academy",
+      "busqueda": "Cómo usar Academia sin perderte Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio. Uso de Academia Metodología de la investigación Empezar por un interés real, no por un orden impuesto Leer el estado, las fuentes y los límites de cada ficha Distinguir consultar de comprender y de verificar Usar el cuaderno local solo si te sirve Fundamento Inicial Verificado Especificación fundacional de DatherX Academia (secciones 21 y 22) — https://github.com/datherx/datherx Archivo en el repositorio — academy/esquema.md Archivo en el repositorio — academy/vision.md No es un curso con certificación ni una ruta obligatoria. No crea cuentas ni sincroniza tu progreso entre dispositivos. No sustituye educación formal, atención médica, asesoría legal ni práctica profesional supervisada. Las fichas pueden cambiar; revisa siempre su fecha de revisión y sus fuentes. como-usar-academy",
       "url": "como-usar-academy.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md"
     },
@@ -136,7 +136,7 @@
       "slug": "coordinacion-kernel-corazon",
       "titulo": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)",
       "tipo": "conexion",
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "tema": "Analogías y límites entre disciplinas",
       "nivel": "inicial",
       "estado": "verificado",
@@ -165,7 +165,7 @@
           "destino": "investigar-y-verificar"
         }
       ],
-      "busqueda": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía) Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica. Analogías y límites entre disciplinas Sistemas y kernel Una analogía sirve para formular preguntas, no para sustituir fundamentos Semejanzas funcionales vs mecanismos físicos reales Límites explícitos de toda comparación Conexión interdisciplinaria Inicial Verificado Especificación fundacional de DatherX Academia (Sección 6) — https://github.com/datherx/datherx OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction Un kernel y un corazón NO son equivalentes ni funcionan bajo las mismas leyes. Esta comparación jamás sustituye el estudio formal de anatomía, fisiología ni medicina, ni sirve para razonar sobre diagnósticos reales. coordinacion-kernel-corazon",
+      "busqueda": "Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía) Cómo una idea conocida en informática puede servir como puerta de entrada para hacer preguntas sobre fisiología, sin confundir nunca una metáfora con la realidad biológica. Analogías y límites entre disciplinas Informática Una analogía sirve para formular preguntas, no para sustituir fundamentos Semejanzas funcionales vs mecanismos físicos reales Límites explícitos de toda comparación Conexión interdisciplinaria Inicial Verificado Especificación fundacional de DatherX Academia (Sección 6) — https://github.com/datherx/datherx OpenStax (2022) — Anatomy and Physiology 2e, Cap. 19 — https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction Un kernel y un corazón NO son equivalentes ni funcionan bajo las mismas leyes. Esta comparación jamás sustituye el estudio formal de anatomía, fisiología ni medicina, ni sirve para razonar sobre diagnósticos reales. coordinacion-kernel-corazon",
       "url": "coordinacion-kernel-corazon.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/interdisciplinario/coordinacion-kernel-corazon.md"
     },
@@ -174,7 +174,7 @@
       "slug": "dos-versiones-mismo-archivo",
       "titulo": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas",
       "tipo": "caso",
-      "disciplina": "Software y web",
+      "disciplina": "Informática",
       "tema": "Conflictos entre copias de trabajo y archivos generados",
       "nivel": "intermedio",
       "estado": "experiencia",
@@ -212,7 +212,7 @@
           "destino": "academy-sin-backend"
         }
       ],
-      "busqueda": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una. Conflictos entre copias de trabajo y archivos generados Software y web Un archivo generado por dos herramientas distintas se pelea consigo mismo Trabajar en una copia vieja no da error; da una versión incompleta Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince Antes de publicar hay que comparar con la versión remota, no solo con la propia Caso de estudio Intermedio Experiencia registrada DatherX (2026-12-13) — Commit 92603cb, mapa del sitio con quince direcciones — https://github.com/datherx/datherx/commit/92603cb DatherX (2026-12-13) — Commit dc8acdf, validación obligatoria antes de publicar — https://github.com/datherx/datherx/commit/dc8acdf Archivo generado — web/sitemap.xml en la rama academy del repositorio Archivo del repositorio — tools/actualiza-web.py (copia de trabajo del OS, sin publicar al 2026-12-13) Este caso quedó abierto el 2026-12-13. Describe lo observado y la solución propuesta; no afirma que ya esté resuelto. Los números (una URL frente a quince, siete commits de diferencia) son de ese día y cambian con cada publicación. Los detalles de git y de GitHub Pages no se generalizan a otros sistemas sin revisar cómo guardan versiones. No se publica ninguna ruta local ni credencial; solo nombres de archivo y commits del repositorio. dos-versiones-mismo-archivo",
+      "busqueda": "Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas La web del OS se estaba actualizando en una copia de trabajo vieja mientras Academia añadía páginas al mismo mapa del sitio. El archivo quedó con una URL donde la versión publicada tiene quince, y un script de actualización asumía que solo había una. Conflictos entre copias de trabajo y archivos generados Informática Un archivo generado por dos herramientas distintas se pelea consigo mismo Trabajar en una copia vieja no da error; da una versión incompleta Un script escrito cuando había un solo registro puede fallar en silencio cuando hay quince Antes de publicar hay que comparar con la versión remota, no solo con la propia Caso de estudio Intermedio Experiencia registrada DatherX (2026-12-13) — Commit 92603cb, mapa del sitio con quince direcciones — https://github.com/datherx/datherx/commit/92603cb DatherX (2026-12-13) — Commit dc8acdf, validación obligatoria antes de publicar — https://github.com/datherx/datherx/commit/dc8acdf Archivo generado — web/sitemap.xml en la rama academy del repositorio Archivo del repositorio — tools/actualiza-web.py (copia de trabajo del OS, sin publicar al 2026-12-13) Este caso quedó abierto el 2026-12-13. Describe lo observado y la solución propuesta; no afirma que ya esté resuelto. Los números (una URL frente a quince, siete commits de diferencia) son de ese día y cambian con cada publicación. Los detalles de git y de GitHub Pages no se generalizan a otros sistemas sin revisar cómo guardan versiones. No se publica ninguna ruta local ni credencial; solo nombres de archivo y commits del repositorio. dos-versiones-mismo-archivo",
       "url": "dos-versiones-mismo-archivo.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/dos-versiones-mismo-archivo.md"
     },
@@ -268,7 +268,7 @@
       "slug": "investigar-y-verificar",
       "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
       "tipo": "fundamento",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "tema": "Investigación y verificación",
       "nivel": "inicial",
       "estado": "verificado",
@@ -295,7 +295,7 @@
           "destino": "laboratorio-aislado-verificacion"
         }
       ],
-      "busqueda": "Investigar antes de asumir y distinguir qué sabes de verdad Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo. Investigación y verificación Método y evidencia Investigar antes de asumir Distinguir hecho, hipótesis e interpretación Niveles reales de aprendizaje Fundamento Inicial Verificado Especificación fundacional de DatherX Academia (Secciones 2, 7 y 15) — https://github.com/datherx/datherx Es una guía general de método; cada disciplina (como medicina, derecho o física experimental) tiene protocolos propios más estrictos que deben respetarse aparte. investigar-y-verificar",
+      "busqueda": "Investigar antes de asumir y distinguir qué sabes de verdad Cómo empezar cualquier tema desde cero: investigar fuentes, distinguir hechos de hipótesis y comprobar si realmente comprendiste algo. Investigación y verificación Metodología de la investigación Investigar antes de asumir Distinguir hecho, hipótesis e interpretación Niveles reales de aprendizaje Fundamento Inicial Verificado Especificación fundacional de DatherX Academia (Secciones 2, 7 y 15) — https://github.com/datherx/datherx Es una guía general de método; cada disciplina (como medicina, derecho o física experimental) tiene protocolos propios más estrictos que deben respetarse aparte. investigar-y-verificar",
       "url": "investigar-y-verificar.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/investigar-y-verificar.md"
     },
@@ -304,7 +304,7 @@
       "slug": "laboratorio-aislado-verificacion",
       "titulo": "Práctica aislada: probar una hipótesis sin tocar tu sistema real",
       "tipo": "practica",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "tema": "Experimentación segura en entorno aislado",
       "nivel": "inicial",
       "estado": "verificado",
@@ -332,7 +332,7 @@
           "destino": "recurso-compartido-arranque"
         }
       ],
-      "busqueda": "Práctica aislada: probar una hipótesis sin tocar tu sistema real Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales. Experimentación segura en entorno aislado Método y evidencia Aislamiento del entorno de pruebas antes de experimentar Evidencia reproducible mediante suma SHA-256 Limpieza al terminar un experimento Práctica aislada Inicial Verificado Especificación fundacional de DatherX Academia (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo. No requiere permisos de administrador (sudo). laboratorio-aislado-verificacion",
+      "busqueda": "Práctica aislada: probar una hipótesis sin tocar tu sistema real Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales. Experimentación segura en entorno aislado Metodología de la investigación Aislamiento del entorno de pruebas antes de experimentar Evidencia reproducible mediante suma SHA-256 Limpieza al terminar un experimento Práctica aislada Inicial Verificado Especificación fundacional de DatherX Academia (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo. No requiere permisos de administrador (sudo). laboratorio-aislado-verificacion",
       "url": "laboratorio-aislado-verificacion.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/laboratorio-aislado-verificacion.md"
     },
@@ -390,7 +390,7 @@
       "slug": "orden-ejecucion-idioma",
       "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
       "tipo": "caso",
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "tema": "Procesos en cadena y estado compartido",
       "nivel": "inicial",
       "estado": "experiencia",
@@ -419,7 +419,7 @@
           "destino": "recurso-compartido-arranque"
         }
       ],
-      "busqueda": "Orden de ejecución: por qué el idioma volvía a inglés Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden. Procesos en cadena y estado compartido Sistemas y kernel El orden en que ocurren los pasos cambia el resultado final Estado compartido y sobrescritura silenciosa Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste Caso de estudio Inicial Experiencia registrada DatherX (2026-12-12) — Commit 498fb26 — https://github.com/datherx/datherx/commit/498fb26 Archivo en el repositorio — distro/config/hooks/normal/9100-locale.hook.chroot La numeración de hooks (1000–9020 vs 9100) es específica de live-build en Debian; otros constructores de sistemas usan mecanismos distintos. En la fecha de este registro (2026-12-13), el cambio quedó en el repositorio y la ISO terminó de compilarse, pero la imagen nueva todavía estaba pendiente de prueba de arranque tras este ajuste. orden-ejecucion-idioma",
+      "busqueda": "Orden de ejecución: por qué el idioma volvía a inglés Un script propio configuraba español de México, pero otro proceso corría después y lo borraba. Qué pasó y qué enseña para cualquier sistema con pasos en orden. Procesos en cadena y estado compartido Informática El orden en que ocurren los pasos cambia el resultado final Estado compartido y sobrescritura silenciosa Depurar mirando qué se ejecutó al final, no solo lo que tú escribiste Caso de estudio Inicial Experiencia registrada DatherX (2026-12-12) — Commit 498fb26 — https://github.com/datherx/datherx/commit/498fb26 Archivo en el repositorio — distro/config/hooks/normal/9100-locale.hook.chroot La numeración de hooks (1000–9020 vs 9100) es específica de live-build en Debian; otros constructores de sistemas usan mecanismos distintos. En la fecha de este registro (2026-12-13), el cambio quedó en el repositorio y la ISO terminó de compilarse, pero la imagen nueva todavía estaba pendiente de prueba de arranque tras este ajuste. orden-ejecucion-idioma",
       "url": "orden-ejecucion-idioma.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/orden-ejecucion-idioma.md"
     },
@@ -566,7 +566,7 @@
       "slug": "practica-leer-etiqueta-nutricional",
       "titulo": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente",
       "tipo": "practica",
-      "disciplina": "Cuerpo y salud",
+      "disciplina": "Ciencias de la Salud",
       "tema": "Lectura crítica de etiquetas nutricionales",
       "nivel": "inicial",
       "estado": "verificado",
@@ -602,7 +602,7 @@
           "destino": "practica-densidad-con-agua"
         }
       ],
-      "busqueda": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque. Lectura crítica de etiquetas nutricionales Cuerpo y salud La información clave empieza por la porción (serving size) y las porciones por envase Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL) Práctica aislada Inicial Verificado U.S. Food and Drug Administration (FDA) — «How to Understand and Use the Nutrition Facts Label» (actualizado 2024-03-05) — https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label FDA — «The Lows and Highs of Percent Daily Value on the Nutrition Facts Label» — https://www.fda.gov/food/nutrition-facts-label/lows-and-highs-percent-daily-value-nutrition-facts-label Esta práctica enseña a leer la etiqueta; no es consejo médico ni dieta personalizada. Los %DV usan una dieta de referencia general (2,000 calorías). Las necesidades reales varían por edad, actividad y salud. Las etiquetas cambian por país (por ejemplo NOM-051 en México usa sellos de advertencia distintos). Aquí se usan los conceptos de porción/calorías/%DV; verifica las reglas de tu país en su fuente oficial. Un producto \"con menos de algo\" puede compensar con más de otra cosa (azúcar por grasa, sodio por sabor). La etiqueta se lee completa. practica-leer-etiqueta-nutricional",
+      "busqueda": "Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente Usar la porción, las calorías y el % de valor diario de una etiqueta para comparar dos productos reales, en vez de confiar en frases de mercadotecnia del empaque. Lectura crítica de etiquetas nutricionales Ciencias de la Salud La información clave empieza por la porción (serving size) y las porciones por envase Las calorías y los nutrientes en la etiqueta corresponden a una porción, no siempre al paquete completo El % Valor Diario (%DV) indica cuánto aporta un nutriente por porción respecto de una dieta de referencia Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL) Práctica aislada Inicial Verificado U.S. Food and Drug Administration (FDA) — «How to Understand and Use the Nutrition Facts Label» (actualizado 2024-03-05) — https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label FDA — «The Lows and Highs of Percent Daily Value on the Nutrition Facts Label» — https://www.fda.gov/food/nutrition-facts-label/lows-and-highs-percent-daily-value-nutrition-facts-label Esta práctica enseña a leer la etiqueta; no es consejo médico ni dieta personalizada. Los %DV usan una dieta de referencia general (2,000 calorías). Las necesidades reales varían por edad, actividad y salud. Las etiquetas cambian por país (por ejemplo NOM-051 en México usa sellos de advertencia distintos). Aquí se usan los conceptos de porción/calorías/%DV; verifica las reglas de tu país en su fuente oficial. Un producto \"con menos de algo\" puede compensar con más de otra cosa (azúcar por grasa, sodio por sabor). La etiqueta se lee completa. practica-leer-etiqueta-nutricional",
       "url": "practica-leer-etiqueta-nutricional.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-etiqueta-nutricional.md"
     },
@@ -924,7 +924,7 @@
       "slug": "recurso-compartido-arranque",
       "titulo": "Compartir un recurso común sin borrar el de otro",
       "tipo": "caso",
-      "disciplina": "Sistemas y kernel",
+      "disciplina": "Informática",
       "tema": "Convivencia en espacios compartidos",
       "nivel": "intermedio",
       "estado": "verificado",
@@ -954,7 +954,7 @@
           "destino": "orden-ejecucion-idioma"
         }
       ],
-      "busqueda": "Compartir un recurso común sin borrar el de otro Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos. Convivencia en espacios compartidos Sistemas y kernel Separación por espacios de nombres (carpetas propias) No tocar rutas genéricas cuando ya están ocupadas Pruebas de no regresión con sumas de verificación Caso de estudio Intermedio Verificado DatherX (2026-12-11) — Commit 472e967 — https://github.com/datherx/datherx/commit/472e967 Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot Verificación documentada en VM UEFI sobre disco compartido (md5 del cargador previo conservado) La configuración concreta (installEFIFallback y efiBootloaderId) pertenece a Calamares en sistemas UEFI. Que la carpeta de archivos no se toque no sustituye que la persona usuaria elija «Conservar» en el particionado manual durante la instalación. recurso-compartido-arranque",
+      "busqueda": "Compartir un recurso común sin borrar el de otro Cómo instalar un sistema operativo junto a otro compartiendo la misma partición de arranque sin sobrescribir sus archivos, y qué enseña sobre diseño de espacios compartidos. Convivencia en espacios compartidos Informática Separación por espacios de nombres (carpetas propias) No tocar rutas genéricas cuando ya están ocupadas Pruebas de no regresión con sumas de verificación Caso de estudio Intermedio Verificado DatherX (2026-12-11) — Commit 472e967 — https://github.com/datherx/datherx/commit/472e967 Archivo en el repositorio — distro/config/hooks/normal/0400-calamares.hook.chroot Verificación documentada en VM UEFI sobre disco compartido (md5 del cargador previo conservado) La configuración concreta (installEFIFallback y efiBootloaderId) pertenece a Calamares en sistemas UEFI. Que la carpeta de archivos no se toque no sustituye que la persona usuaria elija «Conservar» en el particionado manual durante la instalación. recurso-compartido-arranque",
       "url": "recurso-compartido-arranque.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/recurso-compartido-arranque.md"
     },
@@ -963,7 +963,7 @@
       "slug": "ruta-de-entrada",
       "titulo": "Ruta de entrada: seis fichas en un orden que tiene sentido",
       "tipo": "fundamento",
-      "disciplina": "Método y evidencia",
+      "disciplina": "Metodología de la investigación",
       "tema": "Recorrido inicial sugerido",
       "nivel": "inicial",
       "estado": "propuesta",
@@ -1011,7 +1011,7 @@
           "destino": "dos-versiones-mismo-archivo"
         }
       ],
-      "busqueda": "Ruta de entrada: seis fichas en un orden que tiene sentido Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito. Recorrido inicial sugerido Método y evidencia Un orden ayuda a no perderse, pero no define qué debes aprender Primero el método, después el contenido, después la medición Una disciplina de riesgo se lee distinto que una de cálculo Un caso real enseña lo que una explicación ordenada no muestra Fundamento Inicial Propuesta DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo. No mide tu nivel ni certifica nada; no hay evaluación automática. Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta. El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica. ruta-de-entrada",
+      "busqueda": "Ruta de entrada: seis fichas en un orden que tiene sentido Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito. Recorrido inicial sugerido Metodología de la investigación Un orden ayuda a no perderse, pero no define qué debes aprender Primero el método, después el contenido, después la medición Una disciplina de riesgo se lee distinto que una de cálculo Un caso real enseña lo que una explicación ordenada no muestra Fundamento Inicial Propuesta DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo. No mide tu nivel ni certifica nada; no hay evaluación automática. Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta. El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica. ruta-de-entrada",
       "url": "ruta-de-entrada.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/ruta-de-entrada.md"
     }

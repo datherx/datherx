@@ -2,7 +2,7 @@
 titulo: Ruta de entrada: seis fichas en un orden que tiene sentido
 slug: ruta-de-entrada
 tipo: fundamento
-disciplina: Método y evidencia
+disciplina: Metodología de la investigación
 tema: Recorrido inicial sugerido
 nivel: inicial
 estado: propuesta

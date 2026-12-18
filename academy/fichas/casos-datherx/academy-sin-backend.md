@@ -2,7 +2,7 @@
 titulo: Cómo se construyó Academia sin backend
 slug: academy-sin-backend
 tipo: caso
-disciplina: Software y web
+disciplina: Informática
 tema: Sitios estáticos y mejora progresiva
 nivel: intermedio
 estado: experiencia

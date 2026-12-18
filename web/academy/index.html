@@ -92,14 +92,14 @@
   <div class="env">
     <p class="titulo">Disciplinas</p>
     <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">23 fichas en 9 disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
+    <p class="parrafo">23 fichas en 8 disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
 
     <div id="controles-disciplinas" class="controles oculto">
       <label class="controles-busqueda">
         Buscar ficha, tema o disciplina
         <input id="filtro-disciplinas" type="search" autocomplete="off" placeholder="Ej. pulso, idioma, densidad, evidencia...">
       </label>
-      <div id="contador-fichas" class="contador" aria-live="polite">23 fichas en 9 disciplinas</div>
+      <div id="contador-fichas" class="contador" aria-live="polite">23 fichas en 8 disciplinas</div>
       <button id="btn-limpiar-disciplinas" class="boton secundario chico" type="button">Limpiar búsqueda</button>
       <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para enfocar la búsqueda.</span>
     </div>
@@ -107,12 +107,12 @@
     <p id="sin-resultados" class="estado-vacio oculto" role="status">No hay fichas que coincidan con tu búsqueda. Prueba con otra palabra o borra el filtro.</p>
 
     <div class="rejilla-disciplinas">
-<article class="disc-card" id="disc-metodo-y-evidencia">
+<article class="disc-card" id="disc-metodologia-de-la-investigacion">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 2 2 3.5-4"/></svg></span>
     <span class="disc-cuenta">4 artículos</span>
   </div>
-  <h3>Método y evidencia</h3>
+  <h3>Metodología de la investigación</h3>
   <p class="disc-desc">Investigar, comprobar y aprender sin perderte.</p>
   <ul class="disc-lista disc-vista"><li data-slug="como-usar-academy"><a href="como-usar-academy.html">Cómo usar Academia sin perderte</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="investigar-y-verificar"><a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="laboratorio-aislado-verificacion"><a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
   <details class="disc-detalles"><summary>Ver los 4 artículos</summary><ul class="disc-lista disc-resto"><li data-slug="ruta-de-entrada"><a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li></ul></details>
@@ -153,12 +153,12 @@
   <p class="disc-desc">Semillas, pulso y lo que puedes comprobar en casa.</p>
   <ul class="disc-lista disc-vista"><li data-slug="practica-germinacion-frijol"><a href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-medir-tu-pulso"><a href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
 </article>
-<article class="disc-card" id="disc-cuerpo-y-salud">
+<article class="disc-card" id="disc-ciencias-de-la-salud">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span>
     <span class="disc-cuenta">2 artículos</span>
   </div>
-  <h3>Cuerpo y salud</h3>
+  <h3>Ciencias de la Salud</h3>
   <p class="disc-desc">Circulación y cómo leer lo que consumimos.</p>
   <ul class="disc-lista disc-vista"><li data-slug="circulacion-y-corazon"><a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="practica-leer-etiqueta-nutricional"><a href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
 </article>
@@ -171,23 +171,15 @@
   <p class="disc-desc">Pulso, escalas y por qué una octava es el doble.</p>
   <ul class="disc-lista disc-vista"><li data-slug="escalas-mayores-y-menores"><a href="escalas-mayores-y-menores.html">Escalas mayores y menores: dos patrones sobre la misma octava</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="pulso-compas-y-subdivision"><a href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
 </article>
-<article class="disc-card" id="disc-sistemas-y-kernel">
+<article class="disc-card" id="disc-informatica">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>
-    <span class="disc-cuenta">3 artículos</span>
+    <span class="disc-cuenta">5 artículos</span>
   </div>
-  <h3>Sistemas y kernel</h3>
-  <p class="disc-desc">Orden, arranque y recursos compartidos.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="recurso-compartido-arranque"><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="coordinacion-kernel-corazon"><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="orden-ejecucion-idioma"><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul>
-</article>
-<article class="disc-card" id="disc-software-y-web">
-  <div class="disc-cabeza">
-    <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg></span>
-    <span class="disc-cuenta">2 artículos</span>
-  </div>
-  <h3>Software y web</h3>
-  <p class="disc-desc">Versiones, archivos y sitios sin backend.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="academy-sin-backend"><a href="academy-sin-backend.html">Cómo se construyó Academia sin backend</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="dos-versiones-mismo-archivo"><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul>
+  <h3>Informática</h3>
+  <p class="disc-desc">Sistemas, arranque, versiones y sitios sin backend.</p>
+  <ul class="disc-lista disc-vista"><li data-slug="recurso-compartido-arranque"><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="coordinacion-kernel-corazon"><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="academy-sin-backend"><a href="academy-sin-backend.html">Cómo se construyó Academia sin backend</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul>
+  <details class="disc-detalles"><summary>Ver los 5 artículos</summary><ul class="disc-lista disc-resto"><li data-slug="dos-versiones-mismo-archivo"><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="orden-ejecucion-idioma"><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li></ul></details>
 </article>
     </div>
     
@@ -195,7 +187,7 @@
       <div class="tarjeta">
         <div class="rotulo">Fichas</div>
         <p class="stat-num">23</p>
-        <p class="muted" style="margin:0">en 9 disciplinas</p>
+        <p class="muted" style="margin:0">en 8 disciplinas</p>
       </div>
       <div class="tarjeta">
         <div class="rotulo">Relaciones declaradas</div>

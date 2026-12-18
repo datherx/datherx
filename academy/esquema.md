@@ -24,7 +24,7 @@ actualizar enlaces y relaciones.
   - `disciplina` (contenido de cualquier área del conocimiento, técnica o no)
   - `conexion` (relación explícita entre dos disciplinas)
   - `practica` (ejercicio o laboratorio aislado, fuera de producción)
-- `disciplina`: disciplina principal (ej. `Método y evidencia`, `Sistemas y kernel`, `Cuerpo y salud`, `Software y web`).
+- `disciplina`: disciplina principal (ej. `Matemáticas`, `Física`, `Ciencias de la Salud`, `Informática`).
 - `tema`: tema concreto dentro de esa disciplina.
 - `nivel`: `inicial` | `intermedio` | `profundo`.
 - `estado`: `verificado` | `experiencia` | `simulacion` | `propuesta`.
