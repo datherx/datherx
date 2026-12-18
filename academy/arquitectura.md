@@ -38,9 +38,9 @@ Principios aplicados:
 Inventario de funciones de la interfaz:
 
 - Portada (`index.html`), `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html`, `linea-temporal.html`, `aprender.html`, `investigar.html`, `laboratorios.html`, `mi-aprendizaje.html`, `vision.html`, `arquitectura.html` y una página por artículo.
-- Datos derivados: `catalogo.json`, `grafo.json`, `rutas.json` y `experiencias.json`.
-- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable, disciplinas, estados, procedencia y mesa de trabajo local para notas libres y borradores de artículo con vista previa Markdown. La marca visible del sitio es «DatherX Academia»; se conservan slugs, URLs y claves internas `datherx_academy_*`.
-- Cuadernos locales en `localStorage` para progreso por artículo, investigaciones, laboratorios, rutas, notas libres (`datherx_academia_wiki_notas_v1`) y borradores de artículo (`datherx_academia_wiki_borradores_v1`).
+- Datos derivados: `catalogo.json`, `grafo.json`, `rutas.json`, `experiencias.json` e `indice.json`.
+- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable, disciplinas, estados, procedencia, búsqueda en el índice local (`indice.json` embebido) y flujo guiado **tema no documentado → investigación local → borrador propuesto**; además, mesa de trabajo local para notas libres y borradores de artículo con vista previa Markdown. La marca visible del sitio es «DatherX Academia»; se conservan slugs, URLs y claves internas `datherx_academy_*`. La búsqueda en el índice no equivale a verificación y los enlaces de búsqueda externa solo se abren por clic del usuario.
+- Cuadernos locales en `localStorage` para progreso por artículo, investigaciones, laboratorios, rutas, notas libres (`datherx_academia_wiki_notas_v1`) y borradores de artículo (`datherx_academia_wiki_borradores_v1`). Las investigaciones creadas desde la Wiki comparten `KEY_INV` (`datherx_academy_investigaciones_v1`) con la página Investigar y añaden `origen: 'wiki'`, sin crear una clave nueva.
 
 ## 3. Arquitectura por capas
 
@@ -54,7 +54,7 @@ Validación (genera-academy.py)
         ▼
 Generación estática
   HTML por artículo y página fija
-  catalogo.json · grafo.json · rutas.json · experiencias.json
+  catalogo.json · grafo.json · rutas.json · experiencias.json · indice.json
   sitemap.xml
         │
         ├──► GitHub Pages (web/)
@@ -76,6 +76,7 @@ La separación es deliberada: el contenido no depende de JavaScript; los datos d
 - `calcular_requiere`, `detectar_ciclos`, `ruta_hasta`, `construir_rutas`: orientan las relaciones `prerrequisito`, rechazan ciclos y producen rutas topológicas deterministas.
 - `render_*`: construyen las páginas sin usar plantillas externas ni dependencias.
 - `construir_experiencias`: deriva el catálogo de experiencias y prácticas declaradas.
+- `construir_indice`: deriva `indice.json` con los campos de búsqueda y lo embebe en `wiki.html` como `#indice-wiki` para buscar localmente sin peticiones de red.
 - `actualizar_sitemap`: conserva las URLs del sitio que no son de Academia y añade las de Academia.
 
 ## 4. Modelo de datos
@@ -98,7 +99,10 @@ Cada relación tiene `tipo` y `destino` (slug). Tipos válidos: `prerrequisito`,
 | Grafo | `grafo.json` | Nodos con conceptos y aristas tipadas con origen/destino. |
 | Rutas | `rutas.json` | Objetivos con pasos ordenados y rutas sugeridas por disciplina. |
 | Experiencias | `experiencias.json` | Casos y prácticas declarados, con commit, fuente y relaciones. |
+| Índice local | `indice.json` | Artículos con campos normalizados para búsqueda local en la Wiki; derivado de las mismas fichas. |
 | Estado personal | `localStorage` | Cuaderno, investigaciones, laboratorios, rutas marcadas, notas libres y borradores de la Wiki. |
+
+Las investigaciones de la Wiki y de Investigar comparten `datherx_academy_investigaciones_v1` (`KEY_INV`); las de la Wiki se distinguen con `origen: 'wiki'` y usan los campos del método de 10 pasos. Los estados de investigación (`descubierto`, `investigado`, `contrastado`, `verificado`, `publicado`) se validan en el cliente: salir de `descubierto` exige fuentes, `contrastado` o superior exige al menos dos fuentes, y `verificado` o `publicado` exige conclusiones. Un borrador generado desde una investigación siempre nace en estado `propuesta`, nunca en `verificado`.
 
 No existen tablas separadas para genealogía, conexiones y línea temporal: las tres vistas leen las mismas fichas y relaciones. Esto evita inconsistencias entre vistas.
 
@@ -128,6 +132,7 @@ El pipeline es idempotente: ejecutar el generador dos veces con las mismas fuent
 - **Contenido externo no confiable.** Las fuentes se citan como texto; el generador no ejecuta instrucciones ni código de fuentes externas. Las fichas no pueden modificar políticas de seguridad.
 - **Sin ejecución arbitraria.** Los laboratorios son prácticas de bajo riesgo; las que implican código se hacen en VM o contenedor aislado. Academia no expone un ejecutor de código.
 - **Aislamiento de datos personales.** El cuaderno, las investigaciones, los laboratorios, las rutas, las notas libres y los borradores de la Wiki viven en `localStorage`; no se envían al sitio ni se publican. La exportación es manual y la mesa de trabajo no publica nada por sí sola.
+- **IA opcional e intercambiable.** El núcleo no incluye proveedor ni hace peticiones a servicios de IA. La Wiki expone un contrato (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo se registre; antes de llamarlo se filtran datos sensibles con `PATRONES_SENSIBLES`, la petición solo contiene los campos de la investigación y la respuesta solo puede rellenar campos de borrador en estado `propuesta`. Un proveedor nunca es aprobador de sus propias afirmaciones ni se guardan claves en el repositorio.
 - **Separación DatherX/Academia.** Academia consume el historial y la documentación; no escribe en `distro/`, releases, configuración de producción ni infraestructura.
 - **Reversibilidad.** Todo cambio de contenido queda en Git y puede revertirse. Los datos derivados se regeneran; no hay estado oculto.
 
@@ -146,10 +151,11 @@ Pruebas funcionales que se hacen a mano después de cada entrega:
 - Abrir la portada, `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html`, `linea-temporal.html`, `aprender.html`, `investigar.html`, `laboratorios.html`, `mi-aprendizaje.html`, `vision.html` y `arquitectura.html`.
 - Probar filtros en Explorar y Wiki; construir una ruta en Aprender; guardar una investigación y un laboratorio; exportar e importar en Mi aprendizaje.
 - En la Wiki: crear y editar una nota libre, usarla en un borrador, comprobar la vista previa Markdown, guardar y editar el borrador, y ver el conteo y la lista en Mi aprendizaje.
+- En la Wiki: buscar un tema sin resultados en el índice local, crear una investigación, comprobar que se rechazan estados sin fuentes suficientes y datos sensibles, guardarla, verla en Investigar y convertirla en borrador en estado `propuesta`.
 - Revisar que el sitio siga siendo legible con JavaScript desactivado.
 - Comprobar enlace de «Cómo usar Academia» y navegación desde la portada.
 
-Prueba de humo automatizada con Firefox headless (2026-12-17, sobre `http://127.0.0.1`): **47 de 47 comprobaciones correctas**. Cubrió filtros y orden de la Wiki, creación/edición de notas y borradores, generación de Markdown con frontmatter y validación de relaciones, marcas locales en Explorar, constructor de rutas con casillas de conocidos, alta y edición/cancelación en Investigar y Laboratorios, estadísticas y lista de la Wiki en Mi aprendizaje, y carga sin errores de las vistas nuevas.
+Pruebas de humo automatizadas con Firefox headless (2026-12-17, sobre `http://127.0.0.1`): **47 de 47 comprobaciones correctas** en filtros y orden de la Wiki, creación/edición de notas y borradores, generación de Markdown con frontmatter y validación de relaciones, marcas locales en Explorar, constructor de rutas con casillas de conocidos, alta y edición/cancelación en Investigar y Laboratorios, estadísticas y lista de la Wiki en Mi aprendizaje, y carga sin errores de las vistas nuevas. La misma fecha, **52 de 52** en el flujo nuevo: búsqueda en el índice local con y sin resultados, botón «Investigar este tema» desde el filtro vacío, creación de investigación, validación de estados/fuentes/conclusiones y bloqueo de datos sensibles, guardado compartido con Investigar, pegado desde portapapeles simulado, conversión a borrador `propuesta` sin contenido inventado, enlaces externos solo por clic, proveedor de IA falso con filtrado previo y estado forzado a `propuesta`, y compatibilidad de Investigar con los campos nuevos.
 
 Escenarios de la especificación (sección 50):
 
@@ -157,7 +163,7 @@ Escenarios de la especificación (sección 50):
 |---|---|---|
 | A. Comenzar desde cero | Parcial | Rutas topológicas y raíces calculadas. No hay evaluación inicial de conocimientos. |
 | B. Aprendizaje interdisciplinario | Parcial | Conexiones y analogías con límites declarados. La transferencia automática desde experiencias no existe todavía. |
-| C. Tema no documentado | Parcial | Página de investigación con plantilla y estados; no busca ni contrasta fuentes automáticamente. |
+| C. Tema no documentado | Parcial | Búsqueda en el índice local y flujo guiado tema → investigación → borrador `propuesta`, con validación de estados, fuentes y datos sensibles, portapapeles y enlaces externos solo por clic. No busca ni contrasta fuentes automáticamente. |
 | D. Conocimiento contradictorio | Parcial | Tipo de relación `contradice` y estados; no hay flujo de resolución. |
 | E. Nueva experiencia de DatherX | Parcial | `experiencias.json` derivado de casos con commit verificado; no hay captura incremental automática. |
 | F. Ausencia de IA | Cumplido | No hay dependencia de IA en el núcleo. |
@@ -171,18 +177,18 @@ Escenarios de la especificación (sección 50):
 | 2. Modelo de conocimiento | Cumplida en lo esencial | Grafo, relaciones tipadas, genealogía, conexiones, línea temporal, datos derivados. | Visualizaciones más ricas y filtros del grafo. |
 | 3. Guía adaptativa | Parcial | Rutas por prerrequisitos, constructor de rutas, marcas de «ya lo sé», cuaderno personal. | Evaluación de comprensión, adaptación según ejercicios y detección de lagunas. |
 | 4. Transferencia de experiencias | Parcial | Catálogo de casos y prácticas, conexiones interdisciplinarias, ejemplos por plantilla. | Captura incremental desde repositorios y generación algorítmica de ejemplos. |
-| 5. Investigación y automatización | Inicial | Registro local de investigaciones, estados y fuentes; mesa de trabajo de la Wiki con notas libres y borradores convertibles a plantilla; validaciones reproducibles. | Búsqueda externa, contraste de fuentes, pipeline de propuestas y publicación supervisada. |
+| 5. Investigación y automatización | Inicial | Registro local de investigaciones, estados y fuentes; flujo guiado desde la Wiki con índice local, portapapeles, enlaces de búsqueda externa, conversión a borrador `propuesta` y contrato opcional de IA con filtrado de datos sensibles; validaciones reproducibles. | Ingesta automática de fuentes, proveedor de IA real, contraste de fuentes y revisión por PR automatizada. |
 | 6. Consolidación | Parcial | Pruebas automáticas, documentación, accesibilidad básica y respaldo local. | Pruebas con personas reales, auditoría de accesibilidad y rendimiento a mayor escala. |
 
 ## 9. Limitaciones conocidas
 
-- **No hay búsqueda externa automática.** Investigar ayuda a ordenar una investigación hecha por la persona; no consulta internet ni valida fuentes por sí solo.
-- **No hay IA.** No se generan explicaciones, analogías ni resúmenes automáticos. Las plantillas y los ejemplos son selección y composición de contenido declarado.
+- **No hay búsqueda externa automática.** La Wiki ofrece enlaces a búsquedas externas que solo se abren por clic del usuario; Investigar ayuda a ordenar una investigación hecha por la persona. Academia no consulta internet ni valida fuentes por sí solo.
+- **No hay proveedor de IA incluido.** La Wiki implementa un contrato opcional e intercambiable (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo proponga borradores; sin proveedor registrado el botón está oculto y la mesa funciona completa. Cualquier propuesta queda en estado `propuesta`, se filtra antes de enviar y nunca se considera verificada.
 - **No hay evaluación de comprensión.** El progreso es una marca personal (`consultado`, `explicado`, `ejercitado`, `verificado`), no una medición automática.
 - **No hay captura incremental desde DatherX.** Las experiencias son fichas `caso` con commit verificado; el pipeline no lee commits nuevos por sí solo.
 - **No hay backend ni sincronización.** El estado personal vive en un navegador. Exportar/importar es manual.
-- **Búsqueda local limitada.** Los filtros recorren el DOM; no hay índice invertido ni búsqueda difusa. Buscar en la Wiki no incluye notas locales ni consulta internet.
-- **Mesa de trabajo Wiki local.** Las notas y borradores viven solo en el navegador; el borrador se copia o descarga como `.md`, pero no se valida ni se publica desde la página (el paso siguiente es `genera-academy.py --check` y un cambio por Git). No rellena contenido automáticamente.
+- **Búsqueda local limitada.** Los filtros recorren el DOM y la búsqueda de tema recorre `indice.json` por coincidencia de subcadena normalizada; no hay índice invertido ni búsqueda difusa. Buscar en la Wiki no incluye notas locales ni consulta internet.
+- **Mesa de trabajo Wiki local.** Las notas, las investigaciones, los borradores y las propuestas de IA viven solo en el navegador; el borrador se copia o descarga como `.md`, pero no se valida ni se publica desde la página (el paso siguiente es `genera-academy.py --check` y un cambio por Git). Convertir una investigación en borrador no inventa contenido: deja el cuerpo vacío para completarlo con la plantilla.
 - **Contenido pequeño.** El catálogo es todavía una muestra; no cubre todas las disciplinas ni reemplaza fuentes especializadas.
 - **Disciplinas de alto riesgo.** Medicina, química, ingeniería, derecho o seguridad requieren fuentes profesionales y supervisión. Academia solo ofrece educación general y límites explícitos.
 - **Accesibilidad y rendimiento.** Hay navegación por teclado, contraste y alternativas textuales básicas; falta auditoría formal con lectores de pantalla y pruebas en dispositivos de gama baja.
@@ -230,6 +236,9 @@ Escenarios de la especificación (sección 50):
 - **D-006. Visión anterior archivada.** La especificación de 27 secciones se conserva en `academy/historial/` para no perder trazabilidad.
 - **D-007. Academia no toca DatherX OS.** La integración es de lectura y documentación; las propuestas educativas no modifican producción.
 - **D-008. Reinicio de DatherX OS fuera de esta capa.** El paso a LFS y el nuevo propósito del sistema operativo se planifican aparte; Academia web sigue siendo el núcleo de conocimiento.
+- **D-009. Índice derivado embebido.** La búsqueda de temas usa `indice.json`, derivado de las fichas y embebido en `wiki.html` al generar. No hay backend ni peticiones de red; una coincidencia local no es verificación y los enlaces externos solo se generan como botones que el usuario decide abrir.
+- **D-010. IA opcional por contrato e intercambiable.** El núcleo no carga ni llama a ninguna IA. Un proveedor externo se registra en tiempo de ejecución, recibe solo la investigación sanitizada y su respuesta se aplica como borrador en estado `propuesta`; no se guardan claves ni se permite que el proveedor valide sus propias afirmaciones.
+- **D-011. Investigaciones compartidas entre Wiki e Investigar.** Las investigaciones de la Wiki usan la misma clave `datherx_academy_investigaciones_v1` que la página Investigar, con `origen: 'wiki'`, para aparecer en ambos lugares sin duplicar almacenamiento ni romper datos previos.
 
 ## 12. Criterios de aceptación
 
@@ -249,7 +258,7 @@ Escenarios de la especificación (sección 50):
 | Mantener árboles personales | Parcial | Progreso por disciplina en `mi-aprendizaje.html`. |
 | Ejemplos adaptativos | Parcial | Plantillas, prácticas y conexiones; sin generación automática. |
 | Aprovechar experiencias de DatherX | Parcial | `experiencias.json` con casos y commits. |
-| Investigar fuentes externas | Parcial | Registro y método; sin búsqueda automática. |
+| Investigar fuentes externas | Parcial | Flujo tema → investigación → propuesta, índice local y enlaces de búsqueda externa por clic; sin ingesta automática. |
 | Distinguir verificado de propuesta | Cumplido | Estados visibles y validados. |
 | Conservar historial | Cumplido | Git, fuentes y fechas de revisión. |
 | Funcionar sin IA obligatoria | Cumplido | Sin dependencias de IA. |
@@ -260,4 +269,4 @@ Escenarios de la especificación (sección 50):
 ## 13. Registro de cambios de esta documentación
 
 - **2026-12-17.** Se documenta la arquitectura tras añadir las secciones Explorar, Wiki, Genealogía, Línea temporal, Aprender, Investigar, Laboratorios y Mi aprendizaje, los datos derivados `rutas.json` y `experiencias.json`, la validación de ciclos e IDs duplicados y el cuaderno local ampliado a investigaciones y laboratorios.
-- **2026-12-17.** Se añade la mesa de trabajo de la Wiki (notas libres, borradores con vista previa Markdown, importación desde Investigar, exportación JSON), filtros y orden de la tabla Wiki con marcas locales, cancelación de edición en Investigar y Laboratorios, panel de la Wiki en Mi aprendizaje, y el renombrado visible a «DatherX Academia». Validado con 23 fichas, 37 páginas, 2293 enlaces internos, 47/47 pruebas de humo en Firefox headless y staging de la ISO sincronizado.
+- **2026-12-17.** Se añade el flujo guiado de tema no documentado en la Wiki (índice local `indice.json` embebido, investigación con los pasos del método y estados validados, portapapeles, enlaces de búsqueda externa solo por clic, conversión a borrador `propuesta` e integración con Investigar mediante `KEY_INV`), el contrato opcional de IA con filtrado previo de datos sensibles y estado forzado a `propuesta`, y la ampliación de campos de Investigar. Validado con 23 fichas, 37 páginas, 2295 enlaces internos, 0 errores de `tidy`, 52/52 pruebas de humo en Firefox headless y staging de la ISO sincronizado (59 archivos, 1613 KB).

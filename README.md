@@ -40,12 +40,12 @@ Academia es un sistema estático de conocimiento, aprendizaje e investigación p
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
 - **Explorar** (`explorar.html`): catálogo filtrable e índice de conceptos.
-- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable con marcas locales, disciplinas, estados, procedencia y **mesa de trabajo** para escribir notas libres, importar una investigación guardada y armar un borrador de artículo con la estructura de `academy/plantilla.md`, vista previa Markdown, copia/descarga `.md` y exportación JSON. Todo lo local vive solo en el navegador.
+- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable con marcas locales, disciplinas, estados, procedencia, búsqueda en el índice local y flujo guiado **tema no documentado → investigación → borrador propuesto** (validación de estados, fuentes y datos sensibles, pegado desde portapapeles y enlaces de búsqueda externa que solo se abren por clic). Incluye mesa de trabajo para notas libres, importar una investigación guardada y armar un borrador con la estructura de `academy/plantilla.md`, vista previa Markdown, copia/descarga `.md` y exportación JSON. Todo lo local vive solo en el navegador y un apoyo de IA es opcional, intercambiable y nunca verifica por sí mismo.
 - **Genealogía** (`genealogia.html`): raíces, ramas y cruces entre disciplinas.
 - **Conexiones** (`conexiones.html`): relaciones tipadas del grafo.
 - **Línea temporal** (`linea-temporal.html`): fechas de revisión e historial en Git.
 - **Aprender** (`aprender.html`): rutas calculadas con prerrequisitos declarados.
-- **Investigar** (`investigar.html`) y **Laboratorios** (`laboratorios.html`): método y cuadernos locales.
+- **Investigar** (`investigar.html`) y **Laboratorios** (`laboratorios.html`): método y cuadernos locales; Investigar comparte con la Wiki las investigaciones guardadas y sus estados.
 - **Mi aprendizaje** (`mi-aprendizaje.html`): progreso, investigaciones, laboratorios, notas y borradores de la Wiki, y respaldo JSON.
 - **Visión** (`vision.html`) y **Arquitectura** (`arquitectura.html`): especificación, estado real, pruebas y limitaciones.
 
@@ -54,7 +54,7 @@ La marca visible del sitio es **DatherX Academia**; las rutas `/academy/`, los s
 El HTML se genera con Python estándar:
 
 ```sh
-python3 tools/genera-academy.py          # regenera web/academy/, catálogo, grafo, rutas, experiencias y sitemap
+python3 tools/genera-academy.py          # regenera web/academy/, catálogo, grafo, rutas, experiencias, índice local y sitemap
 python3 tools/genera-academy.py --check  # valida fichas, enlaces, ciclos, IDs, seguridad y HTML sincronizado
 python3 tools/valida-web.py             # valida enlaces internos, sitemap, canonical y JSON-LD
 node --check web/academy/academy.js      # sintaxis del JavaScript progresivo

@@ -633,6 +633,49 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
 .panel-mesa .estado-vacio { margin: 10px 0 0; padding: 16px 14px; font-size: 13px; }
 .panel-mesa .estado-guardado { margin-bottom: 0; }
 
+/* Wiki: flujo tema → investigación local → borrador propuesto */
+.panel-tema { margin-bottom: 20px; }
+.panel-tema .formulario-compacto { margin-bottom: 0; }
+.resultado-tema { margin-top: 14px; }
+.lista-resultados-tema { display: grid; gap: 8px; margin: 10px 0 0; }
+.item-resultado {
+  background: rgba(255, 255, 255, .02); border: 1px solid var(--linea);
+  border-radius: 12px; padding: 10px 12px;
+}
+.item-resultado h4 { margin: 0 0 2px; font-size: 14px; }
+.item-resultado h4 .enlace { border-bottom: 0; color: var(--hueso); font-weight: 600; }
+.item-resultado h4 .enlace:hover { color: var(--oro-claro); }
+.item-resultado .item-meta { margin: 0 0 4px; }
+.item-resultado .item-texto {
+  margin: 0; font-size: 13px; line-height: 1.5; color: var(--gris);
+}
+.editor-investigacion {
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linea);
+}
+.editor-investigacion .formulario { margin-bottom: 0; }
+.acciones-fuentes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px;
+}
+.acciones-fuentes .muted { font-size: 12px; line-height: 1.45; }
+.busquedas-fuentes {
+  margin-top: 24px; padding: 14px 16px;
+  border: 1px dashed var(--linea); border-radius: 12px;
+  background: rgba(255, 255, 255, .015);
+}
+.busquedas-fuentes h4 {
+  margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--hueso);
+}
+.busquedas-fuentes .acciones { margin-top: 10px; }
+.busquedas-fuentes .ayuda-mesa { margin-bottom: 0; }
+.bloque-ia {
+  margin-top: 20px; padding: 14px 16px;
+  border: 1px solid var(--linea); border-radius: 12px;
+  background: rgba(201, 162, 39, .04);
+}
+.bloque-ia h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--hueso); }
+.bloque-ia .acciones { margin-top: 8px; }
+.bloque-ia .estado-guardado { margin-bottom: 0; }
+
 /* Genealogía: árboles de prerrequisitos */
 .arboles {
   display: grid; gap: 18px; margin-top: 18px; align-items: start;
@@ -931,7 +974,7 @@ pre code.language-sh, pre code.language-python { color: var(--texto); }
   .indice-vision h2, .indice-ficha h2 { color: #444 !important; }
   .caja-sub, .caja-pie { color: #444; }
   .ficha-siguientes { display: none !important; }
-  .mesa-wiki, .formulario, .preview-markdown, .item-acciones, .pie-acciones,
+  .mesa-wiki, .panel-tema, .formulario, .preview-markdown, .item-acciones, .pie-acciones,
   .ruta-check, .filtros, .subtitulo-mesa { display: none !important; }
   .tabla-wiki { min-width: 0; display: table; font-size: 10pt; }
   .tabla-wiki thead { display: table-header-group; }

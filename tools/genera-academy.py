@@ -1255,11 +1255,54 @@ def render_explorar(fichas: list[dict[str, Any]]) -> str:
     )
 
 
+def construir_indice(fichas: list[dict[str, Any]]) -> dict[str, Any]:
+    """Índice local generado en compilación para búsqueda y sugerencias sin servidor."""
+    articulos: list[dict[str, Any]] = []
+    for f in sorted(fichas, key=lambda x: str(x["meta"]["slug"])):
+        m = f["meta"]
+        ruta_rel = f["archivo"].relative_to(RAIZ).as_posix()
+        busqueda = " ".join([
+            _texto_busqueda(m),
+            TIPOS_VALIDOS.get(str(m["tipo"]), str(m["tipo"])),
+            NIVELES_VALIDOS.get(str(m["nivel"]), str(m["nivel"])),
+            ESTADOS_VALIDOS.get(str(m["estado"]), str(m["estado"])),
+            " ".join(str(x) for x in (m.get("fuentes") or [])),
+            " ".join(str(x) for x in (m.get("limites") or [])),
+            str(m["slug"]),
+        ])
+        articulos.append({
+            "id": m.get("id", m["slug"]),
+            "slug": m["slug"],
+            "titulo": m["titulo"],
+            "tipo": m["tipo"],
+            "disciplina": m["disciplina"],
+            "tema": m["tema"],
+            "nivel": m["nivel"],
+            "estado": m["estado"],
+            "fecha_revision": m["fecha_revision"],
+            "resumen": m["resumen"],
+            "conceptos": m.get("fundamentos", []),
+            "fuentes": m.get("fuentes", []),
+            "limites": m.get("limites", []),
+            "relaciones": normalizar_relaciones(m),
+            "busqueda": busqueda,
+            "url": f"{m['slug']}.html",
+            "fuente": f"https://github.com/datherx/datherx/blob/main/{ruta_rel}",
+        })
+    return {
+        "version": 1,
+        "generado_desde": "academy/fichas/**/*.md",
+        "nota": "Índice local de solo lectura generado en compilación para búsqueda y filtros; no sustituye a los artículos ni a sus fuentes.",
+        "articulos": articulos,
+    }
+
+
 def render_wiki(fichas: list[dict[str, Any]]) -> str:
     disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
     total_relaciones = sum(len(normalizar_relaciones(f["meta"])) for f in fichas)
     total_fuentes = sum(len(f["meta"].get("fuentes") or []) for f in fichas)
     fecha_max = max((str(f["meta"].get("fecha_revision", "")) for f in fichas), default="")
+    indice = construir_indice(fichas)
 
     filas: list[str] = []
     for f in sorted(
@@ -1394,7 +1437,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
       <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para buscar; <kbd>Esc</kbd> limpia el texto.</span>
     </div>
 
-    <p id="sin-resultados-wiki" class="estado-vacio oculto" role="status">No hay artículos que coincidan con esos filtros. Prueba con otra palabra o límpialos.</p>
+    <p id="sin-resultados-wiki" class="estado-vacio oculto" role="status">No hay artículos que coincidan con esos filtros. Prueba con otra palabra o límpialos. <button id="btn-investigar-tema-filtro" class="boton secundario chico" type="button">Investigar este tema</button></p>
 
     <div class="tabla-env">
       <table class="tabla-wiki">
@@ -1406,7 +1449,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
         </tbody>
       </table>
     </div>
-    <p class="muted" style="margin-top:10px">Datos: <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="grafo.json">grafo.json</a>.</p>
+    <p class="muted" style="margin-top:10px">Datos: <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="indice.json">indice.json</a>.</p>
   </div>
 </section>
 
@@ -1414,23 +1457,23 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Mesa de trabajo</p>
     <h2>Investiga libremente y conviértelo en artículo</h2>
-    <p class="parrafo">La wiki no solo guarda artículos publicados: también sirve para pensar. Escribe una nota libre, ordénala con fuentes y límites, y conviértela en un borrador con la estructura de <code>academy/plantilla.md</code>. Todo se guarda solo en tu navegador; nada se envía ni se publica automáticamente.</p>
+    <p class="parrafo">La wiki no solo guarda artículos publicados: también sirve para pensar. Empieza por un tema que no esté documentado o por una nota libre; ordénalo con fuentes y límites, y conviértelo en un borrador con la estructura de <code>academy/plantilla.md</code>. Lo que no está en la wiki se registra como <strong>investigación local</strong> (descubierto, investigado, contrastado o verificado) y solo se convierte en borrador con estado <code>propuesta</code>. Todo se guarda solo en tu navegador; nada se envía ni se publica automáticamente.</p>
 
     <div class="pasos-wiki">
       <div class="paso-wiki">
-        <span class="num">01 · Nota libre</span>
+        <span class="num">01 · Tema o nota</span>
         <h3>Investiga sin formularios</h3>
-        <p>Anota preguntas, ideas, observaciones o enlaces. No hace falta decidir todavía si serán un artículo.</p>
+        <p>Busca un tema en el índice local. Si no está documentado, crea una investigación; si solo quieres pensar, escribe una nota libre.</p>
       </div>
       <div class="paso-wiki">
-        <span class="num">02 · Ordena</span>
+        <span class="num">02 · Contrasta</span>
         <h3>Separa fuentes, límites y dudas</h3>
-        <p>Distingue lo que ya sabes de lo que supones. Una nota puede venir de <a class="enlace" href="investigar.html">Investigar</a>.</p>
+        <p>Distingue lo que ya sabes de lo que supones. Una búsqueda no equivale a una verificación; sin fuentes suficientes el estado no sube.</p>
       </div>
       <div class="paso-wiki">
         <span class="num">03 · Borrador</span>
         <h3>Arma la ficha Markdown</h3>
-        <p>El editor completa metadatos, relaciones y cuerpo con la plantilla de artículo y muestra la vista previa.</p>
+        <p>El editor completa metadatos, relaciones y cuerpo con la plantilla de artículo y muestra la vista previa. Solo se propone en estado <code>propuesta</code>.</p>
       </div>
       <div class="paso-wiki">
         <span class="num">04 · Revisión</span>
@@ -1440,10 +1483,131 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
     </div>
 
     <div class="nota" style="margin-bottom:22px">
-      <strong>Sin JavaScript.</strong> El índice, las disciplinas, los estados y la procedencia siguen disponibles. La mesa de trabajo necesita JavaScript porque guarda notas y borradores en <code>localStorage</code>; no hay cuentas ni servidor.
+      <strong>Sin JavaScript.</strong> El índice, las disciplinas, los estados y la procedencia siguen disponibles. La mesa de trabajo necesita JavaScript porque guarda investigaciones, notas y borradores en <code>localStorage</code>; no hay cuentas ni servidor.
     </div>
 
     <div id="mesa-wiki" class="oculto">
+      <div class="panel-mesa panel-tema" id="panel-tema-wiki">
+        <h3>Investigar un tema</h3>
+        <p class="ayuda-mesa">Primero se busca en el <a class="enlace" href="indice.json">índice local</a> generado en compilación. Si el tema no está documentado, se inicia una investigación local con los pasos de <a class="enlace" href="investigar.html">Investigar</a>; al final puedes convertirla en un borrador con estado <code>propuesta</code>. No busca en internet ni inventa fuentes: las fuentes las aportas y contrastas tú.</p>
+        <form id="form-tema-wiki" class="formulario formulario-compacto" autocomplete="off">
+          <div class="form-fila">
+            <div class="campo">
+              <label for="tema-pregunta">Tema o pregunta *</label>
+              <input id="tema-pregunta" type="text" required placeholder="Ej. Cómo jugar ajedrez">
+            </div>
+            <div class="campo">
+              <label for="tema-campo">Campo o disciplina</label>
+              <input id="tema-campo" type="text" list="lista-disciplinas-wiki" placeholder="Ej. Música, Física, Juego y estrategia">
+            </div>
+          </div>
+          <div class="acciones">
+            <button id="btn-buscar-tema" class="boton chico" type="submit">Buscar en la wiki</button>
+            <button id="btn-crear-investigacion-tema" class="boton secundario chico" type="button" disabled>Crear investigación local</button>
+          </div>
+          <p id="estado-tema-wiki" class="estado-guardado" aria-live="polite"></p>
+        </form>
+        <div id="resultado-tema-wiki" class="resultado-tema" aria-live="polite"></div>
+
+        <div id="editor-investigacion-wiki" class="editor-investigacion oculto">
+          <h4 class="subtitulo-mesa">Investigación local</h4>
+          <p id="meta-investigacion-wiki" class="item-meta"></p>
+          <form id="form-investigacion-wiki" class="formulario formulario-compacto" autocomplete="off">
+            <div class="form-fila">
+              <div class="campo">
+                <label for="inv-wiki-pregunta">1 · Pregunta de investigación *</label>
+                <input id="inv-wiki-pregunta" type="text" required>
+              </div>
+              <div class="campo">
+                <label for="inv-wiki-campo">2 · Campo o disciplina</label>
+                <input id="inv-wiki-campo" type="text" list="lista-disciplinas-wiki" placeholder="Ej. Juego y estrategia">
+              </div>
+            </div>
+            <div class="form-fila">
+              <div class="campo">
+                <label for="inv-wiki-estado">Estado de la investigación</label>
+                <select id="inv-wiki-estado">
+                  <option value="descubierto">Descubierto: encontré una pista</option>
+                  <option value="investigado">Investigado: reuní fuentes</option>
+                  <option value="contrastado">Contrastado: comparé al menos dos fuentes</option>
+                  <option value="verificado">Verificado: comprobé con evidencia</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="inv-wiki-motivo">Para qué quiero entenderlo</label>
+                <input id="inv-wiki-motivo" type="text" placeholder="Opcional: tu objetivo o contexto">
+              </div>
+            </div>
+            <div class="acciones-fuentes">
+              <button id="btn-pegar-notas-wiki" class="boton secundario chico" type="button">Pegar notas del portapapeles</button>
+              <button id="btn-pegar-fuente-wiki" class="boton secundario chico" type="button">Pegar cita o URL como fuente</button>
+              <span class="muted">Copia el texto primero; se añade al campo correspondiente. Nada sale del navegador.</span>
+            </div>
+            <div class="form-fila">
+              <div class="campo">
+                <label for="inv-wiki-conocimientos">Lo que ya sé o creo saber</label>
+                <textarea id="inv-wiki-conocimientos" rows="2" placeholder="Separa lo que sabes de lo que supones."></textarea>
+              </div>
+              <div class="campo">
+                <label for="inv-wiki-hipotesis">Hipótesis o idea inicial</label>
+                <textarea id="inv-wiki-hipotesis" rows="2" placeholder="¿Qué esperas encontrar?"></textarea>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="inv-wiki-fundamentos">3 · Fundamentos necesarios (uno por línea)</label>
+              <textarea id="inv-wiki-fundamentos" rows="2" placeholder="Conceptos que hacen falta antes de responder"></textarea>
+            </div>
+            <div class="campo">
+              <label for="inv-wiki-fuentes">4–5 · Fuentes consultadas (una por línea; autor, título, fecha, URL y fecha de consulta)</label>
+              <textarea id="inv-wiki-fuentes" rows="3" placeholder="Institución o autor (Año) — Título — https://... — consultada AAAA-MM-DD"></textarea>
+            </div>
+            <div class="form-fila">
+              <div class="campo">
+                <label for="inv-wiki-acuerdos">6–7 · Acuerdos entre fuentes</label>
+                <textarea id="inv-wiki-acuerdos" rows="2" placeholder="Qué se repite o coincide"></textarea>
+              </div>
+              <div class="campo">
+                <label for="inv-wiki-contradicciones">Contradicciones o lagunas</label>
+                <textarea id="inv-wiki-contradicciones" rows="2" placeholder="Qué choca, qué falta o queda sin resolver"></textarea>
+              </div>
+            </div>
+            <div class="form-fila">
+              <div class="campo">
+                <label for="inv-wiki-explicacion">8 · Explicación fundamentada</label>
+                <textarea id="inv-wiki-explicacion" rows="3" placeholder="Lo que sostienen las fuentes, separado de tu interpretación"></textarea>
+              </div>
+              <div class="campo">
+                <label for="inv-wiki-conclusiones">Conclusiones provisionales</label>
+                <textarea id="inv-wiki-conclusiones" rows="3" placeholder="Tu síntesis y lo que aún no puedes afirmar"></textarea>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="inv-wiki-pendientes">Preguntas abiertas</label>
+              <textarea id="inv-wiki-pendientes" rows="2" placeholder="Lo que todavía no puedes responder con evidencia"></textarea>
+            </div>
+            <div class="acciones">
+              <button id="btn-guardar-inv-wiki" class="boton chico" type="submit">Guardar investigación</button>
+              <button id="btn-borrador-inv-wiki" class="boton secundario chico" type="button">Convertir a borrador propuesto</button>
+              <button id="btn-cerrar-inv-wiki" class="boton secundario chico" type="button">Cerrar</button>
+            </div>
+            <p id="estado-inv-wiki" class="estado-guardado" aria-live="polite"></p>
+          </form>
+
+          <div id="busquedas-fuentes-wiki" class="busquedas-fuentes">
+            <h4>Buscar fuentes externas (se abren en otra pestaña)</h4>
+            <p class="ayuda-mesa">Academia no busca ni verifica por ti. Estos enlaces solo abren búsquedas con tu pregunta; revisa autoridad, fecha y procedencia de lo que encuentres antes de anotarlo como fuente. Una búsqueda no equivale a una verificación.</p>
+            <div id="enlaces-fuentes-wiki" class="acciones"></div>
+          </div>
+
+          <div id="bloque-ia-wiki" class="bloque-ia">
+            <h4>Apoyo opcional de IA</h4>
+            <p id="estado-ia-wiki" class="ayuda-mesa">Sin proveedor de IA registrado. La mesa funciona completa sin IA; si se registra un proveedor intercambiable, solo podrá proponer un borrador en estado «propuesta» para revisión.</p>
+            <button id="btn-propuesta-ia" class="boton secundario chico oculto" type="button">Proponer borrador con IA (opcional)</button>
+            <p id="aviso-propuesta-ia" class="estado-guardado" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
       <div class="mesa-wiki">
         <div class="mesa-columna">
           <div class="panel-mesa">
@@ -1615,6 +1779,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
           </div>
         </div>
       </div>
+      <script type="application/json" id="indice-wiki">{_json_para_script(indice)}</script>
     </div>
   </div>
 </section>
@@ -2180,6 +2345,10 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
         </div>
       </div>
       <div class="campo">
+        <label for="inv-motivo">Para qué quiero entenderlo (opcional)</label>
+        <input id="inv-motivo" type="text" placeholder="Tu objetivo o contexto">
+      </div>
+      <div class="campo">
         <label for="inv-conocimientos">Lo que ya sé o creo saber</label>
         <textarea id="inv-conocimientos" rows="2" placeholder="Separa lo que sabes de lo que supones."></textarea>
       </div>
@@ -2188,12 +2357,32 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
         <textarea id="inv-hipotesis" rows="2" placeholder="¿Qué esperas encontrar? ¿Qué te haría cambiarla?"></textarea>
       </div>
       <div class="campo">
+        <label for="inv-fundamentos">Fundamentos necesarios (uno por línea)</label>
+        <textarea id="inv-fundamentos" rows="2" placeholder="Conceptos que hacen falta antes de responder"></textarea>
+      </div>
+      <div class="campo">
         <label for="inv-fuentes">Fuentes consultadas (una por línea)</label>
         <textarea id="inv-fuentes" rows="4" placeholder="Autor o institución. Título. Fecha. URL. Fecha de consulta."></textarea>
       </div>
-      <div class="campo">
-        <label for="inv-conclusiones">Conclusiones provisionales</label>
-        <textarea id="inv-conclusiones" rows="3" placeholder="Qué sostienen las fuentes, qué interpretas tú y qué sigue sin resolverse."></textarea>
+      <div class="form-fila">
+        <div class="campo">
+          <label for="inv-acuerdos">Acuerdos entre fuentes</label>
+          <textarea id="inv-acuerdos" rows="2" placeholder="Qué se repite o coincide"></textarea>
+        </div>
+        <div class="campo">
+          <label for="inv-contradicciones">Contradicciones o lagunas</label>
+          <textarea id="inv-contradicciones" rows="2" placeholder="Qué choca, qué falta o queda sin resolver"></textarea>
+        </div>
+      </div>
+      <div class="form-fila">
+        <div class="campo">
+          <label for="inv-explicacion">Explicación fundamentada</label>
+          <textarea id="inv-explicacion" rows="3" placeholder="Lo que sostienen las fuentes, separado de tu interpretación"></textarea>
+        </div>
+        <div class="campo">
+          <label for="inv-conclusiones">Conclusiones provisionales</label>
+          <textarea id="inv-conclusiones" rows="3" placeholder="Qué sostienen las fuentes, qué interpretas tú y qué sigue sin resolverse."></textarea>
+        </div>
       </div>
       <div class="campo">
         <label for="inv-pendientes">Preguntas abiertas</label>
@@ -3551,6 +3740,7 @@ def main() -> int:
     esperados[SALIDA_DIR / "grafo.json"] = json.dumps(grafo, ensure_ascii=False, indent=2) + "\n"
     esperados[SALIDA_DIR / "rutas.json"] = json.dumps(rutas, ensure_ascii=False, indent=2) + "\n"
     esperados[SALIDA_DIR / "experiencias.json"] = json.dumps(experiencias, ensure_ascii=False, indent=2) + "\n"
+    esperados[SALIDA_DIR / "indice.json"] = json.dumps(construir_indice(fichas), ensure_ascii=False, indent=2) + "\n"
     fechas = sorted(str(f["meta"]["fecha_revision"]) for f in fichas)
     fecha_max = fechas[-1] if fechas else "2026-12-13"
     slugs_sitemap = [(f["meta"]["slug"], str(f["meta"]["fecha_revision"])) for f in fichas]

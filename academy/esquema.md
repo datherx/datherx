@@ -96,6 +96,7 @@ El generador produce estos archivos en `web/academy/`; no se editan a mano:
 | `grafo.json` | Nodos del conocimiento y aristas tipadas con origen/destino. |
 | `rutas.json` | Objetivos con pasos ordenados por prerrequisitos y rutas sugeridas por disciplina. |
 | `experiencias.json` | Casos y prácticas declarados, con proyecto, versión, commit y fuente. |
+| `indice.json` | Índice local de solo lectura para la búsqueda de la Wiki (título, slug, disciplina, tema, resumen, estado, fuentes y relaciones). No sustituye a los artículos ni a sus fuentes. |
 | `../sitemap.xml` | URLs públicas del sitio; incluye la portada, Academia y todos los artículos. |
 
 ## Páginas fijas
@@ -104,7 +105,7 @@ Además de una página por artículo, el generador crea:
 
 - `index.html`: portada.
 - `explorar.html`: catálogo con filtros e índice de conceptos.
-- `wiki.html`: wiki viva con tabla, disciplinas, estados y procedencia.
+- `wiki.html`: wiki viva con tabla, disciplinas, estados y procedencia, más mesa de trabajo local y flujo guiado de tema no documentado → investigación → borrador propuesto.
 - `genealogia.html`: raíces, ramas y cruces entre disciplinas.
 - `conexiones.html`: relaciones tipadas y vista por disciplina.
 - `linea-temporal.html`: fechas de revisión e historial en Git.

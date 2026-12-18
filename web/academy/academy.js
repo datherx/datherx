@@ -17,6 +17,56 @@
     'aplicacion_de', 'analogia_con', 'contradice', 'relacionado_con',
     'amplia', 'sustituye', 'revisa'
   ];
+  var PATRONES_SENSIBLES = [
+    /\/home\/shadow\b/,
+    /\/run\/media\/shadow\b/,
+    /\b(?:gho|ghp|github_pat)_[A-Za-z0-9_]{10,}/,
+    /obsidiana2026/,
+    /\b85954\b/
+  ];
+
+  // ===== Contrato opcional de IA (algorithm-first, AI-optional) =====
+  // El núcleo no carga ningún proveedor ni hace peticiones externas por sí solo.
+  // Un proveedor intercambiable se registra con:
+  //   window.DatherxAcademia.registrarProveedorIA({
+  //     id: 'mi-proveedor', nombre: 'Mi proveedor',
+  //     proponer: function (peticion) { return { resumen, fundamentos, ... }; }
+  //   });
+  // Solo puede proponer un borrador en estado «propuesta»; la página lo marca
+  // como no verificado, filtra datos sensibles antes de llamar y nunca publica.
+  var proveedorIA = null;
+  var DatherxAcademia = window.DatherxAcademia = window.DatherxAcademia || {};
+  DatherxAcademia.version = '1';
+  DatherxAcademia.contieneDatosSensibles = function (texto) {
+    return PATRONES_SENSIBLES.some(function (rx) { return rx.test(String(texto || '')); });
+  };
+  DatherxAcademia.sanitizarParaIA = function (texto) {
+    var s = String(texto === undefined || texto === null ? '' : texto);
+    PATRONES_SENSIBLES.forEach(function (rx) {
+      s = s.replace(new RegExp(rx.source, rx.flags.indexOf('g') === -1 ? rx.flags + 'g' : rx.flags), '[dato filtrado]');
+    });
+    return s;
+  };
+  function avisarProveedorIA() {
+    try {
+      document.dispatchEvent(new CustomEvent('datherx-academia:ia', {
+        detail: proveedorIA ? { id: proveedorIA.id, nombre: proveedorIA.nombre || proveedorIA.id } : null
+      }));
+    } catch (e) {}
+  }
+  DatherxAcademia.registrarProveedorIA = function (proveedor) {
+    if (!proveedor || typeof proveedor !== 'object' || !proveedor.id || typeof proveedor.proponer !== 'function') {
+      throw new Error('Proveedor de IA inválido: requiere id y proponer(peticion).');
+    }
+    proveedorIA = proveedor;
+    avisarProveedorIA();
+    return proveedor;
+  };
+  DatherxAcademia.quitarProveedorIA = function () {
+    proveedorIA = null;
+    avisarProveedorIA();
+  };
+  DatherxAcademia.proveedorIA = function () { return proveedorIA; };
 
   // 1. Menú móvil y sombra del header.
   var btnMenu = document.querySelector('.menu-btn');
@@ -508,6 +558,36 @@
     if (dia.length < 2) dia = '0' + dia;
     return d.getFullYear() + '-' + mes + '-' + dia;
   }
+  function validarInvestigacion(d) {
+    var avisos = [];
+    var fuentes = lineasTexto(d.fuentes);
+    var estado = d.estado || 'descubierto';
+    if (!String(d.pregunta || '').trim()) {
+      avisos.push('Escribe una pregunta de investigación.');
+    }
+    if (estado !== 'descubierto' && fuentes.length < 1) {
+      avisos.push('Para marcar como «' + estado + '» necesitas al menos una fuente en Fuentes consultadas.');
+    }
+    if ((estado === 'contrastado' || estado === 'verificado' || estado === 'publicado') && fuentes.length < 2) {
+      avisos.push('Para «' + estado + '» hacen falta al menos dos fuentes independientes (tienes ' + fuentes.length + ').');
+    }
+    if ((estado === 'verificado' || estado === 'publicado') && !String(d.conclusiones || '').trim()) {
+      avisos.push('Para «' + estado + '» escribe también tus conclusiones provisionales.');
+    }
+    var texto = [
+      d.pregunta, d.motivo, d.conocimientos, d.hipotesis, d.fundamentos,
+      d.fuentes, d.acuerdos, d.contradicciones, d.explicacion, d.conclusiones, d.pendientes
+    ].join('\n');
+    if (DatherxAcademia.contieneDatosSensibles(texto)) {
+      avisos.push('Parece incluir una ruta personal o un dato sensible; quítalo antes de guardarlo.');
+    }
+    return avisos;
+  }
+  function textoDeCampo(valor) {
+    if (Array.isArray(valor)) return valor.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n');
+    if (valor === undefined || valor === null) return '';
+    return String(valor);
+  }
 
   // ===== Explorar: filtros locales =====
   var listaExplorar = document.getElementById('lista-explorar');
@@ -576,6 +656,7 @@
     var btnLimpiarWiki = document.getElementById('btn-limpiar-wiki');
     var contWiki = document.getElementById('contador-wiki');
     var vacioWiki = document.getElementById('sin-resultados-wiki');
+    var btnInvestigarFiltro = document.getElementById('btn-investigar-tema-filtro');
     var filasWiki = Array.prototype.slice.call(cuerpoWiki.querySelectorAll('tr'));
     filasWiki.forEach(function (tr, i) {
       tr.dataset.indice = String(i);
@@ -623,6 +704,7 @@
       });
       if (contWiki) contWiki.textContent = visibles + ' de ' + filasWiki.length + ' artículos';
       if (vacioWiki) vacioWiki.classList.toggle('oculto', visibles !== 0);
+      if (btnInvestigarFiltro) btnInvestigarFiltro.classList.toggle('oculto', !(visibles === 0 && q));
     }
     function aplicarWiki() {
       ordenarWiki();
@@ -644,6 +726,15 @@
         if (fOrdenWiki) fOrdenWiki.value = 'catalogo';
         aplicarWiki();
         if (fTextoWiki) fTextoWiki.focus();
+      });
+    }
+    if (btnInvestigarFiltro) {
+      btnInvestigarFiltro.addEventListener('click', function () {
+        var consulta = fTextoWiki ? fTextoWiki.value.trim() : '';
+        var campo = fDiscWiki ? fDiscWiki.value : '';
+        document.dispatchEvent(new CustomEvent('datherx-academia:buscar-tema', {
+          detail: { pregunta: consulta, campo: campo }
+        }));
       });
     }
     instalarAtajoBusqueda(fTextoWiki, function () {
@@ -1088,23 +1179,39 @@
       asignarCampo('bor-slug', slugifyWiki(titulo));
       asignarCampo('bor-tipo', 'fundamento');
       asignarCampo('bor-disciplina', item.campo && item.campo !== 'Otra' ? item.campo : '');
-      asignarCampo('bor-tema', '');
+      asignarCampo('bor-tema', item.tema || '');
       asignarCampo('bor-nivel', 'inicial');
       asignarCampo('bor-estado', 'propuesta');
-      var resumenBase = item.conclusiones || item.hipotesis || item.conocimientos || item.pregunta || '';
+      var resumenBase = item.conclusiones || item.explicacion || item.hipotesis || item.conocimientos || item.pregunta || '';
       asignarCampo('bor-resumen', recortar(resumenBase, 280));
-      asignarCampo('bor-fundamentos', lineasTexto(item.conocimientos).join('\n'));
+      var fund = lineasTexto(item.fundamentos);
+      if (!fund.length) fund = lineasTexto(item.conocimientos);
+      asignarCampo('bor-fundamentos', fund.join('\n'));
       asignarCampo('bor-prerrequisitos', '');
       asignarCampo('bor-fuentes', lineasTexto(item.fuentes).join('\n'));
-      var pend = lineasTexto(item.pendientes).map(function (x) {
-        return x.indexOf('Pendiente') === 0 ? x : 'Pendiente de verificar: ' + x;
+      var limites = [];
+      lineasTexto(item.pendientes).forEach(function (x) {
+        limites.push(x.indexOf('Pendiente') === 0 ? x : 'Pendiente de verificar: ' + x);
       });
-      asignarCampo('bor-limites', pend.join('\n'));
+      lineasTexto(item.contradicciones).forEach(function (x) {
+        limites.push(x.indexOf('Contradicción') === 0 ? x : 'Contradicción o laguna: ' + x);
+      });
+      if (item.estado && item.estado !== 'descubierto') {
+        limites.push('Investigación en estado ' + item.estado + '; un borrador en estado propuesta no está verificado.');
+      } else {
+        limites.push('Borrador en estado propuesta a partir de una investigación local; no verificado ni publicado.');
+      }
+      asignarCampo('bor-limites', limites.join('\n'));
       asignarCampo('bor-relaciones', '');
       var notas = [];
       if (item.pregunta) notas.push('Pregunta de investigación: ' + unaLinea(item.pregunta));
+      if (item.motivo) notas.push('Para qué: ' + unaLinea(item.motivo));
       if (item.conocimientos) notas.push('Lo que ya sabía: ' + unaLinea(item.conocimientos));
       if (item.hipotesis) notas.push('Hipótesis inicial: ' + unaLinea(item.hipotesis));
+      if (item.fundamentos) notas.push('Fundamentos necesarios: ' + unaLinea(item.fundamentos));
+      if (item.acuerdos) notas.push('Acuerdos entre fuentes: ' + unaLinea(item.acuerdos));
+      if (item.contradicciones) notas.push('Contradicciones o lagunas: ' + unaLinea(item.contradicciones));
+      if (item.explicacion) notas.push('Explicación fundamentada: ' + unaLinea(item.explicacion));
       if (item.conclusiones) notas.push('Conclusiones provisionales: ' + unaLinea(item.conclusiones));
       if (item.pendientes) notas.push('Preguntas abiertas: ' + unaLinea(item.pendientes));
       asignarCampo('bor-notas', notas.join('\n\n'));
@@ -1281,6 +1388,479 @@
       actualizarPreviewWiki();
     }
 
+    // --- Investigar un tema: índice local → investigación local → borrador propuesto ---
+    var formTema = document.getElementById('form-tema-wiki');
+    var temaPregunta = document.getElementById('tema-pregunta');
+    var temaCampo = document.getElementById('tema-campo');
+    var btnCrearInvTema = document.getElementById('btn-crear-investigacion-tema');
+    var estadoTema = document.getElementById('estado-tema-wiki');
+    var resultadoTema = document.getElementById('resultado-tema-wiki');
+    var panelTema = document.getElementById('panel-tema-wiki');
+    var editorInvWiki = document.getElementById('editor-investigacion-wiki');
+    var formInvWiki = document.getElementById('form-investigacion-wiki');
+    var metaInvWiki = document.getElementById('meta-investigacion-wiki');
+    var estadoInvWiki = document.getElementById('estado-inv-wiki');
+    var btnBorradorInvWiki = document.getElementById('btn-borrador-inv-wiki');
+    var btnCerrarInvWiki = document.getElementById('btn-cerrar-inv-wiki');
+    var btnPegarNotasWiki = document.getElementById('btn-pegar-notas-wiki');
+    var btnPegarFuenteWiki = document.getElementById('btn-pegar-fuente-wiki');
+    var enlacesFuentesWiki = document.getElementById('enlaces-fuentes-wiki');
+    var estadoIA = document.getElementById('estado-ia-wiki');
+    var btnPropuestaIA = document.getElementById('btn-propuesta-ia');
+    var avisoPropuestaIA = document.getElementById('aviso-propuesta-ia');
+    var indiceWiki = [];
+    try {
+      var indiceElJS = document.getElementById('indice-wiki');
+      if (indiceElJS) {
+        var indiceJSON = JSON.parse(indiceElJS.textContent || '{}');
+        if (indiceJSON && Array.isArray(indiceJSON.articulos)) indiceWiki = indiceJSON.articulos;
+      }
+    } catch (e) { indiceWiki = []; }
+    var editandoInvWiki = null;
+    var ultimoTema = { pregunta: '', campo: '' };
+    var CAMPOS_INV_WIKI = {
+      pregunta: 'inv-wiki-pregunta',
+      campo: 'inv-wiki-campo',
+      estado: 'inv-wiki-estado',
+      motivo: 'inv-wiki-motivo',
+      conocimientos: 'inv-wiki-conocimientos',
+      hipotesis: 'inv-wiki-hipotesis',
+      fundamentos: 'inv-wiki-fundamentos',
+      fuentes: 'inv-wiki-fuentes',
+      acuerdos: 'inv-wiki-acuerdos',
+      contradicciones: 'inv-wiki-contradicciones',
+      explicacion: 'inv-wiki-explicacion',
+      conclusiones: 'inv-wiki-conclusiones',
+      pendientes: 'inv-wiki-pendientes'
+    };
+    function leerDatosInvWiki() {
+      var d = {};
+      Object.keys(CAMPOS_INV_WIKI).forEach(function (k) {
+        var el = document.getElementById(CAMPOS_INV_WIKI[k]);
+        d[k] = el ? String(el.value || '').trim() : '';
+      });
+      if (!d.estado) d.estado = 'descubierto';
+      return d;
+    }
+    function llenarCamposInvWiki(item) {
+      Object.keys(CAMPOS_INV_WIKI).forEach(function (k) {
+        var el = document.getElementById(CAMPOS_INV_WIKI[k]);
+        if (!el) return;
+        var valor = item && item[k] !== undefined && item[k] !== null ? item[k] : '';
+        if (k === 'estado' && !valor) valor = 'descubierto';
+        el.value = String(valor);
+      });
+    }
+    function mensajeInvWiki(texto, conAviso) {
+      if (!estadoInvWiki) return;
+      estadoInvWiki.textContent = texto || '';
+      estadoInvWiki.classList.toggle('con-avisos', !!conAviso);
+    }
+    function buscarEnIndiceTema(q, campo) {
+      var qn = normalizar(q);
+      if (!qn) return [];
+      var cn = normalizar(campo || '');
+      var res = indiceWiki.filter(function (a) {
+        var texto = normalizar(a.busqueda || [a.titulo, a.resumen, a.tema, a.disciplina].join(' '));
+        return texto.indexOf(qn) !== -1;
+      });
+      res.sort(function (a, b) {
+        var am = cn && normalizar(a.disciplina || '').indexOf(cn) !== -1 ? 0 : 1;
+        var bm = cn && normalizar(b.disciplina || '').indexOf(cn) !== -1 ? 0 : 1;
+        if (am !== bm) return am - bm;
+        return String(a.titulo || '').localeCompare(String(b.titulo || ''), 'es', { sensitivity: 'base' });
+      });
+      return res;
+    }
+    function pintarResultadosTema(resultados, q, campo) {
+      if (!resultadoTema) return;
+      resultadoTema.innerHTML = '';
+      var hay = resultados.length > 0;
+      var resumen = crear('p', hay ? 'muted' : 'nota',
+        hay
+          ? 'Coincidencias en el índice local (' + resultados.length + '). Una coincidencia documentada no responde por sí sola tu pregunta: abre el artículo o inicia una investigación si falta evidencia.'
+          : 'No hay artículos documentados sobre «' + q + '» en el índice local. Una búsqueda local no equivale a una verificación; puedes crear una investigación local para registrar y contrastar fuentes.');
+      resultadoTema.appendChild(resumen);
+      if (!hay) return;
+      var lista = crear('div', 'lista-resultados-tema');
+      resultados.slice(0, 12).forEach(function (a) {
+        var item = crear('article', 'item-resultado');
+        var h4 = crear('h4');
+        var enlace = crear('a', 'enlace', a.titulo || a.slug || 'Artículo');
+        enlace.href = a.url || (a.slug + '.html');
+        h4.appendChild(enlace);
+        item.appendChild(h4);
+        var meta = [a.disciplina, a.tema, a.estado ? ('estado: ' + a.estado) : ''].filter(Boolean).join(' · ');
+        if (meta) item.appendChild(crear('p', 'item-meta', meta));
+        if (a.resumen) item.appendChild(crear('p', 'item-texto', a.resumen));
+        lista.appendChild(item);
+      });
+      resultadoTema.appendChild(lista);
+      if (resultados.length > 12) {
+        resultadoTema.appendChild(crear('p', 'muted', 'Se muestran 12 de ' + resultados.length + '. Afina la búsqueda o usa los filtros de la tabla de la Wiki.'));
+      }
+    }
+    function actualizarEnlacesFuentes() {
+      if (!enlacesFuentesWiki) return;
+      var q = temaPregunta ? temaPregunta.value.trim() : '';
+      enlacesFuentesWiki.innerHTML = '';
+      if (!q) {
+        enlacesFuentesWiki.appendChild(crear('span', 'muted', 'Escribe un tema o pregunta para armar las búsquedas externas.'));
+        return;
+      }
+      var enc = encodeURIComponent(q);
+      [
+        ['Google Académico', 'https://scholar.google.com/scholar?q=' + enc],
+        ['Internet Archive', 'https://archive.org/search?query=' + enc],
+        ['Wikipedia en español', 'https://es.wikipedia.org/w/index.php?search=' + enc]
+      ].forEach(function (f) {
+        var a = crear('a', 'boton secundario chico', f[0]);
+        a.href = f[1];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.title = 'Abre una búsqueda externa en otra pestaña; no es una fuente verificada hasta que revises autor, fecha y procedencia';
+        enlacesFuentesWiki.appendChild(a);
+      });
+    }
+    function ejecutarBusquedaTema() {
+      var q = temaPregunta ? temaPregunta.value.trim() : '';
+      var campo = temaCampo ? temaCampo.value.trim() : '';
+      if (!q) {
+        if (estadoTema) estadoTema.textContent = 'Escribe un tema o una pregunta para buscar.';
+        if (btnCrearInvTema) btnCrearInvTema.disabled = true;
+        if (resultadoTema) resultadoTema.innerHTML = '';
+        if (temaPregunta) temaPregunta.focus();
+        return;
+      }
+      var resultados = buscarEnIndiceTema(q, campo);
+      ultimoTema = { pregunta: q, campo: campo };
+      if (estadoTema) {
+        estadoTema.textContent = resultados.length
+          ? 'Se encontraron ' + resultados.length + ' artículo(s) en el índice local. Revisa si responden tu pregunta; si falta evidencia, puedes crear una investigación local.'
+          : 'Sin artículos documentados en el índice local para «' + q + '». Puedes crear una investigación local; recuerda que buscar no es verificar.';
+      }
+      pintarResultadosTema(resultados, q, campo);
+      if (btnCrearInvTema) btnCrearInvTema.disabled = false;
+      actualizarEnlacesFuentes();
+    }
+    function abrirEditorInvestigacion(prefill) {
+      if (!editorInvWiki) return;
+      if (prefill) {
+        editandoInvWiki = null;
+        llenarCamposInvWiki({
+          pregunta: prefill.pregunta || '',
+          campo: prefill.campo || '',
+          estado: 'descubierto'
+        });
+        if (metaInvWiki) metaInvWiki.textContent = 'Investigación local nueva · estado: descubierto · se guardará solo en este navegador.';
+        mensajeInvWiki('Completa los pasos 1 a 9 de Investigar. Una búsqueda no equivale a una verificación: registra solo fuentes que hayas consultado.', false);
+      }
+      editorInvWiki.classList.remove('oculto');
+      actualizarEnlacesFuentes();
+      if (editorInvWiki.scrollIntoView) editorInvWiki.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var campoPreg = document.getElementById('inv-wiki-pregunta');
+      if (campoPreg) campoPreg.focus({ preventScroll: true });
+    }
+    function guardarInvestigacionWiki(mostrarMensaje) {
+      if (!formInvWiki) return null;
+      var d = leerDatosInvWiki();
+      var avisos = validarInvestigacion(d);
+      if (avisos.length) {
+        mensajeInvWiki('No se guardó: ' + avisos.join(' · '), true);
+        return null;
+      }
+      var lista = leerListaSegura(KEY_INV);
+      var ahora = fechaHoy();
+      var eraEdicion = !!editandoInvWiki;
+      var registro = {
+        id: editandoInvWiki || nuevoId(),
+        pregunta: d.pregunta,
+        campo: d.campo,
+        estado: d.estado,
+        motivo: d.motivo,
+        conocimientos: d.conocimientos,
+        hipotesis: d.hipotesis,
+        fundamentos: d.fundamentos,
+        fuentes: d.fuentes,
+        acuerdos: d.acuerdos,
+        contradicciones: d.contradicciones,
+        explicacion: d.explicacion,
+        conclusiones: d.conclusiones,
+        pendientes: d.pendientes,
+        origen: 'wiki',
+        creado: ahora,
+        actualizado: ahora
+      };
+      if (editandoInvWiki) {
+        var encontrada = false;
+        lista = lista.map(function (x) {
+          if (x.id !== editandoInvWiki) return x;
+          encontrada = true;
+          registro.creado = x.creado || ahora;
+          if (x.origen) registro.origen = x.origen;
+          return registro;
+        });
+        if (!encontrada) lista.push(registro);
+      } else {
+        lista.push(registro);
+        editandoInvWiki = registro.id;
+      }
+      if (!guardarListaSegura(KEY_INV, lista)) {
+        mensajeInvWiki('No se pudo guardar: almacenamiento lleno o bloqueado.', true);
+        return null;
+      }
+      if (mostrarMensaje !== false) {
+        mensajeInvWiki((eraEdicion ? 'Investigación actualizada' : 'Investigación guardada') +
+          ' solo en este navegador · estado: ' + registro.estado + ' · ' + ahora + '.', false);
+      } else {
+        mensajeInvWiki('', false);
+      }
+      if (metaInvWiki) {
+        metaInvWiki.textContent = 'Investigación local guardada · estado: ' + registro.estado +
+          ' · actualizada ' + ahora + ' · solo en este navegador.';
+      }
+      poblarImportarWiki();
+      return registro;
+    }
+    function pegarPortapapelesEn(destinoId) {
+      var campo = document.getElementById(destinoId);
+      if (!campo) return;
+      function aplicar(texto) {
+        var limpio = String(texto || '').trim();
+        if (!limpio) {
+          mensajeInvWiki('El portapapeles está vacío.', false);
+          return;
+        }
+        if (DatherxAcademia.contieneDatosSensibles(limpio)) {
+          mensajeInvWiki('El texto pegado contiene una ruta personal o un dato sensible; quítalo antes de guardarlo. No se añadió al campo.', true);
+          return;
+        }
+        campo.value = campo.value.trim() ? campo.value.trim() + '\n' + limpio : limpio;
+        mensajeInvWiki('Texto pegado en el campo. Revisa que la fuente tenga autor, fecha, procedencia y fecha de consulta.', false);
+      }
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(aplicar, function () {
+          mensajeInvWiki('No se pudo leer el portapapeles; pega el texto manualmente con Ctrl+V en el campo.', true);
+        });
+      } else {
+        mensajeInvWiki('Este navegador no permite leer el portapapeles; pega el texto manualmente con Ctrl+V en el campo.', true);
+      }
+    }
+    function actualizarEstadoIA() {
+      var prov = DatherxAcademia.proveedorIA && DatherxAcademia.proveedorIA();
+      if (prov && prov.id) {
+        if (btnPropuestaIA) btnPropuestaIA.classList.remove('oculto');
+        if (estadoIA) {
+          estadoIA.textContent = 'Proveedor registrado: ' + (prov.nombre || prov.id) +
+            '. Es opcional e intercambiable; solo puede proponer un borrador en estado «propuesta» sin verificar. Nada se envía hasta que pulses el botón.';
+        }
+      } else {
+        if (btnPropuestaIA) btnPropuestaIA.classList.add('oculto');
+        if (estadoIA) {
+          estadoIA.textContent = 'Sin proveedor de IA registrado. La mesa funciona completa sin IA; si se registra un proveedor intercambiable, solo podrá proponer un borrador en estado «propuesta» para revisión.';
+        }
+        if (avisoPropuestaIA) avisoPropuestaIA.textContent = '';
+      }
+    }
+    function textoPropuestaIA(valor) {
+      var s = textoDeCampo(valor).trim();
+      return DatherxAcademia.sanitizarParaIA(s);
+    }
+    function aplicarPropuestaIA(propuesta, prov, filtrado, datosPropuesta) {
+      if (!propuesta || typeof propuesta !== 'object') {
+        if (avisoPropuestaIA) avisoPropuestaIA.textContent = 'El proveedor no devolvió una propuesta válida (objeto esperado).';
+        return;
+      }
+      var registro = guardarInvestigacionWiki(false);
+      var base = registro || datosPropuesta;
+      if (!base) return;
+      llenarBorradorDesdeInvestigacion(base);
+      var mapa = {
+        titulo: 'bor-titulo',
+        resumen: 'bor-resumen',
+        fundamentos: 'bor-fundamentos',
+        fuentes: 'bor-fuentes',
+        limites: 'bor-limites',
+        notas: 'bor-notas',
+        contenido: 'bor-contenido'
+      };
+      var huboFiltroRespuesta = false;
+      Object.keys(mapa).forEach(function (clave) {
+        if (propuesta[clave] === undefined || propuesta[clave] === null) return;
+        var textoCrudo = textoDeCampo(propuesta[clave]);
+        if (!textoCrudo.trim()) return;
+        if (DatherxAcademia.contieneDatosSensibles(textoCrudo)) huboFiltroRespuesta = true;
+        var texto = DatherxAcademia.sanitizarParaIA(textoCrudo).trim();
+        var el = document.getElementById(mapa[clave]);
+        if (!el) return;
+        if (clave === 'titulo' || clave === 'resumen' || clave === 'contenido') {
+          el.value = texto;
+        } else {
+          var previo = el.value.trim();
+          el.value = previo ? previo + '\n' + texto : texto;
+        }
+      });
+      if (borEstado) borEstado.value = 'propuesta';
+      if (borNotas) {
+        var avisoIA = 'Propuesta asistida por IA (' + (prov.nombre || prov.id) +
+          '): no verificada; se propone en estado propuesta para revisión humana.';
+        var actuales = borNotas.value.trim();
+        borNotas.value = actuales ? avisoIA + '\n\n' + actuales : avisoIA;
+      }
+      if (borTitulo && borSlug && !slugEditadoWiki) borSlug.value = slugifyWiki(borTitulo.value);
+      actualizarPreviewWiki();
+      if (estadoBorrador) {
+        estadoBorrador.textContent = 'Propuesta de IA cargada en el borrador (estado propuesta, sin verificar). Revisa fuentes, afirmaciones y límites antes de guardar o proponer.';
+      }
+      if (avisoPropuestaIA) {
+        avisoPropuestaIA.textContent = (filtrado || huboFiltroRespuesta ? 'Se filtraron datos sensibles antes de enviar o al recibir. ' : '') +
+          'Propuesta recibida y cargada abajo en estado propuesta. No es una verificación.';
+      }
+      if (formBorrador && formBorrador.scrollIntoView) {
+        formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    if (formTema) {
+      formTema.addEventListener('submit', function (e) {
+        e.preventDefault();
+        ejecutarBusquedaTema();
+      });
+    }
+    if (temaPregunta) temaPregunta.addEventListener('input', actualizarEnlacesFuentes);
+    if (btnCrearInvTema) {
+      btnCrearInvTema.addEventListener('click', function () {
+        var q = temaPregunta ? temaPregunta.value.trim() : ultimoTema.pregunta;
+        var campo = temaCampo ? temaCampo.value.trim() : ultimoTema.campo;
+        if (!q) {
+          if (estadoTema) estadoTema.textContent = 'Escribe un tema o una pregunta para crear la investigación.';
+          if (temaPregunta) temaPregunta.focus();
+          return;
+        }
+        abrirEditorInvestigacion({ pregunta: q, campo: campo });
+      });
+    }
+    document.addEventListener('datherx-academia:buscar-tema', function (e) {
+      var detalle = e && e.detail ? e.detail : {};
+      if (temaPregunta) temaPregunta.value = detalle.pregunta || '';
+      if (temaCampo) temaCampo.value = detalle.campo || '';
+      ejecutarBusquedaTema();
+      if (panelTema && panelTema.scrollIntoView) panelTema.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (temaPregunta) temaPregunta.focus({ preventScroll: true });
+    });
+    if (formInvWiki) {
+      formInvWiki.addEventListener('submit', function (e) {
+        e.preventDefault();
+        guardarInvestigacionWiki(true);
+      });
+    }
+    if (btnBorradorInvWiki) {
+      btnBorradorInvWiki.addEventListener('click', function () {
+        var registro = guardarInvestigacionWiki(false);
+        if (!registro) return;
+        llenarBorradorDesdeInvestigacion(registro);
+        mensajeInvWiki('Borrador propuesto cargado en la mesa (estado propuesta). Revisa fuentes y límites antes de guardarlo o publicarlo.', false);
+        if (estadoBorrador) {
+          estadoBorrador.textContent = 'Borrador cargado desde la investigación «' + recortar(registro.pregunta, 60) +
+            '». Estado fijado en propuesta; completa y revisa antes de guardar.';
+        }
+        if (formBorrador && formBorrador.scrollIntoView) formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    if (btnCerrarInvWiki) {
+      btnCerrarInvWiki.addEventListener('click', function () {
+        if (editorInvWiki) editorInvWiki.classList.add('oculto');
+        if (estadoTema) estadoTema.textContent = 'Investigación cerrada. Si la guardaste, puedes recuperarla en Investigar o desde «Partir de una investigación».';
+      });
+    }
+    if (btnPegarNotasWiki) {
+      btnPegarNotasWiki.addEventListener('click', function () {
+        pegarPortapapelesEn('inv-wiki-conocimientos');
+      });
+    }
+    if (btnPegarFuenteWiki) {
+      btnPegarFuenteWiki.addEventListener('click', function () {
+        pegarPortapapelesEn('inv-wiki-fuentes');
+      });
+    }
+    if (btnPropuestaIA) {
+      btnPropuestaIA.addEventListener('click', function () {
+        var prov = DatherxAcademia.proveedorIA && DatherxAcademia.proveedorIA();
+        if (!prov) {
+          if (avisoPropuestaIA) avisoPropuestaIA.textContent = 'No hay proveedor de IA registrado.';
+          return;
+        }
+        var d = leerDatosInvWiki();
+        var avisos = validarInvestigacion(d).filter(function (a) {
+          return a.indexOf('Parece incluir') !== 0;
+        });
+        if (avisos.length) {
+          if (avisoPropuestaIA) avisoPropuestaIA.textContent = 'Completa la investigación antes de pedir una propuesta: ' + avisos.join(' · ');
+          return;
+        }
+        var filtrado = false;
+        function limpiar(valor) {
+          var s = String(valor === undefined || valor === null ? '' : valor);
+          if (DatherxAcademia.contieneDatosSensibles(s)) filtrado = true;
+          return DatherxAcademia.sanitizarParaIA(s);
+        }
+        var peticion = {
+          tarea: 'borrador-articulo',
+          aviso: 'Propón un borrador en estado propuesta. No afirmes haber verificado fuentes; cita solo las fuentes dadas y marca lo no verificado.',
+          pregunta: limpiar(d.pregunta),
+          campo: limpiar(d.campo),
+          motivo: limpiar(d.motivo),
+          conocimientos: limpiar(d.conocimientos),
+          hipotesis: limpiar(d.hipotesis),
+          fundamentos: limpiar(d.fundamentos),
+          fuentes: limpiar(d.fuentes),
+          acuerdos: limpiar(d.acuerdos),
+          contradicciones: limpiar(d.contradicciones),
+          explicacion: limpiar(d.explicacion),
+          conclusiones: limpiar(d.conclusiones),
+          pendientes: limpiar(d.pendientes)
+        };
+        var datosPropuesta = {
+          pregunta: peticion.pregunta,
+          campo: peticion.campo,
+          estado: d.estado,
+          motivo: peticion.motivo,
+          conocimientos: peticion.conocimientos,
+          hipotesis: peticion.hipotesis,
+          fundamentos: peticion.fundamentos,
+          fuentes: peticion.fuentes,
+          acuerdos: peticion.acuerdos,
+          contradicciones: peticion.contradicciones,
+          explicacion: peticion.explicacion,
+          conclusiones: peticion.conclusiones,
+          pendientes: peticion.pendientes
+        };
+        if (avisoPropuestaIA) {
+          avisoPropuestaIA.textContent = 'Solicitando propuesta a ' + (prov.nombre || prov.id) +
+            (filtrado ? ' (con datos sensibles filtrados)' : '') + '…';
+        }
+        var resultado;
+        try {
+          resultado = prov.proponer(peticion);
+        } catch (err) {
+          if (avisoPropuestaIA) {
+            avisoPropuestaIA.textContent = 'El proveedor falló: ' + String((err && err.message) || err);
+          }
+          return;
+        }
+        Promise.resolve(resultado).then(function (propuesta) {
+          aplicarPropuestaIA(propuesta, prov, filtrado, datosPropuesta);
+        }, function (err) {
+          if (avisoPropuestaIA) {
+            avisoPropuestaIA.textContent = 'El proveedor falló: ' + String((err && err.message) || err);
+          }
+        });
+      });
+    }
+    document.addEventListener('datherx-academia:ia', actualizarEstadoIA);
+    actualizarEstadoIA();
+    actualizarEnlacesFuentes();
+
     pintarNotasWiki();
     pintarBorradoresWiki();
     poblarImportarWiki();
@@ -1426,13 +2006,16 @@
         caja.appendChild(crear('h4', null, item.pregunta || 'Investigación sin pregunta'));
         var meta = crear('div', 'item-meta',
           (item.campo || 'Sin campo') + ' · ' + (estadosInv[item.estado] || item.estado || 'Descubierto') +
+          (item.origen === 'wiki' ? ' · desde Wiki' : '') +
           ' · guardado ' + (item.actualizado || item.creado || ''));
         caja.appendChild(meta);
+        if (item.motivo) caja.appendChild(crear('p', 'muted', 'Para qué: ' + item.motivo));
         if (item.conocimientos) {
           var p1 = crear('p', null, 'Lo que ya sé: ' + item.conocimientos);
           caja.appendChild(p1);
         }
         if (item.hipotesis) caja.appendChild(crear('p', null, 'Hipótesis: ' + item.hipotesis));
+        if (item.fundamentos) caja.appendChild(crear('p', null, 'Fundamentos necesarios: ' + item.fundamentos));
         if (item.fuentes) {
           caja.appendChild(crear('p', 'muted', 'Fuentes:'));
           var ul = document.createElement('ul');
@@ -1441,6 +2024,9 @@
           });
           caja.appendChild(ul);
         }
+        if (item.acuerdos) caja.appendChild(crear('p', null, 'Acuerdos entre fuentes: ' + item.acuerdos));
+        if (item.contradicciones) caja.appendChild(crear('p', null, 'Contradicciones o lagunas: ' + item.contradicciones));
+        if (item.explicacion) caja.appendChild(crear('p', null, 'Explicación fundamentada: ' + item.explicacion));
         if (item.conclusiones) caja.appendChild(crear('p', null, 'Conclusiones: ' + item.conclusiones));
         if (item.pendientes) caja.appendChild(crear('p', null, 'Preguntas abiertas: ' + item.pendientes));
 
@@ -1452,14 +2038,22 @@
           campoInv('inv-pregunta').value = item.pregunta || '';
           campoInv('inv-campo').value = item.campo || '';
           campoInv('inv-estado').value = item.estado || 'descubierto';
+          campoInv('inv-motivo').value = item.motivo || '';
           campoInv('inv-conocimientos').value = item.conocimientos || '';
           campoInv('inv-hipotesis').value = item.hipotesis || '';
+          campoInv('inv-fundamentos').value = item.fundamentos || '';
           campoInv('inv-fuentes').value = item.fuentes || '';
+          campoInv('inv-acuerdos').value = item.acuerdos || '';
+          campoInv('inv-contradicciones').value = item.contradicciones || '';
+          campoInv('inv-explicacion').value = item.explicacion || '';
           campoInv('inv-conclusiones').value = item.conclusiones || '';
           campoInv('inv-pendientes').value = item.pendientes || '';
           if (btnCancelarInv) btnCancelarInv.classList.remove('oculto');
           if (btnGuardarInv) btnGuardarInv.textContent = 'Actualizar investigación';
-          if (msgInv) msgInv.textContent = 'Editando investigación. Usa «Cancelar edición» para registrar una nueva.';
+          if (msgInv) {
+            msgInv.textContent = 'Editando investigación. Usa «Cancelar edición» para registrar una nueva.';
+            msgInv.classList.remove('con-avisos');
+          }
           formInv.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         var btnBorrar = crear('button', 'boton secundario chico', 'Eliminar');
@@ -1484,19 +2078,38 @@
       if (!pregunta) return;
       var datos = leerListaSegura(KEY_INV);
       var ahora = fechaHoy();
+      var previo = null;
+      if (editandoInv) {
+        datos.some(function (x) { if (x.id === editandoInv) { previo = x; return true; } return false; });
+      }
       var registro = {
         id: editandoInv || nuevoId(),
         pregunta: pregunta,
         campo: campoInv('inv-campo').value,
         estado: campoInv('inv-estado').value,
+        motivo: campoInv('inv-motivo').value.trim(),
         conocimientos: campoInv('inv-conocimientos').value.trim(),
         hipotesis: campoInv('inv-hipotesis').value.trim(),
+        fundamentos: campoInv('inv-fundamentos').value.trim(),
         fuentes: campoInv('inv-fuentes').value.trim(),
+        acuerdos: campoInv('inv-acuerdos').value.trim(),
+        contradicciones: campoInv('inv-contradicciones').value.trim(),
+        explicacion: campoInv('inv-explicacion').value.trim(),
         conclusiones: campoInv('inv-conclusiones').value.trim(),
         pendientes: campoInv('inv-pendientes').value.trim(),
+        origen: previo && previo.origen ? previo.origen : 'investigar',
         creado: ahora,
         actualizado: ahora
       };
+      var avisos = validarInvestigacion(registro);
+      if (avisos.length) {
+        if (msgInv) {
+          msgInv.textContent = 'No se guardó: ' + avisos.join(' · ');
+          msgInv.classList.add('con-avisos');
+        }
+        return;
+      }
+      if (msgInv) msgInv.classList.remove('con-avisos');
       if (editandoInv) {
         var encontradaInv = false;
         datos = datos.map(function (x) {
@@ -1512,7 +2125,10 @@
         if (msgInv) msgInv.textContent = 'Investigación guardada solo en este navegador.';
       }
       if (!guardarListaSegura(KEY_INV, datos)) {
-        if (msgInv) msgInv.textContent = 'No se pudo guardar: almacenamiento lleno o bloqueado.';
+        if (msgInv) {
+          msgInv.textContent = 'No se pudo guardar: almacenamiento lleno o bloqueado.';
+          msgInv.classList.add('con-avisos');
+        }
         return;
       }
       salirEdicionInv();
