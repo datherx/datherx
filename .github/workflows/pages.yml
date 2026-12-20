@@ -3,11 +3,10 @@ name: pages
 # Publica web/ en GitHub Pages (gratis, repo público).
 # URL: https://<usuario>.github.io/datherx/  ·  o dominio propio después.
 #
-# El trabajo «validar» corre antes del despliegue: si el contenido de
+# El trabajo «validar» corre siempre antes del despliegue: si el contenido de
 # Academia está desincronizado, tiene enlaces rotos o cita commits que no
-# existen, no se publica nada. Para saltarlo en una emergencia, ejecuta
-# el workflow a mano y revisa el error en la pestaña Actions.
-
+# existen, no se publica nada. workflow_dispatch también pasa por «validar»;
+# no existe un atajo para saltarlo.
 on:
   push:
     branches: [master, main]
@@ -15,13 +14,12 @@ on:
       - "web/**"
       - "academy/**"
       - "tools/genera-academy.py"
+      - "tools/valida-web.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -31,14 +29,16 @@ jobs:
   validar:
     name: Validar antes de publicar
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Descargar repositorio con historial
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # El generador comprueba que los commits citados existan.
           fetch-depth: 0
       - name: Preparar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Comprobar fichas, enlaces y HTML sincronizado
@@ -50,14 +50,18 @@ jobs:
     name: Publicar en Pages
     needs: validar
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: web
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

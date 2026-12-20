@@ -2,7 +2,9 @@
  * DatherX Academia — mejoras progresivas en el navegador.
  * El sitio funciona al 100 % sin JavaScript: esto solo añade filtros locales,
  * botones de copiar, atajos y cuadernos personales guardados únicamente en
- * este dispositivo (localStorage). Nada se envía a ningún servidor.
+ * este dispositivo (localStorage). El núcleo no envía datos a ningún servidor;
+ * un proveedor de IA opcional, si se registra, solo se usa al pulsar el botón
+ * y con consentimiento explícito.
  */
 (function () {
   'use strict';
@@ -18,11 +20,11 @@
     'amplia', 'sustituye', 'revisa'
   ];
   var PATRONES_SENSIBLES = [
-    /\/home\/shadow\b/,
-    /\/run\/media\/shadow\b/,
-    /\b(?:gho|ghp|github_pat)_[A-Za-z0-9_]{10,}/,
-    /obsidiana2026/,
-    /\b85954\b/
+    /(?<![\w.-])\/home\/[A-Za-z0-9._-]+\b/,
+    /(?<![\w.-])\/run\/media\/[A-Za-z0-9._-]+\b/,
+    /\b(?:gho|ghp|ghs|ghu|ghr|github_pat)_[A-Za-z0-9_]{10,}/,
+    /\bobsidiana\s*20\d{2}\b/i,
+    /\b(?:contrase(?:ña|na)|password|passwd|clave|pin|token|secret)\s*[:=]\s*["']?[A-Za-z0-9][^\s"'`*]{3,}/i
   ];
 
   // ===== Contrato opcional de IA (algorithm-first, AI-optional) =====
@@ -103,19 +105,29 @@
   }
 
   // 2. Botón «Copiar» en bloques <pre>.
-  function copiarTexto(texto, btn) {
+  function copiarTexto(texto, btn, alListo, alFallar) {
+    var antes = btn ? btn.textContent : '';
     function listo() {
-      var antes = btn.textContent;
-      btn.textContent = 'Copiado';
-      setTimeout(function () { btn.textContent = antes; }, 1600);
+      if (btn) {
+        btn.textContent = 'Copiado';
+        setTimeout(function () { btn.textContent = antes; }, 1600);
+      }
+      if (typeof alListo === 'function') alListo();
+    }
+    function fallo() {
+      if (btn) {
+        btn.textContent = 'No se pudo copiar';
+        setTimeout(function () { btn.textContent = antes; }, 2200);
+      }
+      if (typeof alFallar === 'function') alFallar();
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(listo, function () { respaldoCopiar(texto, listo); });
+      navigator.clipboard.writeText(texto).then(listo, function () { respaldoCopiar(texto, listo, fallo); });
     } else {
-      respaldoCopiar(texto, listo);
+      respaldoCopiar(texto, listo, fallo);
     }
   }
-  function respaldoCopiar(texto, listo) {
+  function respaldoCopiar(texto, listo, fallo) {
     var ta = document.createElement('textarea');
     ta.value = texto;
     ta.setAttribute('readonly', '');
@@ -123,8 +135,10 @@
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); listo(); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy') === true; } catch (e) { ok = false; }
     ta.remove();
+    if (ok) listo(); else fallo();
   }
   document.querySelectorAll('pre').forEach(function (pre) {
     var code = pre.querySelector('code');
@@ -339,19 +353,29 @@
         inputImp.addEventListener('change', function () {
           var archivo = inputImp.files && inputImp.files[0];
           if (!archivo) return;
+          if (archivo.size > MAX_RESPALDO_BYTES) {
+            alert('El archivo de cuaderno supera el límite de 2 MiB.');
+            inputImp.value = '';
+            return;
+          }
           var reader = new FileReader();
+          reader.onerror = function () {
+            alert('No se pudo leer el archivo de cuaderno.');
+            inputImp.value = '';
+          };
           reader.onload = function () {
             try {
               var datos = JSON.parse(String(reader.result || ''));
-              if (!datos || typeof datos.fichas !== 'object') throw new Error('formato');
-              guardarCuaderno({ version: 1, fichas: datos.fichas });
+              var validado = validarCuadernoBackup(datos);
+              if (!validado.ok) throw new Error(validado.error || 'formato');
+              if (!guardarCuaderno(validado.valor)) throw new Error('no se pudo guardar');
               pintarResumen();
             } catch (err) {
               alert('El archivo no tiene el formato de cuaderno de DatherX Academia.');
             }
+            inputImp.value = '';
           };
           reader.readAsText(archivo);
-          inputImp.value = '';
         });
       }
     }
@@ -518,7 +542,9 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    // Algunos navegadores inician la descarga de forma asíncrona: revocar de
+    // inmediato puede cancelarla antes de leer el blob. Se libera tras un margen.
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
   function descargarJSON(nombre, datos) {
     descargarArchivo(nombre, JSON.stringify(datos, null, 2), 'application/json');
@@ -558,18 +584,340 @@
     if (dia.length < 2) dia = '0' + dia;
     return d.getFullYear() + '-' + mes + '-' + dia;
   }
+  function textoDeCampo(valor) {
+    if (Array.isArray(valor)) return valor.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n');
+    if (valor === undefined || valor === null) return '';
+    return String(valor);
+  }
+
+  // Allowlist de URLs para enlaces construidos desde datos locales.
+  function urlSegura(url) {
+    var u = String(url || '').trim();
+    if (!u) return '';
+    if (/[\u0000-\u001f\u007f]/.test(u)) return '';
+    if (u.indexOf('//') === 0 || u.charAt(0) === '\\') return '';
+    var m = /^([A-Za-z][A-Za-z0-9+.-]*):/.exec(u);
+    if (m) {
+      var esquema = m[1].toLowerCase();
+      return (esquema === 'http' || esquema === 'https') ? u : '';
+    }
+    return u;
+  }
+  function asignarHrefSeguro(a, url, respaldo) {
+    if (!a) return false;
+    var segura = urlSegura(url);
+    if (!segura && respaldo) segura = urlSegura(respaldo);
+    if (!segura) {
+      a.removeAttribute('href');
+      return false;
+    }
+    a.setAttribute('href', segura);
+    return true;
+  }
+
+  function fechaISOValida(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var y = Number(s.slice(0, 4)), m = Number(s.slice(5, 7)), d = Number(s.slice(8, 10));
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function fechaHoraValida(s) {
+    if (typeof s !== 'string' || s.length > 40) return false;
+    if (fechaISOValida(s)) return true;
+    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?Z$/.exec(s);
+    if (!m || !fechaISOValida(m[1])) return false;
+    return Number(m[2]) < 24 && Number(m[3]) < 60 && Number(m[4]) < 60;
+  }
+  function preferirMenosMovimiento() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+  function desplazarA(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    el.scrollIntoView({ behavior: preferirMenosMovimiento() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  var MAX_RESPALDO_BYTES = 2 * 1024 * 1024;
+  var MAX_LISTA_RESPALDO = 500;
+  var MAX_TEXTO_RESPALDO = 60000;
+  var PROGRESOS_VALIDOS = ['', 'consultado', 'explicado', 'ejercitado', 'verificado'];
+  var ESTADOS_INV_VALIDOS = ['descubierto', 'investigado', 'contrastado', 'verificado', 'publicado', 'propuesta'];
+  var CAMPOS_LISTA_RESPALDO = {
+    investigaciones: ['id', 'pregunta', 'campo', 'estado', 'motivo', 'conocimientos', 'hipotesis', 'fundamentos', 'fuentes', 'acuerdos', 'contradicciones', 'explicacion', 'conclusiones', 'pendientes', 'origen', 'creado', 'actualizado'],
+    laboratorios: ['id', 'titulo', 'fecha', 'disciplina', 'hipotesis', 'materiales', 'procedimiento', 'observaciones', 'conclusion', 'creado', 'actualizado'],
+    wikiNotas: ['id', 'titulo', 'texto', 'creado', 'actualizado'],
+    wikiBorradores: ['id', 'titulo', 'slug', 'tipo', 'disciplina', 'tema', 'nivel', 'estado', 'resumen', 'fundamentos', 'prerrequisitos', 'fuentes', 'limites', 'relaciones', 'notas', 'contenido', 'proyecto', 'version', 'commit', 'origen', 'destino', 'fecha_revision', 'creado', 'actualizado']
+  };
+
+  function esObjetoPlano(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+    if (Object.prototype.hasOwnProperty.call(v, '__proto__') ||
+        Object.prototype.hasOwnProperty.call(v, 'constructor') ||
+        Object.prototype.hasOwnProperty.call(v, 'prototype')) return false;
+    return true;
+  }
+  function slugSeguro(s) {
+    return typeof s === 'string' && s.length > 0 && s.length <= 80 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+  }
+  function validarCuadernoBackup(datos) {
+    if (!esObjetoPlano(datos)) return { ok: false, error: 'cuaderno: se esperaba un objeto' };
+    if (datos.version !== 1) return { ok: false, error: 'cuaderno: versión no compatible' };
+    if (!esObjetoPlano(datos.fichas)) return { ok: false, error: 'cuaderno: falta el objeto fichas' };
+    var claves = Object.keys(datos.fichas);
+    if (claves.length > MAX_LISTA_RESPALDO) return { ok: false, error: 'cuaderno: demasiadas fichas' };
+    var fichas = {};
+    for (var i = 0; i < claves.length; i++) {
+      var slug = claves[i];
+      if (!slugSeguro(slug)) return { ok: false, error: 'cuaderno: slug inválido' };
+      var reg = datos.fichas[slug];
+      if (!esObjetoPlano(reg)) return { ok: false, error: 'cuaderno: ficha inválida' };
+      var campos = Object.keys(reg);
+      for (var j = 0; j < campos.length; j++) {
+        if (['progreso', 'nota', 'actualizado'].indexOf(campos[j]) === -1) {
+          return { ok: false, error: 'cuaderno: campo desconocido en ficha' };
+        }
+      }
+      var limpio = {};
+      if (reg.progreso !== undefined) {
+        if (typeof reg.progreso !== 'string' || PROGRESOS_VALIDOS.indexOf(reg.progreso) === -1) {
+          return { ok: false, error: 'cuaderno: progreso inválido' };
+        }
+        limpio.progreso = reg.progreso;
+      }
+      if (reg.nota !== undefined) {
+        if (typeof reg.nota !== 'string' || reg.nota.length > MAX_TEXTO_RESPALDO) {
+          return { ok: false, error: 'cuaderno: nota inválida' };
+        }
+        limpio.nota = reg.nota;
+      }
+      if (reg.actualizado !== undefined) {
+        if (!fechaHoraValida(reg.actualizado)) return { ok: false, error: 'cuaderno: fecha inválida' };
+        limpio.actualizado = reg.actualizado;
+      }
+      fichas[slug] = limpio;
+    }
+    return { ok: true, valor: { version: 1, fichas: fichas } };
+  }
+  function validarListaBackup(lista, tipo) {
+    if (!Array.isArray(lista)) return { ok: false, error: tipo + ': se esperaba una lista' };
+    if (lista.length > MAX_LISTA_RESPALDO) return { ok: false, error: tipo + ': demasiados elementos' };
+    var permitidos = CAMPOS_LISTA_RESPALDO[tipo];
+    var salida = [];
+    for (var i = 0; i < lista.length; i++) {
+      var item = lista[i];
+      if (!esObjetoPlano(item)) return { ok: false, error: tipo + ': elemento inválido' };
+      var claves = Object.keys(item);
+      for (var j = 0; j < claves.length; j++) {
+        if (permitidos.indexOf(claves[j]) === -1) return { ok: false, error: tipo + ': campo desconocido ' + claves[j] };
+      }
+      var limpio = {};
+      for (var k = 0; k < permitidos.length; k++) {
+        var campo = permitidos[k];
+        if (!Object.prototype.hasOwnProperty.call(item, campo)) continue;
+        var valor = item[campo];
+        if (typeof valor !== 'string' || valor.length > MAX_TEXTO_RESPALDO) {
+          return { ok: false, error: tipo + ': campo ' + campo + ' inválido' };
+        }
+        if ((campo === 'creado' || campo === 'actualizado' || campo === 'fecha_revision' || campo === 'fecha') &&
+            valor && !fechaHoraValida(valor)) {
+          return { ok: false, error: tipo + ': fecha inválida en ' + campo };
+        }
+        if (tipo === 'investigaciones' && campo === 'estado' && ESTADOS_INV_VALIDOS.indexOf(valor) === -1) {
+          return { ok: false, error: tipo + ': estado inválido' };
+        }
+        limpio[campo] = valor;
+      }
+      salida.push(limpio);
+    }
+    return { ok: true, valor: salida };
+  }
+  function validarRutasBackup(datos) {
+    if (!esObjetoPlano(datos)) return { ok: false, error: 'rutas: se esperaba un objeto' };
+    var claves = Object.keys(datos);
+    for (var i = 0; i < claves.length; i++) {
+      if (['conocidos', 'objetivo'].indexOf(claves[i]) === -1) return { ok: false, error: 'rutas: campo desconocido' };
+    }
+    var salida = { conocidos: {}, objetivo: '' };
+    if (datos.conocidos !== undefined) {
+      if (!esObjetoPlano(datos.conocidos)) return { ok: false, error: 'rutas: conocidos inválido' };
+      var slugs = Object.keys(datos.conocidos);
+      if (slugs.length > MAX_LISTA_RESPALDO) return { ok: false, error: 'rutas: demasiados conocidos' };
+      for (var j = 0; j < slugs.length; j++) {
+        if (!slugSeguro(slugs[j]) || datos.conocidos[slugs[j]] !== true) {
+          return { ok: false, error: 'rutas: conocido inválido' };
+        }
+        salida.conocidos[slugs[j]] = true;
+      }
+    }
+    if (datos.objetivo !== undefined) {
+      if (typeof datos.objetivo !== 'string' || (datos.objetivo && !slugSeguro(datos.objetivo))) {
+        return { ok: false, error: 'rutas: objetivo inválido' };
+      }
+      salida.objetivo = datos.objetivo;
+    }
+    return { ok: true, valor: salida };
+  }
+  function validarRespaldo(datos) {
+    if (!esObjetoPlano(datos)) return { ok: false, error: 'El respaldo debe ser un objeto JSON.' };
+    if (datos.version !== 1) return { ok: false, error: 'Versión de respaldo no compatible (se espera 1).' };
+    var conocidas = ['version', 'exportado', 'cuaderno', 'investigaciones', 'laboratorios', 'rutas', 'wikiNotas', 'wikiBorradores'];
+    var claves = Object.keys(datos);
+    for (var i = 0; i < claves.length; i++) {
+      if (conocidas.indexOf(claves[i]) === -1) return { ok: false, error: 'El respaldo contiene un campo desconocido: ' + claves[i] };
+    }
+    if (datos.exportado !== undefined && (typeof datos.exportado !== 'string' || !fechaHoraValida(datos.exportado))) {
+      return { ok: false, error: 'La fecha de exportación del respaldo no es válida.' };
+    }
+    var valor = {};
+    var secciones = 0;
+    if (Object.prototype.hasOwnProperty.call(datos, 'cuaderno')) {
+      var rc = validarCuadernoBackup(datos.cuaderno);
+      if (!rc.ok) return rc;
+      valor.cuaderno = rc.valor; secciones++;
+    }
+    var tiposLista = ['investigaciones', 'laboratorios', 'wikiNotas', 'wikiBorradores'];
+    for (var t = 0; t < tiposLista.length; t++) {
+      var tipo = tiposLista[t];
+      if (!Object.prototype.hasOwnProperty.call(datos, tipo)) continue;
+      var rl = validarListaBackup(datos[tipo], tipo);
+      if (!rl.ok) return rl;
+      valor[tipo] = rl.valor; secciones++;
+    }
+    if (Object.prototype.hasOwnProperty.call(datos, 'rutas')) {
+      var rr = validarRutasBackup(datos.rutas);
+      if (!rr.ok) return rr;
+      valor.rutas = rr.valor; secciones++;
+    }
+    if (!secciones) return { ok: false, error: 'El respaldo está vacío o incompleto.' };
+    return { ok: true, valor: valor };
+  }
+  function importarRespaldo(datos) {
+    var validacion = validarRespaldo(datos);
+    if (!validacion.ok) return validacion;
+    var mapa = {
+      cuaderno: STORAGE_KEY,
+      investigaciones: KEY_INV,
+      laboratorios: KEY_LAB,
+      rutas: KEY_RUTAS,
+      wikiNotas: KEY_WIKI_NOTAS,
+      wikiBorradores: KEY_WIKI_BORRADORES
+    };
+    var plan = [];
+    Object.keys(mapa).forEach(function (seccion) {
+      if (Object.prototype.hasOwnProperty.call(validacion.valor, seccion)) {
+        plan.push([mapa[seccion], JSON.stringify(validacion.valor[seccion])]);
+      }
+    });
+    var clavesEstado = [STORAGE_KEY, KEY_INV, KEY_LAB, KEY_RUTAS, KEY_WIKI_NOTAS, KEY_WIKI_BORRADORES];
+    var antes = {};
+    try {
+      clavesEstado.forEach(function (k) { antes[k] = localStorage.getItem(k); });
+    } catch (e) {
+      return { ok: false, error: 'El almacenamiento local no está disponible.' };
+    }
+    try {
+      plan.forEach(function (par) {
+        localStorage.setItem(par[0], par[1]);
+        if (localStorage.getItem(par[0]) !== par[1]) throw new Error('lectura de verificación distinta');
+      });
+      return { ok: true };
+    } catch (err) {
+      var rollbackOk = true;
+      // Primero liberar las seis claves; si no, restaurar una clave grande
+      // podría fallar por cuota mientras las claves nuevas siguen ocupando espacio.
+      clavesEstado.forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e2) { rollbackOk = false; }
+      });
+      clavesEstado.forEach(function (k) {
+        try {
+          if (antes[k] !== null && antes[k] !== undefined) localStorage.setItem(k, antes[k]);
+        } catch (e3) { rollbackOk = false; }
+      });
+      clavesEstado.forEach(function (k) {
+        try {
+          var actual = localStorage.getItem(k);
+          var esperado = (antes[k] === null || antes[k] === undefined) ? null : antes[k];
+          if (actual !== esperado) rollbackOk = false;
+        } catch (e4) { rollbackOk = false; }
+      });
+      return {
+        ok: false,
+        error: 'No se pudo guardar el respaldo; ' + (rollbackOk ? 'se restauró el estado anterior.' : 'el rollback no pudo completarse.'),
+        rollbackOk: rollbackOk
+      };
+    }
+  }
+  DatherxAcademia.validarRespaldo = function (datos) {
+    var r = validarRespaldo(datos);
+    return { ok: r.ok, error: r.error || '' };
+  };
+  DatherxAcademia.importarRespaldo = importarRespaldo;
+
+  function hostsDeFuentes(fuentes) {
+    var hosts = [];
+    fuentes.forEach(function (linea) {
+      var m = /https?:\/\/([^\s/?#)]+)/i.exec(linea);
+      if (!m) return;
+      var host = m[1].toLowerCase().replace(/^www\./, '').replace(/:\d+$/, '');
+      if (host && hosts.indexOf(host) === -1) hosts.push(host);
+    });
+    return hosts;
+  }
+  function urlsDeTexto(texto) {
+    var urls = [];
+    String(texto || '').replace(/https?:\/\/[^\s<>"')]+/gi, function (u) {
+      urls.push(u.replace(/[.,;:]+$/, '').replace(/\/+$/, '').toLowerCase());
+      return u;
+    });
+    return urls;
+  }
   function validarInvestigacion(d) {
     var avisos = [];
-    var fuentes = lineasTexto(d.fuentes);
+    var fuentesBrutas = lineasTexto(d.fuentes);
+    var fuentes = [];
+    var vistas = {};
+    var urlsVistas = {};
+    var repetidas = 0;
+    var urlsRepetidas = 0;
+    fuentesBrutas.forEach(function (linea) {
+      var clave = linea.toLowerCase().replace(/\s+/g, ' ');
+      if (vistas[clave]) { repetidas++; return; }
+      vistas[clave] = true;
+      fuentes.push(linea);
+      urlsDeTexto(linea).forEach(function (u) {
+        if (urlsVistas[u]) urlsRepetidas++;
+        urlsVistas[u] = true;
+      });
+    });
     var estado = d.estado || 'descubierto';
     if (!String(d.pregunta || '').trim()) {
       avisos.push('Escribe una pregunta de investigación.');
     }
+    if (ESTADOS_INV_VALIDOS.indexOf(estado) === -1) {
+      avisos.push('El estado de la investigación no es válido.');
+    }
+    if (repetidas > 0) {
+      avisos.push('Hay fuentes repetidas; cada fuente debe ser una referencia distinta.');
+    }
+    if (urlsRepetidas > 0) {
+      avisos.push('Hay una URL repetida; no cuenta como fuente independiente.');
+    }
+    var cortas = fuentes.filter(function (linea) { return linea.length < 12; }).length;
+    if (cortas > 0) {
+      avisos.push('Hay ' + cortas + ' fuente(s) demasiado corta(s); incluye autor, título, fecha o URL.');
+    }
     if (estado !== 'descubierto' && fuentes.length < 1) {
       avisos.push('Para marcar como «' + estado + '» necesitas al menos una fuente en Fuentes consultadas.');
     }
-    if ((estado === 'contrastado' || estado === 'verificado' || estado === 'publicado') && fuentes.length < 2) {
+    var necesitaDos = estado === 'contrastado' || estado === 'verificado' || estado === 'publicado';
+    if (necesitaDos && fuentes.length < 2) {
       avisos.push('Para «' + estado + '» hacen falta al menos dos fuentes independientes (tienes ' + fuentes.length + ').');
+    }
+    var hosts = hostsDeFuentes(fuentes);
+    var conUrl = fuentes.filter(function (linea) { return /https?:\/\//i.test(linea); }).length;
+    if (necesitaDos && fuentes.length >= 2 && conUrl >= 2 && hosts.length < 2) {
+      avisos.push('Las fuentes deben ser independientes: usa al menos dos dominios distintos, no dos páginas del mismo sitio.');
     }
     if ((estado === 'verificado' || estado === 'publicado') && !String(d.conclusiones || '').trim()) {
       avisos.push('Para «' + estado + '» escribe también tus conclusiones provisionales.');
@@ -582,11 +930,6 @@
       avisos.push('Parece incluir una ruta personal o un dato sensible; quítalo antes de guardarlo.');
     }
     return avisos;
-  }
-  function textoDeCampo(valor) {
-    if (Array.isArray(valor)) return valor.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n');
-    if (valor === undefined || valor === null) return '';
-    return String(valor);
   }
 
   // ===== Explorar: filtros locales =====
@@ -794,7 +1137,7 @@
           }
           actualizarPreviewWiki();
           if (estadoBorrador) estadoBorrador.textContent = 'Nota añadida al borrador. Revisa y completa los campos antes de guardarlo.';
-          if (formBorrador) formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          desplazarA(formBorrador);
         }));
         acciones.appendChild(botonChico('Editar', function () {
           editandoNotaId = nota.id;
@@ -804,7 +1147,7 @@
           var btn = formNota ? formNota.querySelector('button[type="submit"]') : null;
           if (btn) btn.textContent = 'Actualizar nota';
           mensajeNota('Editando nota: «' + (nota.titulo || '') + '».');
-          if (formNota) formNota.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          desplazarA(formNota);
           if (notaTitulo) notaTitulo.focus({ preventScroll: true });
         }));
         acciones.appendChild(botonChico('Eliminar', function () {
@@ -1114,14 +1457,7 @@
       var fin = md.indexOf('\n---\n', 4);
       var cuerpo = fin !== -1 ? md.slice(fin + 5).trim() : md.trim();
       if (cuerpo.length < 80) avisos.push('El cuerpo es demasiado corto (mínimo 80 caracteres)');
-      var sensibles = [
-        /\/home\/shadow\b/,
-        /\/run\/media\/shadow\b/,
-        /\b(?:gho|ghp|github_pat)_[A-Za-z0-9_]{10,}/,
-        /obsidiana2026/,
-        /\b85954\b/
-      ];
-      if (sensibles.some(function (rx) { return rx.test(md); })) {
+      if (DatherxAcademia.contieneDatosSensibles(md)) {
         avisos.push('Parece incluir una ruta personal o dato sensible; quítalo antes de publicar');
       }
       if (normalizar(b.disciplina).indexOf('salud') !== -1 || normalizar(b.disciplina).indexOf('medicina') !== -1) {
@@ -1224,7 +1560,7 @@
       editandoBorradorId = null;
       sincronizarTipoBorrador();
       actualizarPreviewWiki();
-      if (formBorrador) formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      desplazarA(formBorrador);
     }
 
     function reiniciarBorradorWiki(mostrarMensaje) {
@@ -1269,7 +1605,7 @@
           slugEditadoWiki = !!(item.slug && item.slug.trim());
           actualizarPreviewWiki();
           if (estadoBorrador) estadoBorrador.textContent = 'Editando borrador: «' + (item.titulo || '') + '».';
-          if (formBorrador) formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          desplazarA(formBorrador);
           if (borTitulo) borTitulo.focus({ preventScroll: true });
         }));
         acciones.appendChild(botonChico('Descargar .md', function () {
@@ -1359,8 +1695,11 @@
             if (estadoBorrador) estadoBorrador.textContent = 'Todavía no hay Markdown que copiar.';
             return;
           }
-          copiarTexto(previewBorrador.value, btnCopiarBorrador);
-          if (estadoBorrador) estadoBorrador.textContent = 'Markdown copiado al portapapeles.';
+          copiarTexto(previewBorrador.value, btnCopiarBorrador, function () {
+            if (estadoBorrador) estadoBorrador.textContent = 'Markdown copiado al portapapeles.';
+          }, function () {
+            if (estadoBorrador) estadoBorrador.textContent = 'No se pudo copiar al portapapeles. Selecciona el texto y cópialo manualmente.';
+          });
         });
       }
       if (btnDescargarBorrador) {
@@ -1407,6 +1746,8 @@
     var enlacesFuentesWiki = document.getElementById('enlaces-fuentes-wiki');
     var estadoIA = document.getElementById('estado-ia-wiki');
     var btnPropuestaIA = document.getElementById('btn-propuesta-ia');
+    var etiquetaConsentimientoIA = document.getElementById('etiqueta-consentimiento-ia');
+    var consentimientoIA = document.getElementById('consentimiento-ia-wiki');
     var avisoPropuestaIA = document.getElementById('aviso-propuesta-ia');
     var indiceWiki = [];
     try {
@@ -1487,7 +1828,7 @@
         var item = crear('article', 'item-resultado');
         var h4 = crear('h4');
         var enlace = crear('a', 'enlace', a.titulo || a.slug || 'Artículo');
-        enlace.href = a.url || (a.slug + '.html');
+        asignarHrefSeguro(enlace, a.url, (a.slug && slugSeguro(a.slug)) ? a.slug + '.html' : '');
         h4.appendChild(enlace);
         item.appendChild(h4);
         var meta = [a.disciplina, a.tema, a.estado ? ('estado: ' + a.estado) : ''].filter(Boolean).join(' · ');
@@ -1515,7 +1856,7 @@
         ['Wikipedia en español', 'https://es.wikipedia.org/w/index.php?search=' + enc]
       ].forEach(function (f) {
         var a = crear('a', 'boton secundario chico', f[0]);
-        a.href = f[1];
+        asignarHrefSeguro(a, f[1]);
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.title = 'Abre una búsqueda externa en otra pestaña; no es una fuente verificada hasta que revises autor, fecha y procedencia';
@@ -1557,7 +1898,7 @@
       }
       editorInvWiki.classList.remove('oculto');
       actualizarEnlacesFuentes();
-      if (editorInvWiki.scrollIntoView) editorInvWiki.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      desplazarA(editorInvWiki);
       var campoPreg = document.getElementById('inv-wiki-pregunta');
       if (campoPreg) campoPreg.focus({ preventScroll: true });
     }
@@ -1649,12 +1990,15 @@
     function actualizarEstadoIA() {
       var prov = DatherxAcademia.proveedorIA && DatherxAcademia.proveedorIA();
       if (prov && prov.id) {
+        if (etiquetaConsentimientoIA) etiquetaConsentimientoIA.classList.remove('oculto');
         if (btnPropuestaIA) btnPropuestaIA.classList.remove('oculto');
         if (estadoIA) {
           estadoIA.textContent = 'Proveedor registrado: ' + (prov.nombre || prov.id) +
-            '. Es opcional e intercambiable; solo puede proponer un borrador en estado «propuesta» sin verificar. Nada se envía hasta que pulses el botón.';
+            '. Es opcional e intercambiable; solo puede proponer un borrador en estado «propuesta» sin verificar. Marca la casilla y pulsa el botón para enviar solo los seis campos indicados.';
         }
       } else {
+        if (etiquetaConsentimientoIA) etiquetaConsentimientoIA.classList.add('oculto');
+        if (consentimientoIA) consentimientoIA.checked = false;
         if (btnPropuestaIA) btnPropuestaIA.classList.add('oculto');
         if (estadoIA) {
           estadoIA.textContent = 'Sin proveedor de IA registrado. La mesa funciona completa sin IA; si se registra un proveedor intercambiable, solo podrá proponer un borrador en estado «propuesta» para revisión.';
@@ -1716,9 +2060,7 @@
         avisoPropuestaIA.textContent = (filtrado || huboFiltroRespuesta ? 'Se filtraron datos sensibles antes de enviar o al recibir. ' : '') +
           'Propuesta recibida y cargada abajo en estado propuesta. No es una verificación.';
       }
-      if (formBorrador && formBorrador.scrollIntoView) {
-        formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      desplazarA(formBorrador);
     }
 
     if (formTema) {
@@ -1745,7 +2087,7 @@
       if (temaPregunta) temaPregunta.value = detalle.pregunta || '';
       if (temaCampo) temaCampo.value = detalle.campo || '';
       ejecutarBusquedaTema();
-      if (panelTema && panelTema.scrollIntoView) panelTema.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      desplazarA(panelTema);
       if (temaPregunta) temaPregunta.focus({ preventScroll: true });
     });
     if (formInvWiki) {
@@ -1764,7 +2106,7 @@
           estadoBorrador.textContent = 'Borrador cargado desde la investigación «' + recortar(registro.pregunta, 60) +
             '». Estado fijado en propuesta; completa y revisa antes de guardar.';
         }
-        if (formBorrador && formBorrador.scrollIntoView) formBorrador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        desplazarA(formBorrador);
       });
     }
     if (btnCerrarInvWiki) {
@@ -1790,6 +2132,11 @@
           if (avisoPropuestaIA) avisoPropuestaIA.textContent = 'No hay proveedor de IA registrado.';
           return;
         }
+        if (!consentimientoIA || !consentimientoIA.checked) {
+          if (avisoPropuestaIA) avisoPropuestaIA.textContent = 'Marca la casilla de consentimiento para enviar la investigación al proveedor.';
+          if (consentimientoIA) consentimientoIA.focus();
+          return;
+        }
         var d = leerDatosInvWiki();
         var avisos = validarInvestigacion(d).filter(function (a) {
           return a.indexOf('Parece incluir') !== 0;
@@ -1809,14 +2156,8 @@
           aviso: 'Propón un borrador en estado propuesta. No afirmes haber verificado fuentes; cita solo las fuentes dadas y marca lo no verificado.',
           pregunta: limpiar(d.pregunta),
           campo: limpiar(d.campo),
-          motivo: limpiar(d.motivo),
-          conocimientos: limpiar(d.conocimientos),
-          hipotesis: limpiar(d.hipotesis),
           fundamentos: limpiar(d.fundamentos),
           fuentes: limpiar(d.fuentes),
-          acuerdos: limpiar(d.acuerdos),
-          contradicciones: limpiar(d.contradicciones),
-          explicacion: limpiar(d.explicacion),
           conclusiones: limpiar(d.conclusiones),
           pendientes: limpiar(d.pendientes)
         };
@@ -1824,17 +2165,12 @@
           pregunta: peticion.pregunta,
           campo: peticion.campo,
           estado: d.estado,
-          motivo: peticion.motivo,
-          conocimientos: peticion.conocimientos,
-          hipotesis: peticion.hipotesis,
           fundamentos: peticion.fundamentos,
           fuentes: peticion.fuentes,
-          acuerdos: peticion.acuerdos,
-          contradicciones: peticion.contradicciones,
-          explicacion: peticion.explicacion,
           conclusiones: peticion.conclusiones,
           pendientes: peticion.pendientes
         };
+        consentimientoIA.checked = false;
         if (avisoPropuestaIA) {
           avisoPropuestaIA.textContent = 'Solicitando propuesta a ' + (prov.nombre || prov.id) +
             (filtrado ? ' (con datos sensibles filtrados)' : '') + '…';
@@ -1946,7 +2282,7 @@
         var cuerpo = crear('div');
         var h4 = crear('h4');
         var enlace = crear('a', 'enlace', (idx + 1) + '. ' + p.titulo);
-        enlace.href = p.slug + '.html';
+        asignarHrefSeguro(enlace, slugSeguro(p.slug) ? p.slug + '.html' : '');
         h4.appendChild(enlace);
         cuerpo.appendChild(h4);
         var meta = crear('span', 'muted',
@@ -2054,7 +2390,7 @@
             msgInv.textContent = 'Editando investigación. Usa «Cancelar edición» para registrar una nueva.';
             msgInv.classList.remove('con-avisos');
           }
-          formInv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          desplazarA(formInv);
         });
         var btnBorrar = crear('button', 'boton secundario chico', 'Eliminar');
         btnBorrar.type = 'button';
@@ -2198,7 +2534,7 @@
           if (btnCancelarLab) btnCancelarLab.classList.remove('oculto');
           if (btnGuardarLab) btnGuardarLab.textContent = 'Actualizar registro';
           if (msgLab) msgLab.textContent = 'Editando registro de laboratorio. Usa «Cancelar edición» para registrar uno nuevo.';
-          formLab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          desplazarA(formLab);
         });
         var btnBorrar = crear('button', 'boton secundario chico', 'Eliminar');
         btnBorrar.type = 'button';
@@ -2362,7 +2698,7 @@
             info.marcados.forEach(function (m) {
               var li = document.createElement('li');
               var a = crear('a', 'enlace', m.art.titulo);
-              a.href = m.art.slug + '.html';
+              asignarHrefSeguro(a, slugSeguro(m.art.slug) ? m.art.slug + '.html' : '');
               li.appendChild(a);
               var detalle = ' — ' + (etiquetasProg[m.reg.progreso] || 'Con nota');
               if (m.reg.nota) detalle += ' · ' + m.reg.nota.slice(0, 120) + (m.reg.nota.length > 120 ? '…' : '');
@@ -2390,7 +2726,7 @@
               (reg.actualizado ? ' · ' + reg.actualizado : '')));
             if (art) {
               var enlace = crear('a', 'enlace', 'Abrir artículo →');
-              enlace.href = art.slug + '.html';
+              asignarHrefSeguro(enlace, slugSeguro(art.slug) ? art.slug + '.html' : '');
               caja.appendChild(enlace);
             }
             if (reg.nota) caja.appendChild(crear('p', null, reg.nota));
@@ -2483,30 +2819,39 @@
       btnImpTodo.addEventListener('click', function () { inputImpTodo.click(); });
       inputImpTodo.addEventListener('change', function () {
         var archivo = inputImpTodo.files && inputImpTodo.files[0];
+        var st = document.getElementById('estado-respaldo');
         if (!archivo) return;
+        if (archivo.size > MAX_RESPALDO_BYTES) {
+          if (st) st.textContent = 'El respaldo supera el límite de 2 MiB y no se importó.';
+          inputImpTodo.value = '';
+          return;
+        }
         var reader = new FileReader();
+        reader.onerror = function () {
+          if (st) st.textContent = 'No se pudo leer el archivo de respaldo; no se importó nada.';
+          inputImpTodo.value = '';
+        };
         reader.onload = function () {
-          var st = document.getElementById('estado-respaldo');
+          var datos;
           try {
-            var datos = JSON.parse(String(reader.result || ''));
-            if (!datos || typeof datos !== 'object') throw new Error('formato');
-            if (datos.cuaderno && typeof datos.cuaderno.fichas === 'object') {
-              guardarJSON(STORAGE_KEY, { version: 1, fichas: datos.cuaderno.fichas });
-            }
-            if (Array.isArray(datos.investigaciones)) guardarListaSegura(KEY_INV, datos.investigaciones);
-            if (Array.isArray(datos.laboratorios)) guardarListaSegura(KEY_LAB, datos.laboratorios);
-            if (datos.rutas && typeof datos.rutas === 'object') guardarJSON(KEY_RUTAS, datos.rutas);
-            if (Array.isArray(datos.wikiNotas)) guardarListaSegura(KEY_WIKI_NOTAS, datos.wikiNotas);
-            if (Array.isArray(datos.wikiBorradores)) guardarListaSegura(KEY_WIKI_BORRADORES, datos.wikiBorradores);
-            if (st) st.textContent = 'Respaldo importado. Recargando…';
-            pintarResumen();
-            setTimeout(function () { window.location.reload(); }, 500);
+            datos = JSON.parse(String(reader.result || ''));
           } catch (err) {
-            if (st) st.textContent = 'El archivo no tiene el formato de respaldo de Academia.';
+            if (st) st.textContent = 'El archivo no es JSON válido; no se importó nada.';
+            inputImpTodo.value = '';
+            return;
           }
+          var resultado = importarRespaldo(datos);
+          if (!resultado.ok) {
+            if (st) st.textContent = 'No se importó el respaldo: ' + resultado.error;
+            inputImpTodo.value = '';
+            return;
+          }
+          if (st) st.textContent = 'Respaldo validado e importado. Recargando…';
+          pintarResumen();
+          inputImpTodo.value = '';
+          setTimeout(function () { window.location.reload(); }, 500);
         };
         reader.readAsText(archivo);
-        inputImpTodo.value = '';
       });
     }
 

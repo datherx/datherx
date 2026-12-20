@@ -13,14 +13,19 @@ if [ -z "$ISO" ] || [ ! -f "$ISO" ]; then
 fi
 
 VERSION_ESPERADA="${VERSION_ESPERADA:-0.4.0}"
-MNT="${MNT:-/tmp/opencode/isomnt-nueva}"
-RAIZ="${RAIZ:-/tmp/opencode/iso-root}"
+TMP_BASE="${TMPDIR:-/tmp}"
+TMP_ISO=$(mktemp -d "$TMP_BASE/datherx-verifica-iso.XXXXXX") || {
+  echo "no se pudo crear un directorio temporal seguro" >&2
+  exit 2
+}
+MNT="$TMP_ISO/mnt"
+RAIZ="$TMP_ISO/root"
 fallos=0
 PRUEBA=""
 
 limpiar() {
   umount "$MNT" 2>/dev/null || true
-  rm -rf "$MNT" "$PRUEBA"
+  rm -rf "$TMP_ISO"
 }
 trap limpiar EXIT INT TERM
 
@@ -44,7 +49,6 @@ for f in live/filesystem.squashfs live/filesystem.packages live/vmlinuz live/ini
 done
 [ -e "$MNT/.disk/info" ] && sed 's/^/  info: /' "$MNT/.disk/info"
 
-rm -rf "$RAIZ"
 mkdir -p "$RAIZ"
 echo
 echo "-- extrayendo del squashfs (solo lo necesario) --"
@@ -201,7 +205,7 @@ else
 fi
 if [ -x "$RAIZ/usr/local/bin/datherx-limpia-instalador" ] \
    && [ -f "$RAIZ/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml" ]; then
-  PRUEBA=$(mktemp -d /tmp/opencode/verifica-limpieza.XXXXXX)
+  PRUEBA=$(mktemp -d "$TMP_ISO/verifica-limpieza.XXXXXX")
   mkdir -p "$PRUEBA/usr/share/applications" "$PRUEBA/usr/local/bin" \
     "$PRUEBA/etc/skel/Escritorio" \
     "$PRUEBA/etc/xdg/xfce4/xfconf/xfce-perchannel-xml" \

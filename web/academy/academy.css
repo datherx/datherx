@@ -206,7 +206,7 @@ h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -.02e
   background: var(--onix); color: var(--hueso); border: 1px solid var(--linea);
   border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; min-width: 170px;
 }
-.controles input:focus, .controles select:focus { border-color: var(--oro); outline: none; }
+.controles input:focus, .controles select:focus { border-color: var(--oro); }
 .controles label.controles-busqueda { flex: 1 1 260px; max-width: 480px; }
 .controles label.controles-busqueda input { min-width: 0; width: 100%; }
 .controles-filtro { padding: 14px 16px; gap: 12px 16px; margin-bottom: 18px; }
@@ -509,10 +509,10 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
 .campo textarea, .formulario textarea { resize: vertical; line-height: 1.55; }
 .campo input:focus, .campo select:focus, .campo textarea:focus,
 .formulario input:focus, .formulario select:focus, .formulario textarea:focus {
-  border-color: var(--oro); outline: none;
+  border-color: var(--oro);
   box-shadow: 0 0 0 3px rgba(201, 162, 39, .12);
 }
-.campo ::placeholder, .formulario ::placeholder { color: #6f6f78; opacity: 1; }
+.campo ::placeholder, .formulario ::placeholder { color: var(--gris); opacity: 1; }
 .formulario .acciones, .panel-mesa .acciones { margin-top: 2px; gap: 8px; }
 .formulario input:disabled, .formulario select:disabled, .campo select:disabled,
 .boton:disabled {
@@ -527,7 +527,7 @@ footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line
   font-family: Iosevka, "DejaVu Sans Mono", ui-monospace, monospace;
   font-size: 12.5px; line-height: 1.6; white-space: pre;
 }
-.preview-markdown:focus { border-color: var(--oro); outline: none; }
+.preview-markdown:focus { border-color: var(--oro); }
 
 .lista-investigaciones {
   display: flex; flex-direction: column; gap: 12px; margin-top: 14px;

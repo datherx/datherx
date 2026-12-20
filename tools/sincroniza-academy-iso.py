@@ -83,6 +83,20 @@ def main() -> int:
         print("OK: Academia de la ISO sincronizada con web/")
         return 0
 
+    # Solo se reemplaza el árbol de staging exacto dentro del repo, nunca un
+    # enlace simbólico ni una ruta que resuelva fuera de RAIZ.
+    esperado = RAIZ / "distro" / "config" / "includes.chroot" / "usr" / "share" / "datherx" / "web"
+    if DESTINO != esperado:
+        print(f"ERROR: destino inesperado {DESTINO}", file=sys.stderr)
+        return 1
+    if DESTINO.is_symlink() or (DESTINO.exists() and not DESTINO.is_dir()):
+        print(f"ERROR: {DESTINO.relative_to(RAIZ)} no es un directorio normal", file=sys.stderr)
+        return 1
+    try:
+        DESTINO.resolve().relative_to(RAIZ.resolve())
+    except ValueError:
+        print(f"ERROR: {DESTINO.relative_to(RAIZ)} resuelve fuera del repositorio", file=sys.stderr)
+        return 1
     if DESTINO.exists():
         shutil.rmtree(DESTINO)
     DESTINO.mkdir(parents=True)

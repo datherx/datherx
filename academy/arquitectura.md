@@ -102,7 +102,7 @@ Cada relación tiene `tipo` y `destino` (slug). Tipos válidos: `prerrequisito`,
 | Índice local | `indice.json` | Artículos con campos normalizados para búsqueda local en la Wiki; derivado de las mismas fichas. |
 | Estado personal | `localStorage` | Cuaderno, investigaciones, laboratorios, rutas marcadas, notas libres y borradores de la Wiki. |
 
-Las investigaciones de la Wiki y de Investigar comparten `datherx_academy_investigaciones_v1` (`KEY_INV`); las de la Wiki se distinguen con `origen: 'wiki'` y usan los campos del método de 10 pasos. Los estados de investigación (`descubierto`, `investigado`, `contrastado`, `verificado`, `publicado`) se validan en el cliente: salir de `descubierto` exige fuentes, `contrastado` o superior exige al menos dos fuentes, y `verificado` o `publicado` exige conclusiones. Un borrador generado desde una investigación siempre nace en estado `propuesta`, nunca en `verificado`.
+Las investigaciones de la Wiki y de Investigar comparten `datherx_academy_investigaciones_v1` (`KEY_INV`); las de la Wiki se distinguen con `origen: 'wiki'` y usan los campos del método de 10 pasos. Los estados de investigación (`descubierto`, `investigado`, `contrastado`, `verificado`, `publicado`) se validan en el cliente: salir de `descubierto` exige fuentes, `contrastado` o superior exige al menos dos fuentes distintas (se rechazan líneas duplicadas y URLs repetidas), y si hay dos o más URLs con el mismo dominio se rechaza la independencia; `verificado` o `publicado` exige conclusiones. Un borrador generado desde una investigación siempre nace en estado `propuesta`, nunca en `verificado`.
 
 No existen tablas separadas para genealogía, conexiones y línea temporal: las tres vistas leen las mismas fichas y relaciones. Esto evita inconsistencias entre vistas.
 
@@ -127,12 +127,13 @@ El pipeline es idempotente: ejecutar el generador dos veces con las mismas fuent
 
 ## 6. Seguridad por diseño
 
-- **Detección de secretos y rutas locales.** `PATRONES_SENSIBLES` rechaza rutas personales, tokens de GitHub, contraseñas de prueba y rutas de montaje locales en fichas y documentos.
-- **Enlaces internos validados.** Las fichas solo pueden enlazar a slugs existentes o a páginas fijas conocidas. Los enlaces externos se abren con `rel="noopener noreferrer"`.
+- **Detección de secretos y rutas locales.** `PATRONES_SENSIBLES` rechaza rutas personales, tokens de GitHub, posibles credenciales con nombres de edición o asignaciones de tipo clave y valor y rutas de montaje locales en fichas y documentos; no se guardan literales de credenciales en el código.
+- **Enlaces validados y sin ejecución arbitraria.** Las fichas solo pueden enlazar a slugs existentes o a páginas fijas conocidas; el generador y `tools/valida-web.py` aplican una allowlist de esquemas (`http`, `https`, rutas relativas y anclas; `mailto` solo en enlaces y `data:` solo en imágenes) y rechazan `javascript:`, `vbscript:`, `file:` y variantes. Los enlaces externos se abren con `rel="noopener noreferrer"`.
 - **Contenido externo no confiable.** Las fuentes se citan como texto; el generador no ejecuta instrucciones ni código de fuentes externas. Las fichas no pueden modificar políticas de seguridad.
 - **Sin ejecución arbitraria.** Los laboratorios son prácticas de bajo riesgo; las que implican código se hacen en VM o contenedor aislado. Academia no expone un ejecutor de código.
-- **Aislamiento de datos personales.** El cuaderno, las investigaciones, los laboratorios, las rutas, las notas libres y los borradores de la Wiki viven en `localStorage`; no se envían al sitio ni se publican. La exportación es manual y la mesa de trabajo no publica nada por sí sola.
-- **IA opcional e intercambiable.** El núcleo no incluye proveedor ni hace peticiones a servicios de IA. La Wiki expone un contrato (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo se registre; antes de llamarlo se filtran datos sensibles con `PATRONES_SENSIBLES`, la petición solo contiene los campos de la investigación y la respuesta solo puede rellenar campos de borrador en estado `propuesta`. Un proveedor nunca es aprobador de sus propias afirmaciones ni se guardan claves en el repositorio.
+- **Aislamiento de datos personales.** El cuaderno, las investigaciones, los laboratorios, las rutas, las notas libres y los borradores de la Wiki viven en `localStorage`; no se envían al sitio ni se publican. La exportación es manual y la mesa de trabajo no publica nada por sí sola. La importación de respaldo valida versión, tamaño máximo (2 MiB), tipos, campos permitidos, fechas y slugs, y escribe de forma transaccional con rollback si falla.
+- **IA opcional e intercambiable.** El núcleo no incluye proveedor ni hace peticiones a servicios de IA. La Wiki expone un contrato (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo se registre; el botón solo se envía si se marca la casilla de consentimiento y la petición contiene únicamente pregunta, campo, fundamentos, fuentes, conclusiones y preguntas abiertas, filtrados con `PATRONES_SENSIBLES`. La respuesta solo puede rellenar campos de borrador en estado `propuesta`. Un proveedor nunca es aprobador de sus propias afirmaciones ni se guardan claves en el repositorio.
+- **Cabeceras HTTP y proveedor real.** `web/_headers` tiene sintaxis de Cloudflare Pages y una CSP compatible con los scripts y estilos inline actuales, pero GitHub Pages ignora ese archivo: en producción (GitHub Pages) no se envían CSP, `X-Content-Type-Options`, `Referrer-Policy` ni `Permissions-Policy`. No se debe declarar el sitio con esas cabeceras activas mientras siga en GitHub Pages.
 - **Separación DatherX/Academia.** Academia consume el historial y la documentación; no escribe en `distro/`, releases, configuración de producción ni infraestructura.
 - **Reversibilidad.** Todo cambio de contenido queda en Git y puede revertirse. Los datos derivados se regeneran; no hay estado oculto.
 
@@ -140,8 +141,8 @@ El pipeline es idempotente: ejecutar el generador dos veces con las mismas fuent
 
 | Comando | Qué comprueba |
 |---|---|
-| `python3 tools/genera-academy.py --check` | Fichas, metadatos, relaciones, ciclos, IDs, seguridad, páginas fijas, JSON derivados, sitemap y HTML sincronizado. |
-| `python3 tools/valida-web.py` | Enlaces internos, anclas, sitemap, canonical, descripciones, JSON-LD y FAQ del sitio. |
+| `python3 tools/genera-academy.py --check` | Fichas, metadatos, fechas reales, relaciones, ciclos, IDs, seguridad, páginas fijas, JSON derivados, sitemap y HTML sincronizado. |
+| `python3 tools/valida-web.py` | Enlaces internos, anclas, esquemas de URL permitidos, sitemap, canonical, descripciones, JSON-LD y FAQ del sitio. |
 | `tidy -qe web/academy/*.html` | Errores de marcado HTML. |
 | `node --check web/academy/academy.js` | Sintaxis del JavaScript. |
 | `python3 tools/sincroniza-academy-iso.py --check` | Staging de Academia para la ISO sincronizado. |
@@ -183,7 +184,8 @@ Escenarios de la especificación (sección 50):
 ## 9. Limitaciones conocidas
 
 - **No hay búsqueda externa automática.** La Wiki ofrece enlaces a búsquedas externas que solo se abren por clic del usuario; Investigar ayuda a ordenar una investigación hecha por la persona. Academia no consulta internet ni valida fuentes por sí solo.
-- **No hay proveedor de IA incluido.** La Wiki implementa un contrato opcional e intercambiable (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo proponga borradores; sin proveedor registrado el botón está oculto y la mesa funciona completa. Cualquier propuesta queda en estado `propuesta`, se filtra antes de enviar y nunca se considera verificada.
+- **No hay proveedor de IA incluido.** La Wiki implementa un contrato opcional e intercambiable (`window.DatherxAcademia.registrarProveedorIA`) para que un módulo externo proponga borradores; sin proveedor registrado el botón está oculto y la mesa funciona completa. Cualquier propuesta queda en estado `propuesta`, se filtra antes de enviar, exige consentimiento explícito y nunca se considera verificada.
+- **Cabeceras de seguridad no activas en GitHub Pages.** `web/_headers` no lo lee GitHub Pages y no se puede configurar CSP ni cabeceras equivalentes en ese proveedor; la verificación en vivo mostró ausencia de CSP, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`. Mover el sitio a Cloudflare Pages (o a un proxy que aplique cabeceras) sería necesario para activarlas.
 - **No hay evaluación de comprensión.** El progreso es una marca personal (`consultado`, `explicado`, `ejercitado`, `verificado`), no una medición automática.
 - **No hay captura incremental desde DatherX.** Las experiencias son fichas `caso` con commit verificado; el pipeline no lee commits nuevos por sí solo.
 - **No hay backend ni sincronización.** El estado personal vive en un navegador. Exportar/importar es manual.
@@ -237,7 +239,7 @@ Escenarios de la especificación (sección 50):
 - **D-007. Academia no toca DatherX OS.** La integración es de lectura y documentación; las propuestas educativas no modifican producción.
 - **D-008. Reinicio de DatherX OS fuera de esta capa.** El paso a LFS y el nuevo propósito del sistema operativo se planifican aparte; Academia web sigue siendo el núcleo de conocimiento.
 - **D-009. Índice derivado embebido.** La búsqueda de temas usa `indice.json`, derivado de las fichas y embebido en `wiki.html` al generar. No hay backend ni peticiones de red; una coincidencia local no es verificación y los enlaces externos solo se generan como botones que el usuario decide abrir.
-- **D-010. IA opcional por contrato e intercambiable.** El núcleo no carga ni llama a ninguna IA. Un proveedor externo se registra en tiempo de ejecución, recibe solo la investigación sanitizada y su respuesta se aplica como borrador en estado `propuesta`; no se guardan claves ni se permite que el proveedor valide sus propias afirmaciones.
+- **D-010. IA opcional por contrato e intercambiable.** El núcleo no carga ni llama a ninguna IA. Un proveedor externo se registra en tiempo de ejecución, recibe solo los seis campos consentidos de la investigación sanitizada (pregunta, campo, fundamentos, fuentes, conclusiones y preguntas abiertas) tras marcar la casilla de consentimiento y su respuesta se aplica como borrador en estado `propuesta`; no se guardan claves ni se permite que el proveedor valide sus propias afirmaciones.
 - **D-011. Investigaciones compartidas entre Wiki e Investigar.** Las investigaciones de la Wiki usan la misma clave `datherx_academy_investigaciones_v1` que la página Investigar, con `origen: 'wiki'`, para aparecer en ambos lugares sin duplicar almacenamiento ni romper datos previos.
 
 ## 12. Criterios de aceptación

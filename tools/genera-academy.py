@@ -6,7 +6,7 @@ Uso:
     tools/genera-academy.py --check  Valida fichas, seguridad, commits y enlaces sin escribir
 
 Lee archivos Markdown de academy/fichas/**/*.md y genera páginas HTML estáticas
-listas para GitHub Pages y para funcionar sin JavaScript, sin backend y sin IA.
+listas para GitHub Pages y para funcionar sin JavaScript, sin backend y sin IA obligatoria.
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -200,12 +201,34 @@ CAMPOS_OBLIGATORIOS = [
 ]
 
 PATRONES_SENSIBLES = [
-    (re.compile(r"/home/shadow\b"), "ruta personal local (/home/shadow)"),
-    (re.compile(r"/run/media/shadow\b"), "ruta de montaje local"),
-    (re.compile(r"\b(gho|ghp|github_pat)_[A-Za-z0-9_]{10,}"), "token de GitHub"),
-    (re.compile(r"obsidiana2026"), "contraseña de prueba de VM"),
-    (re.compile(r"\b85954\b"), "contraseña local"),
+    (re.compile(r"(?<![\w.-])/home/[A-Za-z0-9._-]+\b"), "ruta personal local"),
+    (re.compile(r"(?<![\w.-])/run/media/[A-Za-z0-9._-]+\b"), "ruta de montaje local"),
+    (re.compile(r"\b(?:gho|ghp|ghs|ghu|ghr|github_pat)_[A-Za-z0-9_]{10,}"), "token de GitHub"),
+    (re.compile(r"\bobsidiana\s*20\d{2}\b", re.IGNORECASE), "posible credencial con nombre de edición"),
+    (re.compile(r"\b(?:contrase(?:ña|na)|password|passwd|clave|pin|token|secret)\s*[:=]\s*[\"']?[A-Za-z0-9][^\s\"'`*]{3,}", re.IGNORECASE), "posible credencial"),
 ]
+
+ESQUEMAS_URL_PERMITIDOS = {"http", "https"}
+
+
+def url_permitida(url: str) -> bool:
+    """Allowlist de protocolos: http(s), rutas relativas y anclas."""
+    u = str(url or "").strip()
+    if not u or any(ord(c) < 0x20 or ord(c) == 0x7F for c in u):
+        return False
+    if u.startswith("//") or u.startswith("\\"):
+        return False
+    m = re.match(r"^([A-Za-z][A-Za-z0-9+.-]*):", u)
+    if m:
+        return m.group(1).lower() in ESQUEMAS_URL_PERMITIDOS
+    return True
+
+
+def contiene_url_peligrosa(texto: str) -> bool:
+    """Detecta esquemas prohibidos en destinos de enlaces Markdown o HTML."""
+    destinos = re.findall(r"\]\(([^)]+)\)", texto)
+    destinos += re.findall(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", texto, re.IGNORECASE)
+    return any(not url_permitida(url) for url in destinos)
 
 # Páginas generadas que no dependen de una ficha concreta. Se usan para
 # validar enlaces internos escritos en el Markdown y para el sitemap.
@@ -379,8 +402,17 @@ def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]
         errores.append(f"{archivo}: estado inválido ({estado!r})")
 
     fecha = str(meta.get("fecha_revision", ""))
-    if fecha and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
-        errores.append(f"{archivo}: fecha_revision debe tener formato YYYY-MM-DD")
+    if fecha:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
+            errores.append(f"{archivo}: fecha_revision debe tener formato YYYY-MM-DD")
+        else:
+            try:
+                fecha_dt = date.fromisoformat(fecha)
+            except ValueError:
+                errores.append(f"{archivo}: fecha_revision no es una fecha real ({fecha})")
+            else:
+                if fecha_dt > date.today():
+                    errores.append(f"{archivo}: fecha_revision está en el futuro ({fecha})")
 
     if tipo == "caso":
         for c in ("proyecto", "version", "commit"):
@@ -399,6 +431,23 @@ def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]
         val = meta.get(campo_lista)
         if val is not None and not isinstance(val, list):
             errores.append(f"{archivo}: '{campo_lista}' debe ser una lista ('- ...')")
+
+    fuentes = meta.get("fuentes") or []
+    if isinstance(fuentes, list):
+        vistas_fuentes: set[str] = set()
+        for fuente in fuentes:
+            if not isinstance(fuente, str):
+                errores.append(f"{archivo}: cada fuente debe ser texto")
+                continue
+            limpia = " ".join(fuente.split())
+            if len(limpia) < 12:
+                errores.append(f"{archivo}: fuente demasiado corta ({limpia!r})")
+            clave = limpia.casefold()
+            if clave in vistas_fuentes:
+                errores.append(f"{archivo}: fuente duplicada ({limpia[:60]!r})")
+            vistas_fuentes.add(clave)
+            if contiene_url_peligrosa(fuente):
+                errores.append(f"{archivo}: fuente con URL de protocolo no permitido")
 
     # Conexiones legado: lista de slugs.
     for c in meta.get("conexiones") or []:
@@ -441,6 +490,9 @@ def validar_ficha(meta: dict[str, Any], cuerpo: str, archivo: Path) -> list[str]
         errores.append(
             f"{archivo}: evita rutas absolutas '/datherx/' en enlaces internos; usa rutas relativas"
         )
+
+    if contiene_url_peligrosa(cuerpo):
+        errores.append(f"{archivo}: enlace con protocolo no permitido; solo se aceptan http(s), rutas relativas y anclas")
 
     if len(cuerpo.strip()) < 80:
         errores.append(f"{archivo}: el contenido de la ficha está casi vacío")
@@ -593,10 +645,10 @@ def formatear_inline(texto: str) -> str:
     def repl_link(m: re.Match[str]) -> str:
         etiqueta = html.escape(m.group(1))
         url = m.group(2).strip()
-        if url.lower().startswith("javascript:"):
+        if not url_permitida(url):
             return etiqueta
         attrs = ' class="enlace"'
-        if url.startswith("http://") or url.startswith("https://"):
+        if url.lower().startswith(("http://", "https://")):
             attrs += ' rel="noopener noreferrer"'
         return guardar(f'<a href="{html.escape(url, quote=True)}"{attrs}>{etiqueta}</a>')
 
@@ -747,7 +799,7 @@ def envolver_pagina(
     descripcion: str,
     canonical_rel: str,
     cuerpo_html: str,
-    activo: str = "academy",
+    activo: str = "",
 ) -> str:
     canonical = f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
     if canonical_rel == "academy/index.html":
@@ -1450,7 +1502,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Mesa de trabajo</p>
     <h2>Investiga libremente y conviértelo en artículo</h2>
-    <p class="parrafo">La wiki no solo guarda artículos publicados: también sirve para pensar. Empieza por un tema que no esté documentado o por una nota libre; ordénalo con fuentes y límites, y conviértelo en un borrador con la estructura de <code>academy/plantilla.md</code>. Lo que no está en la wiki se registra como <strong>investigación local</strong> (descubierto, investigado, contrastado o verificado) y solo se convierte en borrador con estado <code>propuesta</code>. Todo se guarda solo en tu navegador; nada se envía ni se publica automáticamente.</p>
+    <p class="parrafo">La wiki no solo guarda artículos publicados: también sirve para pensar. Empieza por un tema que no esté documentado o por una nota libre; ordénalo con fuentes y límites, y conviértelo en un borrador con la estructura de <code>academy/plantilla.md</code>. Lo que no está en la wiki se registra como <strong>investigación local</strong> (descubierto, investigado, contrastado o verificado) y solo se convierte en borrador con estado <code>propuesta</code>. Todo se guarda en tu navegador y nada se publica automáticamente; solo se envía a un proveedor de IA si lo registras, marcas el consentimiento y pulsas el botón.</p>
 
     <div class="pasos-wiki">
       <div class="paso-wiki">
@@ -1596,6 +1648,10 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
             <h4>Apoyo opcional de IA</h4>
             <p id="estado-ia-wiki" class="ayuda-mesa">Sin proveedor de IA registrado. La mesa funciona completa sin IA; si se registra un proveedor intercambiable, solo podrá proponer un borrador en estado «propuesta» para revisión.</p>
             <button id="btn-propuesta-ia" class="boton secundario chico oculto" type="button">Proponer borrador con IA (opcional)</button>
+            <label id="etiqueta-consentimiento-ia" class="oculto" style="display:block;margin-top:8px;font-size:12.5px;color:var(--texto)">
+              <input id="consentimiento-ia-wiki" type="checkbox">
+              Doy mi consentimiento para enviar al proveedor registrado solo la pregunta, el campo, los fundamentos, las fuentes, las conclusiones y las preguntas abiertas de esta investigación. Los datos sensibles se filtran antes de enviar.
+            </label>
             <p id="aviso-propuesta-ia" class="estado-guardado" aria-live="polite"></p>
           </div>
         </div>
@@ -3490,6 +3546,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         descripcion="Entorno abierto de aprendizaje, casos de estudio verificables de DatherX y conexiones interdisciplinarias con límites explícitos.",
         canonical_rel="academy/index.html",
         cuerpo_html=cuerpo,
+        activo="academy",
     )
 
 

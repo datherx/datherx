@@ -18,8 +18,11 @@ cd "$(dirname "$0")/.."
 VERSION="${1:-0.4.0 · Obsidiana}"
 DEJAVU_DIR="${DEJAVU_DIR:-/usr/share/fonts/truetype/dejavu}"
 GRUB_MKFONT="${GRUB_MKFONT:-grub-mkfont}"
-TMP="${TMPDIR:-/tmp}/datherx-menus"
-mkdir -p "$TMP"
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/datherx-menus.XXXXXX") || {
+  echo "falta crear un directorio temporal seguro" >&2
+  exit 1
+}
+trap 'rm -rf "$TMP"' EXIT INT TERM
 
 if ! command -v rsvg-convert >/dev/null 2>&1; then
   echo "falta rsvg-convert (librsvg2-bin)" >&2

@@ -1,5 +1,8 @@
 name: build-iso
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +14,7 @@ on:
   push:
     paths:
       - "distro/**"
+      - "tools/sincroniza-academy-iso.py"
       - ".github/workflows/build-iso.yml"
 
 jobs:
@@ -23,7 +27,7 @@ jobs:
       EDITION: ${{ inputs.edition || 'xfce' }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Preparar Academia sin conexión
         run: python3 tools/sincroniza-academy-iso.py
@@ -53,7 +57,7 @@ jobs:
           ls -lh ./*.iso
           sha256sum ./*.iso | tee SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: datherx-os-${{ env.EDITION }}
           path: |
