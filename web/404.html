@@ -3,51 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Página no encontrada — DatherX</title>
-<meta name="description" content="La página que buscas no existe en DatherX. Vuelve al inicio o descarga la ISO.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0C">
+<title>Página no encontrada — DatherX OS</title>
+<meta name="description" content="La página que buscas no existe en DatherX OS. Vuelve al inicio, descarga la ISO o entra a DatherX Academia.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/datherx/assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" type="image/svg+xml" href="/datherx/assets/isotipo.svg">
 <style>
+  @font-face{font-family:"Space Grotesk";src:url("/datherx/assets/fuentes/SpaceGrotesk-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("/datherx/assets/fuentes/SpaceGrotesk-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("/datherx/assets/fuentes/Inter-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("/datherx/assets/fuentes/Inter-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+
+  :root{
+    --onix:#0B0B0C;--panel:#111113;--linea:#242428;
+    --oro:#C9A227;--oro-luz:#E6B450;--hueso:#F2F0EB;
+    --texto:#DCD8CF;--texto-suave:#B8B4AA;--gris:#8F8B82;
+    --titulo:"Space Grotesk","Trebuchet MS","Segoe UI",sans-serif;
+    --cuerpo:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Iosevka","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;
-    background:#0B0B0C;color:#F2F0EB;padding:32px;
-    font-family:Inter,"Google Sans",Helvetica,Arial,sans-serif;
+    margin:0;min-height:100vh;display:grid;place-items:center;
+    padding:48px 24px;background:var(--onix);color:var(--hueso);
+    font-family:var(--cuerpo);line-height:1.65;text-align:center;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 50% 0%,rgba(201,162,39,.1),transparent 70%),
+      linear-gradient(rgba(242,240,235,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(242,240,235,.03) 1px,transparent 1px);
+    background-size:auto,56px 56px,56px 56px;
+    -webkit-font-smoothing:antialiased;
   }
-  .caja{max-width:560px}
-  .marca{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:20px;margin-bottom:34px;color:#F2F0EB;text-decoration:none}
-  .marca img{width:28px;height:28px}
-  .marca b{color:#C9A227}
-  .codigo{font-size:clamp(64px,16vw,120px);line-height:1;font-weight:600;letter-spacing:-.05em;color:#242428}
-  h1{font-size:clamp(22px,3vw,30px);margin:18px 0 12px;letter-spacing:-.02em}
-  p{color:#7E7E86;margin:0 0 28px;line-height:1.65}
-  .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-  a.boton{
-    display:inline-block;background:#C9A227;color:#141208;font-weight:600;font-size:15px;
-    padding:12px 22px;border-radius:999px;text-decoration:none;
+  :focus-visible{outline:2px solid var(--oro-luz);outline-offset:4px;border-radius:8px}
+  ::selection{background:var(--oro);color:var(--onix)}
+  .caja{max-width:620px;width:100%}
+  .marca{
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:38px;
+    color:var(--hueso);text-decoration:none;
+    font-family:var(--titulo);font-weight:700;font-size:20px;letter-spacing:-.02em;
   }
-  a.boton:hover{background:#E0BC48}
-  a.secundario{background:transparent;color:#F2F0EB;border:1px solid #242428}
-  a.secundario:hover{border-color:#C9A227;background:transparent}
-  .enlaces{font-size:13.5px;color:#7E7E86}
-  .enlaces a{color:#E0BC48;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.4)}
-  .enlaces a:hover{color:#F2F0EB;border-bottom-color:#F2F0EB}
+  .marca img{width:30px;height:30px;border-radius:8px;display:block}
+  .marca b{color:var(--oro);font-weight:700}
+  .marca-chip{
+    font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.18em;
+    color:var(--oro-luz);border:1px solid rgba(201,162,39,.35);border-radius:5px;
+    padding:2px 6px;line-height:1.4;
+  }
+  .rotulo{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--oro-luz);
+  }
+  .rotulo::before,.rotulo::after{content:"";width:26px;height:1px;background:rgba(201,162,39,.55)}
+  .codigo{
+    font-family:var(--titulo);font-size:clamp(88px,20vw,148px);line-height:.9;
+    font-weight:700;letter-spacing:-.06em;color:transparent;
+    -webkit-text-stroke:1.5px rgba(201,162,39,.65);
+    margin:0 0 18px;font-variant-numeric:tabular-nums;
+  }
+  @supports not (-webkit-text-stroke:1px #000){.codigo{color:var(--oro)}}
+  h1{
+    font-family:var(--titulo);font-weight:500;letter-spacing:-.03em;
+    font-size:clamp(24px,4vw,34px);line-height:1.12;margin:0 0 14px;color:var(--hueso);
+  }
+  h1 em{font-style:normal;color:var(--oro-luz)}
+  .texto{color:var(--texto-suave);margin:0 auto 30px;max-width:46ch;font-size:15.5px}
+  .botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  .boton{
+    display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+    background:var(--oro);color:#141208;font-weight:600;font-size:15px;
+    padding:12px 22px;border-radius:999px;border:1px solid var(--oro);
+    text-decoration:none;transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .boton:hover{background:var(--oro-luz);border-color:var(--oro-luz)}
+  .boton.secundario{background:transparent;color:var(--hueso);border-color:var(--linea)}
+  .boton.secundario:hover{border-color:rgba(201,162,39,.6);color:var(--oro-luz)}
+  .enlaces{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;
+    font-size:13.5px;color:var(--gris);margin:0 0 26px;
+  }
+  .enlaces a{color:var(--texto-suave);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.35);padding-bottom:1px}
+  .enlaces a:hover{color:var(--oro-luz);border-bottom-color:var(--oro-luz)}
+  .pie{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gris);margin:0;padding-top:20px;border-top:1px solid var(--linea);
+  }
+  @media(max-width:520px){
+    body{padding:36px 20px}
+    .marca{margin-bottom:30px}
+    .botones{gap:10px}
+    .boton{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
   <main class="caja">
-    <a class="marca" href="/datherx/"><img src="/datherx/assets/isotipo.svg" alt="">Dather<b>X</b></a>
-    <div class="codigo">404</div>
-    <h1>Esta página todavía no existe.</h1>
-    <p>Como el resto del sistema. Vuelve al inicio, que ahí sí hay algo que leer.</p>
+    <a class="marca" href="/datherx/"><img src="/datherx/assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="marca-chip">OS</span></a>
+    <p class="rotulo">Error 404 · plano perdido</p>
+    <div class="codigo" aria-hidden="true">404</div>
+    <h1>Esta página <em>todavía no existe.</em></h1>
+    <p class="texto">Como el resto del sistema. Vuelve al inicio, que ahí sí hay algo que leer, o descarga la última ISO verificada.</p>
     <div class="botones">
       <a class="boton" href="/datherx/">Volver al inicio</a>
       <a class="boton secundario" href="/datherx/#descarga">Descargar la ISO</a>
     </div>
     <p class="enlaces">
-      <a href="/datherx/#documentacion">Documentación</a> ·
-      <a href="/datherx/#pruebas">Pruebas 0.3.4</a> ·
+      <a href="/datherx/#documentacion">Documentación</a>
+      <a href="/datherx/#pruebas">Pruebas</a>
       <a href="https://github.com/datherx/datherx">GitHub</a>
+      <a href="https://datherx.github.io/">Portal DatherX</a>
     </p>
+    <p class="pie">DatherX OS · 0.4.0 «Obsidiana» · Sin cookies ni rastreo</p>
   </main>
 </body>
 </html>

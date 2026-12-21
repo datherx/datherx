@@ -818,6 +818,7 @@ def envolver_pagina(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{descripcion_attr}">
 <meta name="theme-color" content="#0B0B0C">
@@ -838,13 +839,15 @@ def envolver_pagina(
 <meta name="twitter:image" content="{imagen_og}">
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="academy.css">
 <noscript><style>
-@media (max-width: 1080px) {{
+@media (max-width: 1179px) {{
   .menu-btn {{ display: none !important; }}
-  header.barra .env {{ height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }}
-  .barra nav {{ display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding: 6px 0 0; background: none; border: 0; }}
-  .barra nav a {{ padding: 4px 0; width: auto; font-size: 14px; }}
+  header.barra .env {{ height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }}
+  .barra nav {{ display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }}
+  .barra nav a {{ padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }}
 }}
 </style></noscript>
 </head>
@@ -853,7 +856,7 @@ def envolver_pagina(
 
 <header class="barra">
   <div class="env">
-    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt="DatherX">Dather<b>X</b> <span class="sub">Academia</span></a>
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
     <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
       <span></span><span></span><span></span>
     </button>
@@ -871,8 +874,8 @@ def envolver_pagina(
 <footer>
   <div class="env">
     <div>
-      <div class="firma"><img src="../assets/isotipo.svg" alt="">Dather<b>X</b> · Academia</div>
-      <p style="margin:10px 0 0;color:var(--gris)">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
       <h3>Conocimiento</h3>
@@ -902,6 +905,8 @@ def envolver_pagina(
         <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
         <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
         <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
@@ -909,6 +914,7 @@ def envolver_pagina(
     </div>
     <div class="legal">
       <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>
@@ -2777,7 +2783,7 @@ def render_arquitectura() -> str:
 <div class="cabecera-ficha">
   <div class="env">
     <div class="migas"><a href="index.html">Academia</a> / <a href="vision.html">Visión</a> / Arquitectura</div>
-    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:12px">Documentación técnica · {len(secciones)} apartados</div>
+    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-claro);margin-bottom:12px">Documentación técnica · {len(secciones)} apartados</div>
     <h1>{html.escape(titulo)}</h1>
     <p class="entrada">{html.escape(_con_punto(subtitulo))}</p>
     {lema_html}
@@ -3220,7 +3226,7 @@ def render_vision() -> str:
 <div class="cabecera-ficha">
   <div class="env">
     <div class="migas"><a href="index.html">Academia</a> / <a href="arquitectura.html">Arquitectura</a> / Especificación maestra</div>
-    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:12px">Especificación maestra · {len(secciones)} apartados</div>
+    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-claro);margin-bottom:12px">Especificación maestra · {len(secciones)} apartados</div>
     <h1>{html.escape(titulo)}</h1>
     <p class="entrada">{html.escape(_con_punto(subtitulo))} {html.escape(_con_punto(descripcion))}</p>
     {lema_html}
