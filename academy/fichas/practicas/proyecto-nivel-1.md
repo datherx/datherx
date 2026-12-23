@@ -277,4 +277,4 @@ Solo si la ruta es exactamente esa y ya guardaste tus evidencias, puedes elimina
 - ¿Cómo manejarías un archivo enorme sin cargarlo completo en memoria?
 - ¿Qué otra prueba de línea de comandos agregarías y por qué?
 
-Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para saber qué sigue en el Nivel 2, que aún está en construcción.
+Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para saber qué sigue en el Nivel 2 y en los niveles posteriores.

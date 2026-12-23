@@ -371,6 +371,271 @@
       "directo": false
     },
     {
+      "slug": "arquitectura-de-computadoras",
+      "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "memoria-y-punteros-en-c",
+        "representacion-de-datos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "arranque-de-un-sistema",
+      "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "memoria-virtual-y-sistemas-de-archivos",
+        "sistemas-operativos-procesos",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arranque-de-un-sistema",
+          "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "bases-de-datos-relacionales",
+      "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "representacion-de-datos",
+        "tablas-hash",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "bases-de-datos-relacionales",
+          "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "busqueda-y-ordenamiento",
       "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
       "disciplina": "Informática",
@@ -597,6 +862,118 @@
       "directo": false
     },
     {
+      "slug": "concurrencia-y-paralelismo",
+      "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "funciones-y-modularidad",
+        "listas-pilas-y-colas",
+        "sistemas-operativos-procesos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "concurrencia-y-paralelismo",
+          "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "control-de-flujo",
       "titulo": "Control de flujo: decisiones, ciclos y casos límite",
       "disciplina": "Informática",
@@ -782,6 +1159,103 @@
       "directo": false
     },
     {
+      "slug": "http-y-web-estatica",
+      "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "redes-tcp-ip",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "informatica-mapa",
       "titulo": "Informática en DatherX Academia: mapa de la disciplina (en construcción)",
       "disciplina": "Informática",
@@ -811,6 +1285,112 @@
           "disciplina": "Informática",
           "nivel": "inicial",
           "estado": "propuesta"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "lenguajes-y-compilacion",
+      "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "funciones-y-modularidad",
+        "memoria-y-punteros-en-c",
+        "paradigmas-de-programacion",
+        "representacion-de-datos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "paradigmas-de-programacion",
+          "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "lenguajes-y-compilacion",
+          "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
         }
       ],
       "directo": false
@@ -887,6 +1467,97 @@
           "titulo": "Listas, pilas y colas: tipos abstractos de datos",
           "disciplina": "Informática",
           "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "memoria-virtual-y-sistemas-de-archivos",
+      "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "representacion-de-datos",
+        "sistemas-operativos-procesos",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
           "estado": "verificado"
         }
       ],
@@ -1256,6 +1927,283 @@
       "directo": false
     },
     {
+      "slug": "proyecto-nivel-3",
+      "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "arranque-de-un-sistema",
+        "bases-de-datos-relacionales",
+        "concurrencia-y-paralelismo",
+        "control-de-versiones",
+        "http-y-web-estatica",
+        "redes-tcp-ip",
+        "seguridad-en-sistemas",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arranque-de-un-sistema",
+          "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "bases-de-datos-relacionales",
+          "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "concurrencia-y-paralelismo",
+          "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-versiones",
+          "titulo": "Control de versiones con Git: historial, ramas y recuperación",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "seguridad-en-sistemas",
+          "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "proyecto-nivel-3",
+          "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "practica-sql",
+      "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "bases-de-datos-relacionales",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "bases-de-datos-relacionales",
+          "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-sql",
+          "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
       "disciplina": "Informática",
@@ -1492,6 +2440,236 @@
       "directo": false
     },
     {
+      "slug": "practica-red-local",
+      "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "http-y-web-estatica",
+        "redes-tcp-ip"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-red-local",
+          "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "practica-servicio-local",
+      "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "arranque-de-un-sistema",
+        "http-y-web-estatica",
+        "seguridad-en-sistemas"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arranque-de-un-sistema",
+          "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "seguridad-en-sistemas",
+          "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-servicio-local",
+          "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "practica-terminal-segura",
       "titulo": "Práctica — sesión segura en la terminal",
       "disciplina": "Informática",
@@ -1602,6 +2780,97 @@
       "directo": false
     },
     {
+      "slug": "redes-tcp-ip",
+      "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "representacion-de-datos",
+        "sistemas-operativos-procesos",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "representacion-de-datos",
       "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
       "disciplina": "Informática",
@@ -1622,6 +2891,202 @@
           "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
           "disciplina": "Informática",
           "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "seguridad-en-sistemas",
+      "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "http-y-web-estatica",
+        "memoria-virtual-y-sistemas-de-archivos",
+        "redes-tcp-ip"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "seguridad-en-sistemas",
+          "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "sistemas-operativos-procesos",
+      "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+      "disciplina": "Informática",
+      "nivel": "profundo",
+      "prerrequisitos_directos": [
+        "arquitectura-de-computadoras",
+        "memoria-y-punteros-en-c",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
           "estado": "verificado"
         }
       ],
@@ -2093,7 +3558,21 @@
         "practica-estructuras",
         "recursion",
         "tablas-hash",
-        "arboles-y-grafos"
+        "arboles-y-grafos",
+        "arquitectura-de-computadoras",
+        "arranque-de-un-sistema",
+        "bases-de-datos-relacionales",
+        "concurrencia-y-paralelismo",
+        "http-y-web-estatica",
+        "lenguajes-y-compilacion",
+        "memoria-virtual-y-sistemas-de-archivos",
+        "proyecto-nivel-3",
+        "practica-sql",
+        "practica-red-local",
+        "practica-servicio-local",
+        "redes-tcp-ip",
+        "seguridad-en-sistemas",
+        "sistemas-operativos-procesos"
       ],
       "ruta_sugerida": [
         {
@@ -2304,6 +3783,104 @@
           "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
           "disciplina": "Informática",
           "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arquitectura-de-computadoras",
+          "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "sistemas-operativos-procesos",
+          "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-virtual-y-sistemas-de-archivos",
+          "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arranque-de-un-sistema",
+          "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "bases-de-datos-relacionales",
+          "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "concurrencia-y-paralelismo",
+          "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "redes-tcp-ip",
+          "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "http-y-web-estatica",
+          "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "lenguajes-y-compilacion",
+          "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "seguridad-en-sistemas",
+          "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "proyecto-nivel-3",
+          "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-sql",
+          "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-red-local",
+          "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+          "disciplina": "Informática",
+          "nivel": "profundo",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-servicio-local",
+          "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+          "disciplina": "Informática",
+          "nivel": "profundo",
           "estado": "verificado"
         }
       ]

@@ -577,6 +577,154 @@
       "ruta": "academy/practica-primer-programa.html"
     },
     {
+      "id": "practica-red-local",
+      "slug": "practica-red-local",
+      "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+      "disciplina": "Informática",
+      "tema": "Sockets TCP en Python, servidor HTTP estático, puertos y diagnóstico en loopback",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para crear un servidor y cliente TCP mínimos en 127.0.0.1, servir un sitio estático con python3 -m http.server, comprobar estados HTTP con curl, observar puertos con ss y resolver localhost sin salir de una VM aislada.",
+      "fundamentos": [
+        "Los sockets TCP permiten intercambiar bytes entre dos procesos en la misma máquina usando loopback",
+        "Un servidor TCP escucha en una IP y un puerto; accept devuelve un socket para cada cliente",
+        "python3 -m http.server sirve archivos estáticos y responde 200 o 404 según la ruta",
+        "curl permite comprobar códigos HTTP y tipos de contenido sin navegador",
+        "ss muestra qué procesos escuchan en cada dirección y puerto"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "redes-tcp-ip"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "redes-tcp-ip"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-servicio-local"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-3"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-red-local.md",
+      "ruta": "academy/practica-red-local.html"
+    },
+    {
+      "id": "practica-servicio-local",
+      "slug": "practica-servicio-local",
+      "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+      "disciplina": "Informática",
+      "tema": "Servicio HTTP local, estado en archivo, permisos y unidad systemd de usuario",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para construir un servicio HTTP mínimo en Python que expone /salud y /contador, persiste el estado en un archivo con permisos restrictivos, lo ejecuta como unidad de systemd de usuario dentro de una VM y lo verifica con curl, ss y journalctl.",
+      "fundamentos": [
+        "Un servicio HTTP local escucha en una dirección y puerto y responde según la ruta",
+        "El estado del servicio sobrevive al reinicio si se guarda en un archivo con permisos restrictivos",
+        "Una unidad .service declara comando, directorio de trabajo y política de reinicio",
+        "systemctl --user gestiona servicios del usuario sin privilegios de root",
+        "journalctl --user permite revisar la salida y los errores del servicio"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "arranque-de-un-sistema"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "arranque-de-un-sistema"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-red-local"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-3"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-servicio-local.md",
+      "ruta": "academy/practica-servicio-local.html"
+    },
+    {
+      "id": "practica-sql",
+      "slug": "practica-sql",
+      "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+      "disciplina": "Informática",
+      "tema": "Consultas, restricciones, transacciones, índices y parametrización en SQLite",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para modelar una biblioteca inventada en SQLite, consultar con JOIN y GROUP BY, comprobar restricciones de integridad, revertir transacciones, comparar planes de consulta con y sin índice y parametrizar SQL desde Python.",
+      "fundamentos": [
+        "Un esquema relacional separa socios, libros y préstamos y los relaciona con llaves",
+        "JOIN combina tablas y GROUP BY resume filas; LEFT JOIN conserva las que no tienen pareja",
+        "Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY rechazan datos inválidos",
+        "Las transacciones permiten revertir cambios con ROLLBACK o confirmarlos con COMMIT",
+        "EXPLAIN QUERY PLAN muestra si una consulta recorre la tabla o aprovecha un índice",
+        "Parametrizar consultas con marcadores evita la inyección SQL"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "bases-de-datos-relacionales"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "bases-de-datos-relacionales"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-servicio-local"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-3"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-sql.md",
+      "ruta": "academy/practica-sql.html"
+    },
+    {
       "id": "practica-terminal-segura",
       "slug": "practica-terminal-segura",
       "titulo": "Práctica — sesión segura en la terminal",
@@ -762,6 +910,80 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-2.md",
       "ruta": "academy/proyecto-nivel-2.html"
+    },
+    {
+      "id": "proyecto-nivel-3",
+      "slug": "proyecto-nivel-3",
+      "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: HTTP local, SQLite, validación, permisos, concurrencia y auditoría con hashes",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Proyecto integrador del Nivel 3 para construir en una VM un servicio HTTP local en Python que guarda eventos de seguridad en SQLite, valida entradas con límites estrictos, atiende peticiones concurrentes con un candado, escribe una bitácora JSONL encadenada con SHA-256 y detecta manipulación con --verificar-bitacora.",
+      "fundamentos": [
+        "Un servicio HTTP local valida método, ruta, cabeceras, tamaño y cuerpo antes de tocar el estado",
+        "SQLite con restricciones CHECK y llaves internas protege la integridad de los eventos",
+        "Un candado que cubre la escritura en base y bitácora evita intercalados entre hilos",
+        "Una cadena de hashes con hash_previo detecta ediciones en la bitácora al recalcularla",
+        "Los permisos restrictivos, escuchar solo en 127.0.0.1 y no registrar secretos reducen el riesgo",
+        "Las pruebas deben cubrir errores, concurrencia, permisos y manipulación de la bitácora"
+      ],
+      "relaciones": [
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "redes-tcp-ip"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "bases-de-datos-relacionales"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "concurrencia-y-paralelismo"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "arranque-de-un-sistema"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-sql"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-red-local"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-servicio-local"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-3.md",
+      "ruta": "academy/proyecto-nivel-3.html"
     }
   ]
 }

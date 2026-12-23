@@ -7,7 +7,7 @@ tema: Mapa y ruta de la disciplina
 nivel: inicial
 estado: propuesta
 fecha_revision: 2026-12-22
-resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.
+resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2 y 3 tienen primera versión escrita; el nivel 4 sigue en diseño.
 prerrequisitos:
   - Ninguno para leer el mapa
   - Para recorrer el Nivel 1 conviene empezar por las fichas base que se enlazan abajo
@@ -65,14 +65,13 @@ La ruta tiene cuatro niveles. Cada uno combina fichas de contenido, prácticas e
 |---|---|---|
 | Nivel 1 | Fundamentos de programación y entorno | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 2 | Algoritmos, estructuras y programación | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
-| Nivel 3 | Sistemas, redes, datos y seguridad | En diseño; todavía sin fichas |
+| Nivel 3 | Sistemas, redes, datos y seguridad | Primera versión escrita: 10 fichas, 3 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 4 | Ingeniería, interacción y profesión | En diseño; todavía sin fichas |
 
 Temas de la ruta:
 
-- **Nivel 2 (con primera versión):** complejidad algorítmica, recursión, búsqueda y ordenamiento, listas, pilas y colas, árboles y grafos, tablas hash, memoria y punteros en C, y paradigmas de programación.
-- **Nivel 3 (en diseño):** arquitectura de computadoras, procesos e hilos, memoria virtual y sistemas de archivos, arranque de un sistema, redes TCP/IP, HTTP y web estática, bases de datos relacionales, concurrencia y paralelismo, seguridad en sistemas y lenguajes y compilación.
-- **Nivel 4 (en diseño):** ingeniería de software, pruebas, documentación y colaboración, compilación, despliegue y CI, HCI y accesibilidad, fundamentos de inteligencia artificial, gráficos e interacción, y ética, licencias y profesión.
+- **Nivel 3 (con primera versión):** arquitectura de computadoras, procesos e hilos, memoria virtual y sistemas de archivos, arranque de un sistema, redes TCP/IP, HTTP y web estática, bases de datos relacionales, concurrencia y paralelismo, seguridad en sistemas y lenguajes y compilación.
+- **Nivel 4 (en diseño):** ingeniería de software, pruebas, documentación y colaboración, despliegue y CI, HCI y accesibilidad, fundamentos de inteligencia artificial, gráficos e interacción, y ética, licencias y profesión.
 
 ## Nivel 1: qué hay y en qué orden
 
@@ -125,6 +124,38 @@ Las prácticas y el proyecto del nivel:
 - [Práctica — pila, cola y paréntesis equilibrados](practica-estructuras.html): implementar y probar estructuras propias.
 - [Proyecto de Nivel 2](proyecto-nivel-2.html): almacén por línea de comandos con tabla hash propia, pila de deshacer, validación, pruebas, README e historial en Git.
 
+## Nivel 3: qué hay y en qué orden
+
+El Nivel 3 baja de la programación a la máquina y a los sistemas que sostienen los programas: cómo se ejecuta una instrucción, cómo el sistema operativo aísla procesos, cómo se guardan los datos y cómo se comunican y protegen los servicios.
+
+Empieza por la máquina y el sistema operativo:
+
+1. [Arquitectura de computadoras](arquitectura-de-computadoras.html): CPU, registros, ciclo de instrucción, ensamblador y jerarquía de memoria.
+2. [Sistemas operativos: procesos y llamadas al sistema](sistemas-operativos-procesos.html): `fork`, `exec`, `wait`, procesos frente a hilos y planificación.
+3. [Memoria virtual y sistemas de archivos](memoria-virtual-y-sistemas-de-archivos.html): páginas, inodos, permisos, `umask` y montaje.
+4. [Arranque de un sistema](arranque-de-un-sistema.html): firmware BIOS/UEFI, GRUB, kernel, initramfs, raíz y systemd.
+
+Después, la red, la web y los datos:
+
+5. [Redes TCP/IP](redes-tcp-ip.html): capas, IP, puertos, DNS, TCP frente a UDP y sockets en loopback.
+6. [HTTP y web estática](http-y-web-estatica.html): métodos, estados, tipos MIME, HTML/CSS/JS local y publicación sin secretos.
+7. [Bases de datos relacionales](bases-de-datos-relacionales.html): modelado, SQL con `JOIN`/`GROUP BY`, restricciones, transacciones, índices y parametrización.
+
+Y para cerrar, concurrencia, seguridad y lenguajes:
+
+8. [Concurrencia y paralelismo](concurrencia-y-paralelismo.html): condiciones de carrera, candados, interbloqueos, hilos frente a procesos y sistemas distribuidos.
+9. [Seguridad en sistemas](seguridad-en-sistemas.html): modelo de amenazas, mínimo privilegio, secretos, hash, KDF, TLS y validación de entradas.
+10. [Lenguajes y compilación](lenguajes-y-compilacion.html): tokens, AST, intérpretes, bytecode y cadena de compilación en C con `gcc`.
+
+Las prácticas y el proyecto integrador del nivel:
+
+- [Práctica — bases de datos SQL](practica-sql.html): biblioteca inventada en SQLite con restricciones, transacciones, índice y consultas parametrizadas.
+- [Práctica — red local en loopback](practica-red-local.html): sockets TCP, sitio HTTP estático, `curl`, `ss` y resolución de `localhost`.
+- [Práctica — servicio local](practica-servicio-local.html): `/salud` y `/contador` persistido, permisos y unidad de `systemd --user`.
+- [Proyecto de Nivel 3](proyecto-nivel-3.html): servicio local de eventos con SQLite, validación estricta, concurrencia con candado, bitácora JSONL encadenada con SHA-256 y verificación de manipulación.
+
+Las prácticas del Nivel 3 se hacen en una VM o contenedor desechable, con datos inventados y sin tocar servicios del sistema anfitrión. El proyecto del nivel integra todas las fichas; conviene hacer las tres prácticas antes de intentarlo.
+
 ## Qué significa que esté completa
 
 La disciplina solo se podrá presentar como **completa** cuando se cumplan estos criterios:
@@ -144,9 +175,10 @@ La disciplina solo se podrá presentar como **completa** cuando se cumplan estos
 |---|---|
 | Nivel 1 | 8 fichas de contenido, 2 prácticas y 1 proyecto escrito en primera versión |
 | Nivel 2 | 8 fichas de contenido, 2 prácticas y 1 proyecto escrito en primera versión |
-| Niveles 3 y 4 | En diseño; sin fichas publicadas |
-| Fichas totales de Informática en el repositorio local | 28: 8 fichas del Nivel 1, 8 del Nivel 2, 4 prácticas de nivel, 2 proyectos de nivel, 5 casos y conexiones previos y este mapa |
-| Fichas totales del sitio publicado | 23 fichas en 8 materias; los bloques del piloto de Informática aún no se publican |
+| Nivel 3 | 10 fichas de contenido, 3 prácticas y 1 proyecto escrito en primera versión |
+| Nivel 4 | En diseño; todavía sin fichas |
+| Fichas totales de Informática en el repositorio local | 42: 8 fichas del Nivel 1, 8 del Nivel 2, 10 del Nivel 3, 7 prácticas de nivel, 3 proyectos, 5 casos y conexiones previos y este mapa |
+| Fichas totales del sitio publicado | 23 fichas en 8 materias; los bloques A, B y C del piloto de Informática aún no se publican |
 | Revisión por una persona experta externa | Pendiente |
 | Prueba de los proyectos con estudiantes | Pendiente |
 
@@ -155,7 +187,7 @@ Esta tabla se actualizará cuando cambie el estado. Si una entrada dice «pendie
 ## Cómo usar el mapa
 
 1. Empieza por [Investigar antes de asumir](investigar-y-verificar.html) y [Cómo usar Academia](como-usar-academy.html) si aún no las leíste.
-2. Elige una ficha del Nivel 1 o del Nivel 2 y sigue los enlaces de prerrequisitos. En Aprender (`aprender.html`) puedes ver la ruta calculada para cualquier artículo.
+2. Elige una ficha del Nivel 1, del Nivel 2 o del Nivel 3 y sigue los enlaces de prerrequisitos. En Aprender (`aprender.html`) puedes ver la ruta calculada para cualquier artículo.
 3. Haz las prácticas dentro de una máquina virtual o un contenedor desechable, nunca en tu sistema principal con datos reales.
 4. Guarda tus notas y evidencias en [Mi aprendizaje](mi-aprendizaje.html). Recuerda que esos datos viven solo en tu navegador; exporta un respaldo si quieres conservarlos.
 5. Cuando termines el proyecto, aplícale la rúbrica y anota qué te costó, qué probaste y qué cambiarías.
@@ -169,13 +201,15 @@ Esta tabla se actualizará cuando cambie el estado. Si una entrada dice «pendie
 
 ## Cómo comprobar lo aprendido
 
-1. Antes de empezar, escribe en una libreta qué esperas saber al terminar el Nivel 2. Al cerrar el proyecto, compara lo que escribiste con lo que puedes explicar y hacer.
+1. Antes de empezar, escribe en una libreta qué esperas saber al terminar el Nivel 3. Al cerrar el proyecto, compara lo que escribiste con lo que puedes explicar y hacer.
 2. Explica en tres oraciones qué diferencia hay entre «cubrir los temas» y «tener práctica profesional». Da un ejemplo de cada una.
-3. Elige una de las áreas CS2023 que aparecen en el diseño y di qué ficha del Nivel 1 o del Nivel 2 se acerca más a ella y qué le falta para cubrirla.
-4. Ejecuta un ejemplo pequeño de tu proyecto y explica en qué momento usas una tabla hash, en qué momento una pila y qué pasaría si intercambiaras las dos.
+3. Elige una de las áreas CS2023 que aparecen en el diseño y di qué ficha del Nivel 1, 2 o 3 se acerca más a ella y qué le falta para cubrirla.
+4. Ejecuta una prueba de tu proyecto del Nivel 3 dentro de la VM: explica qué evidencia demuestra que las escrituras concurrentes no se pierden y que alterar una línea de la bitácora se detecta.
+5. ¿Qué le falta al Nivel 4 para que la disciplina pueda considerarse completa? Nombra al menos tres pendientes concretos.
 
 ## Preguntas para seguir explorando
 
 - ¿Qué área de CS2023 te interesa más y por qué?
 - Si ya sabes programar, ¿qué evidencia mostrarías para saltarte el Nivel 1 sin engañarte?
 - ¿Qué debería incluir el proyecto integrador final para que demuestre algo más que haber leído?
+- ¿Qué límites tiene una cadena de hashes local como la del Proyecto de Nivel 3 y cómo la reforzarías?

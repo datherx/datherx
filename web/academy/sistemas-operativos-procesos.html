@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sistemas operativos: procesos, hilos, planificación y llamadas al sistema — DatherX Academia</title>
+<meta name="description" content="Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/sistemas-operativos-procesos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/sistemas-operativos-procesos.html">
+<meta property="og:title" content="Sistemas operativos: procesos, hilos, planificación y llamadas al sistema — DatherX Academia">
+<meta property="og:description" content="Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sistemas operativos: procesos, hilos, planificación y llamadas al sistema — DatherX Academia">
+<meta name="twitter:description" content="Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Procesos, hilos, planificación y llamadas al sistema</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</h1>
+    <p class="entrada">Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Procesos, hilos, planificación y llamadas al sistema</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/sistemas-operativos-procesos.md" rel="noopener noreferrer">academy/fichas/disciplinas/sistemas-operativos-procesos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/sistemas-operativos-procesos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#que-hace-un-sistema-operativo">Qué hace un sistema operativo</a></li><li><a href="#el-proceso-y-sus-estados">El proceso y sus estados</a></li><li><a href="#crear-procesos-con-fork-y-wait">Crear procesos con fork y wait</a></li><li><a href="#procesos-frente-a-hilos">Procesos frente a hilos</a></li><li><a href="#planificacion-de-la-cpu">Planificación de la CPU</a></li><li><a href="#llamadas-al-sistema-en-la-practica">Llamadas al sistema en la práctica</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar qué es un proceso frente a un programa en disco, crear y esperar procesos hijos con <code>fork</code> y <code>wait</code>, describir cómo <code>exec</code> inicia otro programa, comparar procesos e hilos y observar el estado de los procesos en Linux usando <code>ps</code> y <code>/proc</code>.</p>
+<h2 id="que-hace-un-sistema-operativo">Qué hace un sistema operativo</h2>
+<p>Un programa en disco es pasivo: bytes e instrucciones. Un <strong>proceso</strong> es un programa en ejecución con su propio estado: espacio de direcciones, registros de CPU, pila, contador de programa, archivos abiertos y metadatos que guarda el núcleo. El sistema operativo actúa como intermediario de tres recursos principales:</p>
+<ol>
+<li><strong>CPU:</strong> decide qué proceso usa el procesador y por cuánto tiempo.</li>
+<li><strong>Memoria:</strong> da a cada proceso una vista privada de direcciones y protege la memoria de los demás.</li>
+<li><strong>Entrada/salida y archivos:</strong> expone archivos, sockets y dispositivos mediante llamadas al sistema.</li>
+</ol>
+<p>El procesador tiene al menos dos modos: <strong>usuario</strong> y <strong>núcleo</strong>. Tu código corre normalmente en modo usuario y no puede escribir directamente en memoria ajena ni hablar con el disco. Para pedir algo, invoca una <strong>llamada al sistema</strong> (por ejemplo <code>read</code>, <code>write</code>, <code>fork</code>), que cambia a modo núcleo mediante una instrucción especial y ejecuta código confiable del sistema operativo. Python, C y Bash terminan usando estas llamadas aunque no las veas.</p>
+<h2 id="el-proceso-y-sus-estados">El proceso y sus estados</h2>
+<p>Un proceso puede estar en varios estados:</p>
+<ul>
+<li><strong>Listo:</strong> puede ejecutar, pero espera a que el planificador le asigne CPU.</li>
+<li><strong>En ejecución:</strong> está usando un núcleo de la CPU.</li>
+<li><strong>Bloqueado o durmiendo:</strong> espera un evento, como entrada del usuario, un temporizador o una operación de disco.</li>
+<li><strong>Terminado (zombi):</strong> ya terminó, pero su padre todavía no recoge su código de salida.</li>
+</ul>
+<p>En Linux puedes ver procesos con <code>ps</code>, por ejemplo:</p>
+<pre><code class="language-sh">ps -o pid,ppid,stat,comm -p $$</code></pre>
+<p>La orden <code>ps</code> varía según la distribución y la versión; lo que importa son las columnas: <code>PID</code> es el identificador del proceso, <code>PPID</code> el del padre, <code>STAT</code> resume el estado (<code>R</code> ejecutando, <code>S</code> durmiendo, <code>Z</code> zombi) y <code>COMM</code> el nombre del ejecutable. El directorio <code>/proc/&lt;pid&gt;/</code> expone información viva del proceso; por ejemplo, <code>/proc/self/status</code> describe al propio comando <code>cat</code> que lo lee:</p>
+<pre><code class="language-sh">cat /proc/self/status | head -n 8</code></pre>
+<p>Los números y nombres concretos cambian en cada ejecución; lo que se observa es la interfaz del núcleo para consultar procesos.</p>
+<h2 id="crear-procesos-con-fork-y-wait">Crear procesos con fork y wait</h2>
+<p>En UNIX, un proceso crea otro con <code>fork</code>. La llamada devuelve dos veces: en el hijo devuelve <code>0</code>, en el padre devuelve el PID del hijo recién creado y en caso de error devuelve <code>-1</code>. El hijo recibe una copia del espacio de direcciones (con optimización <strong>copy-on-write</strong>: las páginas se copian solo cuando alguien escribe).</p>
+<p>Escribe <code>procesos.c</code> en una carpeta de práctica dentro de tu VM:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(void) {
+    fflush(stdout);
+    pid_t pid = fork();
+    if (pid &lt; 0) {
+        perror(&quot;fork&quot;);
+        return 1;
+    }
+    if (pid == 0) {
+        printf(&quot;hijo: pid=%ld, padre=%ld\n&quot;, (long)getpid(), (long)getppid());
+        return 0;
+    }
+    int estado = 0;
+    waitpid(pid, &amp;estado, 0);
+    printf(&quot;padre: el hijo terminó con código %d\n&quot;, WEXITSTATUS(estado));
+    return 0;
+}</code></pre>
+<p>Compila y ejecuta:</p>
+<pre><code class="language-sh">gcc -std=c11 -Wall -Wextra -Werror -O0 procesos.c -o procesos
+./procesos</code></pre>
+<p>Una ejecución real en Linux mostró:</p>
+<pre><code class="language-text">hijo: pid=17727, padre=17726
+padre: el hijo terminó con código 0</code></pre>
+<p>Los números de PID cambian en cada ejecución; el orden sí es estable porque el padre espera con <code>waitpid</code> a que el hijo termine antes de imprimir. <code>fflush(stdout)</code> evita que el búfer de salida se duplique en el hijo si el padre ya tenía texto pendiente antes de <code>fork</code>.</p>
+<h3 id="exec-y-el-ciclo-de-vida">exec y el ciclo de vida</h3>
+<p><code>fork</code> copia el proceso; <strong><code>exec</code></strong> (en sus variantes <code>execl</code>, <code>execvp</code>, <code>execve</code>, etc.) reemplaza la imagen del proceso por otro programa, conservando el PID y los archivos abiertos. La combinación típica de un shell es:</p>
+<ol>
+<li>Hace <code>fork</code> para crear un hijo.</li>
+<li>En el hijo llama a <code>execvp</code> con el comando solicitado.</li>
+<li>En el padre hace <code>waitpid</code> para esperar a que termine.</li>
+</ol>
+<p>El shell también bifurca antes de una tubería o una redirección para conectar descriptores. Cuando escribes <code>ls -l | sort</code> en Bash, hay al menos dos procesos conectados por una tubería.</p>
+<p>Mira <code>man 2 fork</code>, <code>man 2 execve</code> y <code>man 2 wait</code> en la VM. Si practicas en un entorno sin páginas de manual, consulta las fuentes enlazadas al final.</p>
+<h3 id="zombis-y-huerfanos">Zombis y huérfanos</h3>
+<p>Si el hijo termina y el padre nunca llama a <code>wait</code>/<code>waitpid</code>, el hijo queda como <strong>zombi</strong> hasta que el padre lo recoja o termine. Los zombis no consumen CPU, pero ocupan una entrada en la tabla de procesos. Si el padre muere antes que el hijo, el hijo queda <strong>huérfano</strong> y el sistema lo adopta (en Linux, normalmente un subreaper o <code>init</code>), que se encarga de recogerlo.</p>
+<h2 id="procesos-frente-a-hilos">Procesos frente a hilos</h2>
+<p>Un <strong>hilo</strong> (thread) es una unidad de ejecución dentro de un proceso. Todos los hilos de un proceso comparten:</p>
+<ul>
+<li>El espacio de direcciones, los datos globales y los descriptores de archivo.</li>
+<li>La misma memoria y los mismos recursos.</li>
+</ul>
+<p>Pero cada hilo tiene:</p>
+<ul>
+<li>Su propia pila y su propio conjunto de registros.</li>
+<li>Su propio estado en el planificador y su contador de programa.</li>
+</ul>
+<p>Cambiar de un hilo a otro del mismo proceso suele ser más barato que cambiar de proceso, porque no hay que cambiar el espacio de direcciones. El precio es que un error de memoria en un hilo puede afectar a todos los demás. La colaboración entre hilos, los candados y las condiciones de carrera se estudian en <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a>.</p>
+<p>En una terminal puedes ver hilos con <code>ps -L -p &lt;pid&gt;</code> (la columna <code>LWP</code> identifica cada hilo ligero). Prueba a lanzar un servidor Python en tu VM y observa sus hilos; no cambies procesos del sistema anfitrión.</p>
+<h2 id="planificacion-de-la-cpu">Planificación de la CPU</h2>
+<p>¿Cómo reparte el sistema la CPU entre varios procesos listos? El <strong>planificador</strong> mantiene colas de procesos y decide a quién le toca ejecutar. Dos ideas básicas:</p>
+<ul>
+<li><strong>Rodaja de tiempo (time slice):</strong> el proceso usa la CPU durante un intervalo pequeño y luego el sistema puede cambiar a otro. Así un proceso que calcula mucho no bloquea la interfaz gráfica ni tus comandos.</li>
+<li><strong>Prioridad y equidad:</strong> los procesos interactivos suelen necesitar respuesta rápida; los procesos de fondo pueden ceder tiempo. Los sistemas modernos usan políticas con prioridades dinámicas y herencia de prioridad, pero el objetivo es parecido: mantener la máquina utilizable y repartir el recurso de forma razonable.</li>
+</ul>
+<p>Medir la planificación real es difícil y depende de la carga; las herramientas como <code>top</code> o <code>ps</code> muestran el uso de CPU, no la política exacta. Lo importante es distinguir <strong>concurrencia</strong> (varios procesos progresan en el mismo intervalo de tiempo) de <strong>paralelismo</strong> (varias instrucciones se ejecutan literalmente al mismo tiempo en distintos núcleos).</p>
+<h2 id="llamadas-al-sistema-en-la-practica">Llamadas al sistema en la práctica</h2>
+<p>Si tienes <code>strace</code> instalado en tu VM, puedes ver las llamadas de un comando sencillo:</p>
+<pre><code class="language-sh">strace -c ls /tmp</code></pre>
+<p>No pasa nada si no está instalado; la observación opcional no es requisito. Otra forma de ver la interceptación del núcleo es compilar el programa <code>procesos.c</code> y ejecutarlo bajo <code>strace -f ./procesos</code>, que muestra <code>clone</code>, <code>wait4</code> y <code>exit_group</code>. En este curso no necesitas instalar herramientas extra: con <code>ps</code>, <code>/proc</code> y el programa de ejemplo ya puedes comprobar los conceptos.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Olvidar <code>wait</code> para el hijo.</strong> El hijo queda zombi; en un programa pequeño el sistema lo limpia al salir el padre, pero en un servicio que crea muchos hijos se acumulan.</li>
+<li><strong>No distinguir el retorno de <code>fork</code>.</strong> Comprobar <code>pid == 0</code> es el hijo; <code>pid &gt; 0</code> es el padre; <code>pid &lt; 0</code> es error. Un <code>if (pid)</code> mal escrito hace que el padre ejecute código del hijo.</li>
+<li><strong>Llamar a <code>fork</code> dentro de un ciclo sin salir.</strong> Puedes multiplicar procesos de forma explosiva; en ejemplos didácticos, el hijo debe hacer su tarea y terminar o <code>exec</code>.</li>
+<li><strong>Usar <code>exit</code> en el hijo justo después de <code>fork</code> sin pensar en búferes.</strong> <code>exit</code> vacía los búferes copiados y puede duplicar salida; <code>_exit</code> termina sin vaciar búferes de la biblioteca. En programas en C, flushear antes de bifurcar o usar <code>_exit</code> en el hijo cuando corresponda.</li>
+<li><strong>Creer que los hilos están aislados.</strong> Comparten memoria y descriptores; una escritura en un arreglo global la ven los demás hilos.</li>
+<li><strong>Confundir proceso con programa.</strong> El mismo ejecutable puede tener varios procesos en ejecución, cada uno con su propio PID y estado.</li>
+<li><strong>Confiar en el número de PID como identidad permanente.</strong> Los PID se reutilizan; para seguimiento persistente se usan identificadores propios y marcas de tiempo.</li>
+<li><strong>Suponer que lo que no se escribe en disco es lo único que el proceso guarda.</strong> Descriptores, directorio actual, máscara de permisos y entorno también forman parte del estado del proceso.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Compila y ejecuta <code>procesos.c</code> dos veces. Anota los PID de padre e hijo en cada ejecución y explica por qué cambian y por qué el orden de las líneas se mantiene. Respuesta esperada: el sistema asigna PIDs nuevos; <code>waitpid</code> obliga al padre a esperar al hijo.</li>
+<li>Cambia el hijo para que devuelva <code>7</code> en lugar de <code>0</code>. Ejecuta y comprueba que el padre imprime <code>código 7</code>. Si usas <code>return 7</code>, <code>WEXITSTATUS(estado)</code> debe ser 7.</li>
+<li>Ejecuta <code>ps -o pid,ppid,stat,comm -p $$</code> en tu VM y localiza el padre del shell. ¿Qué proceso es? Varía según la terminal o sesión, pero normalmente es la terminal o el gestor de sesión.</li>
+<li>Explica la diferencia entre un proceso bloqueado y uno listo. Da un ejemplo de cada uno.</li>
+<li>¿Qué hace <code>fork</code> con la memoria del proceso? ¿Por qué se habla de copy-on-write? Respuesta esperada: crea una copia lógica con páginas compartidas hasta que alguna escritura provoque la copia de la página.</li>
+<li>¿Por qué un servidor que atiende muchas conexiones podría usar hilos en lugar de procesos? ¿Qué riesgo adicional introduce? Respuesta esperada: compartir memoria reduce el costo de cambio y permite compartir estado; a cambio, un acceso concurrente sin protección puede corromper datos.</li>
+</ol>
+<p>Esta ficha prepara <a href="memoria-virtual-y-sistemas-de-archivos.html" class="enlace">Memoria virtual y sistemas de archivos</a>, <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a> y el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, donde varios clientes pueden hablar con un servicio local al mismo tiempo. El arranque del sistema y la creación de servicios se ven en <a href="arranque-de-un-sistema.html" class="enlace">Arranque de un sistema</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué pasa con los descriptores de archivo abiertos cuando un proceso hace <code>fork</code> y luego <code>exec</code>?</li>
+<li>¿Cómo decide el núcleo qué página de memoria puede leer un proceso? Relaciónalo con la ficha de memoria virtual.</li>
+<li>¿Qué diferencia hay entre terminar un proceso con <code>SIGTERM</code> y con <code>SIGKILL</code>? ¿Cuál puede ignorarse?</li>
+<li>Si un servicio recibe diez peticiones a la vez, ¿preferirías diez procesos, diez hilos o un bucle de eventos? Argumenta según el costo de cambio y el aislamiento.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Los ejemplos son de Linux y POSIX; Windows y macOS tienen interfaces distintas aunque conceptos equivalentes.</li><li>Las prácticas se hacen en una VM o contenedor desechable con procesos propios; no se administran servicios del sistema anfitrión.</li><li>No se estudia a fondo el planificador interno de Linux ni se mide latencia de cambio de contexto; se explica el modelo y se usan herramientas de observación.</li><li>No se cubren seguridad de procesos, contenedores ni virtualización completa; eso se conecta con otras fichas del nivel.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender qué es una dirección de memoria y qué guarda la pila</li><li>Saber usar la terminal, archivos y procesos en segundo plano</li><li>Haber leído Arquitectura de computadoras o distinguir CPU, registros y memoria</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li aria-current="step"><strong>Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El sistema operativo virtualiza la CPU y la memoria para aislar procesos</li><li>Un proceso tiene espacio de direcciones propio, registros, pila y estado gestionado por el núcleo</li><li>fork duplica el proceso actual, exec reemplaza su imagen y wait espera y recoge su estado</li><li>Los hilos comparten el espacio de direcciones pero tienen pila y registros propios</li><li>El planificador reparte tiempo de CPU entre procesos listos según políticas de turno y prioridad</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — Operating Systems: Three Easy Pieces, «A Dialogue on the Book» — <a class="enlace" href="https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-threeeasy.pdf" rel="noopener noreferrer">https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-threeeasy.pdf</a></li><li>Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: The Process» — <a class="enlace" href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf" rel="noopener noreferrer">https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf</a></li><li>Dive into Systems — «The Operating System» — <a class="enlace" href="https://diveintosystems.org/book/C13-OS/index.html" rel="noopener noreferrer">https://diveintosystems.org/book/C13-OS/index.html</a></li><li>Dive into Systems — «Processes» — <a class="enlace" href="https://diveintosystems.org/book/C13-OS/processes.html" rel="noopener noreferrer">https://diveintosystems.org/book/C13-OS/processes.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Operating Systems — <a class="enlace" href="https://csed.acm.org/operating-systems/" rel="noopener noreferrer">https://csed.acm.org/operating-systems/</a></li><li>Linux man-pages — fork(2) — <a class="enlace" href="https://man7.org/linux/man-pages/man2/fork.2.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man2/fork.2.html</a></li><li>Linux man-pages — execve(2) — <a class="enlace" href="https://man7.org/linux/man-pages/man2/execve.2.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man2/execve.2.html</a></li><li>Linux man-pages — wait(2) — <a class="enlace" href="https://man7.org/linux/man-pages/man2/wait.2.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man2/wait.2.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="sistemas-operativos-procesos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

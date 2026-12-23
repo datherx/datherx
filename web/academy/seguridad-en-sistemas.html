@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos — DatherX Academia</title>
+<meta name="description" content="Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/seguridad-en-sistemas.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/seguridad-en-sistemas.html">
+<meta property="og:title" content="Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos — DatherX Academia">
+<meta property="og:description" content="Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos — DatherX Academia">
+<meta name="twitter:description" content="Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Modelo de amenazas, permisos, aislamiento, secretos, criptografía práctica y validación</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</h1>
+    <p class="entrada">Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Modelo de amenazas, permisos, aislamiento, secretos, criptografía práctica y validación</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 11 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/seguridad-en-sistemas.md" rel="noopener noreferrer">academy/fichas/disciplinas/seguridad-en-sistemas.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/seguridad-en-sistemas.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#pensar-en-riesgos-antes-de-las-herramientas">Pensar en riesgos antes de las herramientas</a></li><li><a href="#permisos-minimo-privilegio-y-aislamiento">Permisos, mínimo privilegio y aislamiento</a></li><li><a href="#secretos-no-hardcodear-ni-filtrar">Secretos: no hardcodear ni filtrar</a></li><li><a href="#criptografia-practica-hash-cifrado-y-contrasenas">Criptografía práctica: hash, cifrado y contraseñas</a></li><li><a href="#validacion-de-entradas-y-ataques-comunes">Validación de entradas y ataques comunes</a></li><li><a href="#registros-y-bitacora-de-auditoria">Registros y bitácora de auditoría</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás describir un modelo básico de amenazas para un servicio local, aplicar permisos y mínimo privilegio, guardar secretos de forma razonable, usar correctamente funciones hash, derivación de contraseñas y números aleatorios seguros, reconocer los ataques web y de bases de datos más comunes y explicar para qué sirve una bitácora de auditoría.</p>
+<h2 id="pensar-en-riesgos-antes-de-las-herramientas">Pensar en riesgos antes de las herramientas</h2>
+<p>La seguridad no empieza con un comando, sino con preguntas:</p>
+<ol>
+<li><strong>¿Qué activos tengo?</strong> Datos de eventos, credenciales, disponibilidad del servicio, integridad de la bitácora, reputación.</li>
+<li><strong>¿Quién podría atacarlos y cómo?</strong> Un usuario local sin privilegios, otro proceso, un cliente malicioso en <code>127.0.0.1</code>, un archivo robado, una dependencia comprometida.</li>
+<li><strong>¿Qué impacto tendría?</strong> Fuga de datos, suplantación, denegación de servicio, pérdida de confianza en los registros.</li>
+<li><strong>¿Qué mitigación reduce el riesgo de forma proporcionada?</strong> Permisos restrictivos, validación, límites de tamaño, aislamiento, respaldos, registros, actualizaciones.</li>
+</ol>
+<p>Un <strong>modelo de amenazas</strong> no pretende preverlo todo: ordena las decisiones. Si un servicio local solo escucha en <code>127.0.0.1</code> y guarda datos inventados, el riesgo de exposición a internet es bajo; si mañana se publica en una red, habrá que añadir autenticación, TLS, límites de tasa y revisión de entradas. La <strong>defensa en profundidad</strong> combina varias capas para que un fallo no comprometa todo.</p>
+<h2 id="permisos-minimo-privilegio-y-aislamiento">Permisos, mínimo privilegio y aislamiento</h2>
+<p>El principio de <strong>mínimo privilegio</strong> dice que cada proceso, usuario o servicio debe tener solo los permisos necesarios para su tarea y durante el menor tiempo posible. Ejemplos concretos:</p>
+<ul>
+<li>No ejecutes servicios de práctica como <code>root</code>; usa tu usuario normal.</li>
+<li>Los archivos con datos o registros deben ser <code>600</code> (lectura y escritura solo del propietario) y su carpeta <code>700</code>.</li>
+<li>No des <code>chmod 777</code> ni <code>umask 000</code> a carpetas compartidas; el modo mínimo suele ser suficiente.</li>
+<li>Un servicio que solo debe atender en la misma máquina escucha en <code>127.0.0.1</code>, no en <code>0.0.0.0</code>.</li>
+<li>Si un servicio no necesita red externa ni elevar privilegios, decláralo en su unidad de systemd con opciones como <code>NoNewPrivileges=yes</code>, <code>PrivateTmp=yes</code> o límites de sistema de archivos cuando estén disponibles.</li>
+<li>Los <strong>namespaces</strong> de Linux y los contenedores aíslan procesos, red, montajes y usuarios; las máquinas virtuales añaden otra frontera. No son una garantía absoluta, pero reducen el alcance de un error.</li>
+</ul>
+<p>Puedes comprobar permisos con:</p>
+<pre><code class="language-sh">umask
+stat -c &#x27;%a %U:%G %n&#x27; archivo carpeta</code></pre>
+<p>Para archivos nuevos dentro de una subshell segura:</p>
+<pre><code class="language-sh">( umask 077; : &gt; privado.txt )
+stat -c &#x27;%a %n&#x27; privado.txt</code></pre>
+<p>La salida esperada es <code>600 privado.txt</code>. La <code>umask 077</code> quita todos los permisos para grupo y otros en archivos nuevos; es una buena base para archivos que contendrán datos o secretos. Ten presente que <code>umask</code> no cambia archivos que ya existen: para eso se usa <code>chmod</code>.</p>
+<h2 id="secretos-no-hardcodear-ni-filtrar">Secretos: no hardcodear ni filtrar</h2>
+<p>Un <strong>secreto</strong> es cualquier dato cuya divulgación permitiría acceder a un recurso: una contraseña, un token de API, una llave privada, una frase de recuperación. Reglas prácticas:</p>
+<ul>
+<li><strong>Nunca los pongas en el código fuente</strong>, en capturas de pantalla, en el chat ni en el historial de Git. Si se filtran, considéralos comprometidos y cámbialos.</li>
+<li><strong>No los escribas en registros.</strong> Una bitácora de auditoría debe saber qué pasó sin guardar contraseñas ni tokens completos.</li>
+<li><strong>Guárdalos con permisos restrictivos</strong> (<code>600</code> en un archivo de usuario, nunca en un repositorio público) o en un gestor de secretos cuando el proyecto crezca.</li>
+<li><strong>No los pases por argumentos de línea de comandos</strong> si puedes usar archivos, variables de entorno controladas o entrada estándar; los argumentos son visibles en la lista de procesos de otros usuarios del mismo sistema.</li>
+<li><strong>Rota credenciales</strong> si sospechas filtración y usa contraseñas largas y únicas con verificación en dos pasos donde aplique.</li>
+<li><strong>Verifica antes de publicar:</strong> revisa que no haya archivos <code>.env</code>, llaves ni configuraciones locales con datos reales en el repositorio o en una carpeta estática.</li>
+</ul>
+<p>En el proyecto de este nivel, el servicio no necesita credenciales externas; si un ejercicio futuro requiere configuración sensible, guarda la configuración en un archivo con permisos <code>600</code> fuera del repositorio.</p>
+<h2 id="criptografia-practica-hash-cifrado-y-contrasenas">Criptografía práctica: hash, cifrado y contraseñas</h2>
+<p>Tres herramientas se confunden a menudo:</p>
+<div class="tabla-env"><table><thead><tr><th>Herramienta</th><th>Qué hace</th><th>Para qué se usa</th></tr></thead><tbody><tr><td>Hash criptográfico (SHA-256, SHA-3)</td><td>Transforma datos en una huella de longitud fija; no se invierte</td><td>Integridad, cadenas de bloques de registros, firmas, contraseñas solo con KDF</td></tr><tr><td>Cifrado simétrico (AES, ChaCha20)</td><td>Oculta datos con una llave compartida y permite descifrarlos</td><td>Proteger datos en reposo o en tránsito</td></tr><tr><td>Cifrado asimétrico (RSA, ECC)</td><td>Usa llave pública y privada; firmas y acuerdo de llaves</td><td>TLS, firmas digitales, intercambio de llaves</td></tr><tr><td>KDF de contraseñas (scrypt, Argon2, PBKDF2, bcrypt)</td><td>Deriva una llave lenta y con sal a partir de una contraseña</td><td>Guardar contraseñas de usuarios o derivar llaves de una frase</td></tr></tbody></table></div>
+<p>Un <strong>hash</strong> como SHA-256 sirve para detectar cambios: si cambias un bit del mensaje, el hash cambia por completo. No sirve para ocultar información (cualquiera puede calcular hashes de mensajes comunes) ni para guardar contraseñas por sí solo: los atacantes usan tablas de hashes y GPUs. Para contraseñas se usa un <strong>KDF lento con sal aleatoria</strong>; la sal evita tablas precalculadas y el costo (iteraciones y memoria) encarece los intentos.</p>
+<p>Prueba en tu VM:</p>
+<pre><code class="language-python">import hashlib
+import hmac
+import secrets
+
+material = b&quot;frase-demo&quot;
+sal = secrets.token_bytes(16)
+derivada = hashlib.scrypt(material, salt=sal, n=2**14, r=8, p=1, dklen=32)
+print(&quot;longitud scrypt:&quot;, len(derivada))
+print(&quot;sha256 hola:&quot;, hashlib.sha256(b&quot;hola&quot;).hexdigest())
+aleatorio = secrets.token_hex(16)
+print(&quot;token_hex longitud:&quot;, len(aleatorio))
+print(&quot;comparación segura:&quot;, hmac.compare_digest(derivada, derivada))</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">longitud scrypt: 32
+sha256 hola: b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79
+token_hex longitud: 32
+comparación segura: True</code></pre>
+<p>También puedes comprobar el hash de un archivo o texto desde la terminal:</p>
+<pre><code class="language-sh">printf &#x27;hola&#x27; | sha256sum</code></pre>
+<p>Debe mostrar el mismo valor <code>b221d9db...</code> que en Python. Fíjate en el uso de <code>secrets</code> en lugar de <code>random</code>: el módulo <code>random</code> está pensado para simulación y no es criptográficamente seguro; para tokens, sales y contraseñas se usa <code>secrets</code> (o <code>os.urandom</code>). <code>hmac.compare_digest</code> compara en tiempo constante para reducir ataques de temporización; no compares firmas o tokens con <code>==</code> en código sensible.</p>
+<h3 id="tls-y-https">TLS y HTTPS</h3>
+<p>Cuando dos programas se comunican por internet, <strong>TLS</strong> (la capa que usa HTTPS) cifra el canal, autentica al servidor con un certificado y protege contra escucha y modificación en tránsito. En Python, <code>ssl</code> envuelve sockets; en aplicaciones web, el hosting suele encargarse de TLS. TLS no protege contra un servidor malicioso, contra código vulnerable en el servidor ni contra un cliente que guarda datos de forma insegura: es una capa, no una solución completa. No inventes tu propio esquema de cifrado o de firmas; usa bibliotecas revisadas y protocolos estándar como TLS 1.3.</p>
+<h2 id="validacion-de-entradas-y-ataques-comunes">Validación de entradas y ataques comunes</h2>
+<p>Todo dato que entra a un sistema es sospechoso hasta que se valida: longitud máxima, tipo, formato permitido y rango. La <strong>lista blanca</strong> (aceptar solo lo que cumple el formato) es más segura que intentar enumerar todo lo malo.</p>
+<ul>
+<li><strong>Inyección SQL:</strong> ocurre cuando se concatenan entradas en consultas. En <a href="bases-de-datos-relacionales.html" class="enlace">Bases de datos relacionales</a> se mostró cómo los marcadores <code>?</code> tratan el dato como valor y evitan que <code>&#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;</code> cambie la consulta. Usa parametrización siempre, incluso en consultas que parecen internas.</li>
+<li><strong>Cross-Site Scripting (XSS):</strong> si una página inserta texto del usuario en HTML sin escapar, un atacante puede inyectar scripts. En un sitio estático sin entrada de usuarios no ocurre por formularios, pero sí si cargas scripts de terceros o usas <code>innerHTML</code> con datos no confiables. Escapa o usa APIs seguras del DOM y una política de seguridad de contenido (CSP) cuando corresponda.</li>
+<li><strong>Inyección de comandos:</strong> ejecutar un comando del sistema con texto del usuario (<code>os.system(&quot;ls &quot; + nombre)</code>) permite encadenar comandos. Evita el shell cuando puedas, pasa argumentos como listas (<code>subprocess.run([&quot;ls&quot;, nombre])</code>) y valida el nombre.</li>
+<li><strong>Path traversal:</strong> un parámetro como <code>../../etc/passwd</code> intenta salir de una carpeta permitida. Normaliza la ruta y comprueba que el destino resuelto permanece dentro de la carpeta base antes de abrir un archivo.</li>
+<li><strong>Deserialización insegura:</strong> no uses <code>pickle</code> ni formatos que ejecuten código para leer datos de origen no confiable; prefiere JSON con validación de esquema.</li>
+<li><strong>Recursos agotados:</strong> un cuerpo de petición gigantesco, conexiones infinitas o un bucle costoso pueden tumbar el servicio. Limita tamaño, tiempo y concurrencia; en un servicio HTTP corta la lectura y devuelve <code>413</code> cuando corresponda.</li>
+<li><strong>Control de acceso roto:</strong> no basta con autenticar; cada operación debe comprobar que el usuario tiene permiso sobre el recurso. En servicios locales sin cuentas, el control de acceso se apoya en el aislamiento de la máquina y los permisos del archivo.</li>
+<li><strong>Registros y errores:</strong> no devuelvas trazas internas ni detalles de configuración al cliente; responde con mensajes claros y guarda el detalle en registros locales con permisos restringidos.</li>
+</ul>
+<p>Un buen hábito es revisar siempre los límites del sistema: tamaño de entrada, número de registros que devuelve una consulta, puerto donde escucha y usuario con el que corre. Los ataques de denegación de servicio más simples consisten justamente en abusar de límites ausentes.</p>
+<h2 id="registros-y-bitacora-de-auditoria">Registros y bitácora de auditoría</h2>
+<p>Una <strong>bitácora de auditoría</strong> registra quién hizo qué y cuándo. Para que sea útil:</p>
+<ul>
+<li>Incluye marca de tiempo, método o acción, ruta o recurso, código de resultado y usuario si existe.</li>
+<li>No guarda secretos ni datos personales innecesarios.</li>
+<li>Los archivos de registro tienen permisos restrictivos y, si importa detectar manipulación, se puede encadenar cada entrada con un hash del registro anterior. Así, si alguien edita o borra una línea sin recalcular toda la cadena, la verificación falla.</li>
+<li>Rota y conserva los registros según su utilidad; un registro que crece sin límite llena el disco.</li>
+</ul>
+<p>El <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a> implementa exactamente esa idea: una base SQLite para los eventos, una bitácora en texto con cadena de hashes y permisos <code>600</code>, además de validación y límites de tamaño.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Pensar que HTTPS es suficiente.</strong> TLS protege el canal; no evita inyección SQL, XSS, contraseñas débiles ni un servicio expuesto con permisos amplios.</li>
+<li><strong>Guardar contraseñas con SHA-256 o MD5 simple.</strong> Se necesitan KDF lentos con sal (scrypt, Argon2, bcrypt o PBKDF2 con parámetros adecuados).</li>
+<li><strong>Usar <code>random</code> para tokens.</strong> No es criptográfico; usa <code>secrets</code>.</li>
+<li><strong>Inventar criptografía.</strong> Un algoritmo casero o modos de cifrado sin autenticación suelen romperse; usa bibliotecas estándar y TLS.</li>
+<li><strong>Hardcodear secretos o subirlos a Git.</strong> Un secreto publicado sigue viviendo en el historial aunque lo borres del último commit; rótalo.</li>
+<li><strong>Ejecutar como root o dar permisos 777.</strong> Amplía el daño de cualquier error; aplica mínimo privilegio.</li>
+<li><strong>Confiar en validaciones del cliente.</strong> El usuario controla su navegador y puede enviar peticiones directamente; valida en el servidor y en la base de datos.</li>
+<li><strong>Olvidar actualizar dependencias.</strong> Las vulnerabilidades conocidas en bibliotecas son una vía común de entrada; mantén actualizado tu entorno y revisa avisos.</li>
+<li><strong>Ignorar los registros o no protegerlos.</strong> Sin auditoría no puedes detectar abusos; con registros legibles por todos o sin control de integridad, tampoco puedes confiar en ellos.</li>
+<li><strong>Registrar contraseñas o tokens completos.</strong> Un registro filtrado se convierte en una filtración de credenciales.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta el ejemplo de <code>hashlib</code> y <code>secrets</code>. Comprueba que <code>len(derivada) == 32</code>, que <code>sha256sum</code> de <code>hola</code> coincide con el valor mostrado y que <code>token_hex(16)</code> produce 32 caracteres. ¿Por qué no usar <code>hashlib.sha256(b&quot;frase-demo&quot;)</code> directamente para guardar una contraseña? Respuesta esperada: es demasiado rápido y no tiene sal; se usa un KDF lento con sal.</li>
+<li>Ejecuta en una carpeta temporal <code>( umask 077; : &gt; privado.txt )</code> y comprueba con <code>stat</code> que el modo es <code>600</code>. Explica qué había pasado si hubieras creado el archivo antes con <code>umask 022</code>.</li>
+<li>Escribe una función de validación para un campo <code>usuario</code> que acepte de 1 a 32 caracteres <code>[a-z0-9_-]</code> y rechace mayúsculas, espacios y caracteres raros. Prueba con <code>ana</code>, <code>ana-2</code>, <code>Ana</code> y <code>ana;rm</code>. Respuesta esperada: solo los dos primeros pasan.</li>
+<li>Explica por qué <code>subprocess.run([&quot;ls&quot;, nombre])</code> es más seguro que <code>os.system(&quot;ls &quot; + nombre)</code> si <code>nombre</code> viene del usuario. Respuesta esperada: sin shell no se interpretan metacaracteres como <code>;</code>, <code>|</code> o <code>$()</code>; además se debe validar la ruta.</li>
+<li>Imagina que editas una línea de la bitácora de auditoría del proyecto para ocultar un evento. ¿Cómo detectarías el cambio? Respuesta esperada: la verificación recalcula cada hash encadenado; editar una línea cambia su hash y rompe la cadena de las siguientes.</li>
+<li>Menciona tres medidas que aplicarías antes de exponer un servicio local a una red compartida. Respuesta esperada: escuchar solo en la interfaz necesaria, exigir autenticación, usar TLS, limitar tamaño y tasa de peticiones, ejecutar con usuario sin privilegios, actualizar dependencias y revisar registros.</li>
+</ol>
+<p>Aplica estas ideas en <a href="practica-servicio-local.html" class="enlace">Práctica — servicio local</a> con permisos y bitácora, y en el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a> con validación, límites, cadena de hashes y aislamiento en <code>127.0.0.1</code>. Para el manejo de entradas en sitios web, repasa <a href="http-y-web-estatica.html" class="enlace">HTTP y web estática</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre autenticación y autorización, y por qué un servicio local sin cuentas aún necesita permisos de archivos?</li>
+<li>¿Cómo funciona una firma digital usando hash y criptografía asimétrica?</li>
+<li>¿Qué riesgos añade una dependencia de terceros y cómo se revisan sus versiones?</li>
+<li>¿Cómo cambiarías el modelo de amenazas de un servicio si pasara de escuchar en <code>127.0.0.1</code> a hacerlo en una red pública?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Esta ficha introduce conceptos y prácticas defensivas; no enseña a explotar sistemas ni sustituye una auditoría o asesoría de seguridad profesional.</li><li>No se cubre criptografía matemática, PKI completa, cumplimiento legal, normas sectoriales ni respuesta a incidentes avanzada.</li><li>Todas las prácticas se hacen en una VM o carpeta temporal con datos inventados; no uses credenciales reales ni pruebes ataques contra sistemas ajenos.</li><li>Las recomendaciones son generales y deben adaptarse al riesgo del sistema; no existe una configuración «100 % segura».</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender permisos de archivos y directorios</li><li>Comprender cómo funcionan HTTP, TCP y los sockets locales</li><li>Saber qué es una base de datos relacional y una consulta SQL</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li aria-current="step"><strong>Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La seguridad parte de identificar activos, amenazas y mitigaciones razonables según el riesgo</li><li>El mínimo privilegio reduce el daño: cada proceso y usuario debe tener solo los permisos necesarios</li><li>Los secretos no se hardcodean ni se registran; se guardan con permisos restrictivos y se rotan</li><li>Hash, cifrado y derivación de contraseñas son herramientas distintas que no se sustituyen entre sí</li><li>La validación de entradas, el aislamiento y los registros de auditoría reducen ataques comunes</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Security — <a class="enlace" href="https://csed.acm.org/security/" rel="noopener noreferrer">https://csed.acm.org/security/</a></li><li>ArchWiki — «Security» — <a class="enlace" href="https://wiki.archlinux.org/title/Security" rel="noopener noreferrer">https://wiki.archlinux.org/title/Security</a></li><li>OWASP — «OWASP Top 10» — <a class="enlace" href="https://owasp.org/www-project-top-ten/" rel="noopener noreferrer">https://owasp.org/www-project-top-ten/</a></li><li>Linux man-pages — credentials(7) — <a class="enlace" href="https://man7.org/linux/man-pages/man7/credentials.7.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man7/credentials.7.html</a></li><li>Linux man-pages — capabilities(7) — <a class="enlace" href="https://man7.org/linux/man-pages/man7/capabilities.7.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man7/capabilities.7.html</a></li><li>Linux man-pages — namespaces(7) — <a class="enlace" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man7/namespaces.7.html</a></li><li>Linux man-pages — user_namespaces(7) — <a class="enlace" href="https://man7.org/linux/man-pages/man7/user_namespaces.7.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man7/user_namespaces.7.html</a></li><li>Python Software Foundation — «hashlib — Secure hashes and message digests» — <a class="enlace" href="https://docs.python.org/es/3/library/hashlib.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/hashlib.html</a></li><li>Python Software Foundation — «secrets — Generate secure random numbers for managing secrets» — <a class="enlace" href="https://docs.python.org/es/3/library/secrets.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/secrets.html</a></li><li>Python Software Foundation — «ssl — TLS/SSL wrapper for socket objects» — <a class="enlace" href="https://docs.python.org/es/3/library/ssl.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/ssl.html</a></li><li>IETF — RFC 8446, «The Transport Layer Security (TLS) Protocol Version 1.3» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc8446" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc8446</a></li><li>MDN Web Docs — «Seguridad web» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/Security" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/Security</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="seguridad-en-sistemas">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

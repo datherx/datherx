@@ -1,11 +1,11 @@
 # Diseño de la disciplina piloto: Informática
 
-> **Estado:** diseño aprobado por delegación del usuario y Bloques A y B
-> (niveles 1 y 2) escritos en local el 2026-12-22: 1 mapa, 16 fichas de
-> disciplina, 4 prácticas y 2 proyectos (23 artículos nuevos). Todo sigue
-> **sin push y sin publicar**; los niveles 3 y 4 solo están diseñados. El
-> Bloque A quedó en un commit local (`138a5d2`); el Bloque B se valida y se
-> commitea aparte en local. Objetivo: definir qué significa «Informática
+> **Estado:** diseño aprobado por delegación del usuario y Bloques A, B y C
+> (niveles 1, 2 y 3) escritos en local el 2026-12-22: 1 mapa, 26 fichas de
+> disciplina, 7 prácticas y 3 proyectos (37 artículos nuevos). Todo sigue
+> **sin push y sin publicar**; el nivel 4 solo está diseñado. Los Bloques A y B
+> quedaron en commits locales (`138a5d2` y `0b73f86`); el Bloque C se valida y
+> se commitea aparte en local. Objetivo: definir qué significa «Informática
 > completa» en DatherX Academia y qué falta para llegar ahí con honestidad.
 
 ## 1. Decisión de alcance
@@ -215,13 +215,18 @@ Se considera completa solo cuando:
    *Estado 22-12-2026:* escrito y validado en local (más
    `proyecto-nivel-2`, con tabla hash propia, pila de deshacer y pruebas);
    pendiente revisión competente y prueba con estudiantes.
-4. **Bloque C — Nivel 3:** 10 fichas + 3 prácticas + proyecto.
+4. **Bloque C — Nivel 3:** 10 fichas + 3 prácticas + proyecto; validar y revisar.
+   *Estado 22-12-2026:* escrito y validado en local (con `practica-sql`,
+   `practica-red-local`, `practica-servicio-local` y `proyecto-nivel-3`, un
+   servicio local con SQLite, concurrencia y bitácora encadenada con hashes);
+   pendiente revisión competente y prueba con estudiantes.
 5. **Bloque D — Nivel 4 y cierre:** 8 fichas + 2 prácticas + integrador.
 6. **Auditoría final de cobertura** y, con autorización expresa, commit/push y
    publicación de la marca «completa».
 
 Cada bloque se trabaja en local, se valida con las herramientas del repo y no se
-publica ni se hace commit/push sin autorización.
+publica ni se hace push sin autorización; los commits locales forman parte del
+trabajo acordado.
 
 ## 8. Decisiones abiertas
 

@@ -45,7 +45,7 @@
       "nivel": "inicial",
       "estado": "propuesta",
       "fecha_revision": "2026-12-22",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2 y 3 tienen primera versión escrita; el nivel 4 sigue en diseño.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
@@ -207,6 +207,66 @@
       "ruta": "academy/arboles-y-grafos.html"
     },
     {
+      "id": "arquitectura-de-computadoras",
+      "slug": "arquitectura-de-computadoras",
+      "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "CPU, registros, memoria y jerarquía de almacenamiento",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo ejecuta una computadora las instrucciones de un programa, qué papel tienen los registros y por qué la jerarquía de memoria obliga a pensar en el costo de acceder a los datos.",
+      "conceptos": [
+        "El modelo de von Neumann separa CPU, memoria y entrada/salida conectadas por buses",
+        "El ciclo de instrucción busca, decodifica, ejecuta y escribe resultados",
+        "Los registros son el almacenamiento más rápido y pequeño; PC, IR, SP y registros generales son clave",
+        "La jerarquía de memoria intercambia velocidad por capacidad entre registros, caché, RAM y almacenamiento",
+        "El ensamblador que genera un compilador muestra cómo se traducen las operaciones de alto nivel"
+      ],
+      "ruta": "academy/arquitectura-de-computadoras.html"
+    },
+    {
+      "id": "arranque-de-un-sistema",
+      "slug": "arranque-de-un-sistema",
+      "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Firmware, gestor de arranque, kernel, initramfs, root y systemd",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Recorrido por la cadena de arranque de Linux en BIOS y UEFI, desde el firmware y GRUB hasta el kernel, el initramfs, el sistema de archivos raíz y systemd, con observación segura en una VM y un servicio de usuario.",
+      "conceptos": [
+        "El firmware inicializa el hardware y cede el control a un gestor de arranque",
+        "GRUB carga el kernel y su línea de comandos, que indica la raíz y opciones de arranque",
+        "El kernel monta un initramfs temporal para cargar módulos y luego cambia al sistema de archivos raíz real",
+        "systemd es el proceso init que activa unidades y targets hasta llegar al sistema usable",
+        "Los servicios de usuario se declaran como unidades y se gestionan con systemctl --user"
+      ],
+      "ruta": "academy/arranque-de-un-sistema.html"
+    },
+    {
+      "id": "bases-de-datos-relacionales",
+      "slug": "bases-de-datos-relacionales",
+      "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Modelado relacional, SQL, restricciones, transacciones e índices",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.",
+      "conceptos": [
+        "El modelo relacional organiza datos en tablas con filas, columnas, llaves y restricciones",
+        "SQL declara qué datos se quieren obtener con SELECT, JOIN, WHERE y GROUP BY",
+        "Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY impiden datos incoherentes",
+        "Las transacciones agrupan operaciones bajo las propiedades ACID y permiten confirmar o revertir",
+        "Los índices aceleran búsquedas a cambio de más espacio y trabajo de escritura"
+      ],
+      "ruta": "academy/bases-de-datos-relacionales.html"
+    },
+    {
       "id": "busqueda-y-ordenamiento",
       "slug": "busqueda-y-ordenamiento",
       "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
@@ -283,6 +343,26 @@
         "El peor caso y el caso promedio responden preguntas distintas"
       ],
       "ruta": "academy/complejidad-algoritmica.html"
+    },
+    {
+      "id": "concurrencia-y-paralelismo",
+      "slug": "concurrencia-y-paralelismo",
+      "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Condiciones de carrera, candados, hilos, procesos y sistemas distribuidos",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Por qué dos tareas que comparten datos pueden perder actualizaciones, cómo proteger secciones críticas con candados sin caer en interbloqueos, cuándo conviene usar hilos o procesos y qué retos añaden los sistemas distribuidos.",
+      "conceptos": [
+        "Varias tareas pueden intercalar sus operaciones y producir resultados distintos a los esperados",
+        "Una condición de carrera ocurre cuando el resultado depende del orden de acceso a datos compartidos",
+        "Un candado protege una sección crítica, pero candados mal ordenados pueden causar interbloqueo",
+        "Los hilos comparten memoria; los procesos separan memoria y se comunican por colas o sockets",
+        "Los sistemas distribuidos añaden latencia, fallos parciales y necesidad de idempotencia y coordinación"
+      ],
+      "ruta": "academy/concurrencia-y-paralelismo.html"
     },
     {
       "id": "control-de-flujo",
@@ -365,6 +445,46 @@
       "ruta": "academy/funciones-y-modularidad.html"
     },
     {
+      "id": "http-y-web-estatica",
+      "slug": "http-y-web-estatica",
+      "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Protocolo HTTP, sitio estático y publicación segura",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo funciona una petición HTTP, qué significan métodos, estados, encabezados y tipos MIME, cómo se compone un sitio estático con HTML, CSS y JavaScript, y cómo servirlo y publicarlo sin filtrar secretos.",
+      "conceptos": [
+        "HTTP es un protocolo de petición y respuesta con métodos, rutas, encabezados y códigos de estado",
+        "Un sitio estático entrega archivos HTML, CSS, JavaScript y recursos sin lógica de servidor propia",
+        "El código HTML, CSS y JavaScript se ejecuta en el navegador y es visible para cualquier visitante",
+        "El tipo MIME y las rutas relativas determinan cómo el navegador interpreta y enlaza los recursos",
+        "Publicar en un hosting estático exige probar antes, cuidar enlaces y no incluir secretos ni datos personales"
+      ],
+      "ruta": "academy/http-y-web-estatica.html"
+    },
+    {
+      "id": "lenguajes-y-compilacion",
+      "slug": "lenguajes-y-compilacion",
+      "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Análisis léxico, árbol sintáctico, intérpretes, bytecode y compilación en C",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.",
+      "conceptos": [
+        "El código fuente pasa por análisis léxico, sintáctico y semántico antes de ejecutarse o generarse",
+        "Los tokens son unidades mínimas con tipo y valor; el parser construye un árbol sintáctico según la gramática",
+        "Un intérprete recorre el árbol o bytecode; un compilador traduce a otro lenguaje o a código máquina",
+        "En C, gcc ejecuta preprocesado, compilación, ensamblado y enlace produciendo archivos intermedios y símbolos",
+        "Los errores de compilación, enlace y ejecución ocurren en etapas distintas y se diagnostican de forma diferente"
+      ],
+      "ruta": "academy/lenguajes-y-compilacion.html"
+    },
+    {
       "id": "listas-pilas-y-colas",
       "slug": "listas-pilas-y-colas",
       "titulo": "Listas, pilas y colas: tipos abstractos de datos",
@@ -383,6 +503,26 @@
         "collections.deque ofrece operaciones eficientes en ambos extremos"
       ],
       "ruta": "academy/listas-pilas-y-colas.html"
+    },
+    {
+      "id": "memoria-virtual-y-sistemas-de-archivos",
+      "slug": "memoria-virtual-y-sistemas-de-archivos",
+      "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Paginación, inodos, permisos y montaje de sistemas de archivos",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.",
+      "conceptos": [
+        "La memoria virtual da a cada proceso direcciones propias que se traducen a marcos de memoria física",
+        "Las páginas se cargan bajo demanda; un fallo de página puede traer datos del almacenamiento o de swap",
+        "Un sistema de archivos relaciona directorios con inodos que describen datos y metadatos",
+        "Los permisos rwx y la máscara umask controlan lectura, escritura y recorrido de directorios",
+        "Montar un sistema de archivos es conectarlo en un punto de un único árbol de directorios"
+      ],
+      "ruta": "academy/memoria-virtual-y-sistemas-de-archivos.html"
     },
     {
       "id": "memoria-y-punteros-en-c",
@@ -504,6 +644,26 @@
       "ruta": "academy/recursion.html"
     },
     {
+      "id": "redes-tcp-ip",
+      "slug": "redes-tcp-ip",
+      "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Capas de red, IP, TCP, UDP, DNS y diagnóstico en loopback",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.",
+      "conceptos": [
+        "Las redes se organizan en capas; cada capa encapsula los datos de la anterior y añade su encabezado",
+        "Una dirección IP identifica una interfaz y un puerto identifica un proceso dentro de un protocolo de transporte",
+        "TCP ofrece un flujo de bytes confiable y ordenado; UDP envía datagramas sin conexión ni garantía de entrega",
+        "DNS traduce nombres legibles a direcciones IP mediante consultas recursivas y caché",
+        "Los sockets y las herramientas de diagnóstico permiten observar conexiones y resolver fallos por capas"
+      ],
+      "ruta": "academy/redes-tcp-ip.html"
+    },
+    {
       "id": "representacion-de-datos",
       "slug": "representacion-de-datos",
       "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
@@ -522,6 +682,46 @@
         "Texto e imágenes necesitan convenciones y compresión; ninguna representación es neutral"
       ],
       "ruta": "academy/representacion-de-datos.html"
+    },
+    {
+      "id": "seguridad-en-sistemas",
+      "slug": "seguridad-en-sistemas",
+      "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Modelo de amenazas, permisos, aislamiento, secretos, criptografía práctica y validación",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.",
+      "conceptos": [
+        "La seguridad parte de identificar activos, amenazas y mitigaciones razonables según el riesgo",
+        "El mínimo privilegio reduce el daño: cada proceso y usuario debe tener solo los permisos necesarios",
+        "Los secretos no se hardcodean ni se registran; se guardan con permisos restrictivos y se rotan",
+        "Hash, cifrado y derivación de contraseñas son herramientas distintas que no se sustituyen entre sí",
+        "La validación de entradas, el aislamiento y los registros de auditoría reducen ataques comunes"
+      ],
+      "ruta": "academy/seguridad-en-sistemas.html"
+    },
+    {
+      "id": "sistemas-operativos-procesos",
+      "slug": "sistemas-operativos-procesos",
+      "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Procesos, hilos, planificación y llamadas al sistema",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.",
+      "conceptos": [
+        "El sistema operativo virtualiza la CPU y la memoria para aislar procesos",
+        "Un proceso tiene espacio de direcciones propio, registros, pila y estado gestionado por el núcleo",
+        "fork duplica el proceso actual, exec reemplaza su imagen y wait espera y recoge su estado",
+        "Los hilos comparten el espacio de direcciones pero tienen pila y registros propios",
+        "El planificador reparte tiempo de CPU entre procesos listos según políticas de turno y prioridad"
+      ],
+      "ruta": "academy/sistemas-operativos-procesos.html"
     },
     {
       "id": "tablas-hash",
@@ -830,6 +1030,67 @@
       "ruta": "academy/practica-primer-programa.html"
     },
     {
+      "id": "practica-red-local",
+      "slug": "practica-red-local",
+      "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Sockets TCP en Python, servidor HTTP estático, puertos y diagnóstico en loopback",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para crear un servidor y cliente TCP mínimos en 127.0.0.1, servir un sitio estático con python3 -m http.server, comprobar estados HTTP con curl, observar puertos con ss y resolver localhost sin salir de una VM aislada.",
+      "conceptos": [
+        "Los sockets TCP permiten intercambiar bytes entre dos procesos en la misma máquina usando loopback",
+        "Un servidor TCP escucha en una IP y un puerto; accept devuelve un socket para cada cliente",
+        "python3 -m http.server sirve archivos estáticos y responde 200 o 404 según la ruta",
+        "curl permite comprobar códigos HTTP y tipos de contenido sin navegador",
+        "ss muestra qué procesos escuchan en cada dirección y puerto"
+      ],
+      "ruta": "academy/practica-red-local.html"
+    },
+    {
+      "id": "practica-servicio-local",
+      "slug": "practica-servicio-local",
+      "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Servicio HTTP local, estado en archivo, permisos y unidad systemd de usuario",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para construir un servicio HTTP mínimo en Python que expone /salud y /contador, persiste el estado en un archivo con permisos restrictivos, lo ejecuta como unidad de systemd de usuario dentro de una VM y lo verifica con curl, ss y journalctl.",
+      "conceptos": [
+        "Un servicio HTTP local escucha en una dirección y puerto y responde según la ruta",
+        "El estado del servicio sobrevive al reinicio si se guarda en un archivo con permisos restrictivos",
+        "Una unidad .service declara comando, directorio de trabajo y política de reinicio",
+        "systemctl --user gestiona servicios del usuario sin privilegios de root",
+        "journalctl --user permite revisar la salida y los errores del servicio"
+      ],
+      "ruta": "academy/practica-servicio-local.html"
+    },
+    {
+      "id": "practica-sql",
+      "slug": "practica-sql",
+      "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Consultas, restricciones, transacciones, índices y parametrización en SQLite",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para modelar una biblioteca inventada en SQLite, consultar con JOIN y GROUP BY, comprobar restricciones de integridad, revertir transacciones, comparar planes de consulta con y sin índice y parametrizar SQL desde Python.",
+      "conceptos": [
+        "Un esquema relacional separa socios, libros y préstamos y los relaciona con llaves",
+        "JOIN combina tablas y GROUP BY resume filas; LEFT JOIN conserva las que no tienen pareja",
+        "Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY rechazan datos inválidos",
+        "Las transacciones permiten revertir cambios con ROLLBACK o confirmarlos con COMMIT",
+        "EXPLAIN QUERY PLAN muestra si una consulta recorre la tabla o aprovecha un índice",
+        "Parametrizar consultas con marcadores evita la inyección SQL"
+      ],
+      "ruta": "academy/practica-sql.html"
+    },
+    {
       "id": "practica-terminal-segura",
       "slug": "practica-terminal-segura",
       "titulo": "Práctica — sesión segura en la terminal",
@@ -907,6 +1168,27 @@
         "Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida"
       ],
       "ruta": "academy/proyecto-nivel-2.html"
+    },
+    {
+      "id": "proyecto-nivel-3",
+      "slug": "proyecto-nivel-3",
+      "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: HTTP local, SQLite, validación, permisos, concurrencia y auditoría con hashes",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Proyecto integrador del Nivel 3 para construir en una VM un servicio HTTP local en Python que guarda eventos de seguridad en SQLite, valida entradas con límites estrictos, atiende peticiones concurrentes con un candado, escribe una bitácora JSONL encadenada con SHA-256 y detecta manipulación con --verificar-bitacora.",
+      "conceptos": [
+        "Un servicio HTTP local valida método, ruta, cabeceras, tamaño y cuerpo antes de tocar el estado",
+        "SQLite con restricciones CHECK y llaves internas protege la integridad de los eventos",
+        "Un candado que cubre la escritura en base y bitácora evita intercalados entre hilos",
+        "Una cadena de hashes con hash_previo detecta ediciones en la bitácora al recalcularla",
+        "Los permisos restrictivos, escuchar solo en 127.0.0.1 y no registrar secretos reducen el riesgo",
+        "Las pruebas deben cubrir errores, concurrencia, permisos y manipulación de la bitácora"
+      ],
+      "ruta": "academy/proyecto-nivel-3.html"
     }
   ],
   "aristas": [
@@ -1135,6 +1417,160 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "prerrequisito",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "lenguajes-y-compilacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "lenguajes-y-compilacion"
+    },
+    {
+      "origen": "arquitectura-de-computadoras",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-de-computadoras",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "prerrequisito",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "memoria-virtual-y-sistemas-de-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "memoria-virtual-y-sistemas-de-archivos"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "recurso-compartido-arranque",
+      "tipo": "relacionado_con",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "recurso-compartido-arranque"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "orden-ejecucion-idioma",
+      "tipo": "relacionado_con",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "orden-ejecucion-idioma"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "arranque-de-un-sistema",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "arranque-de-un-sistema",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "tablas-hash",
+      "tipo": "prerrequisito",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "tablas-hash"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "http-y-web-estatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "practica-sql",
+      "tipo": "relacionado_con",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "practica-sql"
+    },
+    {
+      "origen": "bases-de-datos-relacionales",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "bases-de-datos-relacionales",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
       "origen": "busqueda-y-ordenamiento",
       "destino": "complejidad-algoritmica",
       "tipo": "prerrequisito",
@@ -1275,6 +1711,62 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "prerrequisito",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "prerrequisito",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "redes-tcp-ip",
+      "tipo": "relacionado_con",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "relacionado_con",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "concurrencia-y-paralelismo",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "concurrencia-y-paralelismo",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
       "origen": "control-de-flujo",
       "destino": "primer-programa-python",
       "tipo": "prerrequisito",
@@ -1366,6 +1858,111 @@
       "destino_slug": "primer-programa-python"
     },
     {
+      "origen": "http-y-web-estatica",
+      "destino": "redes-tcp-ip",
+      "tipo": "prerrequisito",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "http-y-web-estatica",
+      "destino": "academy-sin-backend",
+      "tipo": "relacionado_con",
+      "origen_slug": "http-y-web-estatica",
+      "destino_slug": "academy-sin-backend"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "prerrequisito",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "paradigmas-de-programacion",
+      "tipo": "prerrequisito",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "paradigmas-de-programacion"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "relacionado_con",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "lenguajes-y-compilacion",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "lenguajes-y-compilacion",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
       "origen": "listas-pilas-y-colas",
       "destino": "colecciones-basicas",
       "tipo": "prerrequisito",
@@ -1420,6 +2017,55 @@
       "tipo": "relacionado_con",
       "origen_slug": "listas-pilas-y-colas",
       "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "memoria-virtual-y-sistemas-de-archivos",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-virtual-y-sistemas-de-archivos",
+      "destino_slug": "proyecto-nivel-3"
     },
     {
       "origen": "memoria-y-punteros-en-c",
@@ -1625,6 +2271,69 @@
       "destino_slug": "paradigmas-de-programacion"
     },
     {
+      "origen": "redes-tcp-ip",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "prerrequisito",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "http-y-web-estatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "practica-red-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "practica-red-local"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "redes-tcp-ip",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "redes-tcp-ip",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
       "origen": "representacion-de-datos",
       "destino": "investigar-y-verificar",
       "tipo": "prerrequisito",
@@ -1651,6 +2360,118 @@
       "tipo": "fundamenta",
       "origen_slug": "representacion-de-datos",
       "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "memoria-virtual-y-sistemas-de-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "memoria-virtual-y-sistemas-de-archivos"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "redes-tcp-ip",
+      "tipo": "prerrequisito",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "relacionado_con",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "relacionado_con",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "seguridad-en-sistemas",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "seguridad-en-sistemas",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "prerrequisito",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "prerrequisito",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "memoria-virtual-y-sistemas-de-archivos",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "memoria-virtual-y-sistemas-de-archivos"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "sistemas-operativos-procesos",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistemas-operativos-procesos",
+      "destino_slug": "proyecto-nivel-3"
     },
     {
       "origen": "tablas-hash",
@@ -2122,6 +2943,153 @@
       "destino_slug": "proyecto-nivel-1"
     },
     {
+      "origen": "practica-red-local",
+      "destino": "redes-tcp-ip",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "redes-tcp-ip",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "http-y-web-estatica",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "practica-red-local",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-red-local",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "practica-red-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "practica-red-local"
+    },
+    {
+      "origen": "practica-servicio-local",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-servicio-local",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-sql",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-sql",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-sql",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-sql",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "practica-servicio-local",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-sql",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "practica-sql",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-sql",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
       "origen": "practica-terminal-segura",
       "destino": "terminal-y-archivos",
       "tipo": "prerrequisito",
@@ -2302,6 +3270,97 @@
       "tipo": "relacionado_con",
       "origen_slug": "proyecto-nivel-2",
       "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "redes-tcp-ip",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "practica-sql",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "practica-sql"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "practica-red-local",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "practica-red-local"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "practica-servicio-local",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "practica-servicio-local"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "proyecto-nivel-2"
     }
   ]
 }

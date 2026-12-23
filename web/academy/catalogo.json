@@ -57,7 +57,7 @@
     "nivel": "inicial",
     "estado": "propuesta",
     "fecha_revision": "2026-12-22",
-    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.",
+    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2 y 3 tienen primera versión escrita; el nivel 4 sigue en diseño.",
     "ruta": "academy/informatica-mapa.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/informatica-mapa.md",
     "relaciones": [
@@ -498,6 +498,228 @@
     ]
   },
   {
+    "id": "arquitectura-de-computadoras",
+    "slug": "arquitectura-de-computadoras",
+    "titulo": "Arquitectura de computadoras: CPU, registros, memoria y jerarquía",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "CPU, registros, memoria y jerarquía de almacenamiento",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo ejecuta una computadora las instrucciones de un programa, qué papel tienen los registros y por qué la jerarquía de memoria obliga a pensar en el costo de acceder a los datos.",
+    "ruta": "academy/arquitectura-de-computadoras.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/arquitectura-de-computadoras.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "memoria-y-punteros-en-c"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "lenguajes-y-compilacion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Saber representar datos en binario y hexadecimal",
+      "Entender direcciones y punteros en C a nivel básico",
+      "Poder compilar y ejecutar un programa en C en una terminal"
+    ],
+    "fundamentos": [
+      "El modelo de von Neumann separa CPU, memoria y entrada/salida conectadas por buses",
+      "El ciclo de instrucción busca, decodifica, ejecuta y escribe resultados",
+      "Los registros son el almacenamiento más rápido y pequeño; PC, IR, SP y registros generales son clave",
+      "La jerarquía de memoria intercambia velocidad por capacidad entre registros, caché, RAM y almacenamiento",
+      "El ensamblador que genera un compilador muestra cómo se traducen las operaciones de alto nivel"
+    ],
+    "fuentes": [
+      "Dive into Systems — «What von Neumann Knew: Computer Architecture» — https://diveintosystems.org/book/C5-Arch/von.html",
+      "Dive into Systems — «Computer Architecture» (capítulo 5) — https://diveintosystems.org/book/C5-Arch/index.html",
+      "Dive into Systems — «Storage and the Memory Hierarchy» — https://diveintosystems.org/book/C11-MemHierarchy/index.html",
+      "Dive into Systems — «64-bit x86 Assembly» — https://diveintosystems.org/book/C7-x86_64/index.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Architecture and Organization — https://csed.acm.org/architecture-and-organization/",
+      "GCC — «Overall Options» (compilación con -E, -S y -c) — https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+    ],
+    "limites": [
+      "No se enseña ensamblador de forma completa ni se optimizan programas; se usa x86-64 de forma ilustrativa y los registros exactos dependen de la arquitectura y del compilador.",
+      "No se cubren a detalle pipeline, predicción de ramas, caché multinivel, GPUs ni aceleradores.",
+      "Las cifras de latencia son órdenes de magnitud aproximados que varían por máquina, carga y tecnología; no son constantes universales.",
+      "Es una base para leer código y razonar sobre el costo de acceder a memoria, no un sustituto de un curso con laboratorio de arquitectura."
+    ]
+  },
+  {
+    "id": "arranque-de-un-sistema",
+    "slug": "arranque-de-un-sistema",
+    "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Firmware, gestor de arranque, kernel, initramfs, root y systemd",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Recorrido por la cadena de arranque de Linux en BIOS y UEFI, desde el firmware y GRUB hasta el kernel, el initramfs, el sistema de archivos raíz y systemd, con observación segura en una VM y un servicio de usuario.",
+    "ruta": "academy/arranque-de-un-sistema.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/arranque-de-un-sistema.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "memoria-virtual-y-sistemas-de-archivos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "recurso-compartido-arranque"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "orden-ejecucion-idioma"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender procesos y llamadas al sistema",
+      "Comprender archivos, permisos y puntos de montaje",
+      "Usar la terminal y editar archivos de configuración con cuidado"
+    ],
+    "fundamentos": [
+      "El firmware inicializa el hardware y cede el control a un gestor de arranque",
+      "GRUB carga el kernel y su línea de comandos, que indica la raíz y opciones de arranque",
+      "El kernel monta un initramfs temporal para cargar módulos y luego cambia al sistema de archivos raíz real",
+      "systemd es el proceso init que activa unidades y targets hasta llegar al sistema usable",
+      "Los servicios de usuario se declaran como unidades y se gestionan con systemctl --user"
+    ],
+    "fuentes": [
+      "ArchWiki — «Arch boot process» — https://wiki.archlinux.org/title/Arch_boot_process",
+      "GNU GRUB Manual 2.16 — https://www.gnu.org/software/grub/manual/grub/grub.html",
+      "Linux Kernel Documentation — «Using the initial RAM disk (initrd)» — https://www.kernel.org/doc/html/latest/admin-guide/initrd.html",
+      "systemd — «bootup» — https://www.freedesktop.org/software/systemd/man/latest/bootup.html",
+      "systemd — «systemd.service» — https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+      "systemd — «systemd.exec» — https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+      "Linux man-pages — systemctl(1) — https://man7.org/linux/man-pages/man1/systemctl.1.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Operating Systems — https://csed.acm.org/operating-systems/"
+    ],
+    "limites": [
+      "El recorrido se enfoca en Linux x86-64 con BIOS o UEFI y con systemd; otras plataformas y otros gestores de arranque tienen variantes.",
+      "Las prácticas de observación y de servicio de usuario se hacen en una VM desechable; no modifiques el cargador de arranque ni los servicios del sistema anfitrión.",
+      "No se cubre Secure Boot a fondo, cifrado de disco, firmas de arranque ni recuperación de sistemas dañados; se mencionan riesgos y se recomienda VM para experimentar.",
+      "Los comandos para regenerar la configuración de GRUB varían entre distribuciones (por ejemplo `grub-mkconfig` frente a `update-grub`); consulta la documentación de la tuya."
+    ]
+  },
+  {
+    "id": "bases-de-datos-relacionales",
+    "slug": "bases-de-datos-relacionales",
+    "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Modelado relacional, SQL, restricciones, transacciones e índices",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.",
+    "ruta": "academy/bases-de-datos-relacionales.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/bases-de-datos-relacionales.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "tablas-hash"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-sql"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender tablas y asociaciones clave-valor",
+      "Manejar la terminal y archivos",
+      "Comprender claves primarias y búsqueda por clave a nivel básico"
+    ],
+    "fundamentos": [
+      "El modelo relacional organiza datos en tablas con filas, columnas, llaves y restricciones",
+      "SQL declara qué datos se quieren obtener con SELECT, JOIN, WHERE y GROUP BY",
+      "Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY impiden datos incoherentes",
+      "Las transacciones agrupan operaciones bajo las propiedades ACID y permiten confirmar o revertir",
+      "Los índices aceleran búsquedas a cambio de más espacio y trabajo de escritura"
+    ],
+    "fuentes": [
+      "SQLite — «SELECT» — https://www.sqlite.org/lang_select.html",
+      "SQLite — «CREATE TABLE» — https://www.sqlite.org/lang_createtable.html",
+      "SQLite — «Transactions» — https://www.sqlite.org/lang_transaction.html",
+      "SQLite — «Foreign Key Support» — https://www.sqlite.org/foreignkeys.html",
+      "SQLite — «Datatypes In SQLite» — https://www.sqlite.org/datatype3.html",
+      "SQLite — «CREATE INDEX» — https://www.sqlite.org/lang_createindex.html",
+      "SQLite — «Query Planning» — https://www.sqlite.org/queryplanner.html",
+      "PostgreSQL — «The SQL Language» (tutorial) — https://www.postgresql.org/docs/current/tutorial-sql.html",
+      "PostgreSQL — «Transactions» — https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "PostgreSQL — «Indexes» — https://www.postgresql.org/docs/current/indexes-intro.html",
+      "Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — https://docs.python.org/es/3/library/sqlite3.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Data Management — https://csed.acm.org/data-management/"
+    ],
+    "limites": [
+      "Los ejemplos usan SQLite 3, una base de datos embebida sin servidor; PostgreSQL y MySQL tienen diferencias de tipos, permisos y administración que se mencionan pero no se enseñan a fondo.",
+      "No se cubren administración de bases de datos, replicación, respaldos a gran escala ni ajuste de rendimiento avanzado.",
+      "Las prácticas usan datos inventados en una carpeta temporal; no guardes datos personales reales.",
+      "Las transacciones se explican a nivel introductorio; los niveles de aislamiento y su interacción con la concurrencia se conectan con la ficha de concurrencia y el proyecto."
+    ]
+  },
+  {
     "id": "busqueda-y-ordenamiento",
     "slug": "busqueda-y-ordenamiento",
     "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
@@ -731,6 +953,82 @@
     ]
   },
   {
+    "id": "concurrencia-y-paralelismo",
+    "slug": "concurrencia-y-paralelismo",
+    "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Condiciones de carrera, candados, hilos, procesos y sistemas distribuidos",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Por qué dos tareas que comparten datos pueden perder actualizaciones, cómo proteger secciones críticas con candados sin caer en interbloqueos, cuándo conviene usar hilos o procesos y qué retos añaden los sistemas distribuidos.",
+    "ruta": "academy/concurrencia-y-paralelismo.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/concurrencia-y-paralelismo.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "listas-pilas-y-colas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender procesos, hilos y cambios de contexto",
+      "Saber qué es una cola FIFO y cómo se usa",
+      "Escribir y probar funciones en Python"
+    ],
+    "fundamentos": [
+      "Varias tareas pueden intercalar sus operaciones y producir resultados distintos a los esperados",
+      "Una condición de carrera ocurre cuando el resultado depende del orden de acceso a datos compartidos",
+      "Un candado protege una sección crítica, pero candados mal ordenados pueden causar interbloqueo",
+      "Los hilos comparten memoria; los procesos separan memoria y se comunican por colas o sockets",
+      "Los sistemas distribuidos añaden latencia, fallos parciales y necesidad de idempotencia y coordinación"
+    ],
+    "fuentes": [
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Concurrency: An Introduction» — https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Lock-based Data Structures» — https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+      "Dive into Systems — «Leveraging Shared Memory in the Multicore Era» — https://diveintosystems.org/book/C14-SharedMemory/index.html",
+      "Dive into Systems — «Parallel Programming» — https://diveintosystems.org/book/C15-Parallel/index.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Parallel and Distributed Computing — https://csed.acm.org/parallel-and-distributed-computing/",
+      "Python Software Foundation — «threading — Thread-based parallelism» — https://docs.python.org/es/3/library/threading.html",
+      "Python Software Foundation — «multiprocessing — Process-based parallelism» — https://docs.python.org/es/3/library/multiprocessing.html",
+      "Linux man-pages — pthreads(7) — https://man7.org/linux/man-pages/man7/pthreads.7.html"
+    ],
+    "limites": [
+      "Los ejemplos usan Python y se ejecutan en una VM o carpeta temporal; no se administran hilos del sistema anfitrión.",
+      "Los sistemas distribuidos se presentan como introducción conceptual; no se implementa consenso, replicación ni tolerancia a particiones de red.",
+      "El GIL de CPython depende de la versión y de si se usa una compilación con hilos nativos opcional; aquí se explica el caso clásico y se recomienda medir en tu entorno.",
+      "Las condiciones de carrera no siempre aparecen en cada ejecución; los ejemplos usan barreras para hacer visible un intercalado concreto, no para demostrar que todos los programas fallan siempre."
+    ]
+  },
+  {
     "id": "control-de-flujo",
     "slug": "control-de-flujo",
     "titulo": "Control de flujo: decisiones, ciclos y casos límite",
@@ -939,6 +1237,163 @@
     ]
   },
   {
+    "id": "http-y-web-estatica",
+    "slug": "http-y-web-estatica",
+    "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Protocolo HTTP, sitio estático y publicación segura",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo funciona una petición HTTP, qué significan métodos, estados, encabezados y tipos MIME, cómo se compone un sitio estático con HTML, CSS y JavaScript, y cómo servirlo y publicarlo sin filtrar secretos.",
+    "ruta": "academy/http-y-web-estatica.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/http-y-web-estatica.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "academy-sin-backend"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender TCP/IP, direcciones y puertos a nivel básico",
+      "Manejar la terminal, rutas y archivos",
+      "Poder editar un archivo de texto y ejecutar comandos en una carpeta temporal"
+    ],
+    "fundamentos": [
+      "HTTP es un protocolo de petición y respuesta con métodos, rutas, encabezados y códigos de estado",
+      "Un sitio estático entrega archivos HTML, CSS, JavaScript y recursos sin lógica de servidor propia",
+      "El código HTML, CSS y JavaScript se ejecuta en el navegador y es visible para cualquier visitante",
+      "El tipo MIME y las rutas relativas determinan cómo el navegador interpreta y enlaza los recursos",
+      "Publicar en un hosting estático exige probar antes, cuidar enlaces y no incluir secretos ni datos personales"
+    ],
+    "fuentes": [
+      "IETF — RFC 9110, «HTTP Semantics» — https://www.rfc-editor.org/rfc/rfc9110",
+      "IETF — RFC 9112, «HTTP/1.1» — https://www.rfc-editor.org/rfc/rfc9112",
+      "MDN Web Docs — «Descripción general de HTTP» — https://developer.mozilla.org/es/docs/Web/HTTP/Overview",
+      "MDN Web Docs — «Métodos de petición HTTP» — https://developer.mozilla.org/es/docs/Web/HTTP/Methods",
+      "MDN Web Docs — «Códigos de estado de respuesta HTTP» — https://developer.mozilla.org/es/docs/Web/HTTP/Status",
+      "MDN Web Docs — «Tipos MIME» — https://developer.mozilla.org/es/docs/Web/HTTP/Basics_of_HTTP/MIME_types",
+      "MDN Web Docs — «¿Cómo funciona la Web?» — https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/How_the_Web_works",
+      "MDN Web Docs — «HTML» — https://developer.mozilla.org/es/docs/Web/HTML",
+      "MDN Web Docs — «CSS» — https://developer.mozilla.org/es/docs/Web/CSS",
+      "MDN Web Docs — «JavaScript» — https://developer.mozilla.org/es/docs/Web/JavaScript",
+      "Documentación de GitHub — «¿Qué es GitHub Pages?» — https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Specialized Platform Development — https://csed.acm.org/specialized-platform-development/"
+    ],
+    "limites": [
+      "No se estudian aplicaciones con backend, sesiones, bases de datos remotas, autenticación ni frameworks de JavaScript.",
+      "La accesibilidad web se presenta como principio y se profundiza en el Nivel 4; aquí solo se aplican bases como idioma, estructura y texto alternativo.",
+      "La publicación se explica con hosting estático (como GitHub Pages) sin ejecutar despliegues reales ni pedir credenciales.",
+      "Las cabeceras exactas que muestra `http.server` cambian entre versiones de Python y sistemas; el ejemplo se centra en el código de estado y el tipo de contenido."
+    ]
+  },
+  {
+    "id": "lenguajes-y-compilacion",
+    "slug": "lenguajes-y-compilacion",
+    "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Análisis léxico, árbol sintáctico, intérpretes, bytecode y compilación en C",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.",
+    "ruta": "academy/lenguajes-y-compilacion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/lenguajes-y-compilacion.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "memoria-y-punteros-en-c"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "paradigmas-de-programacion"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "arquitectura-de-computadoras"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Saber programar funciones y estructuras básicas en Python y C",
+      "Entender la memoria, los punteros y la pila de llamadas",
+      "Distinguir paradigmas imperativo, orientado a objetos y funcional a nivel introductorio"
+    ],
+    "fundamentos": [
+      "El código fuente pasa por análisis léxico, sintáctico y semántico antes de ejecutarse o generarse",
+      "Los tokens son unidades mínimas con tipo y valor; el parser construye un árbol sintáctico según la gramática",
+      "Un intérprete recorre el árbol o bytecode; un compilador traduce a otro lenguaje o a código máquina",
+      "En C, gcc ejecuta preprocesado, compilación, ensamblado y enlace produciendo archivos intermedios y símbolos",
+      "Los errores de compilación, enlace y ejecución ocurren en etapas distintas y se diagnostican de forma diferente"
+    ],
+    "fuentes": [
+      "Robert Nystrom — Crafting Interpreters — https://craftinginterpreters.com/",
+      "Robert Nystrom — Crafting Interpreters, «Scanning» — https://craftinginterpreters.com/scanning.html",
+      "Robert Nystrom — Crafting Interpreters, «Parsing Expressions» — https://craftinginterpreters.com/parsing-expressions.html",
+      "Robert Nystrom — Crafting Interpreters, «Evaluating Expressions» — https://craftinginterpreters.com/evaluating-expressions.html",
+      "Python Software Foundation — «dis — Disassembler for Python bytecode» — https://docs.python.org/es/3/library/dis.html",
+      "Python Software Foundation — «ast — Abstract syntax trees» — https://docs.python.org/es/3/library/ast.html",
+      "Python Software Foundation — «Análisis léxico» — https://docs.python.org/es/3/reference/lexical_analysis.html",
+      "GCC — «Overall Options» — https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+      "GCC — «Preprocessor Options» — https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html",
+      "GCC — «Link Options» — https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html",
+      "Linux man-pages — ld(1) — https://man7.org/linux/man-pages/man1/ld.1.html",
+      "Linux man-pages — nm(1) — https://man7.org/linux/man-pages/man1/nm.1.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Foundations of Programming Languages — https://csed.acm.org/programming-languages/"
+    ],
+    "limites": [
+      "No se implementa un compilador completo ni un lenguaje nuevo; se estudian las etapas con ejemplos pequeños de Python y C.",
+      "No se cubren optimización avanzada, análisis estático formal, sistemas de tipos avanzados ni generación de código para múltiples arquitecturas.",
+      "Los ejemplos de C usan GCC y Linux x86-64; otros compiladores (Clang, MSVC) y sistemas (Windows, macOS) generan objetos y símbolos con formatos distintos.",
+      "El desensamblado de bytecode de Python cambia entre versiones; se explica el concepto y se enlaza la documentación en lugar de memorizar opcodes."
+    ]
+  },
+  {
     "id": "listas-pilas-y-colas",
     "slug": "listas-pilas-y-colas",
     "titulo": "Listas, pilas y colas: tipos abstractos de datos",
@@ -1009,6 +1464,80 @@
       "`collections.deque` está implementada en C y tiene su propio comportamiento; aquí se usa como caja confiable, no se reproduce su código interno.",
       "No cubre colas con prioridad, colas dobles completas ni estructuras concurrentes.",
       "Los ejemplos usan datos pequeños y no representan cargas reales de servidores o sistemas operativos."
+    ]
+  },
+  {
+    "id": "memoria-virtual-y-sistemas-de-archivos",
+    "slug": "memoria-virtual-y-sistemas-de-archivos",
+    "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Paginación, inodos, permisos y montaje de sistemas de archivos",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.",
+    "ruta": "academy/memoria-virtual-y-sistemas-de-archivos.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/memoria-virtual-y-sistemas-de-archivos.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "arranque-de-un-sistema"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender procesos y llamadas al sistema",
+      "Saber qué es una dirección de memoria y un puntero",
+      "Usar rutas, archivos y comandos básicos de terminal"
+    ],
+    "fundamentos": [
+      "La memoria virtual da a cada proceso direcciones propias que se traducen a marcos de memoria física",
+      "Las páginas se cargan bajo demanda; un fallo de página puede traer datos del almacenamiento o de swap",
+      "Un sistema de archivos relaciona directorios con inodos que describen datos y metadatos",
+      "Los permisos rwx y la máscara umask controlan lectura, escritura y recorrido de directorios",
+      "Montar un sistema de archivos es conectarlo en un punto de un único árbol de directorios"
+    ],
+    "fuentes": [
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: Address Spaces» — https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf",
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Files and Directories» — https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf",
+      "Dive into Systems — «The Operating System» (memoria virtual y archivos) — https://diveintosystems.org/book/C13-OS/index.html",
+      "Dive into Systems — «Virtual Memory» — https://diveintosystems.org/book/C13-OS/vm.html",
+      "Dive into Systems — «File Systems» — https://diveintosystems.org/book/C13-OS/filesys.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Systems Fundamentals — https://csed.acm.org/knowledge-area-subcommittees/systems-fundamentals",
+      "Linux Kernel Documentation — «ext4 Data Structures and Algorithms» — https://www.kernel.org/doc/html/latest/filesystems/ext4/index.html",
+      "Linux man-pages — inode(7) — https://man7.org/linux/man-pages/man7/inode.7.html",
+      "Linux man-pages — chmod(1) — https://man7.org/linux/man-pages/man1/chmod.1.html",
+      "Linux man-pages — fstab(5) — https://man7.org/linux/man-pages/man5/fstab.5.html"
+    ],
+    "limites": [
+      "El montaje con imagen loop se practica solo en una VM o contenedor desechable; no montes imágenes ni cambies montajes en el sistema anfitrión.",
+      "Se describe ext4 como ejemplo concreto; otros sistemas de archivos (FAT, NTFS, Btrfs, XFS) tienen estructuras distintas.",
+      "No se cubren RAIDs, cifrado de disco completo, cuotas ni depuración de sistemas de archivos dañados.",
+      "La traducción de direcciones se explica de forma conceptual; no se implementa un simulador de tablas de páginas ni se estudian TLB avanzados."
     ]
   },
   {
@@ -1368,6 +1897,89 @@
     ]
   },
   {
+    "id": "redes-tcp-ip",
+    "slug": "redes-tcp-ip",
+    "titulo": "Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Capas de red, IP, TCP, UDP, DNS y diagnóstico en loopback",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.",
+    "ruta": "academy/redes-tcp-ip.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/redes-tcp-ip.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "sistemas-operativos-procesos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-red-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender procesos y llamadas al sistema",
+      "Saber representar datos en binario y usar puertos y protocolos como conceptos básicos de terminal",
+      "Manejar la terminal y archivos de configuración"
+    ],
+    "fundamentos": [
+      "Las redes se organizan en capas; cada capa encapsula los datos de la anterior y añade su encabezado",
+      "Una dirección IP identifica una interfaz y un puerto identifica un proceso dentro de un protocolo de transporte",
+      "TCP ofrece un flujo de bytes confiable y ordenado; UDP envía datagramas sin conexión ni garantía de entrega",
+      "DNS traduce nombres legibles a direcciones IP mediante consultas recursivas y caché",
+      "Los sockets y las herramientas de diagnóstico permiten observar conexiones y resolver fallos por capas"
+    ],
+    "fuentes": [
+      "IETF — RFC 791, «Internet Protocol» — https://www.rfc-editor.org/rfc/rfc791",
+      "IETF — RFC 9293, «Transmission Control Protocol (TCP)» — https://www.rfc-editor.org/rfc/rfc9293",
+      "IETF — RFC 768, «User Datagram Protocol» — https://www.rfc-editor.org/rfc/rfc768",
+      "IETF — RFC 1034, «Domain Names - Concepts and Facilities» — https://www.rfc-editor.org/rfc/rfc1034",
+      "IETF — RFC 1035, «Domain Names - Implementation and Specification» — https://www.rfc-editor.org/rfc/rfc1035",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Networking and Communication — https://csed.acm.org/networking-and-communication/",
+      "ArchWiki — «Network configuration» — https://wiki.archlinux.org/title/Network_configuration",
+      "Linux man-pages — ip(8) — https://man7.org/linux/man-pages/man8/ip.8.html",
+      "Linux man-pages — ss(8) — https://man7.org/linux/man-pages/man8/ss.8.html",
+      "Python Software Foundation — «socket — Low-level networking interface» — https://docs.python.org/es/3/library/socket.html",
+      "Python Software Foundation — «Socket Programming HOWTO» — https://docs.python.org/es/3/howto/sockets.html"
+    ],
+    "limites": [
+      "Las prácticas se hacen solo con la interfaz local (loopback) dentro de una VM o contenedor aislado; no se escanean redes ni dispositivos ajenos.",
+      "No se profundiza en protocolos de enrutamiento, BGP, Wi-Fi, IPv6 avanzado, TLS ni en el diseño interno de DNS.",
+      "Las salidas de comandos de red varían según la máquina, la distribución y el entorno; se explican las columnas, no valores concretos.",
+      "No sustituye una certificación de redes ni enseña a administrar un cortafuegos de producción; es una base práctica para programar y diagnosticar servicios locales."
+    ]
+  },
+  {
     "id": "representacion-de-datos",
     "slug": "representacion-de-datos",
     "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
@@ -1421,6 +2033,162 @@
       "Las imágenes y el sonido se presentan como ejemplos; no es un curso de formatos multimedia.",
       "Los ejemplos usan enteros y flotantes de Python. Otros lenguajes usan tamaños fijos distintos y pueden desbordarse antes.",
       "UTF-8 es una convención entre varias; no todos los sistemas, archivos antiguos o protocolos usan la misma codificación."
+    ]
+  },
+  {
+    "id": "seguridad-en-sistemas",
+    "slug": "seguridad-en-sistemas",
+    "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Modelo de amenazas, permisos, aislamiento, secretos, criptografía práctica y validación",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.",
+    "ruta": "academy/seguridad-en-sistemas.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/seguridad-en-sistemas.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "memoria-virtual-y-sistemas-de-archivos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "concurrencia-y-paralelismo"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender permisos de archivos y directorios",
+      "Comprender cómo funcionan HTTP, TCP y los sockets locales",
+      "Saber qué es una base de datos relacional y una consulta SQL"
+    ],
+    "fundamentos": [
+      "La seguridad parte de identificar activos, amenazas y mitigaciones razonables según el riesgo",
+      "El mínimo privilegio reduce el daño: cada proceso y usuario debe tener solo los permisos necesarios",
+      "Los secretos no se hardcodean ni se registran; se guardan con permisos restrictivos y se rotan",
+      "Hash, cifrado y derivación de contraseñas son herramientas distintas que no se sustituyen entre sí",
+      "La validación de entradas, el aislamiento y los registros de auditoría reducen ataques comunes"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Security — https://csed.acm.org/security/",
+      "ArchWiki — «Security» — https://wiki.archlinux.org/title/Security",
+      "OWASP — «OWASP Top 10» — https://owasp.org/www-project-top-ten/",
+      "Linux man-pages — credentials(7) — https://man7.org/linux/man-pages/man7/credentials.7.html",
+      "Linux man-pages — capabilities(7) — https://man7.org/linux/man-pages/man7/capabilities.7.html",
+      "Linux man-pages — namespaces(7) — https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "Linux man-pages — user_namespaces(7) — https://man7.org/linux/man-pages/man7/user_namespaces.7.html",
+      "Python Software Foundation — «hashlib — Secure hashes and message digests» — https://docs.python.org/es/3/library/hashlib.html",
+      "Python Software Foundation — «secrets — Generate secure random numbers for managing secrets» — https://docs.python.org/es/3/library/secrets.html",
+      "Python Software Foundation — «ssl — TLS/SSL wrapper for socket objects» — https://docs.python.org/es/3/library/ssl.html",
+      "IETF — RFC 8446, «The Transport Layer Security (TLS) Protocol Version 1.3» — https://www.rfc-editor.org/rfc/rfc8446",
+      "MDN Web Docs — «Seguridad web» — https://developer.mozilla.org/es/docs/Web/Security"
+    ],
+    "limites": [
+      "Esta ficha introduce conceptos y prácticas defensivas; no enseña a explotar sistemas ni sustituye una auditoría o asesoría de seguridad profesional.",
+      "No se cubre criptografía matemática, PKI completa, cumplimiento legal, normas sectoriales ni respuesta a incidentes avanzada.",
+      "Todas las prácticas se hacen en una VM o carpeta temporal con datos inventados; no uses credenciales reales ni pruebes ataques contra sistemas ajenos.",
+      "Las recomendaciones son generales y deben adaptarse al riesgo del sistema; no existe una configuración «100 % segura»."
+    ]
+  },
+  {
+    "id": "sistemas-operativos-procesos",
+    "slug": "sistemas-operativos-procesos",
+    "titulo": "Sistemas operativos: procesos, hilos, planificación y llamadas al sistema",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Procesos, hilos, planificación y llamadas al sistema",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.",
+    "ruta": "academy/sistemas-operativos-procesos.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/sistemas-operativos-procesos.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "arquitectura-de-computadoras"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "memoria-y-punteros-en-c"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "memoria-virtual-y-sistemas-de-archivos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "concurrencia-y-paralelismo"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "arranque-de-un-sistema"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Entender qué es una dirección de memoria y qué guarda la pila",
+      "Saber usar la terminal, archivos y procesos en segundo plano",
+      "Haber leído Arquitectura de computadoras o distinguir CPU, registros y memoria"
+    ],
+    "fundamentos": [
+      "El sistema operativo virtualiza la CPU y la memoria para aislar procesos",
+      "Un proceso tiene espacio de direcciones propio, registros, pila y estado gestionado por el núcleo",
+      "fork duplica el proceso actual, exec reemplaza su imagen y wait espera y recoge su estado",
+      "Los hilos comparten el espacio de direcciones pero tienen pila y registros propios",
+      "El planificador reparte tiempo de CPU entre procesos listos según políticas de turno y prioridad"
+    ],
+    "fuentes": [
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — Operating Systems: Three Easy Pieces, «A Dialogue on the Book» — https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-threeeasy.pdf",
+      "Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: The Process» — https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      "Dive into Systems — «The Operating System» — https://diveintosystems.org/book/C13-OS/index.html",
+      "Dive into Systems — «Processes» — https://diveintosystems.org/book/C13-OS/processes.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Operating Systems — https://csed.acm.org/operating-systems/",
+      "Linux man-pages — fork(2) — https://man7.org/linux/man-pages/man2/fork.2.html",
+      "Linux man-pages — execve(2) — https://man7.org/linux/man-pages/man2/execve.2.html",
+      "Linux man-pages — wait(2) — https://man7.org/linux/man-pages/man2/wait.2.html"
+    ],
+    "limites": [
+      "Los ejemplos son de Linux y POSIX; Windows y macOS tienen interfaces distintas aunque conceptos equivalentes.",
+      "Las prácticas se hacen en una VM o contenedor desechable con procesos propios; no se administran servicios del sistema anfitrión.",
+      "No se estudia a fondo el planificador interno de Linux ni se mide latencia de cambio de contexto; se explica el modelo y se usan herramientas de observación.",
+      "No se cubren seguridad de procesos, contenedores ni virtualización completa; eso se conecta con otras fichas del nivel."
     ]
   },
   {
@@ -2294,6 +3062,224 @@
     ]
   },
   {
+    "id": "practica-red-local",
+    "slug": "practica-red-local",
+    "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Sockets TCP en Python, servidor HTTP estático, puertos y diagnóstico en loopback",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para crear un servidor y cliente TCP mínimos en 127.0.0.1, servir un sitio estático con python3 -m http.server, comprobar estados HTTP con curl, observar puertos con ss y resolver localhost sin salir de una VM aislada.",
+    "ruta": "academy/practica-red-local.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-red-local.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Redes TCP/IP",
+      "Haber leído HTTP y web estática",
+      "Tener Python 3, curl, ip y ss en una VM, contenedor o entorno de práctica"
+    ],
+    "fundamentos": [
+      "Los sockets TCP permiten intercambiar bytes entre dos procesos en la misma máquina usando loopback",
+      "Un servidor TCP escucha en una IP y un puerto; accept devuelve un socket para cada cliente",
+      "python3 -m http.server sirve archivos estáticos y responde 200 o 404 según la ruta",
+      "curl permite comprobar códigos HTTP y tipos de contenido sin navegador",
+      "ss muestra qué procesos escuchan en cada dirección y puerto"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «socket — Low-level networking interface» — https://docs.python.org/es/3/library/socket.html",
+      "Python Software Foundation — «Socket Programming HOWTO» — https://docs.python.org/es/3/howto/sockets.html",
+      "Python Software Foundation — «http.server — HTTP servers» — https://docs.python.org/es/3/library/http.server.html",
+      "Python Software Foundation — «ipaddress — IPv4/IPv6 manipulation library» — https://docs.python.org/es/3/library/ipaddress.html",
+      "Linux man-pages — ss(8) — https://man7.org/linux/man-pages/man8/ss.8.html",
+      "Linux man-pages — ip(8) — https://man7.org/linux/man-pages/man8/ip.8.html",
+      "IETF — RFC 9110, «HTTP Semantics» — https://www.rfc-editor.org/rfc/rfc9110",
+      "ArchWiki — «Network configuration» — https://wiki.archlinux.org/title/Network_configuration"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: todo se ejecuta en loopback dentro de una VM o carpeta temporal; no se escanea ni se contacta ninguna red ni dispositivo ajeno.",
+      "No se practican DNS externo, enrutamiento, Wi-Fi, TLS, HTTP/2 ni servidores web de producción.",
+      "Las salidas exactas de ip, ss, curl y http.server cambian según la versión y el sistema; se explica qué mirar en cada una.",
+      "python3 -m http.server es solo para desarrollo y pruebas locales; no está pensado para exponerse en una red."
+    ]
+  },
+  {
+    "id": "practica-servicio-local",
+    "slug": "practica-servicio-local",
+    "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Servicio HTTP local, estado en archivo, permisos y unidad systemd de usuario",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para construir un servicio HTTP mínimo en Python que expone /salud y /contador, persiste el estado en un archivo con permisos restrictivos, lo ejecuta como unidad de systemd de usuario dentro de una VM y lo verifica con curl, ss y journalctl.",
+    "ruta": "academy/practica-servicio-local.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-servicio-local.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "arranque-de-un-sistema"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "arranque-de-un-sistema"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-red-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Arranque de un sistema y HTTP y web estática",
+      "Haber leído Seguridad en sistemas o aplicar permisos y mínimo privilegio",
+      "Tener Python 3, curl y systemd en una VM o contenedor desechable con sesión de usuario"
+    ],
+    "fundamentos": [
+      "Un servicio HTTP local escucha en una dirección y puerto y responde según la ruta",
+      "El estado del servicio sobrevive al reinicio si se guarda en un archivo con permisos restrictivos",
+      "Una unidad .service declara comando, directorio de trabajo y política de reinicio",
+      "systemctl --user gestiona servicios del usuario sin privilegios de root",
+      "journalctl --user permite revisar la salida y los errores del servicio"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «http.server — HTTP servers» — https://docs.python.org/es/3/library/http.server.html",
+      "Python Software Foundation — «pathlib — Object-oriented filesystem paths» — https://docs.python.org/es/3/library/pathlib.html",
+      "systemd — «systemd.service» — https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+      "systemd — «systemd.exec» — https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+      "systemd — «systemd.unit» — https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html",
+      "Linux man-pages — systemctl(1) — https://man7.org/linux/man-pages/man1/systemctl.1.html",
+      "Linux man-pages — journalctl(1) — https://man7.org/linux/man-pages/man1/journalctl.1.html",
+      "ArchWiki — «systemd/User» — https://wiki.archlinux.org/title/Systemd/User"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: se ejecuta dentro de una VM desechable con tu usuario normal; no modifica unidades del sistema ni usa sudo.",
+      "La unidad de ejemplo se verificó sintácticamente con systemd-analyze verify; la prueba con systemctl --user y journalctl la haces tú dentro de la VM.",
+      "El servicio es de un solo hilo y no está pensado para producción ni para exponerse fuera de 127.0.0.1; la concurrencia y las pruebas se amplían en el Proyecto de Nivel 3.",
+      "La ruta /usr/bin/python3 depende de tu sistema; compruébala con command -v python3 y ajusta ExecStart si hace falta."
+    ]
+  },
+  {
+    "id": "practica-sql",
+    "slug": "practica-sql",
+    "titulo": "Práctica — bases de datos SQL con biblioteca inventada",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Consultas, restricciones, transacciones, índices y parametrización en SQLite",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para modelar una biblioteca inventada en SQLite, consultar con JOIN y GROUP BY, comprobar restricciones de integridad, revertir transacciones, comparar planes de consulta con y sin índice y parametrizar SQL desde Python.",
+    "ruta": "academy/practica-sql.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-sql.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Bases de datos relacionales",
+      "Manejar la terminal y archivos",
+      "Tener sqlite3 y Python 3 en una VM, contenedor o carpeta temporal desechable"
+    ],
+    "fundamentos": [
+      "Un esquema relacional separa socios, libros y préstamos y los relaciona con llaves",
+      "JOIN combina tablas y GROUP BY resume filas; LEFT JOIN conserva las que no tienen pareja",
+      "Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY rechazan datos inválidos",
+      "Las transacciones permiten revertir cambios con ROLLBACK o confirmarlos con COMMIT",
+      "EXPLAIN QUERY PLAN muestra si una consulta recorre la tabla o aprovecha un índice",
+      "Parametrizar consultas con marcadores evita la inyección SQL"
+    ],
+    "fuentes": [
+      "SQLite — «Command Line Shell For SQLite» — https://www.sqlite.org/cli.html",
+      "SQLite — «SELECT» — https://www.sqlite.org/lang_select.html",
+      "SQLite — «CREATE TABLE» — https://www.sqlite.org/lang_createtable.html",
+      "SQLite — «Transactions» — https://www.sqlite.org/lang_transaction.html",
+      "SQLite — «Foreign Key Support» — https://www.sqlite.org/foreignkeys.html",
+      "SQLite — «CREATE INDEX» — https://www.sqlite.org/lang_createindex.html",
+      "SQLite — «Query Planning» — https://www.sqlite.org/queryplanner.html",
+      "PostgreSQL — «The SQL Language» (tutorial) — https://www.postgresql.org/docs/current/tutorial-sql.html",
+      "Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — https://docs.python.org/es/3/library/sqlite3.html"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: se ejecuta en una VM, contenedor o carpeta temporal con datos inventados; no usa sudo ni datos personales.",
+      "SQLite es una base embebida sin servidor; PostgreSQL y MySQL tienen más tipos, permisos y administración que no se practican aquí.",
+      "Los resultados mostrados corresponden a SQLite 3.55 en Linux x86-64; la versión puede cambiar detalles de formato o del plan de consulta.",
+      "No se cubren respaldos, replicación, ajuste de servidores ni transacciones concurrentes entre procesos."
+    ]
+  },
+  {
     "id": "practica-terminal-segura",
     "slug": "practica-terminal-segura",
     "titulo": "Práctica — sesión segura en la terminal",
@@ -2559,6 +3545,109 @@
       "Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos y datos inventados. No usa datos personales ni requiere publicar en internet.",
       "La tabla hash tiene capacidad fija y no redimensiona; es un ejercicio para entender colisiones, no una alternativa a dict en producción.",
       "No hay persistencia en disco: cada ejecución empieza con un almacén vacío y el estado vive solo en memoria durante el procesamiento del archivo.",
+      "La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes."
+    ]
+  },
+  {
+    "id": "proyecto-nivel-3",
+    "slug": "proyecto-nivel-3",
+    "titulo": "Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Proyecto integrador: HTTP local, SQLite, validación, permisos, concurrencia y auditoría con hashes",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Proyecto integrador del Nivel 3 para construir en una VM un servicio HTTP local en Python que guarda eventos de seguridad en SQLite, valida entradas con límites estrictos, atiende peticiones concurrentes con un candado, escribe una bitácora JSONL encadenada con SHA-256 y detecta manipulación con --verificar-bitacora.",
+    "ruta": "academy/proyecto-nivel-3.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-3.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "redes-tcp-ip"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "concurrencia-y-paralelismo"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "arranque-de-un-sistema"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "practica-sql"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "practica-red-local"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "practica-servicio-local"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-2"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Sistemas operativos, Redes TCP/IP, HTTP y web estática, Bases de datos relacionales, Concurrencia y paralelismo y Seguridad en sistemas",
+      "Haber completado las prácticas de SQL, red local y servicio local, o demostrar lo equivalente",
+      "Escribir Python con la biblioteca estándar, usar sqlite3 y probar con subprocess",
+      "Tener Python 3 y Git en una VM o contenedor de práctica"
+    ],
+    "fundamentos": [
+      "Un servicio HTTP local valida método, ruta, cabeceras, tamaño y cuerpo antes de tocar el estado",
+      "SQLite con restricciones CHECK y llaves internas protege la integridad de los eventos",
+      "Un candado que cubre la escritura en base y bitácora evita intercalados entre hilos",
+      "Una cadena de hashes con hash_previo detecta ediciones en la bitácora al recalcularla",
+      "Los permisos restrictivos, escuchar solo en 127.0.0.1 y no registrar secretos reducen el riesgo",
+      "Las pruebas deben cubrir errores, concurrencia, permisos y manipulación de la bitácora"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «http.server — HTTP servers» — https://docs.python.org/es/3/library/http.server.html",
+      "Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — https://docs.python.org/es/3/library/sqlite3.html",
+      "Python Software Foundation — «threading — Thread-based parallelism» — https://docs.python.org/es/3/library/threading.html",
+      "Python Software Foundation — «hashlib — Secure hashes and message digests» — https://docs.python.org/es/3/library/hashlib.html",
+      "Python Software Foundation — «json — JSON encoder and decoder» — https://docs.python.org/es/3/library/json.html",
+      "Python Software Foundation — «argparse — Parser for command-line options, arguments and subcommands» — https://docs.python.org/es/3/library/argparse.html",
+      "SQLite — «CREATE TABLE» — https://www.sqlite.org/lang_createtable.html",
+      "SQLite — «Transactions» — https://www.sqlite.org/lang_transaction.html",
+      "SQLite — «Foreign Key Support» — https://www.sqlite.org/foreignkeys.html",
+      "IETF — RFC 9110, «HTTP Semantics» — https://www.rfc-editor.org/rfc/rfc9110",
+      "OWASP — «OWASP Top 10» — https://owasp.org/www-project-top-ten/",
+      "Chacon y Straub — Pro Git (2.ª edición), «Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio"
+    ],
+    "limites": [
+      "Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con datos inventados; no usa datos personales, no se publica en internet y no se conecta a servicios externos.",
+      "El servicio escucha solo en 127.0.0.1 y no tiene autenticación ni TLS; no está destinado a exponerse a una red compartida ni a producción.",
+      "La cadena de hashes detecta ediciones, inserciones o borrados intermedios si el atacante no recalcula toda la cadena, pero no impide que alguien con permiso de escritura borre el archivo completo o lo reescriba; la integridad fuerte requiere copia externa o firmas con llaves fuera del sistema.",
+      "SQLite y el archivo JSONL son locales a una máquina; no hay respaldos automáticos, replicación ni coordinación entre varios nodos.",
       "La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes."
     ]
   }

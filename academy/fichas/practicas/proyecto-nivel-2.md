@@ -495,4 +495,4 @@ Solo si la ruta es exactamente esa y ya guardaste tus evidencias, puedes elimina
 - ¿Por qué es más seguro guardar precios en centavos que en `float`? Da un ejemplo de error de redondeo.
 - ¿Qué registra pasarías si tuvieras que guardar el historial del almacén en un archivo de texto?
 
-Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para ver qué pendientes siguen en los niveles 3 y 4.
+Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para ver qué hay en el Nivel 3 y qué pendientes siguen en el Nivel 4.

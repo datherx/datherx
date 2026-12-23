@@ -220,6 +220,15 @@ class Sesion:
 
     def click(self, css: str):
         eid = self.find(css)
+        # Centra el elemento antes del clic de WebDriver para que la barra
+        # superior pegajosa no lo tape cuando el navegador hace scroll.
+        self.js(
+            "const el = document.querySelector(arguments[0]);"
+            "if (el && typeof el.scrollIntoView === 'function')"
+            "  el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });"
+            "return true;",
+            [css],
+        )
         self._r("POST", f"/element/{eid}/click", {})
 
     def send_keys(self, css: str, texto: str):
