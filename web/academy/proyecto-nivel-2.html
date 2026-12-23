@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer — DatherX Academia</title>
+<meta name="description" content="Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/proyecto-nivel-2.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/proyecto-nivel-2.html">
+<meta property="og:title" content="Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer — DatherX Academia">
+<meta property="og:description" content="Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer — DatherX Academia">
+<meta name="twitter:description" content="Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</h1>
+    <p class="entrada">Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 15 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-2.md" rel="noopener noreferrer">academy/fichas/practicas/proyecto-nivel-2.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/proyecto-nivel-2.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#el-proyecto">El proyecto</a></li><li><a href="#materiales-y-entorno">Materiales y entorno</a></li><li><a href="#requisitos-funcionales">Requisitos funcionales</a></li><li><a href="#contrato-de-clases-y-funciones">Contrato de clases y funciones</a></li><li><a href="#ejemplos-verificables">Ejemplos verificables</a></li><li><a href="#entregables">Entregables</a></li><li><a href="#fases-de-trabajo">Fases de trabajo</a></li><li><a href="#rubrica-de-autoevaluacion">Rúbrica de autoevaluación</a></li><li><a href="#definicion-de-terminado">Definición de terminado</a></li><li><a href="#como-guardar-y-limpiar">Cómo guardar y limpiar</a></li><li><a href="#limites-y-honestidad">Límites y honestidad</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="el-proyecto">El proyecto</h2>
+<p>Construir <code>almacen.py</code>, una herramienta de línea de comandos en Python que lee un archivo de comandos y administra el inventario de un almacén inventado: agrega productos, vende unidades, deshace la última venta y lista el inventario con su valor total. Internamente debes usar una <strong>tabla hash propia con encadenamiento</strong> para asociar cada código con su cantidad y precio, y una <strong>pila</strong> para recordar las ventas y poder deshacerlas en orden inverso.</p>
+<p>El objetivo es integrar el Nivel 2: estructuras de datos propias, análisis de colisiones, validación de entradas, pruebas automáticas, documentación y Git. No basta con que el programa «funcione» con el ejemplo bonito: debe rechazar entradas inválidas sin corromper el estado y explicar los errores sin tracebacks.</p>
+<h2 id="materiales-y-entorno">Materiales y entorno</h2>
+<ul>
+<li>Una VM o contenedor desechable con Python 3 y Git instalados.</li>
+<li>Terminal y editor de texto.</li>
+<li>Archivos de comandos inventados: <code>comandos.txt</code>, <code>comandos_con_error.txt</code> y casos límite que tú agregues.</li>
+<li><strong>Nivel de riesgo: bajo.</strong> Trabaja en una carpeta temporal o en la VM, sin <code>sudo</code>, sin datos reales y sin subir nada a un remoto.</li>
+</ul>
+<p>Prepara el espacio:</p>
+<pre><code class="language-sh">python3 --version
+git --version
+mkdir -p /tmp/proyecto-nivel2
+cd /tmp/proyecto-nivel2
+git init -b main
+git config user.name &quot;Estudiante Prueba&quot;
+git config user.email &quot;estudiante@example.invalid&quot;</code></pre>
+<p>La identidad de ejemplo es inventada y local al repositorio si usas <code>git config</code> sin <code>--global</code>. No publiques el repositorio.</p>
+<h2 id="requisitos-funcionales">Requisitos funcionales</h2>
+<h3 id="interfaz-de-linea-de-comandos">Interfaz de línea de comandos</h3>
+<pre><code class="language-sh">python3 almacen.py ARCHIVO</code></pre>
+<ul>
+<li>Si no se pasa exactamente un archivo (cero o más de uno), imprime <code>Uso: python3 almacen.py ARCHIVO</code> en <strong>error estándar</strong> y termina con código <code>2</code>.</li>
+<li>Si el archivo no existe o no se puede leer como UTF-8, imprime un error claro en error estándar y termina con código <code>1</code>, sin traceback.</li>
+<li>Cada línea del archivo es un comando. Las líneas vacías y las que empiezan con <code>#</code> después de quitar espacios se ignoran.</li>
+<li>Los comandos válidos escriben su resultado en <strong>salida estándar</strong>. Un comando inválido escribe <code>Línea N: ERROR: mensaje</code> en <strong>error estándar</strong> y se continúa con la siguiente línea; no debe modificar el estado.</li>
+<li>Al terminar, si no hubo errores devuelve código <code>0</code>; si hubo al menos un error devuelve <code>1</code>.</li>
+</ul>
+<h3 id="comandos">Comandos</h3>
+<div class="tabla-env"><table><thead><tr><th>Comando</th><th>Formato</th><th>Reglas</th></tr></thead><tbody><tr><td>Agregar</td><td><code>agregar CODIGO CANTIDAD PRECIO</code></td><td>Código normalizado a mayúsculas, de 1 a 8 letras o dígitos, empieza con letra (<code>[A-Z][A-Z0-9]{0,7}</code>). No debe existir ya. Cantidad entera mayor que 0. Precio no negativo con hasta dos decimales.</td></tr><tr><td>Vender</td><td><code>vender CODIGO CANTIDAD</code></td><td>El código debe existir. Cantidad entera mayor que 0 y no mayor que el stock. Descuenta y apila la venta para poder deshacerla.</td></tr><tr><td>Deshacer</td><td><code>deshacer</code></td><td>Sin argumentos. Restaura el stock de la última venta. Si no hay ventas pendientes, error.</td></tr><tr><td>Listar</td><td><code>listar</code></td><td>Sin argumentos. Muestra los productos ordenados por código y el total del inventario.</td></tr></tbody></table></div>
+<p>Reglas generales:</p>
+<ul>
+<li>Los comandos no distinguen mayúsculas de minúsculas: <code>agregar</code> y <code>AGREGAR</code> son lo mismo.</li>
+<li>El código se normaliza con <code>strip().upper()</code>.</li>
+<li>Las cantidades y precios se leen como texto y se validan con expresiones regulares o comprobaciones equivalentes antes de convertirlos; no uses <code>float</code> para el precio.</li>
+<li>Los precios se guardan en <strong>centavos</strong> (entero). <code>10</code> son <code>1000</code> centavos, <code>10.5</code> son <code>1050</code> y <code>10.50</code> son <code>1050</code>.</li>
+<li>El total del inventario es la suma de <code>cantidad * precio_centavos</code> de todos los productos.</li>
+<li>Las ventas se deshacen en orden LIFO: la última venta es la primera en restaurarse.</li>
+<li>Un error en una línea no debe dejar el almacén a medias ni afectar las demás líneas.</li>
+</ul>
+<h3 id="formato-de-salida">Formato de salida</h3>
+<p>Para <code>agregar</code>, <code>vender</code> y <code>deshacer</code>:</p>
+<pre><code class="language-text">Agregado: A1 (5 unidades a $10.50)
+Vendido: A1 x2 (quedan 3)
+Deshecho: A1 x2 (quedan 5)</code></pre>
+<p>Para <code>listar</code>, una línea por producto ordenado por código y luego el total:</p>
+<pre><code class="language-text">A1: 3 unidades a $10.50
+B2: 2 unidades a $3.00
+Total: $37.50</code></pre>
+<p>Un precio de <code>0</code> se muestra <code>$0.00</code>; uno de <code>3</code> se muestra <code>$3.00</code>. El formato siempre lleva signo de pesos y exactamente dos decimales.</p>
+<p>Si un comando tiene número incorrecto de argumentos, usa un mensaje de uso claro, por ejemplo <code>uso: agregar CODIGO CANTIDAD PRECIO</code> o <code>uso: deshacer</code>. Los mensajes exactos de validación pueden variar, pero deben ser en español, claros y no incluir tracebacks.</p>
+<h2 id="contrato-de-clases-y-funciones">Contrato de clases y funciones</h2>
+<p>El módulo <code>almacen.py</code> debe poder importarse sin ejecutar la interfaz de línea de comandos y definir:</p>
+<div class="tabla-env"><table><thead><tr><th>Elemento</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>validar_codigo(texto)</code></td><td>normaliza a mayúsculas y valida; devuelve el código o lanza <code>ValueError</code></td></tr><tr><td><code>validar_cantidad(texto)</code></td><td>acepta solo dígitos que representen un entero mayor que 0; devuelve el entero o lanza <code>ValueError</code></td></tr><tr><td><code>validar_precio(texto)</code></td><td>acepta un número no negativo con hasta dos decimales; devuelve centavos como entero o lanza <code>ValueError</code></td></tr><tr><td><code>formato_centavos(centavos)</code></td><td>devuelve <code>$X.XX</code> con dos decimales, por ejemplo <code>$10.50</code></td></tr><tr><td><code>hash_clave(clave, capacidad)</code></td><td>hash polinómico <code>total = (total * 31 + ord(caracter)) % capacidad</code>; devuelve un índice válido</td></tr><tr><td><code>TablaHash(capacidad=17)</code></td><td>tabla con encadenamiento; métodos <code>poner(clave, valor)</code>, <code>obtener(clave)</code>, <code>existe(clave)</code>, <code>quitar(clave)</code>, <code>claves()</code>, <code>__len__()</code></td></tr><tr><td><code>Pila()</code></td><td>pila LIFO con <code>apilar(valor)</code>, <code>desapilar()</code>, <code>esta_vacia()</code>, <code>__len__()</code>; lanza <code>IndexError</code> al desapilar vacía</td></tr><tr><td><code>Almacen(capacidad=17)</code></td><td>usa la tabla y la pila; métodos <code>agregar(codigo, cantidad, precio_centavos)</code>, <code>vender(codigo, cantidad)</code>, <code>deshacer()</code>, <code>listar()</code>, <code>valor_total_centavos()</code>, <code>reporte()</code></td></tr><tr><td><code>procesar_comandos(texto)</code></td><td>procesa un texto completo y devuelve <code>(salidas, errores)</code>, ambas listas de cadenas</td></tr><tr><td><code>main(argv=None)</code></td><td>maneja la interfaz de línea de comandos y devuelve el código de salida</td></tr></tbody></table></div>
+<p>Reglas de <code>TablaHash</code>:</p>
+<ul>
+<li>Al insertar una clave nueva en una cubeta que ya tiene elementos, se agrega al final de la lista de esa cubeta (encadenamiento).</li>
+<li>Insertar una clave existente <strong>reemplaza</strong> su valor y no aumenta el tamaño.</li>
+<li><code>obtener</code> y <code>quitar</code> lanzan <code>KeyError</code> si la clave no existe.</li>
+<li>El índice de una clave se calcula siempre con <code>hash_clave(clave, self.capacidad)</code>.</li>
+<li>Fuerza una colisión en tus pruebas con capacidad <code>2</code> y las claves <code>&quot;A&quot;</code> y <code>&quot;C&quot;</code>: ambas deben caer en la cubeta <code>1</code>.</li>
+</ul>
+<h2 id="ejemplos-verificables">Ejemplos verificables</h2>
+<p>Crea <code>comandos.txt</code>:</p>
+<pre><code class="language-text"># Lunes
+agregar A1 5 10.50
+agregar B2 2 3
+vender A1 2
+listar</code></pre>
+<p>Al ejecutar <code>python3 almacen.py comandos.txt</code> la salida estándar debe ser exactamente:</p>
+<pre><code class="language-text">Agregado: A1 (5 unidades a $10.50)
+Agregado: B2 (2 unidades a $3.00)
+Vendido: A1 x2 (quedan 3)
+A1: 3 unidades a $10.50
+B2: 2 unidades a $3.00
+Total: $37.50</code></pre>
+<p>y el código de salida <code>0</code>, sin nada en error estándar.</p>
+<p>Crea <code>comandos_con_error.txt</code>:</p>
+<pre><code class="language-text"># Prueba con error
+agregar A1 5 10.50
+agregar B2 2 3
+vender A1 2
+listar
+vender A1 10
+deshacer
+listar</code></pre>
+<p>La línea 6 intenta vender más de lo disponible. La salida estándar debe contener los resultados del ejemplo anterior, después:</p>
+<pre><code class="language-text">Deshecho: A1 x2 (quedan 5)
+A1: 5 unidades a $10.50
+B2: 2 unidades a $3.00
+Total: $58.50</code></pre>
+<p>y el error estándar debe contener:</p>
+<pre><code class="language-text">Línea 6: ERROR: Stock insuficiente para A1</code></pre>
+<p>El código de salida debe ser <code>1</code>. Observa que el error de la línea 6 no detuvo el programa: las líneas 7 y 8 se procesaron normalmente.</p>
+<p>Si ejecutas <code>python3 almacen.py</code> sin argumentos, debe mostrar <code>Uso: python3 almacen.py ARCHIVO</code> en error estándar y devolver <code>2</code>. Si pasas un archivo inexistente, debe mostrar un error claro en error estándar, sin traceback, y devolver <code>1</code>.</p>
+<h2 id="entregables">Entregables</h2>
+<ol>
+<li><code>almacen.py</code> con la implementación completa y la guarda <code>if __name__ == &quot;__main__&quot;:</code>.</li>
+<li><code>pruebas_almacen.py</code> con al menos 12 pruebas automáticas que cubran validadores, colisión en la tabla hash, pila, almacén, errores de comandos y línea de comandos con <code>subprocess.run</code>. Puedes empezar con la base de la Fase 1 y ampliarla.</li>
+<li><code>comandos.txt</code> y <code>comandos_con_error.txt</code> con el contenido indicado.</li>
+<li><code>README.md</code> con qué hace el programa, requisitos, cómo ejecutarlo, un ejemplo real de salida, cómo correr las pruebas, formato de comandos y límites.</li>
+<li>Repositorio Git local con al menos 6 commits significativos, un <code>.gitignore</code> y una rama de mejora fusionada en <code>main</code>.</li>
+<li><code>entrega.md</code> con la evidencia: salida de las pruebas, ejecuciones de consola con códigos de salida, autoevaluación con la rúbrica y una explicación de cómo resolviste las colisiones.</li>
+</ol>
+<h2 id="fases-de-trabajo">Fases de trabajo</h2>
+<h3 id="fase-1-validadores-y-pruebas-base">Fase 1: validadores y pruebas base</h3>
+<p>Crea <code>comandos.txt</code>, <code>comandos_con_error.txt</code> y <code>pruebas_almacen.py</code> con esta base. Al inicio fallará porque el módulo no existe; eso es esperado. Haz un commit inicial con la especificación o los archivos de ejemplo.</p>
+<pre><code class="language-python">import subprocess
+import sys
+
+from almacen import (
+    Almacen,
+    Pila,
+    TablaHash,
+    formato_centavos,
+    hash_clave,
+    procesar_comandos,
+    validar_cantidad,
+    validar_codigo,
+    validar_precio,
+)
+
+assert formato_centavos(0) == &quot;$0.00&quot;
+assert formato_centavos(1050) == &quot;$10.50&quot;
+assert formato_centavos(305) == &quot;$3.05&quot;
+
+assert validar_codigo(&quot;a1&quot;) == &quot;A1&quot;
+for malo in (&quot;&quot;, &quot;1A&quot;, &quot;A-1&quot;, &quot;ABCDEFGHI&quot;):
+    try:
+        validar_codigo(malo)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f&quot;código inválido aceptado: {malo!r}&quot;)
+
+assert validar_cantidad(&quot;5&quot;) == 5
+for malo in (&quot;0&quot;, &quot;-2&quot;, &quot;2.5&quot;, &quot;abc&quot;):
+    try:
+        validar_cantidad(malo)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f&quot;cantidad inválida aceptada: {malo!r}&quot;)
+
+assert validar_precio(&quot;10&quot;) == 1000
+assert validar_precio(&quot;10.5&quot;) == 1050
+assert validar_precio(&quot;10.50&quot;) == 1050
+assert validar_precio(&quot;0&quot;) == 0
+for malo in (&quot;-1&quot;, &quot;10.555&quot;, &quot;10,5&quot;, &quot;abc&quot;):
+    try:
+        validar_precio(malo)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f&quot;precio inválido aceptado: {malo!r}&quot;)
+
+print(&quot;Pruebas de validadores: OK&quot;)</code></pre>
+<p>Implementa primero los validadores y <code>formato_centavos</code> hasta que este bloque pase. Recuerda que <code>validar_precio</code> debe devolver centavos sin usar <code>float</code>: separa parte entera y decimales, o multiplica de forma entera.</p>
+<h3 id="fase-2-tabla-hash-con-encadenamiento">Fase 2: tabla hash con encadenamiento</h3>
+<p>Implementa <code>hash_clave</code> y <code>TablaHash</code>. Prueba la colisión forzada:</p>
+<pre><code class="language-python">assert hash_clave(&quot;A&quot;, 2) == hash_clave(&quot;C&quot;, 2) == 1
+tabla = TablaHash(capacidad=2)
+tabla.poner(&quot;A&quot;, 1)
+tabla.poner(&quot;C&quot;, 2)
+assert len(tabla) == 2
+assert tabla.obtener(&quot;A&quot;) == 1 and tabla.obtener(&quot;C&quot;) == 2
+assert sorted(tabla.claves()) == [&quot;A&quot;, &quot;C&quot;]
+tabla.poner(&quot;A&quot;, 9)
+assert len(tabla) == 2 and tabla.obtener(&quot;A&quot;) == 9
+assert tabla.quitar(&quot;C&quot;) == 2 and not tabla.existe(&quot;C&quot;)</code></pre>
+<p>Comprueba también que <code>obtener(&quot;C&quot;)</code> lance <code>KeyError</code> después de quitarla. Haz commits pequeños por cada método o corrección.</p>
+<h3 id="fase-3-pila-almacen-y-comandos">Fase 3: pila, almacén y comandos</h3>
+<p>Implementa <code>Pila</code> y luego <code>Almacen</code> usando <code>TablaHash</code> y <code>Pila</code>. Revisa que:</p>
+<ul>
+<li><code>agregar</code> valide y rechace códigos duplicados sin cambiar el estado.</li>
+<li><code>vender</code> verifique existencia, cantidad y stock antes de modificar nada.</li>
+<li><code>deshacer</code> saque la última venta de la pila y reponga el stock; si la pila está vacía, lance <code>ValueError</code>.</li>
+<li><code>listar</code> devuelva las tuplas <code>(codigo, cantidad, precio_centavos)</code> ordenadas por código.</li>
+<li><code>reporte</code> devuelva líneas de texto con el formato exigido y el total.</li>
+</ul>
+<p>Después implementa <code>procesar_comandos</code> y <code>main</code>. Prueba el ejemplo <code>comandos.txt</code> a mano antes de automatizarlo.</p>
+<h3 id="fase-4-pruebas-de-integracion-y-casos-limite">Fase 4: pruebas de integración y casos límite</h3>
+<p>Agrega a <code>pruebas_almacen.py</code> pruebas del almacén, de <code>procesar_comandos</code> y de línea de comandos:</p>
+<pre><code class="language-python"># Colisión deliberada con capacidad 2.
+assert hash_clave(&quot;A&quot;, 2) == hash_clave(&quot;C&quot;, 2)
+tabla = TablaHash(capacidad=2)
+tabla.poner(&quot;A&quot;, 1)
+tabla.poner(&quot;C&quot;, 2)
+assert len(tabla) == 2
+assert tabla.obtener(&quot;A&quot;) == 1 and tabla.obtener(&quot;C&quot;) == 2
+assert sorted(tabla.claves()) == [&quot;A&quot;, &quot;C&quot;]
+tabla.poner(&quot;A&quot;, 9)  # reemplaza sin cambiar el tamaño
+assert len(tabla) == 2 and tabla.obtener(&quot;A&quot;) == 9
+assert tabla.quitar(&quot;C&quot;) == 2 and not tabla.existe(&quot;C&quot;)
+try:
+    tabla.obtener(&quot;C&quot;)
+except KeyError:
+    pass
+else:
+    raise AssertionError(&quot;obtener una clave ausente debió lanzar KeyError&quot;)
+
+pila = Pila()
+assert pila.esta_vacia()
+pila.apilar(&quot;uno&quot;)
+pila.apilar(&quot;dos&quot;)
+assert pila.desapilar() == &quot;dos&quot;
+assert pila.desapilar() == &quot;uno&quot;
+try:
+    pila.desapilar()
+except IndexError:
+    pass
+else:
+    raise AssertionError(&quot;desapilar una pila vacía debió lanzar IndexError&quot;)
+
+almacen = Almacen()
+assert almacen.agregar(&quot;a1&quot;, 5, 1050) == &quot;Agregado: A1 (5 unidades a $10.50)&quot;
+assert almacen.listar() == [(&quot;A1&quot;, 5, 1050)]
+assert almacen.valor_total_centavos() == 5250
+assert almacen.vender(&quot;A1&quot;, 2) == &quot;Vendido: A1 x2 (quedan 3)&quot;
+try:
+    almacen.vender(&quot;A1&quot;, 10)
+except ValueError:
+    pass
+else:
+    raise AssertionError(&quot;vender más de lo disponible debió fallar&quot;)
+assert almacen.listar() == [(&quot;A1&quot;, 3, 1050)]
+assert almacen.deshacer() == &quot;Deshecho: A1 x2 (quedan 5)&quot;
+try:
+    almacen.deshacer()
+except ValueError:
+    pass
+else:
+    raise AssertionError(&quot;deshacer sin ventas debió fallar&quot;)
+try:
+    almacen.agregar(&quot;A1&quot;, 1, 100)
+except ValueError:
+    pass
+else:
+    raise AssertionError(&quot;agregar un código duplicado debió fallar&quot;)
+
+texto = &quot;&quot;&quot;# Lunes
+agregar A1 5 10.50
+agregar B2 2 3
+vender A1 2
+listar
+&quot;&quot;&quot;
+salidas, errores = procesar_comandos(texto)
+assert errores == []
+assert salidas == [
+    &quot;Agregado: A1 (5 unidades a $10.50)&quot;,
+    &quot;Agregado: B2 (2 unidades a $3.00)&quot;,
+    &quot;Vendido: A1 x2 (quedan 3)&quot;,
+    &quot;A1: 3 unidades a $10.50&quot;,
+    &quot;B2: 2 unidades a $3.00&quot;,
+    &quot;Total: $37.50&quot;,
+]
+
+salidas, errores = procesar_comandos(&quot;vender A1 1\nagregar A1 2 1.5\nvender A1 99\nlistar\n&quot;)
+assert errores[0] == &quot;Línea 1: ERROR: Código no encontrado: A1&quot;
+assert errores[1] == &quot;Línea 3: ERROR: Stock insuficiente para A1&quot;
+assert salidas == [
+    &quot;Agregado: A1 (2 unidades a $1.50)&quot;,
+    &quot;A1: 2 unidades a $1.50&quot;,
+    &quot;Total: $3.00&quot;,
+]
+assert len(errores) == 2
+
+resultado = subprocess.run(
+    [sys.executable, &quot;almacen.py&quot;, &quot;comandos.txt&quot;],
+    capture_output=True, text=True, check=False,
+)
+assert resultado.returncode == 0, resultado
+assert resultado.stderr == &quot;&quot;
+assert &quot;Total: $37.50&quot; in resultado.stdout
+
+resultado = subprocess.run(
+    [sys.executable, &quot;almacen.py&quot;, &quot;no-existe.txt&quot;],
+    capture_output=True, text=True, check=False,
+)
+assert resultado.returncode == 1
+assert &quot;no se pudo leer&quot; in resultado.stderr and &quot;Traceback&quot; not in resultado.stderr
+
+resultado = subprocess.run(
+    [sys.executable, &quot;almacen.py&quot;],
+    capture_output=True, text=True, check=False,
+)
+assert resultado.returncode == 2
+assert &quot;Uso:&quot; in resultado.stderr
+
+print(&quot;Pruebas de almacén: OK&quot;)</code></pre>
+<p>Puedes separar estas pruebas en funciones o archivos si prefieres; lo importante es que todas se ejecuten con un comando y pasen. Prueba además estos casos límite y anótalos en <code>entrega.md</code>:</p>
+<div class="tabla-env"><table><thead><tr><th>Caso</th><th>Qué comprobar</th></tr></thead><tbody><tr><td>Dos ventas y luego dos <code>deshacer</code></td><td>El stock vuelve al valor inicial en orden inverso</td></tr><tr><td><code>deshacer</code> sin ventas</td><td>Error en esa línea y el almacén no cambia</td></tr><tr><td>Código duplicado</td><td>Error y el stock original se conserva</td></tr><tr><td>Precio con tres decimales, coma o negativo</td><td>Error sin modificar el almacén</td></tr><tr><td>Línea con comando desconocido</td><td>Error con el número de línea y se continúa</td></tr><tr><td>Comentarios y líneas vacías</td><td>Se ignoran sin generar salida ni error</td></tr></tbody></table></div>
+<h3 id="fase-5-readme-rama-y-cierre">Fase 5: README, rama y cierre</h3>
+<ol>
+<li>Crea una rama <code>mejora</code>, por ejemplo para aceptar <code>deshacer N</code> (deshacer varias ventas) o para mostrar un mensaje claro cuando el archivo es un directorio. Haz el cambio con su prueba, confirma y fusiona en <code>main</code> con <code>git merge mejora</code>. No borres la rama hasta confirmar la fusión.</li>
+<li>Escribe el <code>README.md</code> con un ejemplo de ejecución real, no inventado.</li>
+<li>Crea <code>.gitignore</code> con <code>__pycache__/</code>, <code>*.pyc</code> y <code>*.tmp</code>.</li>
+<li>Revisa <code>git status</code> y <code>git log --oneline --graph --decorate</code>. No debe haber archivos basura ni credenciales.</li>
+<li>Completa <code>entrega.md</code> con la evidencia y ejecuta una última vez todas las pruebas.</li>
+</ol>
+<h2 id="rubrica-de-autoevaluacion">Rúbrica de autoevaluación</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td>Funcionalidad: comandos, formato, totales y orden por código correctos</td><td>25</td></tr><tr><td><code>TablaHash</code> propia con encadenamiento, colisión forzada y reemplazo sin duplicar tamaño</td><td>20</td></tr><tr><td><code>Pila</code> y <code>deshacer</code> funcionan en orden LIFO, incluidos errores de vacío y stock</td><td>15</td></tr><tr><td>Validación de entradas inválidas sin corromper el estado</td><td>15</td></tr><tr><td>Pruebas automáticas (al menos 12) y códigos de salida 0, 1 y 2 comprobados</td><td>15</td></tr><tr><td>README, <code>entrega.md</code> y Git (6 commits, rama fusionada, <code>.gitignore</code>)</td><td>10</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>Se considera terminado con 70 o más puntos, todas las pruebas en verde y la limpieza verificada. Si no puedes marcar un criterio con evidencia, no te des los puntos; anota qué falta.</p>
+<h2 id="definicion-de-terminado">Definición de terminado</h2>
+<ul>
+<li>[ ] <code>python3 pruebas_almacen.py</code> pasa completo en la VM.</li>
+<li>[ ] <code>python3 almacen.py comandos.txt</code> da la salida exacta y código 0.</li>
+<li>[ ] <code>python3 almacen.py comandos_con_error.txt</code> da el código 1, el error en <code>stderr</code> y el resto en <code>stdout</code>.</li>
+<li>[ ] Los códigos 0, 1 y 2 están comprobados a mano y con pruebas.</li>
+<li>[ ] La colisión de <code>&quot;A&quot;</code> y <code>&quot;C&quot;</code> con capacidad 2 está probada y explicada.</li>
+<li>[ ] El README permite a otra persona ejecutar el proyecto sin preguntarte.</li>
+<li>[ ] Hay al menos 6 commits con mensajes claros y una rama fusionada.</li>
+<li>[ ] <code>git status</code> está limpio o solo muestra archivos temporales ignorados.</li>
+<li>[ ] No se usaron datos reales ni se publicó nada en internet.</li>
+<li>[ ] La autoevaluación tiene evidencia y reconoce lo que falta.</li>
+</ul>
+<h2 id="como-guardar-y-limpiar">Cómo guardar y limpiar</h2>
+<p>Conserva el proyecto dentro de la VM o copia la carpeta si quieres seguir mejorándolo. Si trabajaste en <code>/tmp/proyecto-nivel2</code>, comprueba la ruta antes de borrar:</p>
+<pre><code class="language-sh">cd /tmp
+pwd
+ls -d /tmp/proyecto-nivel2</code></pre>
+<p>Solo si la ruta es exactamente esa y ya guardaste tus evidencias, puedes eliminarla con <code>rm -r /tmp/proyecto-nivel2</code>. Si tienes dudas, no borres.</p>
+<h2 id="limites-y-honestidad">Límites y honestidad</h2>
+<ul>
+<li>Este proyecto demuestra comprensión práctica de tablas hash con encadenamiento, pilas, validación, pruebas y Git; no demuestra por sí solo nivel profesional ni sustituye una revisión competente.</li>
+<li>La tabla tiene capacidad fija y no redimensiona; en un programa real con claves desconocidas conviene controlar el factor de carga o usar <code>dict</code>.</li>
+<li>El programa no guarda datos en disco ni maneja concurrencia, archivos gigantes o varios usuarios.</li>
+<li>La rúbrica es de autoevaluación. Todavía no hay revisión externa ni prueba con estudiantes; queda pendiente y se declara.</li>
+<li>Si usas ayuda de otra persona o de una herramienta, decláralo en <code>entrega.md</code> y asegúrate de poder explicar cada línea que entregas.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué cambiarías para redimensionar la tabla cuando el factor de carga supere 0.75?</li>
+<li>¿Cómo modificarías <code>deshacer</code> para deshacer las últimas <code>N</code> ventas y qué pasaría si hay menos de <code>N</code>?</li>
+<li>¿Por qué es más seguro guardar precios en centavos que en <code>float</code>? Da un ejemplo de error de redondeo.</li>
+<li>¿Qué registra pasarías si tuvieras que guardar el historial del almacén en un archivo de texto?</li>
+</ul>
+<p>Al terminar, actualiza tu avance en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a> y revisa el mapa de <a href="informatica-mapa.html" class="enlace">Informática</a> para ver qué pendientes siguen en los niveles 3 y 4.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos y datos inventados. No usa datos personales ni requiere publicar en internet.</li><li>La tabla hash tiene capacidad fija y no redimensiona; es un ejercicio para entender colisiones, no una alternativa a dict en producción.</li><li>No hay persistencia en disco: cada ejecución empieza con un almacén vacío y el estado vive solo en memoria durante el procesamiento del archivo.</li><li>La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Tablas hash, Listas, pilas y colas y Funciones y modularidad</li><li>Haber completado la práctica de estructuras o demostrar lo equivalente</li><li>Saber usar la terminal, archivos y Git local</li><li>Tener Python 3 y Git en una VM o contenedor de práctica</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li aria-current="step"><strong>Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una tabla hash propia con encadenamiento resuelve colisiones guardando listas de pares en cada cubeta</li><li>Una pila permite deshacer ventas en orden inverso al que se hicieron</li><li>Los precios se guardan en centavos para evitar errores de redondeo de punto flotante</li><li>La entrada se valida antes de modificar el estado; un comando inválido no debe dejar datos a medias</li><li>Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html</a></li><li>Pat Morin — Open Data Structures (edición Python) — <a class="enlace" href="https://opendatastructures.org/" rel="noopener noreferrer">https://opendatastructures.org/</a></li><li>Python Software Foundation — «Built-in Types» — <a class="enlace" href="https://docs.python.org/es/3/library/stdtypes.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/stdtypes.html</a></li><li>Python Software Foundation — «Errores y excepciones» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/errors.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/errors.html</a></li><li>Python Software Foundation — «unittest: Unit testing framework» — <a class="enlace" href="https://docs.python.org/es/3/library/unittest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/unittest.html</a></li><li>Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — <a class="enlace" href="https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio" rel="noopener noreferrer">https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="proyecto-nivel-2">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

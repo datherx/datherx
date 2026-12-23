@@ -371,6 +371,83 @@
       "directo": false
     },
     {
+      "slug": "busqueda-y-ordenamiento",
+      "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "colecciones-basicas",
+        "complejidad-algoritmica",
+        "control-de-flujo"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "busqueda-y-ordenamiento",
+          "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "colecciones-basicas",
       "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
       "disciplina": "Informática",
@@ -448,6 +525,76 @@
         }
       ],
       "directo": true
+    },
+    {
+      "slug": "complejidad-algoritmica",
+      "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "algoritmos-y-pseudocodigo",
+        "colecciones-basicas",
+        "funciones-y-modularidad"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
     },
     {
       "slug": "control-de-flujo",
@@ -669,6 +816,153 @@
       "directo": false
     },
     {
+      "slug": "listas-pilas-y-colas",
+      "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "colecciones-basicas",
+        "complejidad-algoritmica",
+        "funciones-y-modularidad"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "memoria-y-punteros-en-c",
+      "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "funciones-y-modularidad",
+        "representacion-de-datos",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "orden-ejecucion-idioma",
       "titulo": "Orden de ejecución: por qué el idioma volvía a inglés",
       "disciplina": "Informática",
@@ -684,6 +978,90 @@
         }
       ],
       "directo": true
+    },
+    {
+      "slug": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "colecciones-basicas",
+        "funciones-y-modularidad",
+        "recursion"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "paradigmas-de-programacion",
+          "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
     },
     {
       "slug": "proyecto-nivel-1",
@@ -771,6 +1149,197 @@
       "directo": false
     },
     {
+      "slug": "proyecto-nivel-2",
+      "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "control-de-versiones",
+        "funciones-y-modularidad",
+        "listas-pilas-y-colas",
+        "tablas-hash",
+        "terminal-y-archivos"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "terminal-y-archivos",
+          "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-versiones",
+          "titulo": "Control de versiones con Git: historial, ramas y recuperación",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "proyecto-nivel-2",
+          "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "practica-complejidad",
+      "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "busqueda-y-ordenamiento",
+        "complejidad-algoritmica",
+        "primer-programa-python"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "busqueda-y-ordenamiento",
+          "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-complejidad",
+          "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "practica-primer-programa",
       "titulo": "Práctica — calculadora de presupuesto con validación y pruebas",
       "disciplina": "Informática",
@@ -833,6 +1402,96 @@
       "directo": false
     },
     {
+      "slug": "practica-estructuras",
+      "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "listas-pilas-y-colas",
+        "recursion"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-estructuras",
+          "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "practica-terminal-segura",
       "titulo": "Práctica — sesión segura en la terminal",
       "disciplina": "Informática",
@@ -866,6 +1525,83 @@
       "directo": false
     },
     {
+      "slug": "recursion",
+      "titulo": "Recursión: funciones que se llaman a sí mismas",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "complejidad-algoritmica",
+        "control-de-flujo",
+        "funciones-y-modularidad"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
       "slug": "representacion-de-datos",
       "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
       "disciplina": "Informática",
@@ -886,6 +1622,83 @@
           "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
           "disciplina": "Informática",
           "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "tablas-hash",
+      "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "colecciones-basicas",
+        "complejidad-algoritmica",
+        "funciones-y-modularidad"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
           "estado": "verificado"
         }
       ],
@@ -953,6 +1766,96 @@
           "titulo": "Tu primer programa en Python: variables, tipos y errores",
           "disciplina": "Informática",
           "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": false
+    },
+    {
+      "slug": "arboles-y-grafos",
+      "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
+      "disciplina": "Informática",
+      "nivel": "intermedio",
+      "prerrequisitos_directos": [
+        "listas-pilas-y-colas",
+        "recursion"
+      ],
+      "pasos": [
+        {
+          "slug": "investigar-y-verificar",
+          "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
+          "disciplina": "Metodología de la investigación",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "algoritmos-y-pseudocodigo",
+          "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "representacion-de-datos",
+          "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "primer-programa-python",
+          "titulo": "Tu primer programa en Python: variables, tipos y errores",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "control-de-flujo",
+          "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "funciones-y-modularidad",
+          "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "colecciones-basicas",
+          "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+          "disciplina": "Informática",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arboles-y-grafos",
+          "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
           "estado": "verificado"
         }
       ],
@@ -1177,9 +2080,20 @@
         "representacion-de-datos",
         "terminal-y-archivos",
         "primer-programa-python",
+        "busqueda-y-ordenamiento",
         "recurso-compartido-arranque",
+        "complejidad-algoritmica",
         "academy-sin-backend",
-        "dos-versiones-mismo-archivo"
+        "dos-versiones-mismo-archivo",
+        "listas-pilas-y-colas",
+        "memoria-y-punteros-en-c",
+        "paradigmas-de-programacion",
+        "proyecto-nivel-2",
+        "practica-complejidad",
+        "practica-estructuras",
+        "recursion",
+        "tablas-hash",
+        "arboles-y-grafos"
       ],
       "ruta_sugerida": [
         {
@@ -1295,6 +2209,20 @@
           "estado": "verificado"
         },
         {
+          "slug": "complejidad-algoritmica",
+          "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "busqueda-y-ordenamiento",
+          "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
           "slug": "recurso-compartido-arranque",
           "titulo": "Compartir un recurso común sin borrar el de otro",
           "disciplina": "Informática",
@@ -1314,6 +2242,69 @@
           "disciplina": "Informática",
           "nivel": "intermedio",
           "estado": "experiencia"
+        },
+        {
+          "slug": "listas-pilas-y-colas",
+          "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "memoria-y-punteros-en-c",
+          "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "recursion",
+          "titulo": "Recursión: funciones que se llaman a sí mismas",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "paradigmas-de-programacion",
+          "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "tablas-hash",
+          "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "proyecto-nivel-2",
+          "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-complejidad",
+          "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-estructuras",
+          "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
+        },
+        {
+          "slug": "arboles-y-grafos",
+          "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
+          "disciplina": "Informática",
+          "nivel": "intermedio",
+          "estado": "verificado"
         }
       ]
     }

@@ -1,11 +1,12 @@
 # Diseño de la disciplina piloto: Informática
 
-> **Estado:** diseño aprobado por delegación del usuario y Bloque A (Nivel 1)
-> escrito en local el 2026-12-22: 1 ficha mapa, 8 fichas de disciplina, 2
-> prácticas y 1 proyecto (12 artículos nuevos). Todo sigue **sin commit, sin
-> push y sin publicar**; los niveles 2 a 4 solo están diseñados. Objetivo:
-> definir qué significa «Informática completa» en DatherX Academia y qué falta
-> para llegar ahí con honestidad.
+> **Estado:** diseño aprobado por delegación del usuario y Bloques A y B
+> (niveles 1 y 2) escritos en local el 2026-12-22: 1 mapa, 16 fichas de
+> disciplina, 4 prácticas y 2 proyectos (23 artículos nuevos). Todo sigue
+> **sin push y sin publicar**; los niveles 3 y 4 solo están diseñados. El
+> Bloque A quedó en un commit local (`138a5d2`); el Bloque B se valida y se
+> commitea aparte en local. Objetivo: definir qué significa «Informática
+> completa» en DatherX Academia y qué falta para llegar ahí con honestidad.
 
 ## 1. Decisión de alcance
 
@@ -125,8 +126,9 @@ al crear la ficha.
 | `paradigmas-de-programacion` | Imperativo, orientado a objetos y funcional | FPL |
 
 - Prácticas: `practica-complejidad`, `practica-estructuras`.
-- Proyecto: `proyecto-nivel-2` — programa con estructuras propias, entradas
-  inválidas controladas y pruebas.
+- Proyecto: `proyecto-nivel-2` — almacén por línea de comandos con tabla hash
+  propia con encadenamiento, pila de deshacer, validación de entradas, pruebas,
+  README e historial en Git.
 
 ### Nivel 3 — Sistemas, redes, datos y seguridad (10 fichas + 3 prácticas + 1 proyecto)
 
@@ -209,7 +211,10 @@ Se considera completa solo cuando:
 2. **Bloque A — Nivel 1:** 8 fichas + 2 prácticas + proyecto; validar y revisar.
    *Estado 22-12-2026:* escrito en local (más `informatica-mapa`); validado con
    el generador; pendiente revisión competente y prueba con estudiantes.
-3. **Bloque B — Nivel 2:** 8 fichas + 2 prácticas + proyecto.
+3. **Bloque B — Nivel 2:** 8 fichas + 2 prácticas + proyecto; validar y revisar.
+   *Estado 22-12-2026:* escrito y validado en local (más
+   `proyecto-nivel-2`, con tabla hash propia, pila de deshacer y pruebas);
+   pendiente revisión competente y prueba con estudiantes.
 4. **Bloque C — Nivel 3:** 10 fichas + 3 prácticas + proyecto.
 5. **Bloque D — Nivel 4 y cierre:** 8 fichas + 2 prácticas + integrador.
 6. **Auditoría final de cobertura** y, con autorización expresa, commit/push y

@@ -196,6 +196,58 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-complejidad",
+      "slug": "practica-complejidad",
+      "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+      "disciplina": "Informática",
+      "tema": "Conteo de comparaciones y medición de tiempos con búsqueda lineal y binaria",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para implementar búsqueda lineal y binaria, comprobar sus conteos de comparaciones con pruebas y medir su crecimiento en una tabla dentro de un entorno aislado.",
+      "fundamentos": [
+        "Contar comparaciones da una medida reproducible que no depende del hardware",
+        "La búsqueda binaria requiere una lista ordenada y reduce el rango a la mitad",
+        "Medir tiempos requiere repetir, comparar los mismos datos y no sacar conclusiones de una sola ejecución",
+        "Las tendencias de crecimiento importan más que un tiempo aislado"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "busqueda-y-ordenamiento"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "primer-programa-python"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "busqueda-y-ordenamiento"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-complejidad.md",
+      "ruta": "academy/practica-complejidad.html"
+    },
+    {
       "id": "practica-densidad-con-agua",
       "slug": "practica-densidad-con-agua",
       "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
@@ -226,6 +278,54 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-densidad-con-agua.md",
       "ruta": "academy/practica-densidad-con-agua.html"
+    },
+    {
+      "id": "practica-estructuras",
+      "slug": "practica-estructuras",
+      "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+      "disciplina": "Informática",
+      "tema": "Implementación y pruebas de pila, cola, paréntesis equilibrados y turnos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para implementar una pila LIFO y una cola FIFO con sus contratos, resolver paréntesis equilibrados y simular turnos, todo con pruebas automáticas en una carpeta temporal.",
+      "fundamentos": [
+        "Una pila sigue LIFO y una cola FIFO; su contrato define qué operaciones existen y qué hacen al estar vacías",
+        "collections.deque permite operar en ambos extremos con costo O(1) amortizado",
+        "Los paréntesis equilibrados se validan apilando aperturas y comparando cierres",
+        "Las pruebas deben cubrir estructura vacía, orden de salida y errores esperados"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-estructuras.md",
+      "ruta": "academy/practica-estructuras.html"
     },
     {
       "id": "practica-germinacion-frijol",
@@ -605,6 +705,63 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-1.md",
       "ruta": "academy/proyecto-nivel-1.html"
+    },
+    {
+      "id": "proyecto-nivel-2",
+      "slug": "proyecto-nivel-2",
+      "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.",
+      "fundamentos": [
+        "Una tabla hash propia con encadenamiento resuelve colisiones guardando listas de pares en cada cubeta",
+        "Una pila permite deshacer ventas en orden inverso al que se hicieron",
+        "Los precios se guardan en centavos para evitar errores de redondeo de punto flotante",
+        "La entrada se valida antes de modificar el estado; un comando inválido no debe dejar datos a medias",
+        "Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida"
+      ],
+      "relaciones": [
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "tablas-hash"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "complejidad-algoritmica"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-2.md",
+      "ruta": "academy/proyecto-nivel-2.html"
     }
   ]
 }

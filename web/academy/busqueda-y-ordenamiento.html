@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Búsqueda y ordenamiento: de la búsqueda lineal a merge sort — DatherX Academia</title>
+<meta name="description" content="Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/busqueda-y-ordenamiento.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/busqueda-y-ordenamiento.html">
+<meta property="og:title" content="Búsqueda y ordenamiento: de la búsqueda lineal a merge sort — DatherX Academia">
+<meta property="og:description" content="Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Búsqueda y ordenamiento: de la búsqueda lineal a merge sort — DatherX Academia">
+<meta name="twitter:description" content="Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Búsqueda lineal y binaria, ordenamientos básicos y ordenamiento por mezcla</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</h1>
+    <p class="entrada">Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Búsqueda lineal y binaria, ordenamientos básicos y ordenamiento por mezcla</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 7 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/busqueda-y-ordenamiento.md" rel="noopener noreferrer">academy/fichas/disciplinas/busqueda-y-ordenamiento.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/busqueda-y-ordenamiento.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#busqueda-lineal">Búsqueda lineal</a></li><li><a href="#busqueda-binaria">Búsqueda binaria</a></li><li><a href="#ordenamiento-bubble-sort">Ordenamiento: bubble sort</a></li><li><a href="#ordenamiento-por-insercion">Ordenamiento por inserción</a></li><li><a href="#merge-sort-dividir-y-mezclar">Merge sort: dividir y mezclar</a></li><li><a href="#comparacion-y-eleccion">Comparación y elección</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás implementar búsqueda lineal y binaria, explicar por qué la segunda necesita datos ordenados, trazar el funcionamiento de bubble sort, insertion sort y merge sort, y elegir el algoritmo adecuado según tamaño, orden previo y costo.</p>
+<h2 id="busqueda-lineal">Búsqueda lineal</h2>
+<p>La <strong>búsqueda lineal</strong> revisa los elementos en orden hasta encontrar el objetivo o agotar la lista.</p>
+<pre><code class="language-python">def busqueda_lineal(lista, objetivo):
+    comparaciones = 0
+    for i, valor in enumerate(lista):
+        comparaciones += 1
+        if valor == objetivo:
+            return i, comparaciones
+    return -1, comparaciones</code></pre>
+<p>La función devuelve una pareja: la posición encontrada (o <code>-1</code>) y cuántas comparaciones hizo.</p>
+<pre><code class="language-python">datos = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+print(busqueda_lineal(datos, 23))   # (5, 6)
+print(busqueda_lineal(datos, 100))  # (-1, 10)</code></pre>
+<p>Es <code>O(n)</code> en el peor caso y funciona con cualquier lista, ordenada o no. Es la opción razonable para listas pequeñas o cuando solo buscas una vez.</p>
+<h2 id="busqueda-binaria">Búsqueda binaria</h2>
+<p>La <strong>búsqueda binaria</strong> aprovecha que la lista está ordenada. Compara el objetivo con el elemento del centro:</p>
+<ul>
+<li>Si son iguales, encontró la posición.</li>
+<li>Si el centro es menor que el objetivo, la respuesta debe estar a la derecha.</li>
+<li>Si el centro es mayor, la respuesta debe estar a la izquierda.</li>
+</ul>
+<pre><code class="language-python">def busqueda_binaria(lista, objetivo):
+    bajo, alto = 0, len(lista) - 1
+    comparaciones = 0
+    while bajo &lt;= alto:
+        medio = (bajo + alto) // 2
+        comparaciones += 1
+        if lista[medio] == objetivo:
+            return medio, comparaciones
+        if lista[medio] &lt; objetivo:
+            bajo = medio + 1       # descarta la mitad izquierda
+        else:
+            alto = medio - 1       # descarta la mitad derecha
+    return -1, comparaciones</code></pre>
+<p>Prueba con la misma lista ordenada:</p>
+<pre><code class="language-python">print(busqueda_binaria(datos, 23))   # (5, 3)
+print(busqueda_binaria(datos, 100))  # (-1, 4)
+print(busqueda_binaria([], 1))       # (-1, 0)</code></pre>
+<p>Cada comparación reduce el rango a la mitad, así que el costo es <code>O(log n)</code>. La condición del ciclo es <code>bajo &lt;= alto</code>, no <code>bajo &lt; alto</code>: si usas <code>&lt;</code>, te saltas el caso de un solo elemento restante.</p>
+<p>Si la lista no está ordenada, la búsqueda binaria puede descartar la mitad donde estaba el objetivo y devolver <code>-1</code> incorrectamente. Ordenar primero cuesta al menos <code>O(n log n)</code>, así que no conviene ordenar solo para una búsqueda en listas pequeñas; sí conviene si harás muchas búsquedas sobre los mismos datos.</p>
+<h3 id="la-biblioteca-estandar-bisect">La biblioteca estándar: <code>bisect</code></h3>
+<p>En Python real no necesitas escribir la búsqueda binaria desde cero para datos ordenados:</p>
+<pre><code class="language-python">import bisect
+
+ordenados = [1, 3, 5, 5, 7]
+print(bisect.bisect_left(ordenados, 5))   # 2
+print(bisect.bisect_right(ordenados, 5))  # 4
+print(bisect.bisect_left(ordenados, 4))   # 2</code></pre>
+<p><code>bisect_left</code> devuelve el primer índice donde insertar sin romper el orden; <code>bisect_right</code> devuelve el último. Fíjate en que <code>bisect_left</code> también te sirve para saber si un valor existe: revisa si el índice es menor que la longitud y si <code>ordenados[indice] == valor</code>. La documentación oficial está en <a href="https://docs.python.org/es/3/library/bisect.html" class="enlace" rel="noopener noreferrer">bisect</a>.</p>
+<h2 id="ordenamiento-bubble-sort">Ordenamiento: bubble sort</h2>
+<p><strong>Bubble sort</strong> recorre la lista comparando elementos vecinos e intercambiándolos si están fuera de orden. En cada pasada, el elemento mayor «burbujea» hasta el final.</p>
+<pre><code class="language-python">def ordenamiento_burbuja(lista):
+    a = list(lista)
+    comparaciones = 0
+    intercambios = 0
+    n = len(a)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            comparaciones += 1
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                intercambios += 1
+    return a, comparaciones, intercambios
+
+print(ordenamiento_burbuja([5, 2, 9, 1, 5, 6]))
+# ([1, 2, 5, 5, 6, 9], 15, 6)</code></pre>
+<p>Para 6 elementos hace 15 comparaciones y 6 intercambios. En general realiza cerca de <code>n(n-1)/2</code> comparaciones, es decir <code>O(n²)</code>. Es fácil de entender y detectar si ya está ordenada con una bandera, pero no se usa para listas grandes.</p>
+<h2 id="ordenamiento-por-insercion">Ordenamiento por inserción</h2>
+<p><strong>Insertion sort</strong> construye una parte ordenada al principio de la lista: toma el siguiente elemento y lo inserta en la posición que le corresponde, desplazando los mayores.</p>
+<pre><code class="language-python">def ordenamiento_insercion(lista):
+    a = list(lista)
+    for i in range(1, len(a)):
+        actual = a[i]
+        j = i - 1
+        while j &gt;= 0 and a[j] &gt; actual:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = actual
+    return a
+
+print(ordenamiento_insercion([5, 2, 9, 1, 5, 6]))
+# [1, 2, 5, 5, 6, 9]</code></pre>
+<p>También es <code>O(n²)</code> en el peor caso, pero se acerca a <code>O(n)</code> cuando la lista ya está casi ordenada, y funciona bien con listas muy pequeñas. Es <strong>estable</strong>: si dos elementos son iguales, conserva su orden relativo porque solo mueve los estrictamente mayores.</p>
+<h2 id="merge-sort-dividir-y-mezclar">Merge sort: dividir y mezclar</h2>
+<p><strong>Merge sort</strong> sigue la idea de dividir el problema en mitades, ordenar cada mitad recursivamente y mezclar dos listas ordenadas.</p>
+<pre><code class="language-python">def mezclar(izquierda, derecha):
+    resultado = []
+    i = j = 0
+    while i &lt; len(izquierda) and j &lt; len(derecha):
+        if izquierda[i] &lt;= derecha[j]:
+            resultado.append(izquierda[i])
+            i += 1
+        else:
+            resultado.append(derecha[j])
+            j += 1
+    resultado.extend(izquierda[i:])
+    resultado.extend(derecha[j:])
+    return resultado
+
+def ordenamiento_mezcla(lista):
+    if len(lista) &lt;= 1:
+        return list(lista)
+    medio = len(lista) // 2
+    return mezclar(
+        ordenamiento_mezcla(lista[:medio]),
+        ordenamiento_mezcla(lista[medio:]),
+    )
+
+print(mezclar([1, 4, 7], [2, 3, 9]))   # [1, 2, 3, 4, 7, 9]
+print(ordenamiento_mezcla([5, 2, 9, 1, 5, 6]))  # [1, 2, 5, 5, 6, 9]</code></pre>
+<p>El costo es <code>O(n log n)</code>: hay <code>log n</code> niveles de división y en cada nivel se procesan todos los elementos al mezclar. Usa <code>O(n)</code> memoria extra para las listas auxiliares. La comparación <code>&lt;=</code> conserva el orden relativo de elementos iguales, así que es estable.</p>
+<h2 id="comparacion-y-eleccion">Comparación y elección</h2>
+<div class="tabla-env"><table><thead><tr><th>Algoritmo</th><th>Mejor caso</th><th>Caso promedio / peor</th><th>Memoria extra</th><th>Estable</th><th>Cuándo se usa</th></tr></thead><tbody><tr><td>Bubble sort</td><td><code>O(n)</code> con bandera</td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>sí</td><td>enseñanza; listas diminutas</td></tr><tr><td>Insertion sort</td><td><code>O(n)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>sí</td><td>listas pequeñas o casi ordenadas</td></tr><tr><td>Merge sort</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td><td>sí</td><td>necesidad de garantía y estabilidad</td></tr><tr><td><code>sorted</code> de Python</td><td><code>O(n)</code> si ya está ordenada</td><td><code>O(n log n)</code></td><td>hasta <code>O(n)</code></td><td>sí</td><td>opción por defecto en Python</td></tr></tbody></table></div>
+<p>En Python, <code>sorted(lista)</code> devuelve una lista nueva y <code>lista.sort()</code> modifica la original; ambas usan Timsort, un híbrido de merge sort e insertion sort diseñado para aprovechar tramos ya ordenados. Para criterios personalizados, usa <code>key</code>:</p>
+<pre><code class="language-python">palabras = [&quot;bb&quot;, &quot;a&quot;, &quot;ccc&quot;, &quot;dd&quot;]
+print(sorted(palabras, key=len))   # [&#x27;a&#x27;, &#x27;bb&#x27;, &#x27;dd&#x27;, &#x27;ccc&#x27;]</code></pre>
+<p>El resultado conserva el orden de las palabras de igual longitud (<code>bb</code> antes que <code>dd</code>) porque <code>sorted</code> es estable.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Aplicar búsqueda binaria a una lista sin ordenar.</strong> No lanza un error: devuelve un resultado incorrecto. Ordena antes o documenta el requisito.</li>
+<li><strong>Salirse del rango en búsqueda binaria.</strong> Usa <code>bajo &lt;= alto</code> y actualiza <code>bajo = medio + 1</code> o <code>alto = medio - 1</code>; si usas <code>medio</code> en lugar de <code>medio + 1</code>, puedes entrar en un ciclo infinito.</li>
+<li><strong>Confundir <code>sort()</code> con <code>sorted()</code>.</strong> <code>lista.sort()</code> devuelve <code>None</code> y modifica la lista; <code>sorted(lista)</code> devuelve una copia ordenada.</li>
+<li><strong>Copiar mal en las implementaciones.</strong> Bubble e insertion copian con <code>list(lista)</code> para no modificar la entrada; merge sort con <code>lista[:medio]</code> crea sublistas nuevas.</li>
+<li><strong>Elegir un <code>O(n²)</code> para una lista enorme.</strong> Para 100 000 elementos, insertion sort probablemente sea inviable; usa <code>sorted</code> o un algoritmo <code>O(n log n)</code>.</li>
+<li><strong>Creer que ordenar arregla duplicados o datos inválidos.</strong> Ordenar solo cambia el orden; si necesitas quitar duplicados o validar tipos, eso es otro paso.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta las funciones de búsqueda con <code>datos = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</code>. Comprueba que <code>busqueda_lineal(datos, 23)</code> da <code>(5, 6)</code> y <code>busqueda_binaria(datos, 23)</code> da <code>(5, 3)</code>.</li>
+<li>Predice cuántas comparaciones hace bubble sort con <code>[5, 2, 9, 1, 5, 6]</code> antes de ejecutar. Deben ser 15 comparaciones y 6 intercambios.</li>
+<li>Ordena <code>[5, 2, 9, 1, 5, 6]</code> con insertion sort y con merge sort y verifica que ambos den <code>[1, 2, 5, 5, 6, 9]</code>.</li>
+<li>Prueba <code>bisect_left</code> y <code>bisect_right</code> con <code>[1, 3, 5, 5, 7]</code> y el valor <code>5</code>. Explica por qué devuelven <code>2</code> y <code>4</code>.</li>
+<li>Mide el tiempo de búsqueda lineal y binaria en una lista ordenada de 100 000 elementos buscando el último. Antes de medir, escribe qué esperas: la lineal debe hacer 100 000 comparaciones y la binaria 17.</li>
+</ol>
+<p>Continúa con <a href="listas-pilas-y-colas.html" class="enlace">Listas, pilas y colas</a> y <a href="tablas-hash.html" class="enlace">Tablas hash</a>. Para medir y comparar en un entorno aislado, haz <a href="practica-complejidad.html" class="enlace">Práctica — complejidad</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué ordenar una vez y hacer 1000 búsquedas binarias puede ser más barato que 1000 búsquedas lineales?</li>
+<li>¿Qué pasaría si la lista tuviera elementos repetidos y usaras búsqueda binaria? ¿Siempre devuelve el primer índice?</li>
+<li>¿Por qué merge sort necesita memoria extra mientras insertion sort puede trabajar en el mismo lugar?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Cubre búsqueda lineal, búsqueda binaria, bubble sort, insertion sort y merge sort; no cubre quicksort, heapsort, radix sort ni ordenamiento externo.</li><li>Las implementaciones son didácticas; para código real en Python conviene usar sorted, list.sort o bisect, que están probados y optimizados.</li><li>No se analiza en detalle la estabilidad de cada variante ni el ordenamiento de objetos con criterios compuestos.</li><li>Los tiempos dependen de la implementación y del entorno; los conteos de comparaciones de los ejemplos sí son reproducibles.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber estimar la complejidad de un algoritmo con Big-O</li><li>Escribir ciclos, condicionales y funciones en Python</li><li>Manejar listas y saber que se pueden modificar o copiar</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li aria-current="step"><strong>Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La búsqueda lineal revisa hasta n elementos; la binaria descarta mitades y cuesta O(log n)</li><li>La búsqueda binaria requiere una lista ordenada</li><li>Ordenar por comparaciones tiene un costo que depende del algoritmo</li><li>Bubble sort e insertion sort cuestan O(n²); merge sort cuesta O(n log n)</li><li>La función sorted de Python usa Timsort, un ordenamiento estable y O(n log n)</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Miller y Ranum — «The Binary Search» (Problem Solving with Algorithms and Data Structures) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html</a></li><li>Miller y Ranum — «Sorting» (Problem Solving with Algorithms and Data Structures) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/SortSearch/sorting.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/SortSearch/sorting.html</a></li><li>Python Software Foundation — «Sorting techniques» — <a class="enlace" href="https://docs.python.org/es/3/howto/sorting.html" rel="noopener noreferrer">https://docs.python.org/es/3/howto/sorting.html</a></li><li>Python Software Foundation — «bisect — Array bisection algorithm» — <a class="enlace" href="https://docs.python.org/es/3/library/bisect.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/bisect.html</a></li><li>Pat Morin — Open Data Structures (edición Python) — <a class="enlace" href="https://opendatastructures.org/" rel="noopener noreferrer">https://opendatastructures.org/</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — <a class="enlace" href="https://csed.acm.org/algorithms-and-complexity/" rel="noopener noreferrer">https://csed.acm.org/algorithms-and-complexity/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="busqueda-y-ordenamiento">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

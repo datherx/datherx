@@ -99,6 +99,128 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/algoritmos-y-pseudocodigo.md"
     },
     {
+      "id": "arboles-y-grafos",
+      "slug": "arboles-y-grafos",
+      "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Árboles binarios de búsqueda, recorridos, grafos, BFS y DFS",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo representar y recorrer árboles binarios y grafos, qué diferencia hay entre preorden, inorden y postorden, y cómo funcionan BFS y DFS con cola, pila y conjunto de visitados.",
+      "conceptos": [
+        "Un árbol es un grafo conexo sin ciclos; un árbol binario limita a dos hijos por nodo",
+        "Un árbol binario de búsqueda mantiene menores a la izquierda y mayores a la derecha",
+        "El recorrido inorden de un BST devuelve los elementos ordenados",
+        "Un grafo se representa con lista de adyacencia o matriz de adyacencia según densidad",
+        "BFS usa una cola y DFS usa una pila o recursión; ambos necesitan marcar visitados"
+      ],
+      "fuentes": [
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html",
+        "Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/"
+      ],
+      "limites": [
+        "Cubre árboles binarios de búsqueda simples y grafos no ponderados; no cubre árboles AVL, rojos y negros, B-trees ni grafos ponderados con Dijkstra.",
+        "No se analizan algoritmos de caminos mínimos, componentes fuertemente conexas ni detección de ciclos en grafos dirigidos.",
+        "Las implementaciones son didácticas y no balancean el árbol; un BST puede degradarse a una lista si insertas datos ordenados.",
+        "La elección de representación depende de tamaño y densidad; aquí se da la intuición, no una medición de memoria del intérprete."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Árboles y grafos: jerarquías, recorridos y representaciones Cómo representar y recorrer árboles binarios y grafos, qué diferencia hay entre preorden, inorden y postorden, y cómo funcionan BFS y DFS con cola, pila y conjunto de visitados. Árboles binarios de búsqueda, recorridos, grafos, BFS y DFS Informática Un árbol es un grafo conexo sin ciclos; un árbol binario limita a dos hijos por nodo Un árbol binario de búsqueda mantiene menores a la izquierda y mayores a la derecha El recorrido inorden de un BST devuelve los elementos ordenados Un grafo se representa con lista de adyacencia o matriz de adyacencia según densidad BFS usa una cola y DFS usa una pila o recursión; ambos necesitan marcar visitados Disciplina Intermedio Verificado Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/ Cubre árboles binarios de búsqueda simples y grafos no ponderados; no cubre árboles AVL, rojos y negros, B-trees ni grafos ponderados con Dijkstra. No se analizan algoritmos de caminos mínimos, componentes fuertemente conexas ni detección de ciclos en grafos dirigidos. Las implementaciones son didácticas y no balancean el árbol; un BST puede degradarse a una lista si insertas datos ordenados. La elección de representación depende de tamaño y densidad; aquí se da la intuición, no una medición de memoria del intérprete. arboles-y-grafos",
+      "url": "arboles-y-grafos.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/arboles-y-grafos.md"
+    },
+    {
+      "id": "busqueda-y-ordenamiento",
+      "slug": "busqueda-y-ordenamiento",
+      "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Búsqueda lineal y binaria, ordenamientos básicos y ordenamiento por mezcla",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.",
+      "conceptos": [
+        "La búsqueda lineal revisa hasta n elementos; la binaria descarta mitades y cuesta O(log n)",
+        "La búsqueda binaria requiere una lista ordenada",
+        "Ordenar por comparaciones tiene un costo que depende del algoritmo",
+        "Bubble sort e insertion sort cuestan O(n²); merge sort cuesta O(n log n)",
+        "La función sorted de Python usa Timsort, un ordenamiento estable y O(n log n)"
+      ],
+      "fuentes": [
+        "Miller y Ranum — «The Binary Search» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html",
+        "Miller y Ranum — «Sorting» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/sorting.html",
+        "Python Software Foundation — «Sorting techniques» — https://docs.python.org/es/3/howto/sorting.html",
+        "Python Software Foundation — «bisect — Array bisection algorithm» — https://docs.python.org/es/3/library/bisect.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/"
+      ],
+      "limites": [
+        "Cubre búsqueda lineal, búsqueda binaria, bubble sort, insertion sort y merge sort; no cubre quicksort, heapsort, radix sort ni ordenamiento externo.",
+        "Las implementaciones son didácticas; para código real en Python conviene usar sorted, list.sort o bisect, que están probados y optimizados.",
+        "No se analiza en detalle la estabilidad de cada variante ni el ordenamiento de objetos con criterios compuestos.",
+        "Los tiempos dependen de la implementación y del entorno; los conteos de comparaciones de los ejemplos sí son reproducibles."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-flujo"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        }
+      ],
+      "busqueda": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio. Búsqueda lineal y binaria, ordenamientos básicos y ordenamiento por mezcla Informática La búsqueda lineal revisa hasta n elementos; la binaria descarta mitades y cuesta O(log n) La búsqueda binaria requiere una lista ordenada Ordenar por comparaciones tiene un costo que depende del algoritmo Bubble sort e insertion sort cuestan O(n²); merge sort cuesta O(n log n) La función sorted de Python usa Timsort, un ordenamiento estable y O(n log n) Disciplina Intermedio Verificado Miller y Ranum — «The Binary Search» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html Miller y Ranum — «Sorting» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/sorting.html Python Software Foundation — «Sorting techniques» — https://docs.python.org/es/3/howto/sorting.html Python Software Foundation — «bisect — Array bisection algorithm» — https://docs.python.org/es/3/library/bisect.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/ Cubre búsqueda lineal, búsqueda binaria, bubble sort, insertion sort y merge sort; no cubre quicksort, heapsort, radix sort ni ordenamiento externo. Las implementaciones son didácticas; para código real en Python conviene usar sorted, list.sort o bisect, que están probados y optimizados. No se analiza en detalle la estabilidad de cada variante ni el ordenamiento de objetos con criterios compuestos. Los tiempos dependen de la implementación y del entorno; los conteos de comparaciones de los ejemplos sí son reproducibles. busqueda-y-ordenamiento",
+      "url": "busqueda-y-ordenamiento.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/busqueda-y-ordenamiento.md"
+    },
+    {
       "id": "circulacion-y-corazon",
       "slug": "circulacion-y-corazon",
       "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
@@ -228,6 +350,75 @@
       "busqueda": "Cómo usar Academia sin perderte Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio. Uso de Academia Metodología de la investigación Empezar por un interés real, no por un orden impuesto Leer el estado, las fuentes y los límites de cada ficha Distinguir consultar de comprender y de verificar Usar el cuaderno local solo si te sirve Fundamento Inicial Verificado Especificación fundacional de DatherX Academia (secciones 21 y 22) — https://github.com/datherx/datherx Archivo en el repositorio — academy/esquema.md Archivo en el repositorio — academy/vision.md No es un curso con certificación ni una ruta obligatoria. No crea cuentas ni sincroniza tu progreso entre dispositivos. No sustituye educación formal, atención médica, asesoría legal ni práctica profesional supervisada. Las fichas pueden cambiar; revisa siempre su fecha de revisión y sus fuentes. como-usar-academy",
       "url": "como-usar-academy.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md"
+    },
+    {
+      "id": "complejidad-algoritmica",
+      "slug": "complejidad-algoritmica",
+      "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Conteo de operaciones, notación Big-O y medición del costo",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo estimar cuánto trabajo hace un algoritmo contando operaciones, qué significa la notación Big-O y cómo medir tiempos sin confundir una medición con una garantía.",
+      "conceptos": [
+        "El costo de un algoritmo se estima por cómo crece el número de operaciones cuando crece la entrada",
+        "Big-O describe una cota superior asintótica, no un tiempo exacto en segundos",
+        "Las clases más comunes son O(1), O(log n), O(n), O(n log n), O(n²) y O(2^n)",
+        "Contar comparaciones o iteraciones da resultados reproducibles; medir tiempo depende del entorno",
+        "El peor caso y el caso promedio responden preguntas distintas"
+      ],
+      "fuentes": [
+        "Miller y Ranum — «What Is Algorithm Analysis?» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/WhatIsAlgorithmAnalysis.html",
+        "Miller y Ranum — «Big-O Notation» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/BigONotation.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «time — Time access and conversions» — https://docs.python.org/es/3/library/time.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/"
+      ],
+      "limites": [
+        "Es una introducción al análisis de costo; no cubre notación Theta/Omega formal, recurrencias avanzadas ni demostraciones rigurosas.",
+        "Las mediciones de tiempo dependen del procesador, la carga del sistema, la versión de Python y la implementación; sirven para comparar tendencias, no para dar cifras absolutas.",
+        "Los ejemplos usan entradas pequeñas y listas de Python; no analizan consumo real de memoria del intérprete.",
+        "Saber estimar complejidad no demuestra que un programa esté bien diseñado ni que sea seguro."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "algoritmos-y-pseudocodigo"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "busqueda-y-ordenamiento"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Complejidad algorítmica: contar operaciones y entender Big-O Cómo estimar cuánto trabajo hace un algoritmo contando operaciones, qué significa la notación Big-O y cómo medir tiempos sin confundir una medición con una garantía. Conteo de operaciones, notación Big-O y medición del costo Informática El costo de un algoritmo se estima por cómo crece el número de operaciones cuando crece la entrada Big-O describe una cota superior asintótica, no un tiempo exacto en segundos Las clases más comunes son O(1), O(log n), O(n), O(n log n), O(n²) y O(2^n) Contar comparaciones o iteraciones da resultados reproducibles; medir tiempo depende del entorno El peor caso y el caso promedio responden preguntas distintas Disciplina Intermedio Verificado Miller y Ranum — «What Is Algorithm Analysis?» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/WhatIsAlgorithmAnalysis.html Miller y Ranum — «Big-O Notation» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/BigONotation.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «time — Time access and conversions» — https://docs.python.org/es/3/library/time.html ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/ Es una introducción al análisis de costo; no cubre notación Theta/Omega formal, recurrencias avanzadas ni demostraciones rigurosas. Las mediciones de tiempo dependen del procesador, la carga del sistema, la versión de Python y la implementación; sirven para comparar tendencias, no para dar cifras absolutas. Los ejemplos usan entradas pequeñas y listas de Python; no analizan consumo real de memoria del intérprete. Saber estimar complejidad no demuestra que un programa esté bien diseñado ni que sea seguro. complejidad-algoritmica",
+      "url": "complejidad-algoritmica.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/complejidad-algoritmica.md"
     },
     {
       "id": "control-de-flujo",
@@ -520,7 +711,7 @@
       "nivel": "inicial",
       "estado": "propuesta",
       "fecha_revision": "2026-12-22",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción.",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
@@ -552,7 +743,7 @@
           "destino": "ruta-de-entrada"
         }
       ],
-      "busqueda": "Informática en DatherX Academia: mapa de la disciplina (en construcción) Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción. Mapa y ruta de la disciplina Informática Informática se organiza en cuatro niveles con prácticas y proyectos evaluables El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software Completar la ruta no equivale a un título oficial ni sustituye la práctica supervisada Lo que falta se declara como pendiente y no se presenta como terminado Fundamento Inicial Propuesta ACM, IEEE-CS y AAAI (2024) — Computer Science Curricula 2023 (CS2023), informe final — https://csed.acm.org/ ACM, IEEE-CS y AAAI (2024) — CS2023: Knowledge Areas — https://csed.acm.org/knowledge-areas/ DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes. No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación. La comparación con CS2023 es de cobertura temática general y orientada a sistemas y software, no una equivalencia con una carrera completa. La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes. informatica-mapa",
+      "busqueda": "Informática en DatherX Academia: mapa de la disciplina (en construcción) Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño. Mapa y ruta de la disciplina Informática Informática se organiza en cuatro niveles con prácticas y proyectos evaluables El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software Completar la ruta no equivale a un título oficial ni sustituye la práctica supervisada Lo que falta se declara como pendiente y no se presenta como terminado Fundamento Inicial Propuesta ACM, IEEE-CS y AAAI (2024) — Computer Science Curricula 2023 (CS2023), informe final — https://csed.acm.org/ ACM, IEEE-CS y AAAI (2024) — CS2023: Knowledge Areas — https://csed.acm.org/knowledge-areas/ DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes. No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación. La comparación con CS2023 es de cobertura temática general y orientada a sistemas y software, no una equivalencia con una carrera completa. La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes. informatica-mapa",
       "url": "informatica-mapa.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/informatica-mapa.md"
     },
@@ -628,6 +819,145 @@
       "busqueda": "Práctica aislada: probar una hipótesis sin tocar tu sistema real Ejercicio práctico en una carpeta temporal para comprobar cómo cambia la huella digital de un archivo al modificar un solo carácter, sin arriesgar archivos reales. Experimentación segura en entorno aislado Metodología de la investigación Aislamiento del entorno de pruebas antes de experimentar Evidencia reproducible mediante suma SHA-256 Limpieza al terminar un experimento Práctica aislada Inicial Verificado Especificación fundacional de DatherX Academia (Sección 14: Laboratorios y experimentación) — https://github.com/datherx/datherx Esta práctica trabaja solo dentro de una carpeta temporal nueva (/tmp/practica-academy). No modifica configuraciones ni paquetes del sistema operativo. No requiere permisos de administrador (sudo). laboratorio-aislado-verificacion",
       "url": "laboratorio-aislado-verificacion.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/laboratorio-aislado-verificacion.md"
+    },
+    {
+      "id": "listas-pilas-y-colas",
+      "slug": "listas-pilas-y-colas",
+      "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Tipos abstractos de dato, pila LIFO, cola FIFO y sus aplicaciones",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.",
+      "conceptos": [
+        "Un tipo abstracto de datos define operaciones y significado, no una implementación única",
+        "Una pila es LIFO: el último que entra es el primero que sale",
+        "Una cola es FIFO: el primero que entra es el primero que sale",
+        "Las operaciones al final de una lista de Python son O(1) amortizado; quitar el primer elemento es O(n)",
+        "collections.deque ofrece operaciones eficientes en ambos extremos"
+      ],
+      "fuentes": [
+        "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html",
+        "Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+      ],
+      "limites": [
+        "Cubre pila y cola con implementaciones en Python; no implementa listas enlazadas completas ni analiza el costo amortizado con demostración formal.",
+        "`collections.deque` está implementada en C y tiene su propio comportamiento; aquí se usa como caja confiable, no se reproduce su código interno.",
+        "No cubre colas con prioridad, colas dobles completas ni estructuras concurrentes.",
+        "Los ejemplos usan datos pequeños y no representan cargas reales de servidores o sistemas operativos."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "arboles-y-grafos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "memoria-y-punteros-en-c"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Listas, pilas y colas: tipos abstractos de datos Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos. Tipos abstractos de dato, pila LIFO, cola FIFO y sus aplicaciones Informática Un tipo abstracto de datos define operaciones y significado, no una implementación única Una pila es LIFO: el último que entra es el primero que sale Una cola es FIFO: el primero que entra es el primero que sale Las operaciones al final de una lista de Python son O(1) amortizado; quitar el primer elemento es O(n) collections.deque ofrece operaciones eficientes en ambos extremos Disciplina Intermedio Verificado Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/ Cubre pila y cola con implementaciones en Python; no implementa listas enlazadas completas ni analiza el costo amortizado con demostración formal. `collections.deque` está implementada en C y tiene su propio comportamiento; aquí se usa como caja confiable, no se reproduce su código interno. No cubre colas con prioridad, colas dobles completas ni estructuras concurrentes. Los ejemplos usan datos pequeños y no representan cargas reales de servidores o sistemas operativos. listas-pilas-y-colas",
+      "url": "listas-pilas-y-colas.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/listas-pilas-y-colas.md"
+    },
+    {
+      "id": "memoria-y-punteros-en-c",
+      "slug": "memoria-y-punteros-en-c",
+      "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Direcciones, punteros, memoria estática, pila, heap y errores comunes",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.",
+      "conceptos": [
+        "Un puntero guarda una dirección de memoria; & obtiene la dirección y * accede al valor",
+        "Las variables locales viven en la pila y se liberan al salir de la función",
+        "malloc reserva memoria en el montículo (heap) y free la devuelve al sistema",
+        "Los errores de memoria en C no siempre fallan de inmediato y pueden ser difíciles de reproducir",
+        "Herramientas como las advertencias del compilador, AddressSanitizer y Valgrind ayudan a detectarlos"
+      ],
+      "fuentes": [
+        "Matthews, Newhall y Webb — Dive into Systems, «C’s Pointer Variables» — https://diveintosystems.org/book/C2-C_depth/pointers.html",
+        "Matthews, Newhall y Webb — Dive into Systems, «Dynamic Memory Allocation» — https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html",
+        "Matthews, Newhall y Webb — Dive into Systems, «Arrays in C» — https://diveintosystems.org/book/C2-C_depth/arrays.html",
+        "Free Software Foundation — Using the GNU Compiler Collection: Instrumentation Options — https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+        "Valgrind Developers — The Valgrind Quick Start Guide — https://valgrind.org/docs/manual/quick-start.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+      ],
+      "limites": [
+        "Es una introducción; no cubre todos los detalles de gestión de memoria de un sistema operativo ni la implementación de malloc en una libc concreta.",
+        "Los ejemplos se compilan y ejecutan en una VM o contenedor de práctica con GCC o Clang; no se prueba con todos los compiladores ni arquitecturas.",
+        "No se estudian estructuras enlazadas completas, funciones de orden superior en C, hilos ni punteros a funciones.",
+        "Los errores de memoria en C son comportamiento indefinido: el programa puede fallar, imprimir basura o “parecer” funcionar. Las herramientas ayudan, pero no sustituyen pruebas ni revisión."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "representacion-de-datos"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "tablas-hash"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "paradigmas-de-programacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Memoria y punteros en C: pila, montículo y malloc/free Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones. Direcciones, punteros, memoria estática, pila, heap y errores comunes Informática Un puntero guarda una dirección de memoria; & obtiene la dirección y * accede al valor Las variables locales viven en la pila y se liberan al salir de la función malloc reserva memoria en el montículo (heap) y free la devuelve al sistema Los errores de memoria en C no siempre fallan de inmediato y pueden ser difíciles de reproducir Herramientas como las advertencias del compilador, AddressSanitizer y Valgrind ayudan a detectarlos Disciplina Intermedio Verificado Matthews, Newhall y Webb — Dive into Systems, «C’s Pointer Variables» — https://diveintosystems.org/book/C2-C_depth/pointers.html Matthews, Newhall y Webb — Dive into Systems, «Dynamic Memory Allocation» — https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html Matthews, Newhall y Webb — Dive into Systems, «Arrays in C» — https://diveintosystems.org/book/C2-C_depth/arrays.html Free Software Foundation — Using the GNU Compiler Collection: Instrumentation Options — https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html Valgrind Developers — The Valgrind Quick Start Guide — https://valgrind.org/docs/manual/quick-start.html ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/ Es una introducción; no cubre todos los detalles de gestión de memoria de un sistema operativo ni la implementación de malloc en una libc concreta. Los ejemplos se compilan y ejecutan en una VM o contenedor de práctica con GCC o Clang; no se prueba con todos los compiladores ni arquitecturas. No se estudian estructuras enlazadas completas, funciones de orden superior en C, hilos ni punteros a funciones. Los errores de memoria en C son comportamiento indefinido: el programa puede fallar, imprimir basura o “parecer” funcionar. Las herramientas ayudan, pero no sustituyen pruebas ni revisión. memoria-y-punteros-en-c",
+      "url": "memoria-y-punteros-en-c.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/memoria-y-punteros-en-c.md"
     },
     {
       "id": "musica-ondas-y-proporciones",
@@ -717,6 +1047,67 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/orden-ejecucion-idioma.md"
     },
     {
+      "id": "paradigmas-de-programacion",
+      "slug": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Estilos para organizar programas, estado, objetos y funciones puras",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo se diferencian los estilos imperativo, orientado a objetos y funcional, qué problemas enfoca cada uno y cómo elegir sin convertirlos en dogmas.",
+      "conceptos": [
+        "Un paradigma es un estilo de organizar el cómputo y los datos",
+        "El estilo imperativo describe pasos y cambios de estado; el funcional enfatiza funciones puras y composición",
+        "La orientación a objetos agrupa estado y comportamiento en objetos con interfaces",
+        "La mayoría de los lenguajes modernos, incluido Python, mezclan varios paradigmas",
+        "Elegir un paradigma es una decisión de diseño según el problema, el equipo y el mantenimiento"
+      ],
+      "fuentes": [
+        "Python Software Foundation — «9. Clases» — https://docs.python.org/es/3/tutorial/classes.html",
+        "Python Software Foundation — «Functional programming guide» — https://docs.python.org/es/3/howto/functional.html",
+        "Python Software Foundation — «functools — Higher-order functions and operations on callable objects» — https://docs.python.org/es/3/library/functools.html",
+        "Allen Downey — Think Python (3.ª edición) — https://allendowney.github.io/ThinkPython/",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+      ],
+      "limites": [
+        "Es una comparación introductoria; no enseña diseño orientado a objetos avanzado, patrones de diseño ni teoría de categorías.",
+        "Los ejemplos usan Python, que permite mezclar estilos; en lenguajes como Haskell o Smalltalk algunos estilos son más obligatorios.",
+        "No se afirma que un paradigma sea superior a otro; se explican sus énfasis y trade-offs.",
+        "No se cubren paradigmas lógicos, reactivos ni programación concurrente con actores."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "memoria-y-punteros-en-c"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Paradigmas de programación: imperativo, orientado a objetos y funcional Cómo se diferencian los estilos imperativo, orientado a objetos y funcional, qué problemas enfoca cada uno y cómo elegir sin convertirlos en dogmas. Estilos para organizar programas, estado, objetos y funciones puras Informática Un paradigma es un estilo de organizar el cómputo y los datos El estilo imperativo describe pasos y cambios de estado; el funcional enfatiza funciones puras y composición La orientación a objetos agrupa estado y comportamiento en objetos con interfaces La mayoría de los lenguajes modernos, incluido Python, mezclan varios paradigmas Elegir un paradigma es una decisión de diseño según el problema, el equipo y el mantenimiento Disciplina Intermedio Verificado Python Software Foundation — «9. Clases» — https://docs.python.org/es/3/tutorial/classes.html Python Software Foundation — «Functional programming guide» — https://docs.python.org/es/3/howto/functional.html Python Software Foundation — «functools — Higher-order functions and operations on callable objects» — https://docs.python.org/es/3/library/functools.html Allen Downey — Think Python (3.ª edición) — https://allendowney.github.io/ThinkPython/ ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/ Es una comparación introductoria; no enseña diseño orientado a objetos avanzado, patrones de diseño ni teoría de categorías. Los ejemplos usan Python, que permite mezclar estilos; en lenguajes como Haskell o Smalltalk algunos estilos son más obligatorios. No se afirma que un paradigma sea superior a otro; se explican sus énfasis y trade-offs. No se cubren paradigmas lógicos, reactivos ni programación concurrente con actores. paradigmas-de-programacion",
+      "url": "paradigmas-de-programacion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/paradigmas-de-programacion.md"
+    },
+    {
       "id": "practica-acidez-con-col-morada",
       "slug": "practica-acidez-con-col-morada",
       "titulo": "Práctica — medir acidez con col morada",
@@ -765,6 +1156,74 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-acidez-con-col-morada.md"
     },
     {
+      "id": "practica-complejidad",
+      "slug": "practica-complejidad",
+      "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Conteo de comparaciones y medición de tiempos con búsqueda lineal y binaria",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para implementar búsqueda lineal y binaria, comprobar sus conteos de comparaciones con pruebas y medir su crecimiento en una tabla dentro de un entorno aislado.",
+      "conceptos": [
+        "Contar comparaciones da una medida reproducible que no depende del hardware",
+        "La búsqueda binaria requiere una lista ordenada y reduce el rango a la mitad",
+        "Medir tiempos requiere repetir, comparar los mismos datos y no sacar conclusiones de una sola ejecución",
+        "Las tendencias de crecimiento importan más que un tiempo aislado"
+      ],
+      "fuentes": [
+        "Miller y Ranum — «What Is Algorithm Analysis?» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/WhatIsAlgorithmAnalysis.html",
+        "Miller y Ranum — «Big-O Notation» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/BigONotation.html",
+        "Miller y Ranum — «The Binary Search» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html",
+        "Python Software Foundation — «time — Time access and conversions» — https://docs.python.org/es/3/library/time.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/"
+      ],
+      "limites": [
+        "Práctica de bajo riesgo: se ejecuta en una VM, contenedor o carpeta temporal con listas generadas en memoria; no usa datos personales ni modifica el sistema.",
+        "Los tiempos varían según la máquina y la carga; las conclusiones deben apoyarse en los conteos de comparaciones y en la tendencia, no en un único tiempo.",
+        "Las listas son de enteros consecutivos ya ordenados; no se prueba ordenar primero ni se comparan otros algoritmos de búsqueda.",
+        "Los resultados no son una evaluación oficial ni sustituyen revisión por una persona competente."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "busqueda-y-ordenamiento"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "primer-programa-python"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "busqueda-y-ordenamiento"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Práctica — búsqueda lineal y binaria: contar y medir Práctica guiada para implementar búsqueda lineal y binaria, comprobar sus conteos de comparaciones con pruebas y medir su crecimiento en una tabla dentro de un entorno aislado. Conteo de comparaciones y medición de tiempos con búsqueda lineal y binaria Informática Contar comparaciones da una medida reproducible que no depende del hardware La búsqueda binaria requiere una lista ordenada y reduce el rango a la mitad Medir tiempos requiere repetir, comparar los mismos datos y no sacar conclusiones de una sola ejecución Las tendencias de crecimiento importan más que un tiempo aislado Práctica aislada Intermedio Verificado Miller y Ranum — «What Is Algorithm Analysis?» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/WhatIsAlgorithmAnalysis.html Miller y Ranum — «Big-O Notation» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/BigONotation.html Miller y Ranum — «The Binary Search» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/TheBinarySearch.html Python Software Foundation — «time — Time access and conversions» — https://docs.python.org/es/3/library/time.html ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/ Práctica de bajo riesgo: se ejecuta en una VM, contenedor o carpeta temporal con listas generadas en memoria; no usa datos personales ni modifica el sistema. Los tiempos varían según la máquina y la carga; las conclusiones deben apoyarse en los conteos de comparaciones y en la tendencia, no en un único tiempo. Las listas son de enteros consecutivos ya ordenados; no se prueba ordenar primero ni se comparan otros algoritmos de búsqueda. Los resultados no son una evaluación oficial ni sustituyen revisión por una persona competente. practica-complejidad",
+      "url": "practica-complejidad.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-complejidad.md"
+    },
+    {
       "id": "practica-densidad-con-agua",
       "slug": "practica-densidad-con-agua",
       "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
@@ -808,6 +1267,69 @@
       "busqueda": "Práctica — medir densidad con agua y una balanza de cocina Medir la masa y el volumen de objetos cotidianos para calcular su densidad y comprobar por qué unos flotan y otros se hunden. Densidad, volumen por desplazamiento y medición Física La densidad es masa por unidad de volumen (ρ = m/V) El volumen de un objeto irregular se puede medir por desplazamiento de agua Comparar con la densidad del agua (≈ 1 g/mL) permite predecir si flota o se hunde Medir con instrumentos caseros da aproximaciones; hay que declarar el error Práctica aislada Inicial Verificado OpenStax, College Physics 2e (Urone & Hinrichs, 2022) — «11.2 Density» (definición ρ = m/V y unidades) — https://openstax.org/books/college-physics-2e/pages/11-2-density OpenStax, Chemistry 2e (Flowers et al., 2019) — «1.4 Measurements» (densidad = masa/volumen; agua ≈ 1.000 g/mL) — https://openstax.org/books/chemistry-2e/pages/1-4-measurements Una balanza de cocina y un vaso medidor dan aproximaciones (resolución típica 1 g y 5–10 mL). No es un resultado de laboratorio. Burbujas atrapadas, objetos porosos que absorben agua o que flotan cambian la lectura del volumen. La densidad depende un poco de la temperatura; aquí se desprecia (agua a temperatura ambiente). No uses objetos peligrosos (mercurio, baterías rotas, químicos). Usa objetos sólidos cotidianos e inertes. practica-densidad-con-agua",
       "url": "practica-densidad-con-agua.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-densidad-con-agua.md"
+    },
+    {
+      "id": "practica-estructuras",
+      "slug": "practica-estructuras",
+      "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Implementación y pruebas de pila, cola, paréntesis equilibrados y turnos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para implementar una pila LIFO y una cola FIFO con sus contratos, resolver paréntesis equilibrados y simular turnos, todo con pruebas automáticas en una carpeta temporal.",
+      "conceptos": [
+        "Una pila sigue LIFO y una cola FIFO; su contrato define qué operaciones existen y qué hacen al estar vacías",
+        "collections.deque permite operar en ambos extremos con costo O(1) amortizado",
+        "Los paréntesis equilibrados se validan apilando aperturas y comparando cierres",
+        "Las pruebas deben cubrir estructura vacía, orden de salida y errores esperados"
+      ],
+      "fuentes": [
+        "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html",
+        "Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html"
+      ],
+      "limites": [
+        "Práctica de bajo riesgo: se ejecuta en una VM, contenedor o carpeta temporal con datos inventados; no usa sudo ni datos personales.",
+        "Las implementaciones son didácticas; en código real de Python puedes usar listas como pila y deque como cola sin escribir clases propias.",
+        "No se mide memoria ni se analiza el costo amortizado con demostración formal; el objetivo es el contrato y el uso correcto.",
+        "No cubre colas con prioridad, listas enlazadas completas ni hilos."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "recursion"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Práctica — pila, cola y paréntesis equilibrados Práctica guiada para implementar una pila LIFO y una cola FIFO con sus contratos, resolver paréntesis equilibrados y simular turnos, todo con pruebas automáticas en una carpeta temporal. Implementación y pruebas de pila, cola, paréntesis equilibrados y turnos Informática Una pila sigue LIFO y una cola FIFO; su contrato define qué operaciones existen y qué hacen al estar vacías collections.deque permite operar en ambos extremos con costo O(1) amortizado Los paréntesis equilibrados se validan apilando aperturas y comparando cierres Las pruebas deben cubrir estructura vacía, orden de salida y errores esperados Práctica aislada Intermedio Verificado Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «collections — Container datatypes» — https://docs.python.org/es/3/library/collections.html Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html Práctica de bajo riesgo: se ejecuta en una VM, contenedor o carpeta temporal con datos inventados; no usa sudo ni datos personales. Las implementaciones son didácticas; en código real de Python puedes usar listas como pila y deque como cola sin escribir clases propias. No se mide memoria ni se analiza el costo amortizado con demostración formal; el objetivo es el contrato y el uso correcto. No cubre colas con prioridad, listas enlazadas completas ni hilos. practica-estructuras",
+      "url": "practica-estructuras.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-estructuras.md"
     },
     {
       "id": "practica-germinacion-frijol",
@@ -1384,6 +1906,80 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-1.md"
     },
     {
+      "id": "proyecto-nivel-2",
+      "slug": "proyecto-nivel-2",
+      "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.",
+      "conceptos": [
+        "Una tabla hash propia con encadenamiento resuelve colisiones guardando listas de pares en cada cubeta",
+        "Una pila permite deshacer ventas en orden inverso al que se hicieron",
+        "Los precios se guardan en centavos para evitar errores de redondeo de punto flotante",
+        "La entrada se valida antes de modificar el estado; un comando inválido no debe dejar datos a medias",
+        "Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida"
+      ],
+      "fuentes": [
+        "Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «Built-in Types» — https://docs.python.org/es/3/library/stdtypes.html",
+        "Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html",
+        "Python Software Foundation — «unittest: Unit testing framework» — https://docs.python.org/es/3/library/unittest.html",
+        "Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio"
+      ],
+      "limites": [
+        "Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos y datos inventados. No usa datos personales ni requiere publicar en internet.",
+        "La tabla hash tiene capacidad fija y no redimensiona; es un ejercicio para entender colisiones, no una alternativa a dict en producción.",
+        "No hay persistencia en disco: cada ejecución empieza con un almacén vacío y el estado vive solo en memoria durante el procesamiento del archivo.",
+        "La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes."
+      ],
+      "relaciones": [
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "tablas-hash"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "listas-pilas-y-colas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "complejidad-algoritmica"
+        }
+      ],
+      "busqueda": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git. Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git Informática Una tabla hash propia con encadenamiento resuelve colisiones guardando listas de pares en cada cubeta Una pila permite deshacer ventas en orden inverso al que se hicieron Los precios se guardan en centavos para evitar errores de redondeo de punto flotante La entrada se valida antes de modificar el estado; un comando inválido no debe dejar datos a medias Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida Práctica aislada Intermedio Verificado Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «Built-in Types» — https://docs.python.org/es/3/library/stdtypes.html Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html Python Software Foundation — «unittest: Unit testing framework» — https://docs.python.org/es/3/library/unittest.html Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos y datos inventados. No usa datos personales ni requiere publicar en internet. La tabla hash tiene capacidad fija y no redimensiona; es un ejercicio para entender colisiones, no una alternativa a dict en producción. No hay persistencia en disco: cada ejecución empieza con un almacén vacío y el estado vive solo en memoria durante el procesamiento del archivo. La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes. proyecto-nivel-2",
+      "url": "proyecto-nivel-2.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-2.md"
+    },
+    {
       "id": "pulso-compas-y-subdivision",
       "slug": "pulso-compas-y-subdivision",
       "titulo": "Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4",
@@ -1468,6 +2064,71 @@
       "busqueda": "Razones y fracciones equivalentes: el mismo valor escrito distinto Por qué 1/2, 4/8 y 50/100 valen lo mismo, en qué se diferencia una razón de una tasa, y cómo comparar dos ofertas con el precio por unidad sin calculadora científica. Fracciones equivalentes, razones y tasas unitarias Matemáticas Una fracción representa partes de un entero Multiplicar numerador y denominador por el mismo número no cambia el valor Simplificar es quitar factores comunes, no cambiar la cantidad Una razón compara cantidades con la misma unidad; una tasa, con unidades distintas La tasa unitaria permite comparar precios o velocidades de forma justa Disciplina Inicial Verificado OpenStax Prealgebra 2e (2020) — «4.1 Visualize Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions OpenStax Prealgebra 2e (2020) — «4.2 Multiply and Divide Fractions» — https://openstax.org/books/prealgebra-2e/pages/4-2-multiply-and-divide-fractions OpenStax Prealgebra 2e (2020) — «5.6 Ratios and Rate» — https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate Cubre fracciones, razones y tasas unitarias a nivel inicial. No enseña a resolver ecuaciones con fracciones, proporciones algebraicas ni porcentajes. Los ejemplos de salud que aparecen en la fuente (como la razón de colesterol) se usan aquí solo como práctica de cálculo. Esta ficha no evalúa salud ni sustituye una consulta médica. Comparar precios por unidad ignora factores como calidad, duración o garantía; es una herramienta, no una decisión completa. Las cifras de los ejercicios son inventadas para practicar; no describen una tienda real. razones-y-fracciones-equivalentes",
       "url": "razones-y-fracciones-equivalentes.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/razones-y-fracciones-equivalentes.md"
+    },
+    {
+      "id": "recursion",
+      "slug": "recursion",
+      "titulo": "Recursión: funciones que se llaman a sí mismas",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Caso base, pila de llamadas, recursión y memoización",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo resolver problemas dividiéndolos en versiones más pequeñas de sí mismos, cómo sigue Python la pila de llamadas y cómo evitar recursión sin fin o repetida de más.",
+      "conceptos": [
+        "Una función recursiva necesita un caso base y un caso recursivo que avance hacia él",
+        "Cada llamada activa crea un marco en la pila de llamadas",
+        "Sin caso base o sin reducción del problema se produce recursión infinita",
+        "Algunos problemas se expresan de forma natural de manera recursiva, como árboles y divide y vencerás",
+        "La memoización evita recalcular subproblemas repetidos"
+      ],
+      "fuentes": [
+        "Allen Downey — Think Python (3.ª edición) — https://allendowney.github.io/ThinkPython/",
+        "Allen Downey — «Conditionals and Recursion» (Think Python) — https://allendowney.github.io/ThinkPython/chap05.html",
+        "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «sys — System-specific parameters and functions» — https://docs.python.org/es/3/library/sys.html"
+      ],
+      "limites": [
+        "Cubre recursión directa y memoización básica; no trata recursión mutua, recursión de cola optimizada ni técnicas avanzadas de programación dinámica.",
+        "Python no optimiza llamadas recursivas en cola y tiene un límite de profundidad; otros lenguajes y compiladores se comportan distinto.",
+        "Se explica `sys.getrecursionlimit()` como dato del entorno, pero no se recomienda subir el límite para “arreglar” una recursión mal diseñada.",
+        "Los ejemplos son pequeños y didácticos; para producción conviene considerar iteración, tamaño de pila y costo de crear muchas estructuras."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-flujo"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "arboles-y-grafos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "paradigmas-de-programacion"
+        }
+      ],
+      "busqueda": "Recursión: funciones que se llaman a sí mismas Cómo resolver problemas dividiéndolos en versiones más pequeñas de sí mismos, cómo sigue Python la pila de llamadas y cómo evitar recursión sin fin o repetida de más. Caso base, pila de llamadas, recursión y memoización Informática Una función recursiva necesita un caso base y un caso recursivo que avance hacia él Cada llamada activa crea un marco en la pila de llamadas Sin caso base o sin reducción del problema se produce recursión infinita Algunos problemas se expresan de forma natural de manera recursiva, como árboles y divide y vencerás La memoización evita recalcular subproblemas repetidos Disciplina Intermedio Verificado Allen Downey — Think Python (3.ª edición) — https://allendowney.github.io/ThinkPython/ Allen Downey — «Conditionals and Recursion» (Think Python) — https://allendowney.github.io/ThinkPython/chap05.html Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «sys — System-specific parameters and functions» — https://docs.python.org/es/3/library/sys.html Cubre recursión directa y memoización básica; no trata recursión mutua, recursión de cola optimizada ni técnicas avanzadas de programación dinámica. Python no optimiza llamadas recursivas en cola y tiene un límite de profundidad; otros lenguajes y compiladores se comportan distinto. Se explica `sys.getrecursionlimit()` como dato del entorno, pero no se recomienda subir el límite para “arreglar” una recursión mal diseñada. Los ejemplos son pequeños y didácticos; para producción conviene considerar iteración, tamaño de pila y costo de crear muchas estructuras. recursion",
+      "url": "recursion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/recursion.md"
     },
     {
       "id": "recurso-compartido-arranque",
@@ -1617,6 +2278,75 @@
       "busqueda": "Ruta de entrada: seis fichas en un orden que tiene sentido Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito. Recorrido inicial sugerido Metodología de la investigación Un orden ayuda a no perderse, pero no define qué debes aprender Primero el método, después el contenido, después la medición Una disciplina de riesgo se lee distinto que una de cálculo Un caso real enseña lo que una explicación ordenada no muestra Fundamento Inicial Propuesta DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo. No mide tu nivel ni certifica nada; no hay evaluación automática. Está pensada para las trece fichas que existían el 2026-12-13. Cuando el catálogo crezca, puede quedar corta. El paso 3 usa matemáticas de nivel inicial y el paso 5 toca un tema de salud; ninguno sustituye la escuela ni una consulta médica. ruta-de-entrada",
       "url": "ruta-de-entrada.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/ruta-de-entrada.md"
+    },
+    {
+      "id": "tablas-hash",
+      "slug": "tablas-hash",
+      "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Funciones hash, colisiones, encadenamiento y costo promedio",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.",
+      "conceptos": [
+        "Una tabla hash usa una función hash para convertir una clave en un índice de una cubeta",
+        "Las colisiones ocurren cuando claves distintas caen en el mismo índice",
+        "El encadenamiento guarda una lista de pares en cada cubeta; el sondeo abierto busca otro espacio",
+        "Con buena función hash y factor de carga controlado, buscar e insertar cuestan O(1) en promedio",
+        "El peor caso es O(n) si todas las claves colisionan"
+      ],
+      "fuentes": [
+        "Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html",
+        "Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/",
+        "Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html",
+        "Python Software Foundation — «Built-in Types» — https://docs.python.org/es/3/library/stdtypes.html",
+        "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+      ],
+      "limites": [
+        "La tabla de ejemplo tiene capacidad fija y no implementa redimensionamiento; sirve para entender el mecanismo, no para reemplazar un diccionario de producción.",
+        "No se estudian funciones hash criptográficas ni ataques avanzados de colisiones; solo se menciona el riesgo de un mal hash.",
+        "No se analiza en detalle el sondeo abierto, el borrado con marcas ni la implementación interna de dict en CPython.",
+        "Los costos O(1) son promedios con una función hash razonable y un factor de carga acotado; no son garantías para cualquier entrada."
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "complejidad-algoritmica"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "arboles-y-grafos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "memoria-y-punteros-en-c"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-estructuras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        }
+      ],
+      "busqueda": "Tablas hash: asociación rápida, colisiones y factor de carga Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal. Funciones hash, colisiones, encadenamiento y costo promedio Informática Una tabla hash usa una función hash para convertir una clave en un índice de una cubeta Las colisiones ocurren cuando claves distintas caen en el mismo índice El encadenamiento guarda una lista de pares en cada cubeta; el sondeo abierto busca otro espacio Con buena función hash y factor de carga controlado, buscar e insertar cuestan O(1) en promedio El peor caso es O(n) si todas las claves colisionan Disciplina Intermedio Verificado Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html Pat Morin — Open Data Structures (edición Python) — https://opendatastructures.org/ Python Software Foundation — «5. Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html Python Software Foundation — «Built-in Types» — https://docs.python.org/es/3/library/stdtypes.html ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/ La tabla de ejemplo tiene capacidad fija y no implementa redimensionamiento; sirve para entender el mecanismo, no para reemplazar un diccionario de producción. No se estudian funciones hash criptográficas ni ataques avanzados de colisiones; solo se menciona el riesgo de un mal hash. No se analiza en detalle el sondeo abierto, el borrado con marcas ni la implementación interna de dict en CPython. Los costos O(1) son promedios con una función hash razonable y un factor de carga acotado; no son garantías para cualquier entrada. tablas-hash",
+      "url": "tablas-hash.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/tablas-hash.md"
     },
     {
       "id": "terminal-y-archivos",

@@ -45,7 +45,7 @@
       "nivel": "inicial",
       "estado": "propuesta",
       "fecha_revision": "2026-12-22",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción.",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
@@ -187,6 +187,46 @@
       "ruta": "academy/algoritmos-y-pseudocodigo.html"
     },
     {
+      "id": "arboles-y-grafos",
+      "slug": "arboles-y-grafos",
+      "titulo": "Árboles y grafos: jerarquías, recorridos y representaciones",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Árboles binarios de búsqueda, recorridos, grafos, BFS y DFS",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo representar y recorrer árboles binarios y grafos, qué diferencia hay entre preorden, inorden y postorden, y cómo funcionan BFS y DFS con cola, pila y conjunto de visitados.",
+      "conceptos": [
+        "Un árbol es un grafo conexo sin ciclos; un árbol binario limita a dos hijos por nodo",
+        "Un árbol binario de búsqueda mantiene menores a la izquierda y mayores a la derecha",
+        "El recorrido inorden de un BST devuelve los elementos ordenados",
+        "Un grafo se representa con lista de adyacencia o matriz de adyacencia según densidad",
+        "BFS usa una cola y DFS usa una pila o recursión; ambos necesitan marcar visitados"
+      ],
+      "ruta": "academy/arboles-y-grafos.html"
+    },
+    {
+      "id": "busqueda-y-ordenamiento",
+      "slug": "busqueda-y-ordenamiento",
+      "titulo": "Búsqueda y ordenamiento: de la búsqueda lineal a merge sort",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Búsqueda lineal y binaria, ordenamientos básicos y ordenamiento por mezcla",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo buscar un elemento en una lista, por qué la búsqueda binaria solo funciona con datos ordenados, cómo funcionan bubble sort, insertion sort y merge sort, y cómo elegir con criterio.",
+      "conceptos": [
+        "La búsqueda lineal revisa hasta n elementos; la binaria descarta mitades y cuesta O(log n)",
+        "La búsqueda binaria requiere una lista ordenada",
+        "Ordenar por comparaciones tiene un costo que depende del algoritmo",
+        "Bubble sort e insertion sort cuestan O(n²); merge sort cuesta O(n log n)",
+        "La función sorted de Python usa Timsort, un ordenamiento estable y O(n log n)"
+      ],
+      "ruta": "academy/busqueda-y-ordenamiento.html"
+    },
+    {
       "id": "circulacion-y-corazon",
       "slug": "circulacion-y-corazon",
       "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
@@ -223,6 +263,26 @@
         "Recorrer una colección con ciclos permite calcular resúmenes y frecuencias"
       ],
       "ruta": "academy/colecciones-basicas.html"
+    },
+    {
+      "id": "complejidad-algoritmica",
+      "slug": "complejidad-algoritmica",
+      "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Conteo de operaciones, notación Big-O y medición del costo",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo estimar cuánto trabajo hace un algoritmo contando operaciones, qué significa la notación Big-O y cómo medir tiempos sin confundir una medición con una garantía.",
+      "conceptos": [
+        "El costo de un algoritmo se estima por cómo crece el número de operaciones cuando crece la entrada",
+        "Big-O describe una cota superior asintótica, no un tiempo exacto en segundos",
+        "Las clases más comunes son O(1), O(log n), O(n), O(n log n), O(n²) y O(2^n)",
+        "Contar comparaciones o iteraciones da resultados reproducibles; medir tiempo depende del entorno",
+        "El peor caso y el caso promedio responden preguntas distintas"
+      ],
+      "ruta": "academy/complejidad-algoritmica.html"
     },
     {
       "id": "control-de-flujo",
@@ -305,6 +365,66 @@
       "ruta": "academy/funciones-y-modularidad.html"
     },
     {
+      "id": "listas-pilas-y-colas",
+      "slug": "listas-pilas-y-colas",
+      "titulo": "Listas, pilas y colas: tipos abstractos de datos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Tipos abstractos de dato, pila LIFO, cola FIFO y sus aplicaciones",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.",
+      "conceptos": [
+        "Un tipo abstracto de datos define operaciones y significado, no una implementación única",
+        "Una pila es LIFO: el último que entra es el primero que sale",
+        "Una cola es FIFO: el primero que entra es el primero que sale",
+        "Las operaciones al final de una lista de Python son O(1) amortizado; quitar el primer elemento es O(n)",
+        "collections.deque ofrece operaciones eficientes en ambos extremos"
+      ],
+      "ruta": "academy/listas-pilas-y-colas.html"
+    },
+    {
+      "id": "memoria-y-punteros-en-c",
+      "slug": "memoria-y-punteros-en-c",
+      "titulo": "Memoria y punteros en C: pila, montículo y malloc/free",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Direcciones, punteros, memoria estática, pila, heap y errores comunes",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.",
+      "conceptos": [
+        "Un puntero guarda una dirección de memoria; & obtiene la dirección y * accede al valor",
+        "Las variables locales viven en la pila y se liberan al salir de la función",
+        "malloc reserva memoria en el montículo (heap) y free la devuelve al sistema",
+        "Los errores de memoria en C no siempre fallan de inmediato y pueden ser difíciles de reproducir",
+        "Herramientas como las advertencias del compilador, AddressSanitizer y Valgrind ayudan a detectarlos"
+      ],
+      "ruta": "academy/memoria-y-punteros-en-c.html"
+    },
+    {
+      "id": "paradigmas-de-programacion",
+      "slug": "paradigmas-de-programacion",
+      "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Estilos para organizar programas, estado, objetos y funciones puras",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo se diferencian los estilos imperativo, orientado a objetos y funcional, qué problemas enfoca cada uno y cómo elegir sin convertirlos en dogmas.",
+      "conceptos": [
+        "Un paradigma es un estilo de organizar el cómputo y los datos",
+        "El estilo imperativo describe pasos y cambios de estado; el funcional enfatiza funciones puras y composición",
+        "La orientación a objetos agrupa estado y comportamiento en objetos con interfaces",
+        "La mayoría de los lenguajes modernos, incluido Python, mezclan varios paradigmas",
+        "Elegir un paradigma es una decisión de diseño según el problema, el equipo y el mantenimiento"
+      ],
+      "ruta": "academy/paradigmas-de-programacion.html"
+    },
+    {
       "id": "primer-programa-python",
       "slug": "primer-programa-python",
       "titulo": "Tu primer programa en Python: variables, tipos y errores",
@@ -364,6 +484,26 @@
       "ruta": "academy/razones-y-fracciones-equivalentes.html"
     },
     {
+      "id": "recursion",
+      "slug": "recursion",
+      "titulo": "Recursión: funciones que se llaman a sí mismas",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Caso base, pila de llamadas, recursión y memoización",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo resolver problemas dividiéndolos en versiones más pequeñas de sí mismos, cómo sigue Python la pila de llamadas y cómo evitar recursión sin fin o repetida de más.",
+      "conceptos": [
+        "Una función recursiva necesita un caso base y un caso recursivo que avance hacia él",
+        "Cada llamada activa crea un marco en la pila de llamadas",
+        "Sin caso base o sin reducción del problema se produce recursión infinita",
+        "Algunos problemas se expresan de forma natural de manera recursiva, como árboles y divide y vencerás",
+        "La memoización evita recalcular subproblemas repetidos"
+      ],
+      "ruta": "academy/recursion.html"
+    },
+    {
       "id": "representacion-de-datos",
       "slug": "representacion-de-datos",
       "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
@@ -382,6 +522,26 @@
         "Texto e imágenes necesitan convenciones y compresión; ninguna representación es neutral"
       ],
       "ruta": "academy/representacion-de-datos.html"
+    },
+    {
+      "id": "tablas-hash",
+      "slug": "tablas-hash",
+      "titulo": "Tablas hash: asociación rápida, colisiones y factor de carga",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Funciones hash, colisiones, encadenamiento y costo promedio",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.",
+      "conceptos": [
+        "Una tabla hash usa una función hash para convertir una clave en un índice de una cubeta",
+        "Las colisiones ocurren cuando claves distintas caen en el mismo índice",
+        "El encadenamiento guarda una lista de pares en cada cubeta; el sondeo abierto busca otro espacio",
+        "Con buena función hash y factor de carga controlado, buscar e insertar cuestan O(1) en promedio",
+        "El peor caso es O(n) si todas las claves colisionan"
+      ],
+      "ruta": "academy/tablas-hash.html"
     },
     {
       "id": "terminal-y-archivos",
@@ -479,6 +639,25 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-complejidad",
+      "slug": "practica-complejidad",
+      "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Conteo de comparaciones y medición de tiempos con búsqueda lineal y binaria",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para implementar búsqueda lineal y binaria, comprobar sus conteos de comparaciones con pruebas y medir su crecimiento en una tabla dentro de un entorno aislado.",
+      "conceptos": [
+        "Contar comparaciones da una medida reproducible que no depende del hardware",
+        "La búsqueda binaria requiere una lista ordenada y reduce el rango a la mitad",
+        "Medir tiempos requiere repetir, comparar los mismos datos y no sacar conclusiones de una sola ejecución",
+        "Las tendencias de crecimiento importan más que un tiempo aislado"
+      ],
+      "ruta": "academy/practica-complejidad.html"
+    },
+    {
       "id": "practica-densidad-con-agua",
       "slug": "practica-densidad-con-agua",
       "titulo": "Práctica — medir densidad con agua y una balanza de cocina",
@@ -496,6 +675,25 @@
         "Medir con instrumentos caseros da aproximaciones; hay que declarar el error"
       ],
       "ruta": "academy/practica-densidad-con-agua.html"
+    },
+    {
+      "id": "practica-estructuras",
+      "slug": "practica-estructuras",
+      "titulo": "Práctica — pila, cola y paréntesis equilibrados",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Implementación y pruebas de pila, cola, paréntesis equilibrados y turnos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para implementar una pila LIFO y una cola FIFO con sus contratos, resolver paréntesis equilibrados y simular turnos, todo con pruebas automáticas en una carpeta temporal.",
+      "conceptos": [
+        "Una pila sigue LIFO y una cola FIFO; su contrato define qué operaciones existen y qué hacen al estar vacías",
+        "collections.deque permite operar en ambos extremos con costo O(1) amortizado",
+        "Los paréntesis equilibrados se validan apilando aperturas y comparando cierres",
+        "Las pruebas deben cubrir estructura vacía, orden de salida y errores esperados"
+      ],
+      "ruta": "academy/practica-estructuras.html"
     },
     {
       "id": "practica-germinacion-frijol",
@@ -689,6 +887,26 @@
         "El historial de Git y el README son evidencia del proceso, no adornos"
       ],
       "ruta": "academy/proyecto-nivel-1.html"
+    },
+    {
+      "id": "proyecto-nivel-2",
+      "slug": "proyecto-nivel-2",
+      "titulo": "Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: tabla hash con encadenamiento, pila de deshacer, validación, pruebas y Git",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Proyecto integrador del Nivel 2 para construir en una VM una herramienta de línea de comandos que gestiona un almacén inventado con una tabla hash propia con encadenamiento, una pila para deshacer ventas, validación estricta de entradas, pruebas automáticas, README e historial en Git.",
+      "conceptos": [
+        "Una tabla hash propia con encadenamiento resuelve colisiones guardando listas de pares en cada cubeta",
+        "Una pila permite deshacer ventas en orden inverso al que se hicieron",
+        "Los precios se guardan en centavos para evitar errores de redondeo de punto flotante",
+        "La entrada se valida antes de modificar el estado; un comando inválido no debe dejar datos a medias",
+        "Las pruebas cubren colisiones, estados vacíos, errores y códigos de salida"
+      ],
+      "ruta": "academy/proyecto-nivel-2.html"
     }
   ],
   "aristas": [
@@ -882,6 +1100,90 @@
       "destino_slug": "primer-programa-python"
     },
     {
+      "origen": "arboles-y-grafos",
+      "destino": "recursion",
+      "tipo": "prerrequisito",
+      "origen_slug": "arboles-y-grafos",
+      "destino_slug": "recursion"
+    },
+    {
+      "origen": "arboles-y-grafos",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "prerrequisito",
+      "origen_slug": "arboles-y-grafos",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "arboles-y-grafos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "arboles-y-grafos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "arboles-y-grafos",
+      "destino": "practica-estructuras",
+      "tipo": "relacionado_con",
+      "origen_slug": "arboles-y-grafos",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "arboles-y-grafos",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "arboles-y-grafos",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "complejidad-algoritmica",
+      "tipo": "aplicacion_de",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "recursion",
+      "tipo": "relacionado_con",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "recursion"
+    },
+    {
+      "origen": "busqueda-y-ordenamiento",
+      "destino": "practica-complejidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "busqueda-y-ordenamiento",
+      "destino_slug": "practica-complejidad"
+    },
+    {
       "origen": "circulacion-y-corazon",
       "destino": "coordinacion-kernel-corazon",
       "tipo": "relacionado_con",
@@ -915,6 +1217,62 @@
       "tipo": "parte_de",
       "origen_slug": "colecciones-basicas",
       "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "algoritmos-y-pseudocodigo",
+      "tipo": "prerrequisito",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "algoritmos-y-pseudocodigo"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "recursion",
+      "tipo": "relacionado_con",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "recursion"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "busqueda-y-ordenamiento",
+      "tipo": "relacionado_con",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "busqueda-y-ordenamiento"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "practica-complejidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "practica-complejidad"
+    },
+    {
+      "origen": "complejidad-algoritmica",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "complejidad-algoritmica",
+      "destino_slug": "proyecto-nivel-2"
     },
     {
       "origen": "control-de-flujo",
@@ -1008,6 +1366,160 @@
       "destino_slug": "primer-programa-python"
     },
     {
+      "origen": "listas-pilas-y-colas",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "arboles-y-grafos",
+      "tipo": "relacionado_con",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "arboles-y-grafos"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "relacionado_con",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "practica-estructuras",
+      "tipo": "relacionado_con",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "listas-pilas-y-colas",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "listas-pilas-y-colas",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "tablas-hash",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "tablas-hash"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "paradigmas-de-programacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "paradigmas-de-programacion"
+    },
+    {
+      "origen": "memoria-y-punteros-en-c",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "memoria-y-punteros-en-c",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "recursion",
+      "tipo": "prerrequisito",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "recursion"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "relacionado_con",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "paradigmas-de-programacion",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "paradigmas-de-programacion",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
       "origen": "primer-programa-python",
       "destino": "representacion-de-datos",
       "tipo": "prerrequisito",
@@ -1064,6 +1576,55 @@
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "recursion",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "recursion",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "recursion",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "recursion",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "recursion",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "recursion",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "recursion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "recursion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "recursion",
+      "destino": "arboles-y-grafos",
+      "tipo": "relacionado_con",
+      "origen_slug": "recursion",
+      "destino_slug": "arboles-y-grafos"
+    },
+    {
+      "origen": "recursion",
+      "destino": "practica-estructuras",
+      "tipo": "relacionado_con",
+      "origen_slug": "recursion",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "recursion",
+      "destino": "paradigmas-de-programacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "recursion",
+      "destino_slug": "paradigmas-de-programacion"
+    },
+    {
       "origen": "representacion-de-datos",
       "destino": "investigar-y-verificar",
       "tipo": "prerrequisito",
@@ -1090,6 +1651,62 @@
       "tipo": "fundamenta",
       "origen_slug": "representacion-de-datos",
       "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "arboles-y-grafos",
+      "tipo": "relacionado_con",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "arboles-y-grafos"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "memoria-y-punteros-en-c",
+      "tipo": "relacionado_con",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "memoria-y-punteros-en-c"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "practica-estructuras",
+      "tipo": "relacionado_con",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "tablas-hash",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "tablas-hash",
+      "destino_slug": "proyecto-nivel-2"
     },
     {
       "origen": "terminal-y-archivos",
@@ -1190,6 +1807,62 @@
       "destino_slug": "ruta-de-entrada"
     },
     {
+      "origen": "practica-complejidad",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "busqueda-y-ordenamiento",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "busqueda-y-ordenamiento"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "primer-programa-python",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "complejidad-algoritmica",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "busqueda-y-ordenamiento",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "busqueda-y-ordenamiento"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "practica-estructuras",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "practica-complejidad",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-complejidad",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
       "origen": "practica-densidad-con-agua",
       "destino": "razones-y-fracciones-equivalentes",
       "tipo": "aplicacion_de",
@@ -1209,6 +1882,55 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-densidad-con-agua",
       "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "recursion",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "recursion"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "colecciones-basicas",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "practica-complejidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "practica-complejidad"
+    },
+    {
+      "origen": "practica-estructuras",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-estructuras",
+      "destino_slug": "proyecto-nivel-2"
     },
     {
       "origen": "practica-germinacion-frijol",
@@ -1517,6 +2239,69 @@
       "tipo": "relacionado_con",
       "origen_slug": "proyecto-nivel-1",
       "destino_slug": "dos-versiones-mismo-archivo"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "tablas-hash",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "tablas-hash"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "listas-pilas-y-colas",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "listas-pilas-y-colas"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "practica-estructuras",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "practica-estructuras"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "proyecto-nivel-2",
+      "destino": "complejidad-algoritmica",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-nivel-2",
+      "destino_slug": "complejidad-algoritmica"
     }
   ]
 }

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tablas hash: asociación rápida, colisiones y factor de carga — DatherX Academia</title>
+<meta name="description" content="Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/tablas-hash.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/tablas-hash.html">
+<meta property="og:title" content="Tablas hash: asociación rápida, colisiones y factor de carga — DatherX Academia">
+<meta property="og:description" content="Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tablas hash: asociación rápida, colisiones y factor de carga — DatherX Academia">
+<meta name="twitter:description" content="Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Funciones hash, colisiones, encadenamiento y costo promedio</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Tablas hash: asociación rápida, colisiones y factor de carga</h1>
+    <p class="entrada">Cómo una tabla hash guarda pares clave-valor en tiempo promedio O(1), por qué ocurren colisiones, cómo resolverlas con encadenamiento y por qué el peor caso puede volverse lineal.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Funciones hash, colisiones, encadenamiento y costo promedio</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 7 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/tablas-hash.md" rel="noopener noreferrer">academy/fichas/disciplinas/tablas-hash.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/tablas-hash.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#por-que-una-tabla-hash">Por qué una tabla hash</a></li><li><a href="#funcion-hash">Función hash</a></li><li><a href="#colisiones">Colisiones</a></li><li><a href="#costo-promedio-y-factor-de-carga">Costo promedio y factor de carga</a></li><li><a href="#claves-hashables-y-python">Claves hashables y Python</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar cómo una tabla hash transforma una clave en un índice, implementar una tabla con encadenamiento, demostrar una colisión con un ejemplo pequeño y explicar por qué el costo promedio es <code>O(1)</code> pero el peor caso puede ser <code>O(n)</code>.</p>
+<h2 id="por-que-una-tabla-hash">Por qué una tabla hash</h2>
+<p>Si guardas pares clave-valor en una lista y buscas una clave recorriendo todos los elementos, la búsqueda cuesta <code>O(n)</code>. Una <strong>tabla hash</strong> intenta un atajo: calcula un número a partir de la clave y lo usa como índice para ir casi directo a la posición donde está guardado el valor.</p>
+<p>En Python usas <code>dict</code> y <code>set</code> todo el tiempo:</p>
+<pre><code class="language-python">edades = {&quot;Ana&quot;: 19, &quot;Luis&quot;: 21, &quot;Marta&quot;: 18}
+print(edades[&quot;Luis&quot;])        # 21
+print(&quot;Pedro&quot; in edades)     # False
+edades[&quot;Pedro&quot;] = 20         # inserción
+del edades[&quot;Ana&quot;]            # eliminación</code></pre>
+<p>Detrás de un diccionario hay una tabla hash. En promedio, insertar, buscar y eliminar cuestan <code>O(1)</code>. Entender el mecanismo te ayuda a razonar sobre colisiones, memoria y peor caso.</p>
+<h2 id="funcion-hash">Función hash</h2>
+<p>Una <strong>función hash</strong> toma una clave y devuelve un entero en el rango de índices de la tabla. Por ejemplo, para un texto podrías sumar los códigos de sus caracteres y aplicar módulo:</p>
+<pre><code class="language-python">def hash_simple(clave, capacidad):
+    return sum(ord(c) for c in clave) % capacidad</code></pre>
+<p>Una buena función hash debería:</p>
+<ol>
+<li><strong>Ser determinista:</strong> la misma clave siempre produce el mismo índice dentro de la misma tabla.</li>
+<li><strong>Distribuir las claves de forma pareja:</strong> evitar que muchas claves caigan en pocas cubetas.</li>
+<li><strong>Ser rápida de calcular</strong>, porque se ejecuta en cada operación.</li>
+</ol>
+<p>Mejor que sumar códigos es usar un polinomio como el siguiente, que considera el orden de los caracteres:</p>
+<pre><code class="language-python">def hash_clave(clave, capacidad):
+    total = 0
+    for caracter in clave:  # recorre la clave
+        total = (total * 31 + ord(caracter)) % capacidad
+    return total</code></pre>
+<p>No es una función perfecta, pero reparte mejor que una suma simple y sirve para el ejercicio. En Python, la función <code>hash()</code> integrada combina este tipo de ideas y aleatoriza el hash de las cadenas por proceso; por eso no debes usar <code>hash(&quot;texto&quot;)</code> para guardar valores persistentes ni asumir que el orden de un <code>set</code> será igual en otra ejecución.</p>
+<h2 id="colisiones">Colisiones</h2>
+<p>Como hay más claves posibles que cubetas, por el principio de las casillas dos claves distintas pueden terminar en el mismo índice. Eso es una <strong>colisión</strong>. No es un error del programa: es algo inevitable que toda tabla hash debe manejar.</p>
+<p>Con <code>hash_clave</code> y capacidad <code>2</code>, las claves <code>&quot;A&quot;</code> y <code>&quot;C&quot;</code> colisionan porque ambas caen en el índice <code>1</code>:</p>
+<pre><code class="language-text">hash_clave(&quot;A&quot;, 2) = (65) % 2 = 1
+hash_clave(&quot;C&quot;, 2) = (67) % 2 = 1</code></pre>
+<h3 id="encadenamiento">Encadenamiento</h3>
+<p>La solución más sencilla es el <strong>encadenamiento</strong>: cada cubeta es una lista de pares <code>(clave, valor)</code>. Si dos claves caen en la misma cubeta, ambas se guardan en la lista y al buscar se recorre esa lista corta comparando claves.</p>
+<pre><code class="language-python">class TablaHash:
+    def __init__(self, capacidad=17):
+        self.capacidad = capacidad
+        self.cubetas = [[] for _ in range(capacidad)]
+        self.tamano = 0
+
+    def poner(self, clave, valor):
+        indice = hash_clave(clave, self.capacidad)
+        cubeta = self.cubetas[indice]
+        for i, (clave_actual, _) in enumerate(cubeta):
+            if clave_actual == clave:  # ¿ya existe?
+                cubeta[i] = (clave, valor)   # reemplaza el valor
+                return
+        cubeta.append((clave, valor))
+        self.tamano += 1
+
+    def obtener(self, clave):
+        indice = hash_clave(clave, self.capacidad)
+        for clave_actual, valor in self.cubetas[indice]:
+            if clave_actual == clave:  # coincide
+                return valor
+        raise KeyError(clave)
+
+    def existe(self, clave):
+        indice = hash_clave(clave, self.capacidad)
+        return any(clave_actual == clave for clave_actual, _ in self.cubetas[indice])
+
+    def __len__(self):
+        return self.tamano</code></pre>
+<p>Prueba la tabla con varias claves:</p>
+<pre><code class="language-python">h = TablaHash(capacidad=5)
+for nombre, edad in [(&quot;Ana&quot;, 19), (&quot;Luis&quot;, 21), (&quot;Marta&quot;, 18), (&quot;Eva&quot;, 20)]:
+    h.poner(nombre, edad)
+
+print(len(h))               # 4
+print(h.obtener(&quot;Luis&quot;))    # 21
+print(h.existe(&quot;Pedro&quot;))    # False
+print(h.existe(&quot;Ana&quot;))      # True</code></pre>
+<p>Y ahora fuerza la colisión con capacidad 2:</p>
+<pre><code class="language-python">h2 = TablaHash(capacidad=2)
+h2.poner(&quot;A&quot;, 1)
+h2.poner(&quot;C&quot;, 2)
+print(h2.cubetas[1])        # [(&#x27;A&#x27;, 1), (&#x27;C&#x27;, 2)]
+print(h2.obtener(&quot;C&quot;))      # 2
+print(len(h2))              # 2
+
+h2.poner(&quot;A&quot;, 9)            # reemplaza, no aumenta el tamaño
+print(h2.obtener(&quot;A&quot;), len(h2))   # 9 2</code></pre>
+<p>En la cubeta 1 conviven <code>&quot;A&quot;</code> y <code>&quot;C&quot;</code>. Al buscar <code>&quot;C&quot;</code>, la tabla calcula el índice 1 y recorre esa lista comparando claves hasta encontrarla.</p>
+<h3 id="sondeo-abierto-mencion">Sondeo abierto (mención)</h3>
+<p>Otra estrategia es el <strong>sondeo abierto</strong>: si la posición calculada está ocupada, se prueba otra posición siguiendo una regla (por ejemplo, la siguiente disponible). El borrado se complica porque hay que dejar marcas para no cortar cadenas de búsqueda. Python usa técnicas de este tipo en sus diccionarios, pero aquí basta con entender la idea y el encadenamiento.</p>
+<h2 id="costo-promedio-y-factor-de-carga">Costo promedio y factor de carga</h2>
+<p>Sea <code>n</code> el número de claves guardadas y <code>m</code> la capacidad de la tabla. El <strong>factor de carga</strong> es <code>α = n / m</code>.</p>
+<ul>
+<li>Si <code>α</code> es pequeño (por ejemplo, menor que 1), las cubetas suelen tener pocos elementos y buscar cuesta <code>O(1)</code> en promedio.</li>
+<li>Si <code>α</code> crece mucho, las cadenas se alargan y el costo se acerca a <code>O(n)</code>.</li>
+</ul>
+<p>Para mantener el costo promedio, las implementaciones reales <strong>redimensionan</strong>: cuando el factor de carga supera un umbral, crean una tabla más grande y vuelven a insertar todas las claves. Ese proceso cuesta <code>O(n)</code> en ese momento, pero ocurre pocas veces y el costo amortizado sigue siendo <code>O(1)</code> por operación.</p>
+<p>El <strong>peor caso</strong> aparece cuando todas las claves colisionan en una misma cubeta: buscar o insertar recorre una lista de longitud <code>n</code> y cuesta <code>O(n)</code>. Un adversario que conozca una función hash débil podría provocar muchas colisiones; en sistemas reales se usan funciones hash de buena calidad y, en algunos entornos, aleatorización.</p>
+<h2 id="claves-hashables-y-python">Claves hashables y Python</h2>
+<p>En Python, las claves de un <code>dict</code> o los elementos de un <code>set</code> deben ser <strong>hashables</strong>: su valor no puede cambiar de forma que cambie su hash. Los tipos inmutables como <code>str</code>, <code>int</code> o una tupla de inmutables sirven; una lista no:</p>
+<pre><code class="language-python">d = {}
+d[(&quot;Ana&quot;, 1)] = &quot;ok&quot;       # tupla: funciona
+try:
+    d[[&quot;Ana&quot;, 1]] = &quot;no&quot;   # lista: no es hashable
+except TypeError as error:
+    print(error)           # unhashable type: &#x27;list&#x27;</code></pre>
+<p>Al contar frecuencias con un diccionario, cada clave única ocupa una entrada:</p>
+<pre><code class="language-python">texto = &quot;sol luna sol mar luna sol&quot;
+frecuencias = {}
+for palabra in texto.split():
+    frecuencias[palabra] = frecuencias.get(palabra, 0) + 1
+print(frecuencias[&quot;sol&quot;])   # 3</code></pre>
+<p>La misma idea se puede implementar con la <code>TablaHash</code> del ejemplo usando <code>existe</code>, <code>obtener</code> y <code>poner</code>, aunque el diccionario integrado está más optimizado.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Creer que no puede haber colisiones.</strong> Siempre pueden ocurrir; una tabla sin manejo de colisiones pierde datos.</li>
+<li><strong>Contar una clave reemplazada como nueva.</strong> Al actualizar un valor existente, el tamaño no debe aumentar.</li>
+<li><strong>Usar una función hash que no depende de toda la clave.</strong> Si ignoras parte del texto, muchas claves distintas caerán en la misma cubeta.</li>
+<li><strong>No controlar el factor de carga.</strong> Una tabla con capacidad fija y miles de claves degenera en listas largas.</li>
+<li><strong>Suponer que el orden de iteración de un conjunto es estable.</strong> En Python el orden de un <code>set</code> no está garantizado; si necesitas orden, usa una lista ordenada o <code>sorted(...)</code>.</li>
+<li><strong>Usar claves mutables.</strong> Si modificas una clave después de insertarla, su hash puede cambiar y ya no la encontrarás donde la guardaste.</li>
+<li><strong>Confiar en el peor caso.</strong> Que un diccionario sea rápido en pruebas normales no elimina la posibilidad de colisiones masivas con entradas adversarias.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta la <code>TablaHash</code> con capacidad 5 y las claves <code>Ana</code>, <code>Luis</code>, <code>Marta</code>, <code>Eva</code>. Comprueba <code>len(h) == 4</code>, <code>h.obtener(&quot;Luis&quot;) == 21</code> y <code>h.existe(&quot;Pedro&quot;) == False</code>.</li>
+<li>Fuerza una colisión con capacidad 2 y las claves <code>&quot;A&quot;</code> y <code>&quot;C&quot;</code>. Muestra <code>h2.cubetas[1]</code> y explica por qué tiene dos pares.</li>
+<li>Actualiza <code>&quot;A&quot;</code> con <code>h2.poner(&quot;A&quot;, 9)</code> y verifica que <code>len(h2)</code> sigue siendo 2 y que <code>h2.obtener(&quot;A&quot;)</code> es 9.</li>
+<li>Cuenta las frecuencias de <code>&quot;sol luna sol mar luna sol&quot;</code> con un diccionario y con tu propia tabla. En ambos casos <code>&quot;sol&quot;</code> debe dar 3.</li>
+<li>Calcula el factor de carga de una tabla con 12 claves y capacidad 17. Respuesta: <code>12/17 ≈ 0.71</code>.</li>
+</ol>
+<p>Aplica tablas hash y colas en <a href="proyecto-nivel-2.html" class="enlace">Proyecto de Nivel 2</a>. Para repasar la noción de promedio frente a peor caso, vuelve a <a href="complejidad-algoritmica.html" class="enlace">Complejidad algorítmica</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué pasaría con el costo de búsqueda si la tabla nunca se redimensiona y recibe un millón de claves?</li>
+<li>¿Por qué una lista no puede ser clave de un diccionario en Python?</li>
+<li>¿Cómo afecta el tamaño de la tabla a la probabilidad de colisiones cuando la cantidad de claves es fija?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La tabla de ejemplo tiene capacidad fija y no implementa redimensionamiento; sirve para entender el mecanismo, no para reemplazar un diccionario de producción.</li><li>No se estudian funciones hash criptográficas ni ataques avanzados de colisiones; solo se menciona el riesgo de un mal hash.</li><li>No se analiza en detalle el sondeo abierto, el borrado con marcas ni la implementación interna de dict en CPython.</li><li>Los costos O(1) son promedios con una función hash razonable y un factor de carga acotado; no son garantías para cualquier entrada.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Manejar diccionarios y conjuntos en Python</li><li>Escribir funciones y comprender costo promedio frente a peor caso</li><li>Entender listas y recorridos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li aria-current="step"><strong>Tablas hash: asociación rápida, colisiones y factor de carga</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una tabla hash usa una función hash para convertir una clave en un índice de una cubeta</li><li>Las colisiones ocurren cuando claves distintas caen en el mismo índice</li><li>El encadenamiento guarda una lista de pares en cada cubeta; el sondeo abierto busca otro espacio</li><li>Con buena función hash y factor de carga controlado, buscar e insertar cuestan O(1) en promedio</li><li>El peor caso es O(n) si todas las claves colisionan</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Miller y Ranum — «Hashing» (Problem Solving with Algorithms and Data Structures) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html</a></li><li>Pat Morin — Open Data Structures (edición Python) — <a class="enlace" href="https://opendatastructures.org/" rel="noopener noreferrer">https://opendatastructures.org/</a></li><li>Python Software Foundation — «5. Estructuras de datos» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/datastructures.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/datastructures.html</a></li><li>Python Software Foundation — «Built-in Types» — <a class="enlace" href="https://docs.python.org/es/3/library/stdtypes.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/stdtypes.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — <a class="enlace" href="https://csed.acm.org/software-development-fundamentals/" rel="noopener noreferrer">https://csed.acm.org/software-development-fundamentals/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="tablas-hash">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

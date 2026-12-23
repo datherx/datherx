@@ -7,7 +7,7 @@ tema: Mapa y ruta de la disciplina
 nivel: inicial
 estado: propuesta
 fecha_revision: 2026-12-22
-resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción.
+resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 y 2 tienen primera versión escrita; los niveles 3 y 4 siguen en diseño.
 prerrequisitos:
   - Ninguno para leer el mapa
   - Para recorrer el Nivel 1 conviene empezar por las fichas base que se enlazan abajo
@@ -64,15 +64,15 @@ La ruta tiene cuatro niveles. Cada uno combina fichas de contenido, prácticas e
 | Nivel | Enfoque | Estado al 22-12-2026 |
 |---|---|---|
 | Nivel 1 | Fundamentos de programación y entorno | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
-| Nivel 2 | Algoritmos, estructuras y programación | En diseño; todavía sin fichas |
+| Nivel 2 | Algoritmos, estructuras y programación | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 3 | Sistemas, redes, datos y seguridad | En diseño; todavía sin fichas |
 | Nivel 4 | Ingeniería, interacción y profesión | En diseño; todavía sin fichas |
 
-Los temas previstos para los niveles siguientes son:
+Temas de la ruta:
 
-- **Nivel 2:** complejidad algorítmica, recursión, búsqueda y ordenamiento, listas, pilas y colas, árboles y grafos, tablas hash, memoria y punteros en C, y paradigmas de programación.
-- **Nivel 3:** arquitectura de computadoras, procesos e hilos, memoria virtual y sistemas de archivos, arranque de un sistema, redes TCP/IP, HTTP y web estática, bases de datos relacionales, concurrencia y paralelismo, seguridad en sistemas y lenguajes y compilación.
-- **Nivel 4:** ingeniería de software, pruebas, documentación y colaboración, compilación, despliegue y CI, HCI y accesibilidad, fundamentos de inteligencia artificial, gráficos e interacción, y ética, licencias y profesión.
+- **Nivel 2 (con primera versión):** complejidad algorítmica, recursión, búsqueda y ordenamiento, listas, pilas y colas, árboles y grafos, tablas hash, memoria y punteros en C, y paradigmas de programación.
+- **Nivel 3 (en diseño):** arquitectura de computadoras, procesos e hilos, memoria virtual y sistemas de archivos, arranque de un sistema, redes TCP/IP, HTTP y web estática, bases de datos relacionales, concurrencia y paralelismo, seguridad en sistemas y lenguajes y compilación.
+- **Nivel 4 (en diseño):** ingeniería de software, pruebas, documentación y colaboración, compilación, despliegue y CI, HCI y accesibilidad, fundamentos de inteligencia artificial, gráficos e interacción, y ética, licencias y profesión.
 
 ## Nivel 1: qué hay y en qué orden
 
@@ -98,6 +98,33 @@ Las prácticas y el proyecto integrador cierran el nivel:
 
 Cada ficha declara sus prerrequisitos y sus límites. El orden es una sugerencia: si ya dominas un tema, puedes demostrarlo con la práctica o el proyecto y seguir adelante.
 
+## Nivel 2: qué hay y en qué orden
+
+El Nivel 2 profundiza en cómo medir el costo de un algoritmo, cómo organizar datos y cómo pensar programas más allá del estilo imperativo. También da el primer contacto serio con la memoria en C.
+
+Empieza por el costo y la recursión:
+
+1. [Complejidad algorítmica](complejidad-algoritmica.html): contar operaciones, notación Big-O y medir sin autoengañarse.
+2. [Recursión](recursion.html): caso base, pila de llamadas y memoización.
+
+Después, las estructuras y los algoritmos:
+
+3. [Búsqueda y ordenamiento](busqueda-y-ordenamiento.html): búsqueda lineal y binaria, bubble sort, insertion sort y merge sort.
+4. [Listas, pilas y colas](listas-pilas-y-colas.html): tipos abstractos de datos, LIFO, FIFO y `deque`.
+5. [Árboles y grafos](arboles-y-grafos.html): árboles binarios de búsqueda, recorridos, lista de adyacencia, BFS y DFS.
+6. [Tablas hash](tablas-hash.html): función hash, colisiones, encadenamiento y factor de carga.
+
+Y para cerrar, dos perspectivas complementarias:
+
+7. [Memoria y punteros en C](memoria-y-punteros-en-c.html): direcciones, pila, montículo y `malloc`/`free`.
+8. [Paradigmas de programación](paradigmas-de-programacion.html): imperativo, orientado a objetos y funcional.
+
+Las prácticas y el proyecto del nivel:
+
+- [Práctica — búsqueda lineal y binaria](practica-complejidad.html): contar comparaciones y medir tiempos en una tabla.
+- [Práctica — pila, cola y paréntesis equilibrados](practica-estructuras.html): implementar y probar estructuras propias.
+- [Proyecto de Nivel 2](proyecto-nivel-2.html): almacén por línea de comandos con tabla hash propia, pila de deshacer, validación, pruebas, README e historial en Git.
+
 ## Qué significa que esté completa
 
 La disciplina solo se podrá presentar como **completa** cuando se cumplan estos criterios:
@@ -116,17 +143,19 @@ La disciplina solo se podrá presentar como **completa** cuando se cumplan estos
 | Aspecto | Estado |
 |---|---|
 | Nivel 1 | 8 fichas de contenido, 2 prácticas y 1 proyecto escrito en primera versión |
-| Niveles 2 a 4 | En diseño; sin fichas publicadas |
-| Fichas anteriores de Informática | 5 casos y conexiones de DatherX, que se conservan como evidencia y no cuentan como cobertura del núcleo |
+| Nivel 2 | 8 fichas de contenido, 2 prácticas y 1 proyecto escrito en primera versión |
+| Niveles 3 y 4 | En diseño; sin fichas publicadas |
+| Fichas totales de Informática en el repositorio local | 28: 8 fichas del Nivel 1, 8 del Nivel 2, 4 prácticas de nivel, 2 proyectos de nivel, 5 casos y conexiones previos y este mapa |
+| Fichas totales del sitio publicado | 23 fichas en 8 materias; los bloques del piloto de Informática aún no se publican |
 | Revisión por una persona experta externa | Pendiente |
-| Prueba del proyecto con estudiantes | Pendiente |
+| Prueba de los proyectos con estudiantes | Pendiente |
 
-Esta tabla se actualizará cuando cambie el estado. Si una entrada dice «pendiente», no está terminada aunque el texto exista.
+Esta tabla se actualizará cuando cambie el estado. Si una entrada dice «pendiente» o «en diseño», no está terminada aunque el texto exista.
 
 ## Cómo usar el mapa
 
 1. Empieza por [Investigar antes de asumir](investigar-y-verificar.html) y [Cómo usar Academia](como-usar-academy.html) si aún no las leíste.
-2. Elige una ficha del Nivel 1 y sigue los enlaces de prerrequisitos. En Aprender (`aprender.html`) puedes ver la ruta calculada para cualquier artículo.
+2. Elige una ficha del Nivel 1 o del Nivel 2 y sigue los enlaces de prerrequisitos. En Aprender (`aprender.html`) puedes ver la ruta calculada para cualquier artículo.
 3. Haz las prácticas dentro de una máquina virtual o un contenedor desechable, nunca en tu sistema principal con datos reales.
 4. Guarda tus notas y evidencias en [Mi aprendizaje](mi-aprendizaje.html). Recuerda que esos datos viven solo en tu navegador; exporta un respaldo si quieres conservarlos.
 5. Cuando termines el proyecto, aplícale la rúbrica y anota qué te costó, qué probaste y qué cambiarías.
@@ -140,9 +169,10 @@ Esta tabla se actualizará cuando cambie el estado. Si una entrada dice «pendie
 
 ## Cómo comprobar lo aprendido
 
-1. Antes de empezar, escribe en una libreta qué esperas saber al terminar el Nivel 1. Al cerrar el proyecto, compara lo que escribiste con lo que puedes explicar y hacer.
+1. Antes de empezar, escribe en una libreta qué esperas saber al terminar el Nivel 2. Al cerrar el proyecto, compara lo que escribiste con lo que puedes explicar y hacer.
 2. Explica en tres oraciones qué diferencia hay entre «cubrir los temas» y «tener práctica profesional». Da un ejemplo de cada una.
-3. Elige una de las áreas CS2023 que aparecen en el diseño y di qué ficha del Nivel 1 se acerca más a ella y qué le falta para cubrirla.
+3. Elige una de las áreas CS2023 que aparecen en el diseño y di qué ficha del Nivel 1 o del Nivel 2 se acerca más a ella y qué le falta para cubrirla.
+4. Ejecuta un ejemplo pequeño de tu proyecto y explica en qué momento usas una tabla hash, en qué momento una pila y qué pasaría si intercambiaras las dos.
 
 ## Preguntas para seguir explorando
 
