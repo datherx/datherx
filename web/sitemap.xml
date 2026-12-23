@@ -8,79 +8,85 @@
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/explorar.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/wiki.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/genealogia.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/conexiones.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/linea-temporal.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/aprender.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/investigar.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/laboratorios.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/mi-aprendizaje.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/vision.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/arquitectura.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/como-usar-academy.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/informatica-mapa.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -121,14 +127,50 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/algoritmos-y-pseudocodigo.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/circulacion-y-corazon.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/colecciones-basicas.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/control-de-flujo.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/control-de-versiones.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/escalas-mayores-y-menores.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/funciones-y-modularidad.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/primer-programa-python.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -141,6 +183,18 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/razones-y-fracciones-equivalentes.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/representacion-de-datos.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/terminal-y-archivos.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -211,8 +265,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-primer-programa.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-terminal-segura.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/practica-velocidad-disolucion.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/proyecto-nivel-1.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

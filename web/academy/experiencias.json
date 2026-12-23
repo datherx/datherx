@@ -420,6 +420,108 @@
       "ruta": "academy/practica-precio-por-unidad.html"
     },
     {
+      "id": "practica-primer-programa",
+      "slug": "practica-primer-programa",
+      "titulo": "Práctica — calculadora de presupuesto con validación y pruebas",
+      "disciplina": "Informática",
+      "tema": "Programa en Python con funciones, listas, validación y pruebas",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para escribir una calculadora de presupuesto en Python que rechaza montos inválidos, calcula totales y pasa pruebas automáticas dentro de un entorno aislado.",
+      "fundamentos": [
+        "Separar cálculo de entrada/salida hace que el programa se pueda probar",
+        "Las entradas del usuario se validan antes de usarlas",
+        "Los casos límite incluyen cero, montos negativos, texto y números no finitos",
+        "Una prueba automática comprueba resultados esperados y falla si algo se rompe",
+        "Redondear al presentar evita mostrar artefactos de punto flotante"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-flujo"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "primer-programa-python"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "control-de-flujo"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "representacion-de-datos"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-primer-programa.md",
+      "ruta": "academy/practica-primer-programa.html"
+    },
+    {
+      "id": "practica-terminal-segura",
+      "slug": "practica-terminal-segura",
+      "titulo": "Práctica — sesión segura en la terminal",
+      "disciplina": "Informática",
+      "tema": "Archivos, permisos, redirección, tuberías y limpieza en carpeta temporal",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.",
+      "fundamentos": [
+        "Una carpeta temporal aislada evita dañar archivos reales durante el aprendizaje",
+        "Las rutas se verifican antes de copiar, mover o borrar",
+        "Los permisos se leen en grupos de dueño, grupo y otros",
+        "La salida estándar y el error estándar son flujos distintos",
+        "Las tuberías combinan comandos pequeños para resolver una tarea"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "representacion-de-datos"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "laboratorio-aislado-verificacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-terminal-segura.md",
+      "ruta": "academy/practica-terminal-segura.html"
+    },
+    {
       "id": "practica-velocidad-disolucion",
       "slug": "practica-velocidad-disolucion",
       "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
@@ -450,6 +552,59 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-velocidad-disolucion.md",
       "ruta": "academy/practica-velocidad-disolucion.html"
+    },
+    {
+      "id": "proyecto-nivel-1",
+      "slug": "proyecto-nivel-1",
+      "titulo": "Proyecto de Nivel 1 — contador de texto por línea de comandos",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: programa en Python, pruebas, README e historial Git",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.",
+      "fundamentos": [
+        "Un proyecto completo une requisitos, código legible, pruebas, documentación y control de versiones",
+        "Las funciones puras de conteo se pueden probar sin pedir datos por teclado",
+        "Una interfaz de línea de comandos debe definir entradas, salidas, errores y códigos de salida",
+        "Los casos límite se documentan y se prueban, no se dejan al azar",
+        "El historial de Git y el README son evidencia del proceso, no adornos"
+      ],
+      "relaciones": [
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "colecciones-basicas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-primer-programa"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "practica-terminal-segura"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "dos-versiones-mismo-archivo"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-1.md",
+      "ruta": "academy/proyecto-nivel-1.html"
     }
   ]
 }

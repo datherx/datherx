@@ -36,6 +36,25 @@
       "ruta": "academy/como-usar-academy.html"
     },
     {
+      "id": "informatica-mapa",
+      "slug": "informatica-mapa",
+      "titulo": "Informática en DatherX Academia: mapa de la disciplina (en construcción)",
+      "tipo": "fundamento",
+      "disciplina": "Informática",
+      "tema": "Mapa y ruta de la disciplina",
+      "nivel": "inicial",
+      "estado": "propuesta",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción.",
+      "conceptos": [
+        "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
+        "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
+        "Completar la ruta no equivale a un título oficial ni sustituye la práctica supervisada",
+        "Lo que falta se declara como pendiente y no se presenta como terminado"
+      ],
+      "ruta": "academy/informatica-mapa.html"
+    },
+    {
       "id": "investigar-y-verificar",
       "slug": "investigar-y-verificar",
       "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
@@ -148,6 +167,26 @@
       "ruta": "academy/recurso-compartido-arranque.html"
     },
     {
+      "id": "algoritmos-y-pseudocodigo",
+      "slug": "algoritmos-y-pseudocodigo",
+      "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Secuencia, decisión, iteración y costo",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.",
+      "conceptos": [
+        "Un algoritmo es una secuencia finita y ordenada de pasos que resuelve una clase de problemas",
+        "Secuencia, decisión e iteración son las tres estructuras básicas para describir pasos",
+        "El pseudocódigo prioriza la lógica sobre la sintaxis de un lenguaje",
+        "Probar con ejemplos, trazar a mano y buscar casos límite atrapa errores antes de programar",
+        "Contar operaciones permite comparar soluciones sin todavía usar notación formal"
+      ],
+      "ruta": "academy/algoritmos-y-pseudocodigo.html"
+    },
+    {
       "id": "circulacion-y-corazon",
       "slug": "circulacion-y-corazon",
       "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
@@ -164,6 +203,66 @@
         "Conducción eléctrica propia desde el nodo sinoauricular"
       ],
       "ruta": "academy/circulacion-y-corazon.html"
+    },
+    {
+      "id": "colecciones-basicas",
+      "slug": "colecciones-basicas",
+      "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Listas, tuplas, diccionarios, conjuntos y recorridos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.",
+      "conceptos": [
+        "Las colecciones agrupan varios valores en una sola variable",
+        "Lista y tupla conservan orden; el diccionario asocia claves con valores; el conjunto evita duplicados",
+        "Los métodos de lista modifican la lista; algunas operaciones devuelven una nueva",
+        "Asignar una lista a otra variable copia la referencia, no los elementos",
+        "Recorrer una colección con ciclos permite calcular resúmenes y frecuencias"
+      ],
+      "ruta": "academy/colecciones-basicas.html"
+    },
+    {
+      "id": "control-de-flujo",
+      "slug": "control-de-flujo",
+      "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Condicionales, ciclos, validación de entrada y casos límite",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo hacer que un programa decida entre caminos y repita instrucciones sin caer en ciclos infinitos, entradas inválidas o divisiones entre cero.",
+      "conceptos": [
+        "Las condiciones eligen qué bloque se ejecuta y se evalúan en orden",
+        "while repite mientras una condición sea verdadera; for recorre un rango o una colección",
+        "Toda entrada externa debe considerarse sospechosa hasta validarla",
+        "Los casos límite son parte del problema, no excepciones raras",
+        "Un ciclo debe cambiar algo que afecte su condición para poder terminar"
+      ],
+      "ruta": "academy/control-de-flujo.html"
+    },
+    {
+      "id": "control-de-versiones",
+      "slug": "control-de-versiones",
+      "titulo": "Control de versiones con Git: historial, ramas y recuperación",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Git local, staging, commits, ramas, fusión y deshacer cambios",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo usar Git en local para registrar la evolución de un proyecto, comparar cambios, trabajar en ramas y recuperar una versión anterior sin depender de la nube.",
+      "conceptos": [
+        "Un commit es una instantánea identificada por un hash, con autor, mensaje y padres",
+        "El área de preparación (staging) permite elegir qué entra en el siguiente commit",
+        "Las ramas son punteros móviles a commits; fusionar integra historiales",
+        "Los cambios locales se pueden comparar, restaurar y deshacer con cuidado",
+        "Un repositorio local no se publica solo; compartir requiere un remoto explícito"
+      ],
+      "ruta": "academy/control-de-versiones.html"
     },
     {
       "id": "escalas-mayores-y-menores",
@@ -184,6 +283,46 @@
         "Las tonalidades relativas comparten armadura; las paralelas comparten tónica"
       ],
       "ruta": "academy/escalas-mayores-y-menores.html"
+    },
+    {
+      "id": "funciones-y-modularidad",
+      "slug": "funciones-y-modularidad",
+      "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Funciones, parámetros, retorno, ámbito y módulos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo nombrar y encapsular partes de un programa con funciones, distinguir print de return, entender el ámbito de las variables y separar código en módulos.",
+      "conceptos": [
+        "Una función encapsula una tarea con nombre, entradas y resultado",
+        "return devuelve un valor; print solo lo muestra en pantalla",
+        "Los parámetros y variables locales viven dentro de la función",
+        "Los módulos agrupan funciones y permiten importarlas desde otros archivos",
+        "Una función clara hace una sola cosa y se puede probar por separado"
+      ],
+      "ruta": "academy/funciones-y-modularidad.html"
+    },
+    {
+      "id": "primer-programa-python",
+      "slug": "primer-programa-python",
+      "titulo": "Tu primer programa en Python: variables, tipos y errores",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Variables, tipos, entrada/salida y lectura de errores",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.",
+      "conceptos": [
+        "Un programa es una secuencia de instrucciones que la computadora ejecuta en orden",
+        "Las variables tienen un nombre y un tipo; el tipo determina qué operaciones aceptan",
+        "input siempre devuelve texto, así que hay que convertirlo antes de operar",
+        "Leer un traceback de abajo hacia arriba ahorra tiempo para encontrar un error",
+        "Los errores son información sobre el programa, no un veredicto sobre ti"
+      ],
+      "ruta": "academy/primer-programa-python.html"
     },
     {
       "id": "pulso-compas-y-subdivision",
@@ -223,6 +362,46 @@
         "La tasa unitaria permite comparar precios o velocidades de forma justa"
       ],
       "ruta": "academy/razones-y-fracciones-equivalentes.html"
+    },
+    {
+      "id": "representacion-de-datos",
+      "slug": "representacion-de-datos",
+      "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Bits, bytes, binario, texto y punto flotante",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.",
+      "conceptos": [
+        "Toda la información en una computadora se reduce a bits, cada uno con valor 0 o 1",
+        "Ocho bits forman un byte y un byte puede representar 256 valores distintos",
+        "El mismo patrón de bits significa cosas diferentes según la codificación y el tipo de dato",
+        "Los enteros tienen límites de tamaño y los números decimales de punto flotante tienen error de redondeo",
+        "Texto e imágenes necesitan convenciones y compresión; ninguna representación es neutral"
+      ],
+      "ruta": "academy/representacion-de-datos.html"
+    },
+    {
+      "id": "terminal-y-archivos",
+      "slug": "terminal-y-archivos",
+      "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Rutas, comandos de archivos, permisos, redirección y tuberías",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.",
+      "conceptos": [
+        "El sistema de archivos es un árbol que cuelga de la raíz /",
+        "Una ruta absoluta empieza en /; una relativa se interpreta desde el directorio actual",
+        "Cada archivo pertenece a un usuario y un grupo, y tiene permisos de lectura, escritura y ejecución",
+        "Los flujos estándar permiten separar salida normal, errores y entrada",
+        "Las tuberías conectan la salida de un comando con la entrada de otro"
+      ],
+      "ruta": "academy/terminal-y-archivos.html"
     },
     {
       "id": "coordinacion-kernel-corazon",
@@ -433,6 +612,46 @@
       "ruta": "academy/practica-precio-por-unidad.html"
     },
     {
+      "id": "practica-primer-programa",
+      "slug": "practica-primer-programa",
+      "titulo": "Práctica — calculadora de presupuesto con validación y pruebas",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Programa en Python con funciones, listas, validación y pruebas",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para escribir una calculadora de presupuesto en Python que rechaza montos inválidos, calcula totales y pasa pruebas automáticas dentro de un entorno aislado.",
+      "conceptos": [
+        "Separar cálculo de entrada/salida hace que el programa se pueda probar",
+        "Las entradas del usuario se validan antes de usarlas",
+        "Los casos límite incluyen cero, montos negativos, texto y números no finitos",
+        "Una prueba automática comprueba resultados esperados y falla si algo se rompe",
+        "Redondear al presentar evita mostrar artefactos de punto flotante"
+      ],
+      "ruta": "academy/practica-primer-programa.html"
+    },
+    {
+      "id": "practica-terminal-segura",
+      "slug": "practica-terminal-segura",
+      "titulo": "Práctica — sesión segura en la terminal",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Archivos, permisos, redirección, tuberías y limpieza en carpeta temporal",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.",
+      "conceptos": [
+        "Una carpeta temporal aislada evita dañar archivos reales durante el aprendizaje",
+        "Las rutas se verifican antes de copiar, mover o borrar",
+        "Los permisos se leen en grupos de dueño, grupo y otros",
+        "La salida estándar y el error estándar son flujos distintos",
+        "Las tuberías combinan comandos pequeños para resolver una tarea"
+      ],
+      "ruta": "academy/practica-terminal-segura.html"
+    },
+    {
       "id": "practica-velocidad-disolucion",
       "slug": "practica-velocidad-disolucion",
       "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
@@ -450,6 +669,26 @@
         "Una comparación justa cambia una variable a la vez y mantiene iguales las demás"
       ],
       "ruta": "academy/practica-velocidad-disolucion.html"
+    },
+    {
+      "id": "proyecto-nivel-1",
+      "slug": "proyecto-nivel-1",
+      "titulo": "Proyecto de Nivel 1 — contador de texto por línea de comandos",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Proyecto integrador: programa en Python, pruebas, README e historial Git",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.",
+      "conceptos": [
+        "Un proyecto completo une requisitos, código legible, pruebas, documentación y control de versiones",
+        "Las funciones puras de conteo se pueden probar sin pedir datos por teclado",
+        "Una interfaz de línea de comandos debe definir entradas, salidas, errores y códigos de salida",
+        "Los casos límite se documentan y se prueban, no se dejan al azar",
+        "El historial de Git y el README son evidencia del proceso, no adornos"
+      ],
+      "ruta": "academy/proyecto-nivel-1.html"
     }
   ],
   "aristas": [
@@ -472,6 +711,27 @@
       "destino": "ruta-de-entrada",
       "tipo": "relacionado_con",
       "origen_slug": "como-usar-academy",
+      "destino_slug": "ruta-de-entrada"
+    },
+    {
+      "origen": "informatica-mapa",
+      "destino": "como-usar-academy",
+      "tipo": "prerrequisito",
+      "origen_slug": "informatica-mapa",
+      "destino_slug": "como-usar-academy"
+    },
+    {
+      "origen": "informatica-mapa",
+      "destino": "investigar-y-verificar",
+      "tipo": "prerrequisito",
+      "origen_slug": "informatica-mapa",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "informatica-mapa",
+      "destino": "ruta-de-entrada",
+      "tipo": "relacionado_con",
+      "origen_slug": "informatica-mapa",
       "destino_slug": "ruta-de-entrada"
     },
     {
@@ -594,6 +854,34 @@
       "destino_slug": "orden-ejecucion-idioma"
     },
     {
+      "origen": "algoritmos-y-pseudocodigo",
+      "destino": "investigar-y-verificar",
+      "tipo": "prerrequisito",
+      "origen_slug": "algoritmos-y-pseudocodigo",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "algoritmos-y-pseudocodigo",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "algoritmos-y-pseudocodigo",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "algoritmos-y-pseudocodigo",
+      "destino": "representacion-de-datos",
+      "tipo": "relacionado_con",
+      "origen_slug": "algoritmos-y-pseudocodigo",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "algoritmos-y-pseudocodigo",
+      "destino": "primer-programa-python",
+      "tipo": "fundamenta",
+      "origen_slug": "algoritmos-y-pseudocodigo",
+      "destino_slug": "primer-programa-python"
+    },
+    {
       "origen": "circulacion-y-corazon",
       "destino": "coordinacion-kernel-corazon",
       "tipo": "relacionado_con",
@@ -606,6 +894,76 @@
       "tipo": "fundamenta",
       "origen_slug": "circulacion-y-corazon",
       "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "colecciones-basicas",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "colecciones-basicas",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "colecciones-basicas",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "colecciones-basicas",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "colecciones-basicas",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "colecciones-basicas",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "control-de-flujo",
+      "destino": "primer-programa-python",
+      "tipo": "prerrequisito",
+      "origen_slug": "control-de-flujo",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "control-de-flujo",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "control-de-flujo",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "control-de-flujo",
+      "destino": "algoritmos-y-pseudocodigo",
+      "tipo": "relacionado_con",
+      "origen_slug": "control-de-flujo",
+      "destino_slug": "algoritmos-y-pseudocodigo"
+    },
+    {
+      "origen": "control-de-versiones",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "control-de-versiones",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "control-de-versiones",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "control-de-versiones",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "control-de-versiones",
+      "destino": "dos-versiones-mismo-archivo",
+      "tipo": "relacionado_con",
+      "origen_slug": "control-de-versiones",
+      "destino_slug": "dos-versiones-mismo-archivo"
+    },
+    {
+      "origen": "control-de-versiones",
+      "destino": "proyecto-nivel-1",
+      "tipo": "fundamenta",
+      "origen_slug": "control-de-versiones",
+      "destino_slug": "proyecto-nivel-1"
     },
     {
       "origen": "escalas-mayores-y-menores",
@@ -629,6 +987,55 @@
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "funciones-y-modularidad",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "funciones-y-modularidad",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "funciones-y-modularidad",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "funciones-y-modularidad",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "funciones-y-modularidad",
+      "destino": "primer-programa-python",
+      "tipo": "amplia",
+      "origen_slug": "funciones-y-modularidad",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "primer-programa-python",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "primer-programa-python",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "primer-programa-python",
+      "destino": "algoritmos-y-pseudocodigo",
+      "tipo": "prerrequisito",
+      "origen_slug": "primer-programa-python",
+      "destino_slug": "algoritmos-y-pseudocodigo"
+    },
+    {
+      "origen": "primer-programa-python",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "primer-programa-python",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "primer-programa-python",
+      "destino": "terminal-y-archivos",
+      "tipo": "relacionado_con",
+      "origen_slug": "primer-programa-python",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
       "origen": "pulso-compas-y-subdivision",
       "destino": "investigar-y-verificar",
       "tipo": "fundamenta",
@@ -655,6 +1062,62 @@
       "tipo": "fundamenta",
       "origen_slug": "razones-y-fracciones-equivalentes",
       "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "representacion-de-datos",
+      "destino": "investigar-y-verificar",
+      "tipo": "prerrequisito",
+      "origen_slug": "representacion-de-datos",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "representacion-de-datos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "representacion-de-datos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "representacion-de-datos",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "representacion-de-datos",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "representacion-de-datos",
+      "destino": "primer-programa-python",
+      "tipo": "fundamenta",
+      "origen_slug": "representacion-de-datos",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "terminal-y-archivos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "terminal-y-archivos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "terminal-y-archivos",
+      "destino": "investigar-y-verificar",
+      "tipo": "prerrequisito",
+      "origen_slug": "terminal-y-archivos",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "terminal-y-archivos",
+      "destino": "primer-programa-python",
+      "tipo": "relacionado_con",
+      "origen_slug": "terminal-y-archivos",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "terminal-y-archivos",
+      "destino": "practica-terminal-segura",
+      "tipo": "fundamenta",
+      "origen_slug": "terminal-y-archivos",
+      "destino_slug": "practica-terminal-segura"
     },
     {
       "origen": "coordinacion-kernel-corazon",
@@ -874,6 +1337,111 @@
       "destino_slug": "practica-leer-etiqueta-nutricional"
     },
     {
+      "origen": "practica-primer-programa",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "primer-programa-python",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "control-de-flujo",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "funciones-y-modularidad",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "colecciones-basicas",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "representacion-de-datos",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-primer-programa",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-primer-programa",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "terminal-y-archivos",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "representacion-de-datos",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "practica-terminal-segura",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-terminal-segura",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
       "origen": "practica-velocidad-disolucion",
       "destino": "investigar-y-verificar",
       "tipo": "aplicacion_de",
@@ -893,6 +1461,62 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-velocidad-disolucion",
       "destino_slug": "practica-densidad-con-agua"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "practica-primer-programa",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "practica-primer-programa"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "practica-terminal-segura",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "practica-terminal-segura"
+    },
+    {
+      "origen": "proyecto-nivel-1",
+      "destino": "dos-versiones-mismo-archivo",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-nivel-1",
+      "destino_slug": "dos-versiones-mismo-archivo"
     }
   ]
 }

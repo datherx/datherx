@@ -48,6 +48,55 @@
     ]
   },
   {
+    "id": "informatica-mapa",
+    "slug": "informatica-mapa",
+    "titulo": "Informática en DatherX Academia: mapa de la disciplina (en construcción)",
+    "tipo": "fundamento",
+    "disciplina": "Informática",
+    "tema": "Mapa y ruta de la disciplina",
+    "nivel": "inicial",
+    "estado": "propuesta",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. El Nivel 1 es la primera parte escrita; los niveles 2 a 4 siguen en construcción.",
+    "ruta": "academy/informatica-mapa.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/informatica-mapa.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "como-usar-academy"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "ruta-de-entrada"
+      }
+    ],
+    "prerrequisitos": [
+      "Ninguno para leer el mapa",
+      "Para recorrer el Nivel 1 conviene empezar por las fichas base que se enlazan abajo"
+    ],
+    "fundamentos": [
+      "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
+      "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
+      "Completar la ruta no equivale a un título oficial ni sustituye la práctica supervisada",
+      "Lo que falta se declara como pendiente y no se presenta como terminado"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — Computer Science Curricula 2023 (CS2023), informe final — https://csed.acm.org/",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Knowledge Areas — https://csed.acm.org/knowledge-areas/",
+      "DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md"
+    ],
+    "limites": [
+      "Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes.",
+      "No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación.",
+      "La comparación con CS2023 es de cobertura temática general y orientada a sistemas y software, no una equivalencia con una carrera completa.",
+      "La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes."
+    ]
+  },
+  {
     "id": "investigar-y-verificar",
     "slug": "investigar-y-verificar",
     "titulo": "Investigar antes de asumir y distinguir qué sabes de verdad",
@@ -335,6 +384,60 @@
     "commit": "472e967"
   },
   {
+    "id": "algoritmos-y-pseudocodigo",
+    "slug": "algoritmos-y-pseudocodigo",
+    "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Secuencia, decisión, iteración y costo",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.",
+    "ruta": "academy/algoritmos-y-pseudocodigo.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/algoritmos-y-pseudocodigo.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "primer-programa-python"
+      }
+    ],
+    "prerrequisitos": [
+      "Operaciones aritméticas básicas con números enteros y decimales",
+      "No hace falta saber programar"
+    ],
+    "fundamentos": [
+      "Un algoritmo es una secuencia finita y ordenada de pasos que resuelve una clase de problemas",
+      "Secuencia, decisión e iteración son las tres estructuras básicas para describir pasos",
+      "El pseudocódigo prioriza la lógica sobre la sintaxis de un lenguaje",
+      "Probar con ejemplos, trazar a mano y buscar casos límite atrapa errores antes de programar",
+      "Contar operaciones permite comparar soluciones sin todavía usar notación formal"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — https://csed.acm.org/algorithms-and-complexity/",
+      "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html",
+      "MDN Web Docs — «Algorithm» (Glosario) — https://developer.mozilla.org/es/docs/Glossary/Algorithm"
+    ],
+    "limites": [
+      "El pseudocódigo no tiene una sintaxis única; aquí se usa una convención legible con palabras en español.",
+      "El costo se presenta de forma intuitiva contando operaciones. La notación Big-O y su análisis formal llegan en el Nivel 2.",
+      "Un algoritmo correcto para un ejemplo no es automáticamente correcto para todos los casos; esta ficha enseña a buscar contraejemplos, no a demostrar teoremas.",
+      "Los problemas de esta ficha son pequeños; no es un curso de diseño de algoritmos avanzados."
+    ]
+  },
+  {
     "id": "circulacion-y-corazon",
     "slug": "circulacion-y-corazon",
     "titulo": "El corazón y la circulación sanguínea: fundamentos básicos",
@@ -372,6 +475,163 @@
     "limites": [
       "Material estrictamente de educación general. No sustituye evaluación médica, diagnóstico, interpretación clínica ni tratamiento profesional.",
       "Describe el funcionamiento fisiológico típico en humanos adultos; existen variaciones anatómicas y condiciones médicas que requieren valoración especializada."
+    ]
+  },
+  {
+    "id": "colecciones-basicas",
+    "slug": "colecciones-basicas",
+    "titulo": "Colecciones básicas: listas, tuplas, diccionarios y conjuntos",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Listas, tuplas, diccionarios, conjuntos y recorridos",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.",
+    "ruta": "academy/colecciones-basicas.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/colecciones-basicas.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      }
+    ],
+    "prerrequisitos": [
+      "Saber escribir funciones y ciclos for y while",
+      "Entender variables, tipos y listas por índice a nivel introductorio"
+    ],
+    "fundamentos": [
+      "Las colecciones agrupan varios valores en una sola variable",
+      "Lista y tupla conservan orden; el diccionario asocia claves con valores; el conjunto evita duplicados",
+      "Los métodos de lista modifican la lista; algunas operaciones devuelven una nueva",
+      "Asignar una lista a otra variable copia la referencia, no los elementos",
+      "Recorrer una colección con ciclos permite calcular resúmenes y frecuencias"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html",
+      "Python Software Foundation — «Tipos incorporados: list, tuple, dict, set» — https://docs.python.org/es/3/builtins/stdtypes.html",
+      "Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — https://runestone.academy/ns/books/published/pythonds/index.html"
+    ],
+    "limites": [
+      "Cubre lo básico de list, tuple, dict y set en Python; no es un análisis de complejidad ni de tablas hash internas.",
+      "No cubre clases propias, colecciones ordenadas especializadas ni comprehensions como tema central.",
+      "Python es un lenguaje con colecciones muy flexibles; otros lenguajes exigen declarar tipos y tamaños.",
+      "Los ejemplos usan datos pequeños para concentrarse en la lógica."
+    ]
+  },
+  {
+    "id": "control-de-flujo",
+    "slug": "control-de-flujo",
+    "titulo": "Control de flujo: decisiones, ciclos y casos límite",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Condicionales, ciclos, validación de entrada y casos límite",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo hacer que un programa decida entre caminos y repita instrucciones sin caer en ciclos infinitos, entradas inválidas o divisiones entre cero.",
+    "ruta": "academy/control-de-flujo.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/control-de-flujo.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "primer-programa-python"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "algoritmos-y-pseudocodigo"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber escrito un programa corto en Python con variables, input e if simple",
+      "Saber leer un traceback básico"
+    ],
+    "fundamentos": [
+      "Las condiciones eligen qué bloque se ejecuta y se evalúan en orden",
+      "while repite mientras una condición sea verdadera; for recorre un rango o una colección",
+      "Toda entrada externa debe considerarse sospechosa hasta validarla",
+      "Los casos límite son parte del problema, no excepciones raras",
+      "Un ciclo debe cambiar algo que afecte su condición para poder terminar"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «Más herramientas para controlar el flujo» — https://docs.python.org/es/3/tutorial/controlflow.html",
+      "Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+    ],
+    "limites": [
+      "Cubre if, elif, else, while, for, range, break, continue y una introducción mínima a try/except para validar entrada.",
+      "No cubre match por patrones, generadores, iteradores personalizados ni programación asíncrona.",
+      "Los ejercicios usan entrada por teclado; en el Nivel 2 se trabaja con archivos y pruebas automáticas.",
+      "Los umbrales de los ejemplos son inventados para practicar; no son recomendaciones médicas ni financieras."
+    ]
+  },
+  {
+    "id": "control-de-versiones",
+    "slug": "control-de-versiones",
+    "titulo": "Control de versiones con Git: historial, ramas y recuperación",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Git local, staging, commits, ramas, fusión y deshacer cambios",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo usar Git en local para registrar la evolución de un proyecto, comparar cambios, trabajar en ramas y recuperar una versión anterior sin depender de la nube.",
+    "ruta": "academy/control-de-versiones.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/control-de-versiones.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "dos-versiones-mismo-archivo"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "proyecto-nivel-1"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber usado una terminal y saber moverte entre directorios",
+      "Entender qué es un archivo y una carpeta"
+    ],
+    "fundamentos": [
+      "Un commit es una instantánea identificada por un hash, con autor, mensaje y padres",
+      "El área de preparación (staging) permite elegir qué entra en el siguiente commit",
+      "Las ramas son punteros móviles a commits; fusionar integra historiales",
+      "Los cambios locales se pueden comparar, restaurar y deshacer con cuidado",
+      "Un repositorio local no se publica solo; compartir requiere un remoto explícito"
+    ],
+    "fuentes": [
+      "Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Obteniendo un repositorio Git» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git",
+      "Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio",
+      "Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Deshacer Cosas» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Deshacer-Cosas",
+      "Chacon y Straub — Pro Git (2.ª edición), «Ramificaciones en Git: ¿Qué es una rama?» — https://git-scm.com/book/es/v2/Ramificaciones-en-Git-%c2%bfQu%c3%a9-es-una-rama%3F",
+      "Chacon y Straub — Pro Git (2.ª edición), «Ramificaciones en Git: Flujos de Trabajo Ramificados» — https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados",
+      "MIT — The Missing Semester of Your CS Education 2020: «Version control (Git)» — https://missing.csail.mit.edu/2020/version-control/"
+    ],
+    "limites": [
+      "Cubre Git local y una introducción a remotos; no enseña GitHub, GitLab, pull requests ni integración continua.",
+      "No cubre reescritura avanzada de historial, rebase interactivo, submodules ni administración de servidores Git.",
+      "Las reglas de configuración y las rutas de archivos pueden variar según el sistema; los ejemplos usan una carpeta temporal de práctica.",
+      "Git no cifra el repositorio ni los archivos: no guardes contraseñas, tokens ni datos personales en un repositorio que pueda publicarse."
     ]
   },
   {
@@ -422,6 +682,113 @@
       "No enseña a leer una partitura ni a tocar un instrumento: los ejemplos se pueden seguir contando semitonos o con un teclado.",
       "La asociación «mayor = alegre, menor = triste» es una convención cultural frecuente en la música occidental, no una regla psicológica universal.",
       "Las distancias se cuentan en semitonos del temperamento igual; la explicación física de por qué la octava es 2:1 está en la ficha de ondas y proporciones."
+    ]
+  },
+  {
+    "id": "funciones-y-modularidad",
+    "slug": "funciones-y-modularidad",
+    "titulo": "Funciones y modularidad: descomponer un problema en piezas",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Funciones, parámetros, retorno, ámbito y módulos",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo nombrar y encapsular partes de un programa con funciones, distinguir print de return, entender el ámbito de las variables y separar código en módulos.",
+    "ruta": "academy/funciones-y-modularidad.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/funciones-y-modularidad.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "amplia",
+        "destino": "primer-programa-python"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber escrito programas con variables, condicionales y ciclos",
+      "Saber leer un traceback sencillo"
+    ],
+    "fundamentos": [
+      "Una función encapsula una tarea con nombre, entradas y resultado",
+      "return devuelve un valor; print solo lo muestra en pantalla",
+      "Los parámetros y variables locales viven dentro de la función",
+      "Los módulos agrupan funciones y permiten importarlas desde otros archivos",
+      "Una función clara hace una sola cosa y se puede probar por separado"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «Más herramientas para controlar el flujo: Definir funciones» — https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions",
+      "Python Software Foundation — «Módulos» — https://docs.python.org/es/3/tutorial/modules.html",
+      "Allen Downey — Think Python (3.ª edición) — https://allendowney.github.io/ThinkPython/",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/"
+    ],
+    "limites": [
+      "Cubre funciones básicas, parámetros con valor por defecto, ámbito local y módulos sencillos.",
+      "No cubre cierres, decoradores, recursión, clases, paquetes instalables ni pruebas automáticas avanzadas.",
+      "Los conceptos de diseño de software se retoman en el Nivel 4; aquí el foco es la mecánica y el buen nombre.",
+      "Los ejemplos usan Python; otros lenguajes tienen reglas de ámbito y paso de parámetros distintas."
+    ]
+  },
+  {
+    "id": "primer-programa-python",
+    "slug": "primer-programa-python",
+    "titulo": "Tu primer programa en Python: variables, tipos y errores",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Variables, tipos, entrada/salida y lectura de errores",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.",
+    "ruta": "academy/primer-programa-python.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/primer-programa-python.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "algoritmos-y-pseudocodigo"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "terminal-y-archivos"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Algoritmos y pseudocódigo",
+      "Conocer la idea de bit, byte y tipo de dato de Representación de datos",
+      "Tener un editor de texto y una terminal en tu entorno de práctica"
+    ],
+    "fundamentos": [
+      "Un programa es una secuencia de instrucciones que la computadora ejecuta en orden",
+      "Las variables tienen un nombre y un tipo; el tipo determina qué operaciones aceptan",
+      "input siempre devuelve texto, así que hay que convertirlo antes de operar",
+      "Leer un traceback de abajo hacia arriba ahorra tiempo para encontrar un error",
+      "Los errores son información sobre el programa, no un veredicto sobre ti"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «El tutorial de Python: Introducción informal a Python» — https://docs.python.org/es/3/tutorial/introduction.html",
+      "Python Software Foundation — «Usar el intérprete de Python» — https://docs.python.org/es/3/tutorial/interpreter.html",
+      "Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html",
+      "Harvard University — CS50's Introduction to Programming with Python — https://cs50.harvard.edu/python/"
+    ],
+    "limites": [
+      "Usa Python 3 y cubre solo lo necesario para empezar; no instala Python ni configura editores o entornos virtuales.",
+      "No es una referencia completa de tipos ni de operadores. Los detalles se consultan en la documentación oficial.",
+      "El texto exacto de un error cambia con la versión de Python y del sistema; lo importante es el tipo de error y la línea.",
+      "Los ejemplos no cubren manejo de excepciones; eso aparece en Control de flujo y se amplía en el Nivel 2."
     ]
   },
   {
@@ -514,6 +881,120 @@
       "Los ejemplos de salud que aparecen en la fuente (como la razón de colesterol) se usan aquí solo como práctica de cálculo. Esta ficha no evalúa salud ni sustituye una consulta médica.",
       "Comparar precios por unidad ignora factores como calidad, duración o garantía; es una herramienta, no una decisión completa.",
       "Las cifras de los ejercicios son inventadas para practicar; no describen una tienda real."
+    ]
+  },
+  {
+    "id": "representacion-de-datos",
+    "slug": "representacion-de-datos",
+    "titulo": "Representación de datos: bits, bytes, texto y errores de redondeo",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Bits, bytes, binario, texto y punto flotante",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.",
+    "ruta": "academy/representacion-de-datos.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/representacion-de-datos.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "primer-programa-python"
+      }
+    ],
+    "prerrequisitos": [
+      "Saber sumar, restar, multiplicar y dividir números enteros y decimales",
+      "No hace falta experiencia previa programando; los ejemplos en Python se pueden leer aunque todavía no lo domines"
+    ],
+    "fundamentos": [
+      "Toda la información en una computadora se reduce a bits, cada uno con valor 0 o 1",
+      "Ocho bits forman un byte y un byte puede representar 256 valores distintos",
+      "El mismo patrón de bits significa cosas diferentes según la codificación y el tipo de dato",
+      "Los enteros tienen límites de tamaño y los números decimales de punto flotante tienen error de redondeo",
+      "Texto e imágenes necesitan convenciones y compresión; ninguna representación es neutral"
+    ],
+    "fuentes": [
+      "Matthews, Newhall y Webb — Dive into Systems, capítulo 4 «Binary and Data Representation» — https://diveintosystems.org/book/C4-Binary/index.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «Binary Numbers and Bases» — https://diveintosystems.org/book/C4-Binary/bases.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «Floating-Point Representation» — https://diveintosystems.org/book/C4-Binary/floating_point.html",
+      "Python Software Foundation — «Aritmética de punto flotante: problemas y limitaciones» — https://docs.python.org/es/3/tutorial/floatingpoint.html",
+      "IETF (2003) — RFC 3629: UTF-8, a transformation format of ISO 10646 — https://www.rfc-editor.org/rfc/rfc3629"
+    ],
+    "limites": [
+      "Cubre la representación a nivel introductorio; no enseña circuitos, el formato IEEE 754 bit a bit ni aritmética binaria avanzada.",
+      "Las imágenes y el sonido se presentan como ejemplos; no es un curso de formatos multimedia.",
+      "Los ejemplos usan enteros y flotantes de Python. Otros lenguajes usan tamaños fijos distintos y pueden desbordarse antes.",
+      "UTF-8 es una convención entre varias; no todos los sistemas, archivos antiguos o protocolos usan la misma codificación."
+    ]
+  },
+  {
+    "id": "terminal-y-archivos",
+    "slug": "terminal-y-archivos",
+    "titulo": "Terminal y archivos: rutas, permisos y flujos estándar",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Rutas, comandos de archivos, permisos, redirección y tuberías",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.",
+    "ruta": "academy/terminal-y-archivos.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/terminal-y-archivos.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "primer-programa-python"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "practica-terminal-segura"
+      }
+    ],
+    "prerrequisitos": [
+      "Tener acceso a una terminal Linux en una máquina virtual, contenedor o sesión en vivo desechable",
+      "No se requiere experiencia previa con la línea de comandos"
+    ],
+    "fundamentos": [
+      "El sistema de archivos es un árbol que cuelga de la raíz /",
+      "Una ruta absoluta empieza en /; una relativa se interpreta desde el directorio actual",
+      "Cada archivo pertenece a un usuario y un grupo, y tiene permisos de lectura, escritura y ejecución",
+      "Los flujos estándar permiten separar salida normal, errores y entrada",
+      "Las tuberías conectan la salida de un comando con la entrada de otro"
+    ],
+    "fuentes": [
+      "MIT — The Missing Semester of Your CS Education 2020: «Course overview + the shell» — https://missing.csail.mit.edu/2020/course-shell/",
+      "MIT — The Missing Semester of Your CS Education 2020: «Command-line environment» — https://missing.csail.mit.edu/2020/command-line/",
+      "Matthews, Newhall y Webb — Dive into Systems, Apéndice 2 «Using Unix» — https://diveintosystems.org/book/Appendix2/index.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «Command Line Basics» — https://diveintosystems.org/book/Appendix2/cmdln_basics.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «I/O Redirection» — https://diveintosystems.org/book/Appendix2/ioredirect.html",
+      "GNU Project — GNU Coreutils Manual: «wc: Print newline, word, and byte counts» — https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html",
+      "GNU Project — GNU Coreutils Manual: «File permissions» — https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html"
+    ],
+    "limites": [
+      "Se enfoca en Linux con shell Bash o compatible; otros sistemas usan rutas, permisos y comandos distintos.",
+      "No cubre administración del sistema, instalación de paquetes, usuarios, servicios ni endurecimiento de seguridad.",
+      "Los ejemplos se hacen en una carpeta temporal de práctica, no en archivos personales ni en el sistema real.",
+      "Los permisos UNIX son más amplios que lo visto aquí: no cubre ACL, atributos extendidos ni SELinux/AppArmor."
     ]
   },
   {
@@ -1040,6 +1521,148 @@
     ]
   },
   {
+    "id": "practica-primer-programa",
+    "slug": "practica-primer-programa",
+    "titulo": "Práctica — calculadora de presupuesto con validación y pruebas",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Programa en Python con funciones, listas, validación y pruebas",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para escribir una calculadora de presupuesto en Python que rechaza montos inválidos, calcula totales y pasa pruebas automáticas dentro de un entorno aislado.",
+    "ruta": "academy/practica-primer-programa.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-primer-programa.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "primer-programa-python"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "colecciones-basicas"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-1"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Primer programa en Python y Control de flujo",
+      "Saber definir funciones sencillas con parámetros y return",
+      "Tener Python 3 en una máquina virtual, contenedor o entorno desechable"
+    ],
+    "fundamentos": [
+      "Separar cálculo de entrada/salida hace que el programa se pueda probar",
+      "Las entradas del usuario se validan antes de usarlas",
+      "Los casos límite incluyen cero, montos negativos, texto y números no finitos",
+      "Una prueba automática comprueba resultados esperados y falla si algo se rompe",
+      "Redondear al presentar evita mostrar artefactos de punto flotante"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «El tutorial de Python: Introducción informal a Python» — https://docs.python.org/es/3/tutorial/introduction.html",
+      "Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html",
+      "Python Software Foundation — «Más herramientas para controlar el flujo: Definir funciones» — https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions",
+      "Harvard University — CS50's Introduction to Programming with Python — https://cs50.harvard.edu/python/"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: se ejecuta en una VM o contenedor de prueba con una carpeta temporal y datos inventados; no usa cuentas bancarias ni montos reales.",
+      "No cubre interfaz gráfica, persistencia en archivos, impuestos reales ni asesoría financiera. Los montos son un ejercicio de programación.",
+      "Usa float y redondeo a dos decimales porque es suficiente para practicar; en software financiero real se usan enteros en centavos o tipos decimales exactos.",
+      "Las pruebas incluidas cubren la lógica pedida; no garantizan que el programa esté libre de todos los errores posibles."
+    ]
+  },
+  {
+    "id": "practica-terminal-segura",
+    "slug": "practica-terminal-segura",
+    "titulo": "Práctica — sesión segura en la terminal",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Archivos, permisos, redirección, tuberías y limpieza en carpeta temporal",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.",
+    "ruta": "academy/practica-terminal-segura.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-terminal-segura.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "laboratorio-aislado-verificacion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-1"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Terminal y archivos",
+      "Tener acceso a una terminal Linux en una VM, contenedor o sesión en vivo desechable"
+    ],
+    "fundamentos": [
+      "Una carpeta temporal aislada evita dañar archivos reales durante el aprendizaje",
+      "Las rutas se verifican antes de copiar, mover o borrar",
+      "Los permisos se leen en grupos de dueño, grupo y otros",
+      "La salida estándar y el error estándar son flujos distintos",
+      "Las tuberías combinan comandos pequeños para resolver una tarea"
+    ],
+    "fuentes": [
+      "MIT — The Missing Semester of Your CS Education 2020: «Course overview + the shell» — https://missing.csail.mit.edu/2020/course-shell/",
+      "MIT — The Missing Semester of Your CS Education 2020: «Command-line environment» — https://missing.csail.mit.edu/2020/command-line/",
+      "Matthews, Newhall y Webb — Dive into Systems, «Command Line Basics» — https://diveintosystems.org/book/Appendix2/cmdln_basics.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «I/O Redirection» — https://diveintosystems.org/book/Appendix2/ioredirect.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «Pipes» — https://diveintosystems.org/book/Appendix2/pipe.html",
+      "Matthews, Newhall y Webb — Dive into Systems, «Viewing and Changing File Permissions» — https://diveintosystems.org/book/Appendix2/chmod.html",
+      "GNU Project — GNU Coreutils Manual: «wc: Print newline, word, and byte counts» — https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: se hace en una carpeta temporal nueva y no usa sudo, datos personales ni archivos del sistema.",
+      "No cubre administración de usuarios, paquetes, servicios, cortafuegos ni endurecimiento de seguridad.",
+      "Los códigos de salida y mensajes exactos pueden variar ligeramente entre distribuciones y versiones de coreutils.",
+      "No sustituye una sesión de laboratorio supervisada ni enseña a recuperar archivos borrados (en la terminal no hay papelera)."
+    ]
+  },
+  {
     "id": "practica-velocidad-disolucion",
     "slug": "practica-velocidad-disolucion",
     "titulo": "Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura",
@@ -1087,6 +1710,80 @@
       "El agua caliente y el vidrio pueden quemar; un adulto debe preparar y supervisar esa parte.",
       "No mide solubilidad. Si queda azúcar al fondo, se alcanzó el límite de solubilidad en esas condiciones, no necesariamente una velocidad lenta.",
       "Es una demostración cualitativa: sirve para ordenar «más rápido que» y «más lento que», no para calcular velocidades exactas ni constantes."
+    ]
+  },
+  {
+    "id": "proyecto-nivel-1",
+    "slug": "proyecto-nivel-1",
+    "titulo": "Proyecto de Nivel 1 — contador de texto por línea de comandos",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Proyecto integrador: programa en Python, pruebas, README e historial Git",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.",
+    "ruta": "academy/proyecto-nivel-1.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-1.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "colecciones-basicas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "terminal-y-archivos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "practica-primer-programa"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "practica-terminal-segura"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "dos-versiones-mismo-archivo"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Funciones y modularidad, Colecciones básicas, Terminal y archivos y Control de versiones",
+      "Haber completado las prácticas de primer programa y de terminal segura, o demostrar lo equivalente",
+      "Tener Python 3 y Git en una VM o contenedor de práctica"
+    ],
+    "fundamentos": [
+      "Un proyecto completo une requisitos, código legible, pruebas, documentación y control de versiones",
+      "Las funciones puras de conteo se pueden probar sin pedir datos por teclado",
+      "Una interfaz de línea de comandos debe definir entradas, salidas, errores y códigos de salida",
+      "Los casos límite se documentan y se prueban, no se dejan al azar",
+      "El historial de Git y el README son evidencia del proceso, no adornos"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «El tutorial de Python: Entrada y salida» — https://docs.python.org/es/3/tutorial/inputoutput.html",
+      "Python Software Foundation — «El tutorial de Python: Módulos» — https://docs.python.org/es/3/tutorial/modules.html",
+      "Python Software Foundation — «Errores y excepciones» — https://docs.python.org/es/3/tutorial/errors.html",
+      "Python Software Foundation — «unittest: Unit testing framework» — https://docs.python.org/es/3/library/unittest.html",
+      "Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio",
+      "Chacon y Straub — Pro Git (2.ª edición), «Ramificaciones en Git: Flujos de Trabajo Ramificados» — https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados"
+    ],
+    "limites": [
+      "Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos inventados. No toca archivos personales ni datos reales y no requiere publicar en internet.",
+      "Es un ejercicio de Nivel 1; no cubre expresiones regulares avanzadas, archivos gigantes, binarios, codificaciones distintas de UTF-8 ni rendimiento.",
+      "La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes.",
+      "La herramienta cuenta según reglas explícitas; no pretende sustituir a `wc` ni a editores profesionales."
     ]
   }
 ]

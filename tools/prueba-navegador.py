@@ -772,7 +772,11 @@ def main(argv=None) -> int:
             "return Array.from(document.querySelectorAll('.rejilla-disciplinas .disc-card')).filter(c => !c.classList.contains('oculto')).length;"
         )
         texto_contador = sesion.texto("#contador-fichas")
-        runner.exigir(visibles == 2 and "3 de 23" in texto_contador, f"filtro música dio {visibles} tarjetas y contador {texto_contador!r}")
+        total_fichas = len(json.loads((WEB / "academy" / "catalogo.json").read_text(encoding="utf-8")))
+        runner.exigir(
+            visibles == 2 and f"3 de {total_fichas}" in texto_contador,
+            f"filtro música dio {visibles} tarjetas y contador {texto_contador!r}",
+        )
         sesion.set_valor("#filtro-disciplinas", "zzzz-sin-resultados", eventos=("input",))
         runner.exigir(
             sesion.js("return !document.getElementById('sin-resultados').classList.contains('oculto');"),
