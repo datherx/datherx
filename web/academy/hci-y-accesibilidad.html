@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas — DatherX Academia</title>
+<meta name="description" content="Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/hci-y-accesibilidad.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/hci-y-accesibilidad.html">
+<meta property="og:title" content="HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas — DatherX Academia">
+<meta property="og:description" content="Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas — DatherX Academia">
+<meta name="twitter:description" content="Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Interacción humano-computadora, usabilidad, accesibilidad WCAG y medición de contraste</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</h1>
+    <p class="entrada">Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Interacción humano-computadora, usabilidad, accesibilidad WCAG y medición de contraste</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 13 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/hci-y-accesibilidad.md" rel="noopener noreferrer">academy/fichas/disciplinas/hci-y-accesibilidad.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/hci-y-accesibilidad.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#interaccion-humano-computadora-y-usabilidad">Interacción humano-computadora y usabilidad</a></li><li><a href="#accesibilidad-para-quien-y-por-que">Accesibilidad: para quién y por qué</a></li><li><a href="#medir-contraste-formula-y-ejemplo">Medir contraste: fórmula y ejemplo</a></li><li><a href="#accesibilidad-en-la-practica-formularios-estructura-y-movimiento">Accesibilidad en la práctica: formularios, estructura y movimiento</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar qué estudia la interacción humano-computadora, aplicar las heurísticas de usabilidad a una interfaz concreta, identificar los criterios esenciales de WCAG 2.2 para un sitio estático, medir el contraste de colores con la fórmula oficial y planear una revisión que combine herramientas automáticas, teclado y pruebas con personas.</p>
+<h2 id="interaccion-humano-computadora-y-usabilidad">Interacción humano-computadora y usabilidad</h2>
+<p>La <strong>interacción humano-computadora</strong> (HCI) estudia cómo las personas usan sistemas interactivos y cómo diseñarlos para que sean eficaces, eficientes, seguros y satisfactorios. No se limita a la apariencia: abarca la tarea que alguien quiere completar, el contexto (pantalla pequeña, poca luz, prisa, discapacidad temporal o permanente), los modelos mentales de quien usa el sistema, la retroalimentación y los errores.</p>
+<p>Tres medidas clásicas de usabilidad:</p>
+<ul>
+<li><strong>Eficacia:</strong> ¿la persona logra completar la tarea con éxito?</li>
+<li><strong>Eficiencia:</strong> ¿cuánto tiempo, pasos o esfuerzo le cuesta?</li>
+<li><strong>Satisfacción:</strong> ¿cómo se siente al usarla? ¿confía en lo que pasa?</li>
+</ul>
+<p>Un sitio puede verse «bonito» y ser inutilizable: botones sin etiqueta clara, un formulario que borra lo escrito al fallar, un mensaje de error que no dice cómo corregirlo. La usabilidad se evalúa observando personas que intentan tareas reales, no preguntándoles solo si les gusta el diseño.</p>
+<h3 id="heuristicas-de-nielsen">Heurísticas de Nielsen</h3>
+<p>Las diez heurísticas de Jakob Nielsen son una lista práctica para revisar interfaces. No son leyes; son preguntas que ayudan a detectar problemas:</p>
+<ol>
+<li><strong>Visibilidad del estado del sistema:</strong> el usuario debe saber qué está pasando (cargando, guardado, error).</li>
+<li><strong>Correspondencia con el mundo real:</strong> habla el idioma de las personas, no jerga interna.</li>
+<li><strong>Control y libertad:</strong> deshacer, cancelar, volver sin perder datos.</li>
+<li><strong>Consistencia y estándares:</strong> mismos nombres, mismos colores, mismas acciones.</li>
+<li><strong>Prevención de errores:</strong> valida antes de que el error ocurra; confirma acciones destructivas.</li>
+<li><strong>Reconocer mejor que recordar:</strong> muestra opciones y contexto en lugar de obligar a memorizar.</li>
+<li><strong>Flexibilidad y eficiencia:</strong> atajos para quien ya sabe, caminos simples para quien empieza.</li>
+<li><strong>Diseño estético y minimalista:</strong> cada elemento compite por atención; quita ruido.</li>
+<li><strong>Ayuda a reconocer, diagnosticar y recuperarse de errores:</strong> mensajes claros, con causa y siguiente paso.</li>
+<li><strong>Ayuda y documentación:</strong> accesible cuando hace falta, orientada a la tarea.</li>
+</ol>
+<p>Estas heurísticas se conectan con <a href="documentacion-y-colaboracion.html" class="enlace">Documentación y colaboración</a> y con la evaluación de accesibilidad: un mensaje de error claro sirve a cualquier persona, incluida una que use lector de pantalla.</p>
+<h2 id="accesibilidad-para-quien-y-por-que">Accesibilidad: para quién y por qué</h2>
+<p>La <strong>accesibilidad</strong> busca que las interfaces sean usables por personas con discapacidad: visual (baja visión, ceguera, daltonismo), auditiva (sordera, hipoacusia), motriz (dificultad para usar ratón o pantalla táctil), cognitiva (dislexia, dificultad de atención o memoria) y del habla, entre otras. También ayuda a personas sin discapacidad en situaciones temporales: un brazo lesionado, pantalla bajo el sol, conexión lenta, ruido ambiental, edad avanzada.</p>
+<p>En la web, el estándar de referencia es <strong>WCAG 2.2</strong> (<em>Web Content Accessibility Guidelines</em>) del W3C. Se organiza en cuatro principios, conocidos como <strong>POUR</strong>:</p>
+<ul>
+<li><strong>Perceptible:</strong> la información se puede percibir por los sentidos disponibles (texto alternativo, subtítulos, contraste suficiente, no depender solo del color).</li>
+<li><strong>Operable:</strong> se puede usar con teclado, con ratón, con táctil y con tecnologías de apoyo; hay tiempo suficiente; no hay contenido que provoque convulsiones.</li>
+<li><strong>Comprensible:</strong> el idioma se declara, los flujos son predecibles, los errores se explican y se ofrecen ayudas.</li>
+<li><strong>Robusto:</strong> el código es semántico y funciona con navegadores y tecnologías de apoyo actuales y futuros.</li>
+</ul>
+<p>Cada criterio tiene un <strong>nivel de conformidad</strong>: A (mínimo), AA (el objetivo habitual para sitios públicos) y AAA (mejoras avanzadas, no siempre alcanzables para todo el contenido). La práctica se centra en AA y en los criterios más frecuentes en un sitio estático:</p>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Nivel</th><th>Qué exige en un sitio estático</th></tr></thead><tbody><tr><td>1.1.1 Contenido no textual</td><td>A</td><td>Imágenes informativas con texto alternativo; decorativas con <code>alt=&quot;&quot;</code> o marcadas como decoración</td></tr><tr><td>1.3.1 Información y relaciones</td><td>A</td><td>Encabezados jerárquicos, listas, tablas con encabezados, formularios con <code>label</code> asociados</td></tr><tr><td>1.4.1 Uso del color</td><td>A</td><td>No usar solo el color para transmitir información (errores con texto, no solo borde rojo)</td></tr><tr><td>1.4.3 Contraste (mínimo)</td><td>AA</td><td>4.5:1 para texto normal; 3:1 para texto grande (≥24 px o ≥18.66 px en negrita)</td></tr><tr><td>1.4.4 Redimensionar texto</td><td>AA</td><td>El texto se puede ampliar al 200 % sin pérdida de contenido ni funcionalidad</td></tr><tr><td>1.4.10 Reflujo</td><td>AA</td><td>Sin desplazamiento horizontal a 320 px de ancho (equivalente a 1280 px con 400 % de zoom)</td></tr><tr><td>1.4.11 Contraste no textual</td><td>AA</td><td>Componentes de interfaz y estados de foco con contraste mínimo 3:1 frente a su fondo</td></tr><tr><td>2.1.1 Teclado</td><td>A</td><td>Todas las funciones se pueden operar con teclado; sin trampas de foco</td></tr><tr><td>2.4.3 Orden del foco</td><td>A</td><td>El foco sigue un orden lógico que coincide con el contenido</td></tr><tr><td>2.4.7 Foco visible</td><td>AA</td><td>Cualquier elemento enfocable por teclado muestra un indicador de foco visible</td></tr><tr><td>2.4.6 Encabezados y etiquetas</td><td>AA</td><td>Los encabezados y etiquetas describen el tema o propósito</td></tr><tr><td>2.5.8 Tamaño del objetivo</td><td>AA</td><td>Objetivos táctiles de al menos 24 × 24 px (o espacio suficiente); en móvil se recomienda 44 × 44 px</td></tr><tr><td>3.1.1 Idioma de la página</td><td>A</td><td><code>&lt;html lang=&quot;es&quot;&gt;</code> u otro idioma correcto</td></tr><tr><td>3.3.2 Etiquetas o instrucciones</td><td>A</td><td>Campos de formulario con etiquetas visibles y asociadas</td></tr><tr><td>3.3.1 Identificación de errores</td><td>A</td><td>Errores descritos con texto y asociados al campo</td></tr><tr><td>4.1.2 Nombre, función, valor</td><td>A</td><td>Controles con nombre accesible, rol y estado; <code>aria-*</code> solo cuando el HTML nativo no basta</td></tr></tbody></table></div>
+<p>Para una consulta más completa, usa la <a href="https://www.w3.org/WAI/WCAG22/quickref/" class="enlace" rel="noopener noreferrer">guía rápida de WCAG 2.2</a> y los tutoriales del WAI. <code>aria-label</code>, <code>aria-describedby</code> o <code>role</code> son útiles, pero la primera opción es usar elementos HTML nativos con su semántica: un enlace es <code>&lt;a href&gt;</code>, un botón es <code>&lt;button&gt;</code>, un campo tiene su <code>&lt;label for=&quot;...&quot;&gt;</code>.</p>
+<h2 id="medir-contraste-formula-y-ejemplo">Medir contraste: fórmula y ejemplo</h2>
+<p>El contraste entre dos colores se calcula con la <strong>luminancia relativa</strong> de cada color según la definición de WCAG. Para un canal de color (rojo, verde o azul) con valor normalizado <code>c</code> en <code>[0, 1]</code>:</p>
+<ul>
+<li>Si <code>c &lt;= 0.03928</code>: <code>canal = c / 12.92</code></li>
+<li>Si no: <code>canal = ((c + 0.055) / 1.055) ** 2.4</code></li>
+</ul>
+<p>La luminancia es <code>0.2126 * R + 0.7152 * G + 0.0722 * B</code>. La relación de contraste entre dos colores es <code>(L_claro + 0.05) / (L_oscuro + 0.05)</code>, siempre con la luminancia mayor en el numerador. El resultado mínimo es 1 (mismo color) y máximo 21 (negro contra blanco).</p>
+<p>Puedes comprobarlo con este script:</p>
+<pre><code class="language-python">def lin(canal):
+    c = canal / 255
+    return c / 12.92 if c &lt;= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def luminancia(hexa):
+    h = hexa.lstrip(&quot;#&quot;)
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def contraste(color_a, color_b):
+    la, lb = luminancia(color_a), luminancia(color_b)
+    claro, oscuro = max(la, lb), min(la, lb)
+    return (claro + 0.05) / (oscuro + 0.05)
+
+
+if __name__ == &quot;__main__&quot;:
+    pares = [
+        (&quot;#0B0B0C&quot;, &quot;#F2F0EB&quot;, &quot;hueso sobre ónix&quot;),
+        (&quot;#C9A227&quot;, &quot;#0B0B0C&quot;, &quot;oro sobre ónix&quot;),
+        (&quot;#C9A227&quot;, &quot;#F2F0EB&quot;, &quot;oro sobre hueso&quot;),
+        (&quot;#6B6B73&quot;, &quot;#F2F0EB&quot;, &quot;gris sobre hueso&quot;),
+        (&quot;#767680&quot;, &quot;#F2F0EB&quot;, &quot;gris más claro sobre hueso&quot;),
+    ]
+    for a, b, nombre in pares:
+        r = contraste(a, b)
+        veredicto = &quot;AA texto normal&quot; if r &gt;= 4.5 else (&quot;AA texto grande&quot; if r &gt;= 3 else &quot;insuficiente&quot;)
+        print(f&quot;{nombre}: {a} sobre {b} = {r:.2f}:1 ({veredicto})&quot;)</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">hueso sobre ónix: #F2F0EB sobre #0B0B0C = 17.27:1 (AA texto normal)
+oro sobre ónix: #C9A227 sobre #0B0B0C = 8.13:1 (AA texto normal)
+oro sobre hueso: #C9A227 sobre #F2F0EB = 2.12:1 (insuficiente)
+gris sobre hueso: #6B6B73 sobre #F2F0EB = 4.64:1 (AA texto normal)
+gris más claro sobre hueso: #767680 sobre #F2F0EB = 3.95:1 (AA texto grande)</code></pre>
+<p>Observa que un color puede funcionar como texto sobre un fondo y fallar sobre otro: el oro <code>#C9A227</code> sobre ónix cumple con holgura, pero sobre hueso no sirve para texto normal; para un enlace sobre hueso habría que oscurecerlo o usar otro color. También puedes comprobar pares con el <a href="https://webaim.org/resources/contrastchecker/" class="enlace" rel="noopener noreferrer">Contrast Checker de WebAIM</a>; la fórmula es la misma.</p>
+<h2 id="accesibilidad-en-la-practica-formularios-estructura-y-movimiento">Accesibilidad en la práctica: formularios, estructura y movimiento</h2>
+<h3 id="estructura-y-semantica">Estructura y semántica</h3>
+<ul>
+<li>Declara el idioma: <code>&lt;html lang=&quot;es&quot;&gt;</code>.</li>
+<li>Usa un solo <code>&lt;h1&gt;</code> por página y no saltes niveles (<code>h1</code> → <code>h2</code> → <code>h3</code>). Los encabezados no son solo estilos: permiten navegar por la página a quien usa lector de pantalla.</li>
+<li>Usa <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> y enlaces con texto descriptivo («Ver programa del taller»), no «haz clic aquí».</li>
+<li>Las imágenes informativas llevan <code>alt</code> con la información necesaria; las decorativas llevan <code>alt=&quot;&quot;</code> para que el lector no las anuncie. Un SVG decorativo puede llevar <code>aria-hidden=&quot;true&quot;</code>.</li>
+<li>Las tablas de datos tienen <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> y celdas de encabezado con <code>scope=&quot;col&quot;</code> o <code>scope=&quot;row&quot;</code>. No uses tablas solo para maquetar.</li>
+</ul>
+<h3 id="formularios">Formularios</h3>
+<ul>
+<li>Cada campo tiene un <code>&lt;label for=&quot;id-del-campo&quot;&gt;</code> visible y asociado; el <code>placeholder</code> no sustituye la etiqueta porque desaparece al escribir.</li>
+<li>Los campos obligatorios se indican en texto, no solo con un asterisco o color.</li>
+<li>Los errores se muestran en texto claro cerca del campo y se asocian con <code>aria-describedby</code>; el foco puede moverse al primer error.</li>
+<li>Los campos agrupados (por ejemplo, elección de taller) usan <code>&lt;fieldset&gt;</code> con <code>&lt;legend&gt;</code>.</li>
+<li>Los botones tienen texto descriptivo («Enviar inscripción»), no solo un icono.</li>
+</ul>
+<h3 id="teclado-y-foco">Teclado y foco</h3>
+<ul>
+<li>Todo lo interactivo debe poder alcanzarse con <code>Tab</code> y activarse con <code>Enter</code> o <code>Espacio</code>.</li>
+<li>No elimines el contorno de foco (<code>outline: none</code>) sin reemplazarlo por un indicador claro de al menos 3:1 de contraste.</li>
+<li>El orden del foco debe seguir el orden visual y lógico.</li>
+<li>Los menús desplegables, diálogos y componentes personalizados necesitan manejo explícito de foco y teclas (consulta los patrones de ARIA APG); si puedes usar un <code>&lt;details&gt;</code> nativo o un enlace normal, mejor.</li>
+<li>Una ventana modal debe atrapar el foco mientras está abierta y devolverlo al botón que la abrió al cerrarse.</li>
+</ul>
+<h3 id="movimiento-tiempo-y-adaptacion">Movimiento, tiempo y adaptación</h3>
+<ul>
+<li>Respeta <code>prefers-reduced-motion</code>: si el sistema pide reducir movimiento, evita animaciones largas o parallax.</li>
+<li>No uses contenido que parpadee o destelle más de tres veces por segundo; puede provocar convulsiones.</li>
+<li>El contenido no debe depender de una animación para ser entendido; la animación es mejora progresiva.</li>
+<li>Diseña para reflujo: a 320 px de ancho sin desplazamiento horizontal; usa unidades relativas (<code>rem</code>, <code>%</code>, <code>max-width</code>) y <code>flex</code>/<code>grid</code> con <code>minmax</code>.</li>
+<li>Permite zoom del 200 % sin que se corte texto ni se superpongan controles.</li>
+<li>Los objetivos táctiles deben ser cómodos: al menos 24 × 24 px (AA), idealmente 44 × 44 px en móvil.</li>
+</ul>
+<h3 id="pruebas-automaticas-y-humanas">Pruebas: automáticas y humanas</h3>
+<p>Las herramientas automáticas como <a href="https://wave.webaim.org/" class="enlace" rel="noopener noreferrer">WAVE</a>, <a href="https://www.deque.com/axe/" class="enlace" rel="noopener noreferrer">axe</a> o el validador del W3C detectan una parte de los problemas: imágenes sin <code>alt</code>, contrastes bajos, etiquetas faltantes, encabezados vacíos. No detectan si el texto alternativo es útil, si el orden de foco tiene sentido, si un mensaje es comprensible o si una persona puede completar la tarea. Plan de revisión mínimo:</p>
+<ol>
+<li><strong>Automático:</strong> validador HTML, contraste calculado, extensión como WAVE o axe.</li>
+<li><strong>Teclado:</strong> recorre toda la página con <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code> y <code>Espacio</code> sin tocar el ratón; comprueba que el foco siempre se vea y nunca quede atrapado.</li>
+<li><strong>Zoom y ventana estrecha:</strong> amplía al 200 % y prueba a 320 px de ancho; revisa reflujo, cortes y solapamientos.</li>
+<li><strong>Lector de pantalla:</strong> si está disponible, activa el lector del sistema y recorre la página; escucha si los encabezados, enlaces y campos se anuncian con sentido.</li>
+<li><strong>Personas:</strong> si puedes, pide a alguien que use la página para una tarea real y observa dónde duda. Nada sustituye esa prueba, especialmente con personas con discapacidad.</li>
+</ol>
+<p>La práctica guiada está en <a href="practica-accesibilidad-web.html" class="enlace">Práctica — accesibilidad web</a>, donde construirás una página de inscripción a un taller y harás una auditoría con evidencia.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Quitar el foco por estética.</strong> <code>outline: none</code> sin reemplazo deja a quienes navegan con teclado sin saber dónde están.</li>
+<li><strong>Confiar solo en el color.</strong> Un borde rojo sin texto de error no sirve para daltonismo ni para lectores de pantalla; incluye siempre un mensaje textual.</li>
+<li><strong>Usar <code>placeholder</code> como etiqueta.</strong> Desaparece al escribir y muchos lectores no lo leen de forma fiable; usa <code>&lt;label&gt;</code> visible.</li>
+<li><strong>Contraste insuficiente en texto secundario o enlaces.</strong> El gris claro sobre blanco suele estar por debajo de 4.5:1; mide, no adivines.</li>
+<li><strong>Imágenes decorativas con <code>alt</code> descriptivo inútil o sin <code>alt</code>.</strong> Un <code>alt=&quot;fondo&quot;</code> no aporta; un <code>alt</code> ausente hace que el lector anuncie el nombre del archivo.</li>
+<li><strong>Saltos de encabezado por estilo.</strong> Elegir <code>&lt;h4&gt;</code> porque se ve más pequeño rompe la navegación por encabezados; usa CSS para el tamaño.</li>
+<li><strong>Componentes propios sin teclado.</strong> Un <code>div</code> con <code>onclick</code> no recibe foco ni responde a <code>Enter</code>; usa <code>&lt;button&gt;</code>.</li>
+<li><strong>Animaciones sin respeto por el movimiento reducido.</strong> Pueden causar mareo o molestias; aplica <code>prefers-reduced-motion</code>.</li>
+<li><strong>Creer que una herramienta automática da «accesibilidad 100 %».</strong> Detecta solo parte de los criterios; la revisión humana es imprescindible.</li>
+<li><strong>Presentar conformidad legal sin auditoría.</strong> WCAG es un estándar técnico; la conformidad legal depende de la ley aplicable y de una evaluación completa.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Calcula el contraste de <code>#C9A227</code> sobre <code>#F2F0EB</code> con la fórmula y decide si sirve para texto normal. Respuesta esperada: 2.12:1, insuficiente para AA de texto normal (necesitaría 4.5:1).</li>
+<li>Enumera los cuatro principios POUR y da un ejemplo de un criterio de cada uno. Respuesta esperada: perceptible (texto alternativo), operable (teclado), comprensible (idioma declarado), robusto (nombre, función y valor correctos).</li>
+<li>Un formulario marca los campos obligatorios solo en rojo. ¿Qué criterios de WCAG podrían incumplirse? Respuesta esperada: uso del color (1.4.1) y etiquetas o instrucciones (3.3.2); debe haber texto que indique obligatoriedad y etiquetas asociadas.</li>
+<li>Describe una prueba de teclado para un menú y un formulario. Respuesta esperada: tabular por todos los controles, comprobar foco visible, activar con Enter/Espacio, comprobar que el foco no queda atrapado y que los errores se pueden alcanzar y corregir.</li>
+<li>¿Por qué un validador automático no basta para evaluar accesibilidad? Respuesta esperada: detecta problemas estructurales objetivos, pero no la calidad del texto alternativo, del orden de lectura, de los mensajes ni de la experiencia real.</li>
+<li>¿Qué cambios harías en una página con animación de partículas para respetar <code>prefers-reduced-motion</code> y el rendimiento? Respuesta esperada: mostrar una versión estática o menos movimiento cuando la preferencia está activa, pausar fuera de pantalla o con la pestaña oculta y evitar animaciones innecesarias.</li>
+</ol>
+<p>Continúa con <a href="practica-accesibilidad-web.html" class="enlace">Práctica — accesibilidad web</a> y revisa <a href="graficos-e-interaccion.html" class="enlace">Gráficos e interacción</a> para animación y rendimiento. El <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a> incluye accesibilidad si eliges la interfaz web.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre accesibilidad y usabilidad, y por qué un sitio puede ser accesible pero poco usable?</li>
+<li>¿Cómo diseñarías una prueba de usabilidad con tres personas y qué observarías?</li>
+<li>¿Qué criterios de WCAG 2.2 son nuevos respecto a 2.1 y por qué se añadieron?</li>
+<li>¿Cómo se audita la accesibilidad de un documento PDF o de una aplicación de escritorio?</li>
+<li>¿Qué obligaciones legales de accesibilidad aplican en tu país y quién debe asesorarte?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La ficha cubre accesibilidad web y evaluación de interfaces de forma introductoria; no sustituye una auditoría de accesibilidad formal ni una certificación legal de conformidad.</li><li>Las pruebas automáticas y el cálculo de contraste detectan problemas objetivos, pero no reemplazan las pruebas con personas con discapacidad ni la revisión de usabilidad con personas reales.</li><li>Los ejemplos usan una página estática local con datos inventados; no se recopilan datos personales ni se publica nada.</li><li>WCAG es un estándar técnico; las obligaciones legales varían por país y organización y requieren asesoría especializada cuando apliquen.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído HTTP y web estática</li><li>Haber leído Representación de datos o entender color, píxeles y resolución</li><li>Poder editar HTML y CSS básicos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li aria-current="step"><strong>HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La usabilidad se evalúa con personas reales en tareas reales, no solo con opiniones del diseñador</li><li>La accesibilidad beneficia a personas con discapacidad y a cualquier persona en situaciones temporales o entornos limitados</li><li>WCAG 2.2 se organiza en cuatro principios (perceptible, operable, comprensible, robusto) y niveles A, AA y AAA</li><li>El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para texto grande y componentes de interfaz</li><li>El teclado, el foco visible, los nombres accesibles y la estructura semántica son requisitos básicos</li><li>Las herramientas automáticas detectan una parte de los problemas; la revisión humana sigue haciendo falta</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Human-Computer Interaction — <a class="enlace" href="https://csed.acm.org/human-computer-interaction/" rel="noopener noreferrer">https://csed.acm.org/human-computer-interaction/</a></li><li>W3C — «Web Content Accessibility Guidelines (WCAG) 2.2» — <a class="enlace" href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a></li><li>W3C — «WCAG 2.2 Quick Reference» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/quickref/</a></li><li>W3C — «Understanding Contrast (Minimum)» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html</a></li><li>W3C — «Understanding Non-text Contrast» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html</a></li><li>W3C — «Understanding Reflow» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/reflow.html</a></li><li>W3C — «Understanding Target Size (Minimum)» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html</a></li><li>W3C — «Understanding Animation from Interactions» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html</a></li><li>W3C — «ARIA Authoring Practices Guide (APG)» — <a class="enlace" href="https://www.w3.org/WAI/ARIA/apg/" rel="noopener noreferrer">https://www.w3.org/WAI/ARIA/apg/</a></li><li>W3C — «Forms Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/forms/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/forms/</a></li><li>W3C — «Tables Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/tables/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/tables/</a></li><li>W3C — «Images Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/images/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/images/</a></li><li>W3C — «Page Structure Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/page-structure/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/page-structure/</a></li><li>W3C — «How People with Disabilities Use the Web» — <a class="enlace" href="https://www.w3.org/WAI/people-use-web/" rel="noopener noreferrer">https://www.w3.org/WAI/people-use-web/</a></li><li>W3C — «Accessibility Fundamentals Overview» — <a class="enlace" href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" rel="noopener noreferrer">https://www.w3.org/WAI/fundamentals/accessibility-intro/</a></li><li>W3C — «Evaluating Web Accessibility Overview» — <a class="enlace" href="https://www.w3.org/WAI/test-evaluate/" rel="noopener noreferrer">https://www.w3.org/WAI/test-evaluate/</a></li><li>MDN Web Docs — «Accesibilidad» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/Accessibility" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/Accessibility</a></li><li>MDN Web Docs — «prefers-reduced-motion» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></li><li>MDN Web Docs — «&lt;label&gt;» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/HTML/Element/label" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/HTML/Element/label</a></li><li>WebAIM — «Contrast Checker» — <a class="enlace" href="https://webaim.org/resources/contrastchecker/" rel="noopener noreferrer">https://webaim.org/resources/contrastchecker/</a></li><li>Nielsen Norman Group — «10 Usability Heuristics for User Interface Design» — <a class="enlace" href="https://www.nngroup.com/articles/ten-usability-heuristics/" rel="noopener noreferrer">https://www.nngroup.com/articles/ten-usability-heuristics/</a></li><li>WebAIM — «Screen Reader User Survey» / «Designing for Screen Reader Compatibility» — <a class="enlace" href="https://webaim.org/techniques/screenreader/" rel="noopener noreferrer">https://webaim.org/techniques/screenreader/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="hci-y-accesibilidad">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

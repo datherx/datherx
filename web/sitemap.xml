@@ -175,6 +175,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/compilacion-despliegue-y-ci.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/complejidad-algoritmica.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -199,8 +205,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/documentacion-y-colaboracion.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/escalas-mayores-y-menores.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/etica-licencias-y-profesion.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -211,7 +229,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/graficos-e-interaccion.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/hci-y-accesibilidad.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/http-y-web-estatica.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/ingenieria-de-software.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/inteligencia-artificial-fundamentos.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -248,6 +290,12 @@
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/primer-programa-python.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/pruebas-de-software.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -325,6 +373,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-accesibilidad-web.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/practica-acidez-con-col-morada.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -391,6 +445,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-pruebas-unitarias.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/practica-red-local.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -417,6 +477,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/practica-velocidad-disolucion.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/proyecto-integrador-informatica.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

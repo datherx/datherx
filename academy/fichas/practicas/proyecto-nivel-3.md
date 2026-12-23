@@ -34,6 +34,7 @@ relaciones:
   - aplicacion_de:practica-red-local
   - aplicacion_de:practica-servicio-local
   - relacionado_con:proyecto-nivel-2
+  - relacionado_con:proyecto-integrador-informatica
 fuentes:
   - Python Software Foundation — «http.server — HTTP servers» — https://docs.python.org/es/3/library/http.server.html
   - Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — https://docs.python.org/es/3/library/sqlite3.html
@@ -562,4 +563,4 @@ Solo si la ruta es exactamente `/tmp/proyecto-nivel3`, ya guardaste tus evidenci
 - ¿Qué cambios harían falta para exponer el servicio a otra máquina de forma responsable (autenticación, TLS, registro de clientes, límite de tasa)?
 - ¿Cómo comprobarías que el candado realmente protege la base y la bitácora si quitaras el candado en una copia? ¿Qué errores o pruebas fallarían de forma intermitente?
 
-Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para ver qué queda del Nivel 4 y de la revisión pendiente.
+Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para ver qué queda de la revisión pendiente. Cuando superes el Nivel 3, el siguiente paso es el [Proyecto integrador de Informática](proyecto-integrador-informatica.html), que reúne toda la ruta.

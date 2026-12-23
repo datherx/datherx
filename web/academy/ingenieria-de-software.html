@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento — DatherX Academia</title>
+<meta name="description" content="Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/ingenieria-de-software.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/ingenieria-de-software.html">
+<meta property="og:title" content="Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento — DatherX Academia">
+<meta property="og:description" content="Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento — DatherX Academia">
+<meta name="twitter:description" content="Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Requisitos, diseño, ciclos de vida, deuda técnica y mantenimiento</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</h1>
+    <p class="entrada">Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Requisitos, diseño, ciclos de vida, deuda técnica y mantenimiento</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 12 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/ingenieria-de-software.md" rel="noopener noreferrer">academy/fichas/disciplinas/ingenieria-de-software.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/ingenieria-de-software.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#que-es-y-que-no-es-la-ingenieria-de-software">Qué es y qué no es la ingeniería de software</a></li><li><a href="#requisitos-de-la-idea-vaga-a-lo-verificable">Requisitos: de la idea vaga a lo verificable</a></li><li><a href="#diseno-separar-responsabilidades">Diseño: separar responsabilidades</a></li><li><a href="#ciclos-de-vida-cascada-iterativo-y-agil">Ciclos de vida: cascada, iterativo y ágil</a></li><li><a href="#deuda-tecnica-reconocerla-y-pagarla">Deuda técnica: reconocerla y pagarla</a></li><li><a href="#mantenimiento-y-evolucion">Mantenimiento y evolución</a></li><li><a href="#ejemplo-trabajado-de-la-peticion-a-un-plan">Ejemplo trabajado: de la petición a un plan</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás convertir una petición ambigua en requisitos verificables, proponer un diseño con responsabilidades separadas y justificar un ciclo de vida para un proyecto pequeño, reconocer deuda técnica y escribir un plan de mantenimiento que incluya pruebas, documentación y control de versiones.</p>
+<h2 id="que-es-y-que-no-es-la-ingenieria-de-software">Qué es y qué no es la ingeniería de software</h2>
+<p>Escribir código es una parte de la ingeniería de software. La disciplina completa se ocupa de que el software <strong>resuelva el problema correcto</strong>, sea <strong>mantenible</strong>, se pueda <strong>probar</strong>, <strong>desplegar</strong> sin sorpresas y no genere daño a las personas que lo usan. El programa de ejemplo de <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a> es una pieza de software; convertir esa idea en un producto usable por otras personas, con requisitos claros, decisiones documentadas y evolución controlada, es ingeniería de software.</p>
+<p>Tres ideas ordenan el resto de la ficha:</p>
+<ol>
+<li><strong>El software cambia.</strong> Los requisitos, las dependencias y el entorno se mueven. Un diseño rígido cuesta más cada vez que algo cambia.</li>
+<li><strong>Lo que no se puede comprobar no se puede declarar terminado.</strong> «La aplicación debe ser rápida y fácil de usar» no es requisito; «el listado de 1000 registros responde en menos de 2 segundos en la máquina de pruebas» sí lo es.</li>
+<li><strong>Las decisiones tienen costo.</strong> Cada atajo deja una factura que se paga manteniendo o corrigiendo. La pregunta no es si habrá deuda, sino si es consciente, pequeña y registrada.</li>
+</ol>
+<h2 id="requisitos-de-la-idea-vaga-a-lo-verificable">Requisitos: de la idea vaga a lo verificable</h2>
+<p>Un <strong>requisito</strong> es una condición que el sistema debe cumplir. Se suelen separar en:</p>
+<ul>
+<li><strong>Funcionales:</strong> qué debe hacer el sistema («registrar una reserva», «cancelar una reserva», «listar talleres disponibles»).</li>
+<li><strong>No funcionales:</strong> cómo debe comportarse («funcionar sin conexión», «responder en menos de 2 s», «ser accesible con teclado», «no exponer datos personales»).</li>
+<li><strong>Restricciones:</strong> condiciones impuestas («solo biblioteca estándar de Python», «datos inventados», «escuchar en 127.0.0.1»).</li>
+</ul>
+<p>Un requisito útil tiene <strong>criterios de aceptación</strong>: situaciones concretas que se pueden probar. Compara:</p>
+<div class="tabla-env"><table><thead><tr><th>Petición vaga</th><th>Requisito verificable</th></tr></thead><tbody><tr><td>«Que se puedan hacer reservas»</td><td>«Una persona con identificador existente puede reservar un taller con fecha futura si quedan lugares; la respuesta incluye el identificador de la reserva»</td></tr><tr><td>«Que no se repitan reservas»</td><td>«Intentar reservar el mismo taller para la misma persona dos veces devuelve un error de conflicto y no crea una segunda reserva»</td></tr><tr><td>«Que sea seguro»</td><td>«Las entradas se validan con listas blancas, las consultas usan marcadores y los archivos de datos tienen permisos 600»</td></tr><tr><td>«Que se vea bien en celular»</td><td>«A 320 px de ancho no hay desplazamiento horizontal y los botones miden al menos 44 × 44 px»</td></tr></tbody></table></div>
+<p>Los criterios de aceptación alimentan directamente las pruebas. Si un requisito no se puede convertir en una prueba o en una observación documentada, probablemente todavía está incompleto.</p>
+<h3 id="trazabilidad-y-alcance">Trazabilidad y alcance</h3>
+<p>La <strong>trazabilidad</strong> consiste en poder responder: ¿de dónde salió este requisito?, ¿qué código lo implementa?, ¿qué prueba lo demuestra? No hace falta una herramienta carísima: una tabla en <code>docs/requisitos.md</code> con columnas <code>ID</code>, <code>Requisito</code>, <code>Criterio de aceptación</code>, <code>Prueba</code> y <code>Estado</code> basta para un proyecto pequeño.</p>
+<p>También hay que decidir qué <strong>no</strong> se hará. Un apartado de «fuera de alcance» evita que el proyecto crezca sin control: por ejemplo, «no habrá autenticación con cuentas en el proyecto integrador», «no se integrará pasarela de pagos», «no se publicará en internet». Lo que queda fuera se documenta como límite o trabajo futuro, no se oculta.</p>
+<h2 id="diseno-separar-responsabilidades">Diseño: separar responsabilidades</h2>
+<p>Diseñar no es dibujar diagramas de cajas por obligación. Es decidir <strong>qué pieza hace qué</strong> y <strong>cómo se comunican</strong> para que un cambio no se propague por todo el sistema. Dos criterios prácticos:</p>
+<ul>
+<li><strong>Cohesión alta:</strong> cada módulo agrupa lo que cambia junto. En un sistema de reservas, la validación de una reserva vive en el dominio, no repartida entre la interfaz y la base de datos.</li>
+<li><strong>Acoplamiento bajo:</strong> un módulo conoce lo mínimo de los demás. La interfaz web no debería saber cómo se guardan las filas; llama a operaciones del núcleo.</li>
+</ul>
+<p>Un diseño inicial razonable para una aplicación pequeña separa cuatro capas o módulos:</p>
+<div class="tabla-env"><table><thead><tr><th>Parte</th><th>Responsabilidad</th><th>Qué NO debe hacer</th></tr></thead><tbody><tr><td>Dominio</td><td>Reglas y validaciones: cupo, duplicados, fechas, estados</td><td>Escribir HTML, abrir sockets ni decidir rutas HTTP</td></tr><tr><td>Persistencia</td><td>Guardar y leer en SQLite con transacciones</td><td>Validar reglas de negocio ni formatear respuestas</td></tr><tr><td>Interfaz</td><td>CLI o HTTP/web: entrada, salida, códigos de estado</td><td>Decidir si una reserva es válida</td></tr><tr><td>Configuración y arranque</td><td>Rutas, puertos, permisos, bitácora, señales</td><td>Contener reglas del dominio</td></tr></tbody></table></div>
+<p>Esta separación permite probar el dominio sin levantar un servidor, cambiar de CLI a web sin reescribir las reglas y sustituir SQLite por otra base sin tocar la interfaz.</p>
+<h3 id="decisiones-de-arquitectura">Decisiones de arquitectura</h3>
+<p>Las decisiones importantes se registran en un <strong>ADR</strong> (<em>Architecture Decision Record</em>) breve: contexto, decisión, alternativas y consecuencias. Por ejemplo:</p>
+<ul>
+<li><strong>ADR-001: usar SQLite y no un servidor de base de datos.</strong> Contexto: proyecto local de una sola máquina. Decisión: SQLite con restricciones. Consecuencias: fácil de copiar y probar; no hay acceso concurrente entre varias máquinas.</li>
+<li><strong>ADR-002: solo biblioteca estándar.</strong> Contexto: el entorno de práctica no siempre tiene internet. Decisión: Python estándar. Consecuencias: menos dependencias por auditar; algunas comodidades se escriben a mano.</li>
+</ul>
+<p>No necesitas una plantilla complicada: un archivo <code>docs/decisiones.md</code> con un párrafo por decisión es mucho mejor que no dejar rastro de por qué se eligió algo.</p>
+<h2 id="ciclos-de-vida-cascada-iterativo-y-agil">Ciclos de vida: cascada, iterativo y ágil</h2>
+<p>Un <strong>ciclo de vida</strong> ordena las actividades del proyecto: requisitos, diseño, construcción, pruebas, entrega y mantenimiento. No hay uno universalmente mejor.</p>
+<ul>
+<li><strong>Cascada:</strong> se hace una fase tras otra, con requisitos y diseño relativamente estables antes de programar. Funciona cuando el problema está muy acotado y el costo de cambiar es alto (por ejemplo, software embebido con certificaciones). Falla si los requisitos cambian tarde, porque la verificación llega al final.</li>
+<li><strong>Iterativo e incremental:</strong> se construye el sistema en ciclos cortos; cada ciclo entrega una parte probada y se ajusta con lo aprendido. Reduce el riesgo de descubrir tarde que el problema no era el que se pensaba.</li>
+<li><strong>Ágil:</strong> conjunto de valores y prácticas (entregas frecuentes, colaboración con quien usa el sistema, respuesta al cambio, ritmo sostenible, mejora continua) que suele concretarse en iteraciones cortas, tableros de tareas y revisión al final de cada ciclo. El <em>Manifiesto Ágil</em> no es una receta de herramientas; copiar ceremonias sin adaptarlas al contexto no vuelve ágil a un equipo.</li>
+</ul>
+<p>Para un proyecto personal de varias semanas, un enfoque <strong>iterativo con entregas semanales</strong> suele funcionar mejor que un plan detallado de cuatro meses: cada semana se elige una porción pequeña, se implementa, se prueba y se demuestra. El plan se ajusta al final de cada semana, no se escribe una sola vez al inicio.</p>
+<h3 id="riesgo-primero">Riesgo primero</h3>
+<p>Sin importar el ciclo, conviene atacar primero lo <strong>más incierto o riesgoso</strong>. Si no sabes si la base de datos aguantará el patrón de consultas, haz una prueba de concepto antes de diseñar toda la interfaz. Si no sabes si una API externa responde como promete, compruébalo con una petición mínima. Pregunta: «¿qué es lo que haría fracasar el proyecto si lo descubriéramos en la última semana?». Eso va temprano.</p>
+<h2 id="deuda-tecnica-reconocerla-y-pagarla">Deuda técnica: reconocerla y pagarla</h2>
+<p>La <strong>deuda técnica</strong> es una metáfora útil: un atajo para entregar antes deja un costo futuro. No toda deuda es mala. Es razonable, por ejemplo, dejar una validación simple para la primera iteración y mejorarla cuando el uso lo justifique. Lo que arruina proyectos es la deuda <strong>invisible</strong> o acumulada sin control.</p>
+<div class="tabla-env"><table><thead><tr><th>Situación</th><th>¿Deuda deliberada?</th><th>Cómo se paga</th></tr></thead><tbody><tr><td>Validación mínima en el primer prototipo, registrada con fecha</td><td>Sí</td><td>Añadir validación estricta y pruebas antes de usar con datos menos controlados</td></tr><tr><td>Copiar y pegar la misma consulta en cinco rutas</td><td>No</td><td>Extraer una función o módulo de persistencia y probar una vez</td></tr><tr><td>Omitir pruebas «porque hay prisa» en un módulo con reglas de cupo</td><td>No</td><td>No se paga solo: el primer error de concurrencia obligará a rehacerlo</td></tr><tr><td>Dependencia sin versión fijada en un proyecto reproducible</td><td>No</td><td>Fijar versión, registrar quién la actualiza y probar la actualización</td></tr><tr><td>Atajo por falta de conocimiento que se documenta como «pendiente»</td><td>Sí</td><td>Estudiarlo, escribir una prueba que capture el comportamiento correcto y reemplazarlo</td></tr></tbody></table></div>
+<p>Formas concretas de <strong>gestionar la deuda</strong>:</p>
+<ol>
+<li><strong>Registrarla visiblemente</strong> en el README, en un archivo <code>DEUDA.md</code> o en las incidencias del repositorio, con contexto y disparador para pagarla.</li>
+<li><strong>Ponerle límite:</strong> «esta simplificación solo vale para datos de menos de 100 registros locales».</li>
+<li><strong>Cubrirla con pruebas</strong> del comportamiento visible, para que al reemplazar la implementación se detecte cualquier regresión.</li>
+<li><strong>Reservar tiempo periódico</strong> para refactorizar con red de seguridad, no solo cuando algo estalla.</li>
+</ol>
+<p>La deuda técnica no justifica ocultar fallos ni presentar un prototipo como producto terminado. Si eliges un atajo, que sea una decisión explícita con consecuencias conocidas.</p>
+<h2 id="mantenimiento-y-evolucion">Mantenimiento y evolución</h2>
+<p>Se estima que mantener un sistema consume más tiempo que escribirlo. El mantenimiento incluye:</p>
+<ul>
+<li><strong>Correctivo:</strong> arreglar fallos que no se detectaron antes.</li>
+<li><strong>Adaptativo:</strong> actualizar el sistema cuando cambia el entorno (una versión de Python, un formato de fecha, una plataforma).</li>
+<li><strong>Perfectivo:</strong> mejorar el rendimiento, la usabilidad, la accesibilidad o la estructura sin cambiar el propósito.</li>
+<li><strong>Preventivo:</strong> reducir riesgos futuros (actualizar dependencias, mejorar pruebas, documentar decisiones).</li>
+</ul>
+<p>Buenas prácticas de mantenimiento para proyectos pequeños y medianos:</p>
+<ul>
+<li><strong>Cambios pequeños y frequentos:</strong> un cambio por tema, con mensaje claro, revisión y pruebas. Si algo sale mal, es fácil de revertir.</li>
+<li><strong>Red de seguridad:</strong> pruebas que cubran las reglas de negocio críticas y los flujos de integración.</li>
+<li><strong>Compatibilidad:</strong> no rompas interfaces que otros usan sin avisar; si cambias un formato de archivo, documenta la migración y, si puedes, mantén una forma de leer los datos anteriores.</li>
+<li><strong>Trazabilidad de versiones:</strong> etiquetas, <code>CHANGELOG</code> y mensajes de commit que expliquen el porqué.</li>
+<li><strong>Plan de migración:</strong> para un cambio riesgoso, escribe antes cómo volver atrás y cómo comprobar que el sistema sigue correcto.</li>
+<li><strong>Higiene del entorno:</strong> dependencias actualizadas y fijadas, sin secretos en el repositorio, respaldos verificados.</li>
+</ul>
+<p>La evolución sostenible se apoya en <a href="pruebas-de-software.html" class="enlace">Pruebas de software</a>, <a href="documentacion-y-colaboracion.html" class="enlace">Documentación y colaboración</a> y <a href="compilacion-despliegue-y-ci.html" class="enlace">Compilación, despliegue y CI</a>.</p>
+<h2 id="ejemplo-trabajado-de-la-peticion-a-un-plan">Ejemplo trabajado: de la petición a un plan</h2>
+<p>Supón que te piden: «necesito una agenda para talleres del barrio donde la gente se anote y no se llene de más».</p>
+<ol>
+<li><strong>Aclarar el alcance.</strong> ¿Quién administra talleres? ¿Quién reserva? ¿Se usará en una sola computadora o en red? ¿Qué datos personales se guardarán? Para nuestro proyecto: una sola máquina local con datos inventados, sin cuentas ni internet.</li>
+<li><strong>Separar requisitos funcionales.</strong> Crear taller con cupo; crear persona; reservar; cancelar; listar; consultar cupo disponible.</li>
+<li><strong>Escribir criterios de aceptación.</strong> Por ejemplo: «a) Un taller con cupo 2 acepta dos reservas de personas distintas; b) la tercera devuelve error y no crea reserva; c) cancelar una reserva baja el contador de cupo y permite una nueva reserva». Cada uno se convertirá en una prueba.</li>
+<li><strong>Elegir diseño.</strong> Dominio <code>talleres.py</code> con funciones validadas y errores propios; persistencia SQLite con restricciones y transacciones; interfaz CLI o web; configuración por argumentos; permisos restrictivos.</li>
+<li><strong>Elegir ciclo.</strong> Iterativo en cuatro semanas: semana 1 requisitos y diseño; semana 2 dominio, persistencia y pruebas; semana 3 interfaz y más pruebas; semana 4 documentación, accesibilidad, CI y demostración.</li>
+<li><strong>Registrar riesgos y deuda.</strong> Riesgo principal: fechas o cupos mal validados. Mitigación: pruebas de frontera y restricciones <code>CHECK</code>. Deuda aceptada: sin autenticación ni concurrencia entre varias máquinas; queda documentada.</li>
+</ol>
+<p>El resultado no es un documento enorme: es un rumbo comprobable. El proyecto completo está en <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a>.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Confundir requisitos con soluciones.</strong> «Necesito un botón azul» es una solución; el requisito puede ser «quien usa la aplicación debe distinguir la acción principal». Pregunta qué problema se quiere resolver.</li>
+<li><strong>Aceptar requisitos no verificables.</strong> «Debe ser intuitivo» no se puede comprobar; conviértelo en criterios como «completar el flujo de reserva en menos de dos minutos sin ayuda».</li>
+<li><strong>Diseñar de más.</strong> Un marco de trabajo con diez capas para una agenda de tres tablas añade complejidad sin valor. Diseña lo suficiente para cambiar con seguridad.</li>
+<li><strong>Saltarse las pruebas porque «es un prototipo».</strong> Un prototipo sin pruebas sirve para explorar; en cuanto se usa con datos que importan, deja de ser prototipo y exige otra disciplina.</li>
+<li><strong>Deuda técnica sin registro.</strong> Si no está escrita, nadie la recuerda hasta que causa un fallo; y entonces el arreglo es más caro.</li>
+<li><strong>Copiar ceremonias ágiles sin entenderlas.</strong> Reuniones diarias, tableros y estimaciones no sustituyen entregas pequeñas, pruebas y conversación con quien usa el sistema.</li>
+<li><strong>Cambios enormes y con ramas eternas.</strong> Mezclan temas, son difíciles de revisar y de revertir; integra con frecuencia.</li>
+<li><strong>Ignorar el mantenimiento.</strong> Un proyecto entregado sin README, pruebas ni licencia se vuelve un misterio en pocas semanas.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Convierte «los usuarios deben poder gestionar sus talleres fácilmente» en al menos tres requisitos verificables. Respuesta esperada: cada uno debe tener sujeto, acción observable y condición de aceptación; por ejemplo, «crear un taller con título, fecha y cupo entre 1 y 40; un cupo de 0 o 41 se rechaza con un mensaje».</li>
+<li>Escribe dos criterios de aceptación para cancelar una reserva: uno del caso feliz y otro de un error. Respuesta esperada: cancelar una reserva activa la marca como cancelada y libera el cupo; cancelar una reserva inexistente devuelve error sin modificar nada.</li>
+<li>Clasifica las siguientes tareas como funcional, no funcional o restricción: «registrar una persona», «responder en menos de 2 s», «usar solo biblioteca estándar». Respuesta esperada: funcional, no funcional, restricción.</li>
+<li>Explica con un ejemplo la diferencia entre cohesión y acoplamiento. Respuesta esperada: cohesión = qué tan relacionadas están las responsabilidades de un módulo; acoplamiento = cuánto depende un módulo de los detalles de otro. Un módulo de reservas que conoce el HTML de la interfaz está mal acoplado.</li>
+<li>Describe una deuda técnica consciente y cómo la pagarías. Respuesta esperada: por ejemplo, validación mínima en un prototipo con fecha y prueba pendiente; se paga con validación estricta y pruebas antes de usar datos reales.</li>
+<li>Elige un ciclo de vida para un proyecto personal de cuatro semanas y justifica tu elección. Respuesta esperada: no hay una respuesta única; se espera que menciones riesgo, frecuencia de retroalimentación, entregas pequeñas y capacidad de ajustar el plan.</li>
+</ol>
+<p>Aplica estas ideas en <a href="practica-pruebas-unitarias.html" class="enlace">Práctica — pruebas unitarias</a> y en el <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a>. Para profundizar en el trabajo en equipo y la documentación, lee <a href="documentacion-y-colaboracion.html" class="enlace">Documentación y colaboración</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre verificación y validación, y por qué un sistema puede pasar todas las pruebas y resolver el problema equivocado?</li>
+<li>¿Cómo decidirías entre construir una funcionalidad y comprarla o usar una biblioteca existente?</li>
+<li>¿Qué prácticas de un equipo ágil puedes adoptar en un proyecto individual sin simular un equipo que no tienes?</li>
+<li>¿Cómo sabrías que una deuda técnica ya es tan grande que conviene reescribir un módulo en lugar de seguir parchándolo?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La ficha presenta prácticas generales de ingeniería de software; no sustituye experiencia supervisada en equipos, procesos de una empresa ni certificaciones profesionales.</li><li>Los marcos ágiles se explican a nivel introductorio; no se cubren certificaciones, estimación avanzada, contratos ni gestión de equipos grandes.</li><li>Los ejemplos usan proyectos locales pequeños y datos inventados; no se trabaja con sistemas reales de clientes ni con información personal.</li><li>No hay una única metodología correcta: la elección depende del riesgo, el equipo, el plazo y el contexto legal o regulatorio.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Control de versiones y Paradigmas de programación</li><li>Haber construido al menos un proyecto pequeño con pruebas, README e historial en Git</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li aria-current="step"><strong>Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El software es un sistema sociotécnico: personas, requisitos, código y operación cambian juntos</li><li>Un requisito útil es observable y verificable; una lista de deseos no sirve para decidir si está terminado</li><li>El diseño separa responsabilidades y permite cambiar una parte sin romper todo</li><li>Los ciclos de vida (cascada, iterativo, ágil) son marcos para gestionar riesgo, no dogmas</li><li>La deuda técnica es una decisión que se registra y se paga con criterio, no una excusa</li><li>Mantener cuesta más que escribir; legibilidad, pruebas y documentación son inversión</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — <a class="enlace" href="https://csed.acm.org/software-engineering/" rel="noopener noreferrer">https://csed.acm.org/software-engineering/</a></li><li>IEEE Computer Society — «Software Engineering Body of Knowledge (SWEBOK)» — <a class="enlace" href="https://www.computer.org/education/bodies-of-knowledge/software-engineering" rel="noopener noreferrer">https://www.computer.org/education/bodies-of-knowledge/software-engineering</a></li><li>Beck et al. (2001) — «Manifiesto por el Desarrollo Ágil de Software» — <a class="enlace" href="https://agilemanifesto.org/iso/es/manifesto.html" rel="noopener noreferrer">https://agilemanifesto.org/iso/es/manifesto.html</a></li><li>Martin Fowler — «TechnicalDebt» — <a class="enlace" href="https://martinfowler.com/bliki/TechnicalDebt.html" rel="noopener noreferrer">https://martinfowler.com/bliki/TechnicalDebt.html</a></li><li>Martin Fowler — «Test Pyramid» — <a class="enlace" href="https://martinfowler.com/bliki/TestPyramid.html" rel="noopener noreferrer">https://martinfowler.com/bliki/TestPyramid.html</a></li><li>Chacon y Straub — Pro Git (2.ª edición) — <a class="enlace" href="https://git-scm.com/book/es/v2" rel="noopener noreferrer">https://git-scm.com/book/es/v2</a></li><li>The Twelve-Factor App — <a class="enlace" href="https://12factor.net/es/" rel="noopener noreferrer">https://12factor.net/es/</a></li><li>Diátaxis — «A systematic framework for technical documentation» — <a class="enlace" href="https://diataxis.fr/" rel="noopener noreferrer">https://diataxis.fr/</a></li><li>GitHub Docs — «GitHub flow» — <a class="enlace" href="https://docs.github.com/es/get-started/using-github/github-flow" rel="noopener noreferrer">https://docs.github.com/es/get-started/using-github/github-flow</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="ingenieria-de-software">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

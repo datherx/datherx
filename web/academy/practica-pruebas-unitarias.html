@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — pruebas unitarias, cobertura y TDD en Python — DatherX Academia</title>
+<meta name="description" content="Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/practica-pruebas-unitarias.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/practica-pruebas-unitarias.html">
+<meta property="og:title" content="Práctica — pruebas unitarias, cobertura y TDD en Python — DatherX Academia">
+<meta property="og:description" content="Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — pruebas unitarias, cobertura y TDD en Python — DatherX Academia">
+<meta name="twitter:description" content="Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — pruebas unitarias, cobertura y TDD en Python</h1>
+    <p class="entrada">Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 10 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-pruebas-unitarias.md" rel="noopener noreferrer">academy/fichas/practicas/practica-pruebas-unitarias.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-pruebas-unitarias.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-construir">Qué vas a construir</a></li><li><a href="#materiales-y-entorno">Materiales y entorno</a></li><li><a href="#procedimiento">Procedimiento</a></li><li><a href="#evidencia-que-debes-guardar">Evidencia que debes guardar</a></li><li><a href="#como-se-evalua">Cómo se evalúa</a></li><li><a href="#limpieza">Limpieza</a></li><li><a href="#limites-y-honestidad">Límites y honestidad</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-vas-a-construir">Qué vas a construir</h2>
+<p>Un módulo <code>descuentos.py</code> con dos funciones:</p>
+<ul>
+<li><code>calcular_total(precio_centavos, cantidad, descuento_pct=0)</code>: devuelve el total en centavos aplicando el descuento y redondeando <strong>hacia arriba</strong> al centavo.</li>
+<li><code>agregar_envio(total_centavos, envio_centavos=499, umbral_gratis=5000)</code>: suma el envío solo si el total es menor al umbral.</li>
+</ul>
+<p>Ambas validan sus entradas y lanzan <code>ValueError</code> si algo es inválido. Después escribirás una suite <code>test_descuentos.py</code> con <code>unittest</code> que cubra casos normales, fronteras, errores y un caso de redondeo que engaña fácilmente. Medirás la cobertura (opcional), comprobarás que las pruebas detectan un error sembrado a propósito y agregarás <code>agregar_envio</code> siguiendo el ciclo <strong>rojo → verde → refactor</strong> de TDD.</p>
+<p>La práctica aplica <a href="pruebas-de-software.html" class="enlace">Pruebas de software</a> y se apoya en <a href="funciones-y-modularidad.html" class="enlace">Funciones y modularidad</a>.</p>
+<h2 id="materiales-y-entorno">Materiales y entorno</h2>
+<ul>
+<li>Una VM Linux, un contenedor o una carpeta temporal desechable con Python 3.8 o superior.</li>
+<li>Terminal y editor de texto.</li>
+<li>No necesitas instalar paquetes: todo funciona con la biblioteca estándar. Opcionalmente, si tienes <code>coverage</code> instalado en la VM, puedes medir cobertura.</li>
+<li><strong>Nivel de riesgo: bajo.</strong> No hay red, ni <code>sudo</code>, ni datos reales; precios, cantidades y nombres son inventados.</li>
+</ul>
+<p>Prepara el espacio:</p>
+<pre><code class="language-sh">python3 --version
+mkdir -p /tmp/practica-pruebas-unitarias
+cd /tmp/practica-pruebas-unitarias
+pwd</code></pre>
+<p>Si <code>pwd</code> no muestra <code>/tmp/practica-pruebas-unitarias</code>, detente y revisa.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="paso-1-escribir-la-primera-version-de-descuentos-py">Paso 1: escribir la primera versión de descuentos.py</h3>
+<p>Crea <code>descuentos.py</code> con la función <code>calcular_total</code>. Las reglas del contrato son:</p>
+<ul>
+<li><code>precio_centavos</code>: entero entre 0 y 10 000 000 (incluidos).</li>
+<li><code>cantidad</code>: entero entre 1 y 999 (incluidos).</li>
+<li><code>descuento_pct</code>: entero entre 0 y 50 (incluidos).</li>
+<li>Los valores booleanos (<code>True</code>, <code>False</code>) y los números flotantes se rechazan con <code>ValueError</code>; en Python <code>bool</code> es una subclase de <code>int</code> y es fácil aceptarlo por error.</li>
+<li>El total se redondea hacia arriba al centavo: <code>(precio * cantidad * (100 - descuento) + 99) // 100</code>.</li>
+</ul>
+<pre><code class="language-python">&quot;&quot;&quot;Cálculo de totales de un carrito con redondeo hacia arriba al centavo.&quot;&quot;&quot;
+
+PRECIO_MAXIMO = 10_000_000
+CANTIDAD_MAXIMA = 999
+DESCUENTO_MAXIMO = 50
+
+
+def _entero(valor, nombre):
+    if isinstance(valor, bool) or not isinstance(valor, int):
+        raise ValueError(f&quot;{nombre} debe ser un entero&quot;)
+    return valor
+
+
+def calcular_total(precio_centavos, cantidad, descuento_pct=0):
+    precio_centavos = _entero(precio_centavos, &quot;precio_centavos&quot;)
+    cantidad = _entero(cantidad, &quot;cantidad&quot;)
+    descuento_pct = _entero(descuento_pct, &quot;descuento_pct&quot;)
+    if not (0 &lt;= precio_centavos &lt;= PRECIO_MAXIMO):
+        raise ValueError(&quot;precio_centavos fuera de rango&quot;)
+    if not (1 &lt;= cantidad &lt;= CANTIDAD_MAXIMA):
+        raise ValueError(&quot;cantidad fuera de rango&quot;)
+    if not (0 &lt;= descuento_pct &lt;= DESCUENTO_MAXIMO):
+        raise ValueError(&quot;descuento_pct fuera de rango&quot;)
+    bruto = precio_centavos * cantidad
+    con_descuento = bruto * (100 - descuento_pct)
+    return (con_descuento + 99) // 100</code></pre>
+<p>Prueba rápida antes de escribir la suite:</p>
+<pre><code class="language-sh">python3 -c &quot;from descuentos import calcular_total; print(calcular_total(1000, 3, 10), calcular_total(6, 1, 25))&quot;</code></pre>
+<p>Debe imprimir <code>2700 5</code>. La segunda salida es la clave del ejercicio: <code>6 × 1 × 0.75 = 4.5</code> centavos, y el contrato exige redondear hacia arriba a <code>5</code>; si alguien usa división entera simple (<code>// 100</code>), obtiene <code>4</code>.</p>
+<h3 id="paso-2-escribir-las-pruebas-de-calcular-total">Paso 2: escribir las pruebas de calcular_total</h3>
+<p>Crea <code>test_descuentos.py</code>. Incluye casos normales, fronteras, una tabla con <code>subTest</code> y una lista de entradas inválidas. Observa que cada prueba tiene un nombre descriptivo y no depende de las demás.</p>
+<pre><code class="language-python">import unittest
+
+from descuentos import calcular_total
+
+
+class TestCalcularTotal(unittest.TestCase):
+    def test_caso_normal_sin_descuento(self):
+        self.assertEqual(calcular_total(1000, 3, 0), 3000)
+
+    def test_caso_normal_con_descuento(self):
+        self.assertEqual(calcular_total(1000, 3, 10), 2700)
+
+    def test_redondeo_hacia_arriba_en_media_unidad(self):
+        self.assertEqual(calcular_total(6, 1, 25), 5)
+
+    def test_cantidad_minima_y_maxima(self):
+        self.assertEqual(calcular_total(1000, 1, 0), 1000)
+        self.assertEqual(calcular_total(1, 999, 0), 999)
+
+    def test_precio_cero_es_valido(self):
+        self.assertEqual(calcular_total(0, 1, 0), 0)
+
+    def test_descuento_maximo_permitido(self):
+        self.assertEqual(calcular_total(1000, 1, 50), 500)
+
+    def test_tabla_de_casos(self):
+        casos = [
+            ((1000, 3, 10), 2700),
+            ((999, 1, 0), 999),
+            ((6, 1, 25), 5),
+            ((1, 1, 50), 1),
+        ]
+        for entrada, esperado in casos:
+            with self.subTest(entrada=entrada):
+                self.assertEqual(calcular_total(*entrada), esperado)
+
+    def test_entradas_invalidas(self):
+        invalidas = [
+            (-1, 1, 0),
+            (10_000_001, 1, 0),
+            (1000, 0, 0),
+            (1000, 1000, 0),
+            (1000, 1, -1),
+            (1000, 1, 51),
+            (1000, True, 0),
+            (1000, 1.5, 0),
+            (&quot;1000&quot;, 1, 0),
+        ]
+        for entrada in invalidas:
+            with self.subTest(entrada=entrada):
+                with self.assertRaises(ValueError):
+                    calcular_total(*entrada)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre>
+<h3 id="paso-3-ejecutar-la-suite">Paso 3: ejecutar la suite</h3>
+<p>Desde la carpeta del proyecto:</p>
+<pre><code class="language-sh">python3 -m unittest discover -s . -p &quot;test_*.py&quot; -v</code></pre>
+<p>Debe terminar con algo equivalente a:</p>
+<pre><code class="language-text">Ran 8 tests in 0.000s
+
+OK</code></pre>
+<p><code>discover</code> busca archivos que empiecen con <code>test_</code>; <code>-v</code> muestra el nombre de cada prueba. Si alguna falla, lee el mensaje: indica la entrada, el valor esperado y el obtenido. Corrige el código o la prueba según corresponda, nunca borres una prueba solo porque falla.</p>
+<h3 id="paso-4-comprobar-que-las-pruebas-detectan-errores">Paso 4: comprobar que las pruebas detectan errores</h3>
+<p>Una suite que siempre pasa no demuestra nada. Haz una <strong>mutación manual</strong>: cambia temporalmente la línea de redondeo de <code>descuentos.py</code> por división entera simple y vuelve a ejecutar:</p>
+<pre><code class="language-sh">cp descuentos.py descuentos.py.bak
+sed -i &#x27;s/return (con_descuento + 99) \/\/ 100/return con_descuento \/\/ 100/&#x27; descuentos.py
+python3 -m unittest discover -s . -p &quot;test_*.py&quot;
+mv descuentos.py.bak descuentos.py
+python3 -m unittest discover -s . -p &quot;test_*.py&quot;</code></pre>
+<p>Con el error sembrado deben fallar <code>test_redondeo_hacia_arriba_en_media_unidad</code> y dos subcasos de <code>test_tabla_de_casos</code> (<code>(6, 1, 25)</code> y <code>(1, 1, 50)</code>). Al restaurar el archivo, la suite vuelve a <code>OK</code>. Si ninguna prueba hubiera fallado, el caso de redondeo no estaría protegido.</p>
+<h3 id="paso-5-medir-cobertura-opcional">Paso 5: medir cobertura (opcional)</h3>
+<p>Si tu VM tiene <code>coverage</code> instalado (por ejemplo, con el paquete de tu distribución o <code>python3 -m pip install --user coverage</code>), ejecuta:</p>
+<pre><code class="language-sh">python3 -m coverage run -m unittest discover -s . -p &quot;test_*.py&quot;
+python3 -m coverage report -m</code></pre>
+<p>Verás una tabla por archivo con columnas de sentencias, no cubiertas, porcentaje y líneas faltantes. En este módulo, casi todas las líneas se ejecutan; si alguna rama no se cubre, pregúntate si es código muerto o un caso que dejaste fuera. Recuerda que la cobertura mide <strong>ejecución</strong>, no calidad de las afirmaciones: una prueba sin <code>assert</code> también suma cobertura. Si no tienes <code>coverage</code>, puedes saltar este paso y explicar en tu evidencia qué limitación tiene la métrica.</p>
+<h3 id="paso-6-agregar-agregar-envio-con-tdd">Paso 6: agregar agregar_envio con TDD</h3>
+<p>Ahora agregarás una función nueva siguiendo el ciclo <strong>rojo → verde → refactor</strong>:</p>
+<ul>
+<li>Regla: <code>agregar_envio(total_centavos, envio_centavos=499, umbral_gratis=5000)</code> devuelve <code>total_centavos</code> si el total es mayor o igual al umbral; si es menor, devuelve <code>total_centavos + envio_centavos</code>. Los tres argumentos deben ser enteros no negativos (sin booleanos); si no, lanza <code>ValueError</code>.</li>
+</ul>
+<p><strong>Rojo.</strong> Primero agrega las pruebas en <code>test_descuentos.py</code>. Cambia la línea de importación para incluir <code>agregar_envio</code> y añade esta clase:</p>
+<pre><code class="language-python">from descuentos import agregar_envio, calcular_total
+
+
+class TestAgregarEnvio(unittest.TestCase):
+    def test_envio_normal_bajo_el_umbral(self):
+        self.assertEqual(agregar_envio(4999), 5498)
+
+    def test_sin_envio_al_alcanzar_el_umbral(self):
+        self.assertEqual(agregar_envio(5000), 5000)
+        self.assertEqual(agregar_envio(7500), 7500)
+
+    def test_parametros_personalizados(self):
+        self.assertEqual(agregar_envio(1000, envio_centavos=200, umbral_gratis=1500), 1200)
+
+    def test_importes_negativos(self):
+        with self.assertRaises(ValueError):
+            agregar_envio(-1)
+        with self.assertRaises(ValueError):
+            agregar_envio(100, envio_centavos=-1)
+        with self.assertRaises(ValueError):
+            agregar_envio(100, umbral_gratis=-1)</code></pre>
+<p>Ejecuta la suite: como <code>agregar_envio</code> aún no existe, debe fallar con un <code>ImportError</code>. Es el rojo esperado: la prueba describe el comportamiento antes de que exista el código.</p>
+<p><strong>Verde.</strong> Agrega la implementación al final de <code>descuentos.py</code>:</p>
+<pre><code class="language-python">def agregar_envio(total_centavos, envio_centavos=499, umbral_gratis=5000):
+    total_centavos = _entero(total_centavos, &quot;total_centavos&quot;)
+    envio_centavos = _entero(envio_centavos, &quot;envio_centavos&quot;)
+    umbral_gratis = _entero(umbral_gratis, &quot;umbral_gratis&quot;)
+    if total_centavos &lt; 0 or envio_centavos &lt; 0 or umbral_gratis &lt; 0:
+        raise ValueError(&quot;los importes no pueden ser negativos&quot;)
+    if total_centavos &gt;= umbral_gratis:
+        return total_centavos
+    return total_centavos + envio_centavos</code></pre>
+<p>Vuelve a ejecutar:</p>
+<pre><code class="language-sh">python3 -m unittest discover -s . -p &quot;test_*.py&quot; -v</code></pre>
+<p>Debe mostrar <code>Ran 12 tests</code> y <code>OK</code>.</p>
+<p><strong>Refactor.</strong> Revisa el código con calma: ¿los nombres explican la intención?, ¿hay duplicación?, ¿las validaciones se pueden compartir sin volverlas confusas? Por ejemplo, <code>_entero</code> ya concentra el rechazo de booleanos y no enteros. Si haces un cambio, vuelve a correr la suite después de cada paso pequeño. No es obligatorio cambiar algo; el refactor es para mejorar claridad sin alterar comportamiento.</p>
+<h3 id="paso-7-reto-opcional-con-propiedades">Paso 7: reto opcional con propiedades</h3>
+<p>Si quieres ir más allá, escribe una prueba que recorra muchos valores válidos y compruebe propiedades como:</p>
+<ul>
+<li>Con descuento 0, <code>calcular_total(precio, cantidad, 0) == precio * cantidad</code>.</li>
+<li>Con descuento 50, el total es el techo de la mitad del bruto.</li>
+<li>El total con descuento nunca es menor que el total con más descuento.</li>
+</ul>
+<p>Puedes hacerlo con bucles y <code>random.Random(42)</code> (semilla fija para que sea reproducible) o instalar <code>Hypothesis</code> en la VM. Lo importante es que la propiedad capture el contrato; una prueba de propiedad mal pensada puede ser tan débil como una prueba de ejemplo mal elegida.</p>
+<h2 id="evidencia-que-debes-guardar">Evidencia que debes guardar</h2>
+<ol>
+<li><code>descuentos.py</code> y <code>test_descuentos.py</code> finales.</li>
+<li>La salida de la suite inicial con <code>Ran 8 tests</code> y <code>OK</code>.</li>
+<li>La salida de la mutación manual donde fallen las pruebas de redondeo, y la salida posterior con <code>Ran 12 tests</code> y <code>OK</code>.</li>
+<li>La salida del ciclo TDD: el fallo rojo por <code>ImportError</code> (o prueba fallida) antes de implementar <code>agregar_envio</code> y el verde después.</li>
+<li>Si hiciste cobertura, la tabla de <code>coverage report -m</code>; si no, una nota explicando que es opcional y qué mide.</li>
+<li>Un párrafo breve sobre qué caso te costó más pensar y por qué.</li>
+</ol>
+<p>Puedes registrar la evidencia en <a href="laboratorios.html" class="enlace">Laboratorios</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<h2 id="como-se-evalua">Cómo se evalúa</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td><code>descuentos.py</code> implementa el contrato con validación estricta de tipos, rangos y booleanos</td><td>20</td></tr><tr><td>Suite con casos normales, límites, errores y redondeo hacia arriba; <code>Ran 8 tests</code> inicial en verde</td><td>20</td></tr><tr><td>Mutación manual: las pruebas detectan el redondeo incorrecto y vuelven a verde al restaurar</td><td>15</td></tr><tr><td>Ciclo TDD documentado (rojo por prueba que falla, verde con 12 pruebas, refactor o revisión)</td><td>20</td></tr><tr><td><code>agregar_envio</code> con umbral, parámetros personalizados y rechazo de negativos</td><td>15</td></tr><tr><td>Pruebas independientes, con nombres descriptivos y sin red, tiempos ni azar sin semilla</td><td>10</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>La rúbrica es de autoevaluación; se considera lograda con 70 o más puntos y todas las pruebas en verde. Si no puedes marcar un criterio con evidencia, no te des los puntos.</p>
+<h2 id="limpieza">Limpieza</h2>
+<p>Cuando termines, comprueba la ruta y borra la carpeta temporal:</p>
+<pre><code class="language-sh">cd /tmp
+pwd
+ls -d /tmp/practica-pruebas-unitarias
+rm -rf /tmp/practica-pruebas-unitarias
+[ -d /tmp/practica-pruebas-unitarias ] &amp;&amp; echo &quot;Aún existe&quot; || echo &quot;Limpieza OK&quot;</code></pre>
+<p>Si trabajaste en una VM desechable, puedes apagarla. No borres nada fuera de la carpeta de práctica.</p>
+<h2 id="limites-y-honestidad">Límites y honestidad</h2>
+<ul>
+<li>La práctica demuestra cómo diseñar pruebas unitarias, interpretar cobertura y aplicar TDD en un módulo pequeño; no sustituye una suite de integración, pruebas de sistema ni revisión profesional.</li>
+<li>Las pruebas solo muestran que los casos probados pasan en ese entorno; no demuestran que el módulo sea correcto para toda entrada posible ni que cumpla requisitos no escritos.</li>
+<li>La cobertura de líneas no mide la calidad de las afirmaciones; una suite con 100 % de cobertura puede seguir teniendo huecos importantes.</li>
+<li>El redondeo hacia arriba es una decisión del contrato didáctico; en un sistema real habría que acordar la regla contable o legal aplicable.</li>
+<li>Si usas ayuda de una persona o de una herramienta de IA, decláralo y asegúrate de poder explicar cada prueba y cada línea del código que entregas.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué casos probarías si mañana se añadiera un impuesto a <code>calcular_total</code>?</li>
+<li>¿Cómo harías que las pruebas detecten automáticamente mutaciones como la del Paso 4?</li>
+<li>¿Cuándo conviene escribir la prueba después del código y cuándo antes?</li>
+<li>¿Qué diferencia hay entre una prueba unitaria de <code>agregar_envio</code> y una prueba de integración del carrito completo?</li>
+<li>¿Cómo probarías que el redondeo funciona para precios y cantidades grandes sin escribir miles de casos?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Práctica de bajo riesgo: se ejecuta en una carpeta temporal o VM con datos inventados; no usa red, servicios externos ni datos personales.</li><li>Se usa solo la biblioteca estándar de Python; coverage, pytest y Hypothesis son opcionales y sirven para ampliar lo aprendido.</li><li>El módulo de descuentos es un ejemplo didáctico, no un sistema de facturación: no cubre impuestos, monedas, concurrencia ni redondeos legales.</li><li>La rúbrica es de autoevaluación; no es una calificación oficial ni sustituye revisión por una persona competente.</li><li>Los ejemplos y sus pruebas se ejecutaron con Python 3 en una carpeta temporal antes de publicar esta ficha; los resultados que se muestran son reales.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Pruebas de software, Funciones y modularidad y Control de flujo</li><li>Saber usar la terminal, crear archivos y ejecutar scripts de Python</li><li>Tener Python 3.8 o superior en una VM, contenedor o carpeta temporal desechable</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li aria-current="step"><strong>Práctica — pruebas unitarias, cobertura y TDD en Python</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una prueba prepara un estado, ejecuta una acción y compara el resultado con lo esperado</li><li>Las particiones de equivalencia y los valores frontera eligen casos útiles con pocos ejemplos</li><li>Las pruebas de error comprueban que una entrada inválida falla con la excepción correcta</li><li>Una prueba debe poder ejecutarse sola, en cualquier orden y sin depender del entorno</li><li>La cobertura mide líneas ejecutadas, no la calidad de las afirmaciones</li><li>En TDD se escribe primero una prueba que falla, luego el código mínimo y después se refactoriza</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Python Software Foundation — «unittest — Unit testing framework» — <a class="enlace" href="https://docs.python.org/es/3/library/unittest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/unittest.html</a></li><li>Python Software Foundation — «doctest — Test interactive Python examples» — <a class="enlace" href="https://docs.python.org/es/3/library/doctest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/doctest.html</a></li><li>pytest — «Documentación de pytest» — <a class="enlace" href="https://docs.pytest.org/en/stable/" rel="noopener noreferrer">https://docs.pytest.org/en/stable/</a></li><li>Coverage.py — «Coverage.py documentation» — <a class="enlace" href="https://coverage.readthedocs.io/en/latest/" rel="noopener noreferrer">https://coverage.readthedocs.io/en/latest/</a></li><li>Hypothesis — «What is Hypothesis?» — <a class="enlace" href="https://hypothesis.readthedocs.io/en/latest/" rel="noopener noreferrer">https://hypothesis.readthedocs.io/en/latest/</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — <a class="enlace" href="https://csed.acm.org/software-engineering/" rel="noopener noreferrer">https://csed.acm.org/software-engineering/</a></li><li>Martin Fowler — «Test Pyramid» — <a class="enlace" href="https://martinfowler.com/bliki/TestPyramid.html" rel="noopener noreferrer">https://martinfowler.com/bliki/TestPyramid.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-pruebas-unitarias">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

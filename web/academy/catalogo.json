@@ -57,7 +57,7 @@
     "nivel": "inicial",
     "estado": "propuesta",
     "fecha_revision": "2026-12-22",
-    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2 y 3 tienen primera versión escrita; el nivel 4 sigue en diseño.",
+    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita; la disciplina sigue en construcción y pendiente de revisión y prueba con estudiantes.",
     "ruta": "academy/informatica-mapa.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/informatica-mapa.md",
     "relaciones": [
@@ -880,6 +880,90 @@
     ]
   },
   {
+    "id": "compilacion-despliegue-y-ci",
+    "slug": "compilacion-despliegue-y-ci",
+    "titulo": "Compilación, despliegue y CI: de las fuentes a un artefacto verificable",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Construcción reproducible, empaquetado, versionado, despliegue e integración continua",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo convertir las fuentes de un proyecto en un artefacto reproducible, por qué fijar dependencias y versiones, cómo automatizar validaciones con integración continua, cómo desplegar un sitio estático o un servicio local con mínimos privilegios y cómo comprobar que lo publicado coincide con lo construido.",
+    "ruta": "academy/compilacion-despliegue-y-ci.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/compilacion-despliegue-y-ci.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "ingenieria-de-software"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "documentacion-y-colaboracion"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Ingeniería de software, Pruebas de software y Documentación y colaboración",
+      "Haber leído Control de versiones y HTTP y web estática",
+      "Saber usar la terminal y un archivo de configuración en texto"
+    ],
+    "fundamentos": [
+      "Un artefacto debe poder reconstruirse a partir de fuentes y versiones fijadas",
+      "La integración continua ejecuta validaciones automáticas sobre cada cambio",
+      "Separar configuración, secretos y código evita filtraciones y facilita el despliegue",
+      "Un despliegue seguro es repetible, verificable y reversible",
+      "Los permisos del pipeline y de las acciones externas son superficie de ataque",
+      "Publicar solo lo revisado y comparar hashes asegura que el sitio coincide con lo construido"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Systems Fundamentals — https://csed.acm.org/knowledge-areas/",
+      "GitHub Docs — «GitHub Actions» — https://docs.github.com/es/actions",
+      "GitHub Docs — «Quickstart para GitHub Actions» — https://docs.github.com/es/actions/writing-workflows/quickstart",
+      "GitHub Docs — «Using secrets in GitHub Actions» — https://docs.github.com/es/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+      "GitHub Docs — «Security hardening for GitHub Actions» — https://docs.github.com/es/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "GitHub Docs — «¿Qué es GitHub Pages?» — https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages",
+      "GitHub Docs — «Configurar origen de publicación para GitHub Pages» — https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
+      "GNU Make — «GNU Make Manual» — https://www.gnu.org/software/make/manual/make.html",
+      "Reproducible Builds — «Reproducible builds» — https://reproducible-builds.org/",
+      "SLSA — «Supply-chain Levels for Software Artifacts» — https://slsa.dev/",
+      "The Twelve-Factor App — https://12factor.net/es/",
+      "Semantic Versioning — «Versionado Semántico 2.0.0» — https://semver.org/lang/es/",
+      "Keep a Changelog — https://keepachangelog.com/es-ES/1.1.0/",
+      "SPDX — «Handling license info» — https://spdx.dev/learn/handling-license-info/"
+    ],
+    "limites": [
+      "La ficha enseña fundamentos y ejemplos con Python estándar, Make y GitHub Actions; no cubre Kubernetes, infraestructura como código, contenedores en producción ni despliegues multi-región.",
+      "Los ejemplos de CI no se ejecutan contra un repositorio real ni usan credenciales; el workflow se valida como YAML y debe adaptarse al proyecto.",
+      "Un pipeline en verde no prueba que el software sea correcto ni seguro: solo que las comprobaciones configuradas pasaron.",
+      "La construcción reproducible perfecta exige controlar compiladores, rutas, fechas y sistema operativo; aquí se explican las condiciones mínimas y sus límites."
+    ]
+  },
+  {
     "id": "complejidad-algoritmica",
     "slug": "complejidad-algoritmica",
     "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
@@ -1136,6 +1220,76 @@
     ]
   },
   {
+    "id": "documentacion-y-colaboracion",
+    "slug": "documentacion-y-colaboracion",
+    "titulo": "Documentación y colaboración: README, commits, revisión de código y equipo",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Documentación técnica, mensajes de commit, revisión de código y colaboración",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.",
+    "ruta": "academy/documentacion-y-colaboracion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/documentacion-y-colaboracion.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "ingenieria-de-software"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "compilacion-despliegue-y-ci"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Control de versiones",
+      "Haber leído Ingeniería de software o entender requisitos y diseño",
+      "Haber publicado o compartido algún proyecto pequeño"
+    ],
+    "fundamentos": [
+      "La documentación es parte del producto, no un adorno que se escribe al final si sobra tiempo",
+      "Cada documento sirve a una necesidad: aprender, resolver, consultar o entender",
+      "Un buen mensaje de commit explica el porqué y facilita revertir o revisar",
+      "La revisión de código mejora el producto y comparte conocimiento; no es una auditoría punitiva",
+      "Los cambios pequeños, con un solo tema, son más fáciles de revisar y de corregir",
+      "El control de versiones, el changelog y las decisiones registradas conservan la memoria del proyecto"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "Diátaxis — «A systematic framework for technical documentation» — https://diataxis.fr/",
+      "Write the Docs — «Guide» — https://www.writethedocs.org/guide/index.html",
+      "Chacon y Straub — Pro Git (2.ª edición) — https://git-scm.com/book/es/v2",
+      "Conventional Commits — «Especificación de Conventional Commits» — https://www.conventionalcommits.org/es/v1.0.0/",
+      "Keep a Changelog — «Keep a Changelog» — https://keepachangelog.com/es-ES/1.1.0/",
+      "Semantic Versioning — «Versionado Semántico 2.0.0» — https://semver.org/lang/es/",
+      "GitHub Docs — «GitHub flow» — https://docs.github.com/es/get-started/using-github/github-flow",
+      "W3C — «Style Guide for Online Hypertext» — https://www.w3.org/Provider/Style/URI"
+    ],
+    "limites": [
+      "La ficha se enfoca en documentación técnica y colaboración en repositorios Git; no cubre manuales de usuario extensos, documentación regulada ni gestión de proyectos de una organización grande.",
+      "Se mencionan GitHub y sus flujos como ejemplo; los principios aplican a otros hospedadores y a trabajo local con ramas.",
+      "Las plantillas son mínimas y deben adaptarse al tamaño del proyecto; un proyecto personal no necesita la burocracia de uno con decenas de colaboradores.",
+      "Los ejemplos usan datos y autores inventados; no se incluye información personal real ni credenciales."
+    ]
+  },
+  {
     "id": "escalas-mayores-y-menores",
     "slug": "escalas-mayores-y-menores",
     "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
@@ -1183,6 +1337,86 @@
       "No enseña a leer una partitura ni a tocar un instrumento: los ejemplos se pueden seguir contando semitonos o con un teclado.",
       "La asociación «mayor = alegre, menor = triste» es una convención cultural frecuente en la música occidental, no una regla psicológica universal.",
       "Las distancias se cuentan en semitonos del temperamento igual; la explicación física de por qué la octava es 2:1 está en la ficha de ondas y proporciones."
+    ]
+  },
+  {
+    "id": "etica-licencias-y-profesion",
+    "slug": "etica-licencias-y-profesion",
+    "titulo": "Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Ética profesional, privacidad, licencias de software y contenido, atribución y divulgación responsable",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo actuar con responsabilidad profesional en Informática, proteger la privacidad y la seguridad de las personas, distinguir software libre, código abierto y propietario, elegir y cumplir licencias de software, contenido y datos, atribuir fuentes y declarar el uso de IA.",
+    "ruta": "academy/etica-licencias-y-profesion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/etica-licencias-y-profesion.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "documentacion-y-colaboracion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "inteligencia-artificial-fundamentos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Investigar antes de asumir, Seguridad en sistemas y Control de versiones",
+      "Haber publicado o compartido algún proyecto con código y fuentes de terceros"
+    ],
+    "fundamentos": [
+      "La ética profesional busca minimizar daños y actuar con honestidad, justicia y responsabilidad",
+      "La privacidad exige minimizar datos, pedir consentimiento cuando corresponde y proteger lo recopilado",
+      "Sin licencia explícita, el código y el contenido tienen derechos reservados por defecto",
+      "Software libre y código abierto no son sinónimos exactos, aunque comparten libertades prácticas",
+      "Las licencias permisivas y las copyleft tienen reglas distintas de atribución y redistribución",
+      "La divulgación responsable de vulnerabilidades y la transparencia sobre la IA son deberes profesionales"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Society, Ethics, and Professionalism — https://csed.acm.org/society-ethics-and-professionalism/",
+      "Association for Computing Machinery — «ACM Code of Ethics and Professional Conduct» — https://www.acm.org/code-of-ethics",
+      "W3C — «Ethical Web Principles» — https://www.w3.org/TR/ethical-web-principles/",
+      "Free Software Foundation — «La definición de software libre» — https://www.gnu.org/philosophy/free-sw.es.html",
+      "Free Software Foundation — «Preguntas frecuentes sobre la Licencia Pública General de GNU (GPL)» — https://www.gnu.org/licenses/gpl-faq.es.html",
+      "Open Source Initiative — «The Open Source Definition» — https://opensource.org/osd",
+      "Open Source Initiative — «Licenses & Standards» — https://opensource.org/licenses",
+      "Creative Commons — «Licenses» — https://creativecommons.org/licenses/",
+      "SPDX — «SPDX License List» — https://spdx.org/licenses/",
+      "Choose a License — «GNU General Public License v3.0» — https://choosealicense.com/licenses/gpl-3.0/",
+      "Apache Software Foundation — «Apache License 2.0» — https://www.apache.org/licenses/LICENSE-2.0",
+      "Open Source Initiative — «The MIT License» — https://opensource.org/license/mit"
+    ],
+    "limites": [
+      "La ficha introduce ética, licencias y responsabilidad profesional; no es asesoría legal. Para contratos, licencias comerciales, cumplimiento regulatorio o propiedad intelectual conviene consultar a una persona especializada.",
+      "La compatibilidad de licencias se resume de forma práctica; siempre hay que leer el texto de la licencia y el contexto de uso antes de decidir.",
+      "No se cubren en detalle patentes, marcas, secretos comerciales, legislación laboral ni protección de datos de una jurisdicción concreta.",
+      "Los ejemplos usan proyectos inventados o el propio proyecto DatherX; las decisiones de licencia de tu proyecto deben adaptarse a tus objetivos y a los derechos de terceros."
     ]
   },
   {
@@ -1234,6 +1468,162 @@
       "No cubre cierres, decoradores, recursión, clases, paquetes instalables ni pruebas automáticas avanzadas.",
       "Los conceptos de diseño de software se retoman en el Nivel 4; aquí el foco es la mecánica y el buen nombre.",
       "Los ejemplos usan Python; otros lenguajes tienen reglas de ámbito y paso de parámetros distintas."
+    ]
+  },
+  {
+    "id": "graficos-e-interaccion",
+    "slug": "graficos-e-interaccion",
+    "titulo": "Gráficos e interacción: raster, vector, canvas, animación y rendimiento",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Gráficos 2D, SVG, canvas, animación con requestAnimationFrame, interacción y rendimiento",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.",
+    "ruta": "academy/graficos-e-interaccion.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/graficos-e-interaccion.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Representación de datos y HTTP y web estática",
+      "Saber editar HTML, CSS y JavaScript básicos"
+    ],
+    "fundamentos": [
+      "Raster almacena píxeles; vector almacena formas y se escala sin perder definición",
+      "Canvas dibuja píxeles con JavaScript; SVG conserva un DOM de elementos accesible y escalable",
+      "Una animación fluida usa requestAnimationFrame y tiempo delta, no setInterval",
+      "Las animaciones deben pausarse cuando la pestaña está oculta y respetar prefers-reduced-motion",
+      "La interacción no puede depender solo del ratón: teclado y foco también deben funcionar",
+      "El rendimiento se mide: menos operaciones por cuadro y menos repintado suelen ganar"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Graphics and Interactive Techniques — https://csed.acm.org/graphics-and-interactive-techniques/",
+      "MDN Web Docs — «Canvas API» — https://developer.mozilla.org/es/docs/Web/API/Canvas_API",
+      "MDN Web Docs — «Canvas API tutorial» — https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial",
+      "MDN Web Docs — «CanvasRenderingContext2D» — https://developer.mozilla.org/es/docs/Web/API/CanvasRenderingContext2D",
+      "MDN Web Docs — «Window.requestAnimationFrame()» — https://developer.mozilla.org/es/docs/Web/API/Window/requestAnimationFrame",
+      "MDN Web Docs — «SVG» — https://developer.mozilla.org/es/docs/Web/SVG",
+      "MDN Web Docs — «SVG tutorial» — https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial",
+      "W3C — «Scalable Vector Graphics (SVG) 2» — https://www.w3.org/TR/SVG2/",
+      "MDN Web Docs — «WebGL API» — https://developer.mozilla.org/es/docs/Web/API/WebGL_API",
+      "MDN Web Docs — «Pointer events» — https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+      "MDN Web Docs — «KeyboardEvent» — https://developer.mozilla.org/es/docs/Web/API/KeyboardEvent",
+      "MDN Web Docs — «CSS colors» — https://developer.mozilla.org/es/docs/Web/CSS/CSS_colors",
+      "MDN Web Docs — «prefers-reduced-motion» — https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+    ],
+    "limites": [
+      "La ficha es una introducción a gráficos 2D y animación web; no cubre motores de videojuegos, gráficos 3D avanzados, shaders ni animación profesional.",
+      "Los ejemplos usan canvas y SVG en una página local con datos inventados; no se emplean bibliotecas externas ni recursos de terceros.",
+      "El rendimiento depende del dispositivo y del navegador; las recomendaciones son cualitativas y deben medirse con herramientas de desarrollo.",
+      "La accesibilidad de animaciones y controles se complementa con [HCI y accesibilidad](hci-y-accesibilidad.html); una animación vistosa no justifica contenido inaccesible."
+    ]
+  },
+  {
+    "id": "hci-y-accesibilidad",
+    "slug": "hci-y-accesibilidad",
+    "titulo": "HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Interacción humano-computadora, usabilidad, accesibilidad WCAG y medición de contraste",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.",
+    "ruta": "academy/hci-y-accesibilidad.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/hci-y-accesibilidad.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-accesibilidad-web"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "graficos-e-interaccion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído HTTP y web estática",
+      "Haber leído Representación de datos o entender color, píxeles y resolución",
+      "Poder editar HTML y CSS básicos"
+    ],
+    "fundamentos": [
+      "La usabilidad se evalúa con personas reales en tareas reales, no solo con opiniones del diseñador",
+      "La accesibilidad beneficia a personas con discapacidad y a cualquier persona en situaciones temporales o entornos limitados",
+      "WCAG 2.2 se organiza en cuatro principios (perceptible, operable, comprensible, robusto) y niveles A, AA y AAA",
+      "El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para texto grande y componentes de interfaz",
+      "El teclado, el foco visible, los nombres accesibles y la estructura semántica son requisitos básicos",
+      "Las herramientas automáticas detectan una parte de los problemas; la revisión humana sigue haciendo falta"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Human-Computer Interaction — https://csed.acm.org/human-computer-interaction/",
+      "W3C — «Web Content Accessibility Guidelines (WCAG) 2.2» — https://www.w3.org/TR/WCAG22/",
+      "W3C — «WCAG 2.2 Quick Reference» — https://www.w3.org/WAI/WCAG22/quickref/",
+      "W3C — «Understanding Contrast (Minimum)» — https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "W3C — «Understanding Non-text Contrast» — https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "W3C — «Understanding Reflow» — https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "W3C — «Understanding Target Size (Minimum)» — https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "W3C — «Understanding Animation from Interactions» — https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "W3C — «ARIA Authoring Practices Guide (APG)» — https://www.w3.org/WAI/ARIA/apg/",
+      "W3C — «Forms Tutorial» — https://www.w3.org/WAI/tutorials/forms/",
+      "W3C — «Tables Tutorial» — https://www.w3.org/WAI/tutorials/tables/",
+      "W3C — «Images Tutorial» — https://www.w3.org/WAI/tutorials/images/",
+      "W3C — «Page Structure Tutorial» — https://www.w3.org/WAI/tutorials/page-structure/",
+      "W3C — «How People with Disabilities Use the Web» — https://www.w3.org/WAI/people-use-web/",
+      "W3C — «Accessibility Fundamentals Overview» — https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+      "W3C — «Evaluating Web Accessibility Overview» — https://www.w3.org/WAI/test-evaluate/",
+      "MDN Web Docs — «Accesibilidad» — https://developer.mozilla.org/es/docs/Web/Accessibility",
+      "MDN Web Docs — «prefers-reduced-motion» — https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "MDN Web Docs — «<label>» — https://developer.mozilla.org/es/docs/Web/HTML/Element/label",
+      "WebAIM — «Contrast Checker» — https://webaim.org/resources/contrastchecker/",
+      "Nielsen Norman Group — «10 Usability Heuristics for User Interface Design» — https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "WebAIM — «Screen Reader User Survey» / «Designing for Screen Reader Compatibility» — https://webaim.org/techniques/screenreader/"
+    ],
+    "limites": [
+      "La ficha cubre accesibilidad web y evaluación de interfaces de forma introductoria; no sustituye una auditoría de accesibilidad formal ni una certificación legal de conformidad.",
+      "Las pruebas automáticas y el cálculo de contraste detectan problemas objetivos, pero no reemplazan las pruebas con personas con discapacidad ni la revisión de usabilidad con personas reales.",
+      "Los ejemplos usan una página estática local con datos inventados; no se recopilan datos personales ni se publica nada.",
+      "WCAG es un estándar técnico; las obligaciones legales varían por país y organización y requieren asesoría especializada cuando apliquen."
     ]
   },
   {
@@ -1310,6 +1700,163 @@
       "La accesibilidad web se presenta como principio y se profundiza en el Nivel 4; aquí solo se aplican bases como idioma, estructura y texto alternativo.",
       "La publicación se explica con hosting estático (como GitHub Pages) sin ejecutar despliegues reales ni pedir credenciales.",
       "Las cabeceras exactas que muestra `http.server` cambian entre versiones de Python y sistemas; el ejemplo se centra en el código de estado y el tipo de contenido."
+    ]
+  },
+  {
+    "id": "ingenieria-de-software",
+    "slug": "ingenieria-de-software",
+    "titulo": "Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Requisitos, diseño, ciclos de vida, deuda técnica y mantenimiento",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.",
+    "ruta": "academy/ingenieria-de-software.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/ingenieria-de-software.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "paradigmas-de-programacion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "dos-versiones-mismo-archivo"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "documentacion-y-colaboracion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Control de versiones y Paradigmas de programación",
+      "Haber construido al menos un proyecto pequeño con pruebas, README e historial en Git"
+    ],
+    "fundamentos": [
+      "El software es un sistema sociotécnico: personas, requisitos, código y operación cambian juntos",
+      "Un requisito útil es observable y verificable; una lista de deseos no sirve para decidir si está terminado",
+      "El diseño separa responsabilidades y permite cambiar una parte sin romper todo",
+      "Los ciclos de vida (cascada, iterativo, ágil) son marcos para gestionar riesgo, no dogmas",
+      "La deuda técnica es una decisión que se registra y se paga con criterio, no una excusa",
+      "Mantener cuesta más que escribir; legibilidad, pruebas y documentación son inversión"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "IEEE Computer Society — «Software Engineering Body of Knowledge (SWEBOK)» — https://www.computer.org/education/bodies-of-knowledge/software-engineering",
+      "Beck et al. (2001) — «Manifiesto por el Desarrollo Ágil de Software» — https://agilemanifesto.org/iso/es/manifesto.html",
+      "Martin Fowler — «TechnicalDebt» — https://martinfowler.com/bliki/TechnicalDebt.html",
+      "Martin Fowler — «Test Pyramid» — https://martinfowler.com/bliki/TestPyramid.html",
+      "Chacon y Straub — Pro Git (2.ª edición) — https://git-scm.com/book/es/v2",
+      "The Twelve-Factor App — https://12factor.net/es/",
+      "Diátaxis — «A systematic framework for technical documentation» — https://diataxis.fr/",
+      "GitHub Docs — «GitHub flow» — https://docs.github.com/es/get-started/using-github/github-flow"
+    ],
+    "limites": [
+      "La ficha presenta prácticas generales de ingeniería de software; no sustituye experiencia supervisada en equipos, procesos de una empresa ni certificaciones profesionales.",
+      "Los marcos ágiles se explican a nivel introductorio; no se cubren certificaciones, estimación avanzada, contratos ni gestión de equipos grandes.",
+      "Los ejemplos usan proyectos locales pequeños y datos inventados; no se trabaja con sistemas reales de clientes ni con información personal.",
+      "No hay una única metodología correcta: la elección depende del riesgo, el equipo, el plazo y el contexto legal o regulatorio."
+    ]
+  },
+  {
+    "id": "inteligencia-artificial-fundamentos",
+    "slug": "inteligencia-artificial-fundamentos",
+    "titulo": "Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Datos, aprendizaje supervisado, evaluación, sesgos, límites y IA generativa",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.",
+    "ruta": "academy/inteligencia-artificial-fundamentos.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/inteligencia-artificial-fundamentos.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "representacion-de-datos"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "colecciones-basicas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "bases-de-datos-relacionales"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Representación de datos, Colecciones básicas y Funciones y modularidad",
+      "Saber escribir funciones y ciclos en Python",
+      "Manejar la terminal y una carpeta temporal"
+    ],
+    "fundamentos": [
+      "La inteligencia artificial abarca programas que realizan tareas asociadas a la inteligencia humana; no todos aprenden de datos",
+      "El aprendizaje supervisado aprende de ejemplos con etiquetas y debe evaluarse con datos no vistos",
+      "La exactitud sola engaña con clases desbalanceadas; precisión, recall, F1 y la matriz de confusión muestran más",
+      "El sobreajuste ocurre cuando el modelo memoriza los datos de entrenamiento y falla en datos nuevos",
+      "Los datos pueden contener sesgos históricos y los modelos pueden amplificarlos",
+      "La IA generativa predice secuencias probables; puede inventar y no verificarse a sí misma"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Artificial Intelligence — https://csed.acm.org/artificial-intelligence/",
+      "scikit-learn — «User Guide» — https://scikit-learn.org/stable/user_guide.html",
+      "scikit-learn — «Nearest Neighbors» — https://scikit-learn.org/stable/modules/neighbors.html",
+      "scikit-learn — «Metrics and scoring: quantified performance» — https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "scikit-learn — «Cross-validation: evaluating estimator performance» — https://scikit-learn.org/stable/modules/cross_validation.html",
+      "scikit-learn — «Confusion matrix» — https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+      "Google Developers — «Machine Learning Crash Course» — https://developers.google.com/machine-learning/crash-course",
+      "NIST — «AI Risk Management Framework» — https://www.nist.gov/itl/ai-risk-management-framework",
+      "Mitchell et al. (2019) — «Model Cards for Model Reporting» — https://arxiv.org/abs/1810.03993",
+      "Gebru et al. (2021) — «Datasheets for Datasets» — https://arxiv.org/abs/1803.09010",
+      "Python Software Foundation — «statistics — Mathematical statistics functions» — https://docs.python.org/es/3/library/statistics.html"
+    ],
+    "limites": [
+      "La ficha es una introducción conceptual y práctica; no cubre redes profundas, procesamiento de lenguaje natural avanzado, visión por computadora ni matemáticas de optimización.",
+      "Los ejemplos usan datos inventados de sensores y se ejecutan con Python estándar; no se entrenan modelos con datos personales ni se usan servicios externos de IA.",
+      "La evaluación de riesgos de IA depende del contexto de uso y de marcos regulatorios aplicables; esta ficha no sustituye asesoría legal ni auditoría algorítmica.",
+      "La IA en DatherX Academia es opcional y nunca verifica afirmaciones; la responsabilidad de comprobar fuentes y decisiones sigue siendo humana."
     ]
   },
   {
@@ -1733,6 +2280,96 @@
       "No es una referencia completa de tipos ni de operadores. Los detalles se consultan en la documentación oficial.",
       "El texto exacto de un error cambia con la versión de Python y del sistema; lo importante es el tipo de error y la línea.",
       "Los ejemplos no cubren manejo de excepciones; eso aparece en Control de flujo y se amplía en el Nivel 2."
+    ]
+  },
+  {
+    "id": "pruebas-de-software",
+    "slug": "pruebas-de-software",
+    "titulo": "Pruebas de software: unitarias, integración, regresión y límites",
+    "tipo": "disciplina",
+    "disciplina": "Informática",
+    "tema": "Pruebas unitarias, integración, regresión, cobertura y propiedades",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.",
+    "ruta": "academy/pruebas-de-software.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/pruebas-de-software.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "ingenieria-de-software"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "paradigmas-de-programacion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-pruebas-unitarias"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-1"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-2"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Funciones y modularidad y Control de flujo",
+      "Haber leído Paradigmas de programación o haber escrito funciones y clases con pruebas básicas",
+      "Saber usar Git y la terminal"
+    ],
+    "fundamentos": [
+      "Una prueba compara el resultado observado con el resultado esperado en condiciones controladas",
+      "Las unitarias aíslan una unidad pequeña; las de integración comprueban piezas reales juntas",
+      "Las particiones de equivalencia y los valores frontera cubren más con menos casos",
+      "Las pruebas de regresión impiden que un error ya corregido vuelva",
+      "La cobertura mide líneas ejecutadas, no comportamientos verificados",
+      "Una prueba debe ser determinista, independiente y fallar por la razón correcta"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "Python Software Foundation — «unittest — Unit testing framework» — https://docs.python.org/es/3/library/unittest.html",
+      "Python Software Foundation — «doctest — Test interactive Python examples» — https://docs.python.org/es/3/library/doctest.html",
+      "pytest — «Documentación de pytest» — https://docs.pytest.org/en/stable/",
+      "pytest — «About fixtures» — https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "Coverage.py — «Coverage.py documentation» — https://coverage.readthedocs.io/en/latest/",
+      "Hypothesis — «What is Hypothesis?» — https://hypothesis.readthedocs.io/en/latest/",
+      "Martin Fowler — «Test Pyramid» — https://martinfowler.com/bliki/TestPyramid.html",
+      "Martin Fowler — «Continuous Integration» — https://martinfowler.com/articles/continuousIntegration.html"
+    ],
+    "limites": [
+      "No se cubren herramientas comerciales de pruebas, pruebas de carga a gran escala ni automatización de navegador; se usan ejemplos con biblioteca estándar y se mencionan alternativas.",
+      "Las pruebas demostrarían presencia de errores en los casos probados, no su ausencia: la ficha insiste en ese límite lógico.",
+      "Los ejemplos se ejecutan en una VM, contenedor o carpeta temporal con datos inventados; no usan servicios externos ni datos reales.",
+      "La práctica concreta de pruebas unitarias con cobertura y propiedades está en `practica-pruebas-unitarias`."
     ]
   },
   {
@@ -2458,6 +3095,91 @@
     ]
   },
   {
+    "id": "practica-accesibilidad-web",
+    "slug": "practica-accesibilidad-web",
+    "titulo": "Práctica — página de inscripción accesible y auditoría WCAG",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "HTML semántico, formulario accesible, contraste WCAG, teclado, reflujo y auditoría con evidencia",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.",
+    "ruta": "academy/practica-accesibilidad-web.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-accesibilidad-web.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "http-y-web-estatica"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "graficos-e-interaccion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído HCI y accesibilidad y HTTP y web estática",
+      "Saber editar HTML, CSS y JavaScript básicos",
+      "Tener un navegador actual, Python 3, Node si está disponible y tidy (o el validador del W3C en línea)"
+    ],
+    "fundamentos": [
+      "El HTML semántico da estructura y roles que las tecnologías de apoyo pueden interpretar",
+      "Cada campo de formulario necesita una etiqueta visible asociada y errores descritos con texto",
+      "El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para componentes e indicadores de foco",
+      "Todo control debe funcionar con teclado, con foco visible y orden lógico",
+      "El diseño debe refluir sin desplazamiento horizontal a 320 px y soportar zoom del 200 %",
+      "Las herramientas automáticas detectan parte de los problemas; la revisión manual y con personas es necesaria"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Human-Computer Interaction — https://csed.acm.org/human-computer-interaction/",
+      "W3C — «Web Content Accessibility Guidelines (WCAG) 2.2» — https://www.w3.org/TR/WCAG22/",
+      "W3C — «WCAG 2.2 Quick Reference» — https://www.w3.org/WAI/WCAG22/quickref/",
+      "W3C — «Understanding Contrast (Minimum)» — https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "W3C — «Understanding Non-text Contrast» — https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "W3C — «Understanding Reflow» — https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "W3C — «Understanding Target Size (Minimum)» — https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "W3C — «Forms Tutorial» — https://www.w3.org/WAI/tutorials/forms/",
+      "W3C — «Tables Tutorial» — https://www.w3.org/WAI/tutorials/tables/",
+      "W3C — «Page Structure Tutorial» — https://www.w3.org/WAI/tutorials/page-structure/",
+      "W3C — «Evaluating Web Accessibility Overview» — https://www.w3.org/WAI/test-evaluate/",
+      "W3C — «How People with Disabilities Use the Web» — https://www.w3.org/WAI/people-use-web/",
+      "MDN Web Docs — «Accesibilidad» — https://developer.mozilla.org/es/docs/Web/Accessibility",
+      "MDN Web Docs — «<label>» — https://developer.mozilla.org/es/docs/Web/HTML/Element/label",
+      "MDN Web Docs — «prefers-reduced-motion» — https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "WebAIM — «Contrast Checker» — https://webaim.org/resources/contrastchecker/",
+      "WebAIM — «WAVE Web Accessibility Evaluation Tool» — https://wave.webaim.org/",
+      "Deque — «axe: Accessibility Testing Tools and Software» — https://www.deque.com/axe/",
+      "W3C — «The W3C Markup Validation Service» — https://validator.w3.org/"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: la página es local, usa datos inventados y no envía información a ningún servidor ni servicio externo.",
+      "La auditoría guiada no certifica conformidad legal con WCAG ni sustituye una evaluación completa con personas con discapacidad.",
+      "Las herramientas automáticas como WAVE, axe o el validador del W3C detectan solo una parte de los problemas; si no puedes instalar extensiones, usa la revisión manual y documenta la limitación.",
+      "El ejemplo se validó con tidy (0 errores), node --check y una prueba en Firefox headless; la revisión con lector de pantalla y a 320 px depende de tu entorno y debes hacerla tú.",
+      "La rúbrica es de autoevaluación; no es una calificación oficial ni sustituye revisión por una persona competente."
+    ]
+  },
+  {
     "id": "practica-acidez-con-col-morada",
     "slug": "practica-acidez-con-col-morada",
     "titulo": "Práctica — medir acidez con col morada",
@@ -3062,6 +3784,87 @@
     ]
   },
   {
+    "id": "practica-pruebas-unitarias",
+    "slug": "practica-pruebas-unitarias",
+    "titulo": "Práctica — pruebas unitarias, cobertura y TDD en Python",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.",
+    "ruta": "academy/practica-pruebas-unitarias.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-pruebas-unitarias.md",
+    "relaciones": [
+      {
+        "tipo": "prerrequisito",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "funciones-y-modularidad"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-flujo"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-primer-programa"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-1"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-2"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Pruebas de software, Funciones y modularidad y Control de flujo",
+      "Saber usar la terminal, crear archivos y ejecutar scripts de Python",
+      "Tener Python 3.8 o superior en una VM, contenedor o carpeta temporal desechable"
+    ],
+    "fundamentos": [
+      "Una prueba prepara un estado, ejecuta una acción y compara el resultado con lo esperado",
+      "Las particiones de equivalencia y los valores frontera eligen casos útiles con pocos ejemplos",
+      "Las pruebas de error comprueban que una entrada inválida falla con la excepción correcta",
+      "Una prueba debe poder ejecutarse sola, en cualquier orden y sin depender del entorno",
+      "La cobertura mide líneas ejecutadas, no la calidad de las afirmaciones",
+      "En TDD se escribe primero una prueba que falla, luego el código mínimo y después se refactoriza"
+    ],
+    "fuentes": [
+      "Python Software Foundation — «unittest — Unit testing framework» — https://docs.python.org/es/3/library/unittest.html",
+      "Python Software Foundation — «doctest — Test interactive Python examples» — https://docs.python.org/es/3/library/doctest.html",
+      "pytest — «Documentación de pytest» — https://docs.pytest.org/en/stable/",
+      "Coverage.py — «Coverage.py documentation» — https://coverage.readthedocs.io/en/latest/",
+      "Hypothesis — «What is Hypothesis?» — https://hypothesis.readthedocs.io/en/latest/",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "Martin Fowler — «Test Pyramid» — https://martinfowler.com/bliki/TestPyramid.html"
+    ],
+    "limites": [
+      "Práctica de bajo riesgo: se ejecuta en una carpeta temporal o VM con datos inventados; no usa red, servicios externos ni datos personales.",
+      "Se usa solo la biblioteca estándar de Python; coverage, pytest y Hypothesis son opcionales y sirven para ampliar lo aprendido.",
+      "El módulo de descuentos es un ejemplo didáctico, no un sistema de facturación: no cubre impuestos, monedas, concurrencia ni redondeos legales.",
+      "La rúbrica es de autoevaluación; no es una calificación oficial ni sustituye revisión por una persona competente.",
+      "Los ejemplos y sus pruebas se ejecutaron con Python 3 en una carpeta temporal antes de publicar esta ficha; los resultados que se muestran son reales."
+    ]
+  },
+  {
     "id": "practica-red-local",
     "slug": "practica-red-local",
     "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
@@ -3396,6 +4199,154 @@
     ]
   },
   {
+    "id": "proyecto-integrador-informatica",
+    "slug": "proyecto-integrador-informatica",
+    "titulo": "Proyecto integrador de Informática — sistema local completo con calidad verificable",
+    "tipo": "practica",
+    "disciplina": "Informática",
+    "tema": "Proyecto final integrador: requisitos, diseño, código, pruebas, documentación, CI, accesibilidad, seguridad y ética",
+    "nivel": "profundo",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-22",
+    "resumen": "Proyecto final del piloto de Informática para construir, en una VM o entorno aislado, un sistema local completo de gestión de talleres y reservas (CLI o web local) con requisitos verificables, diseño documentado, validación estricta, SQLite, pruebas automatizadas, documentación, integración continua, accesibilidad si es web, licencia y presentación con rúbrica.",
+    "ruta": "academy/proyecto-integrador-informatica.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-integrador-informatica.md",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "informatica-mapa"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "ingenieria-de-software"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "documentacion-y-colaboracion"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "compilacion-despliegue-y-ci"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "seguridad-en-sistemas"
+      },
+      {
+        "tipo": "prerrequisito",
+        "destino": "control-de-versiones"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "ingenieria-de-software"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "pruebas-de-software"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "documentacion-y-colaboracion"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "compilacion-despliegue-y-ci"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "aplicacion_de",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-1"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-2"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-nivel-3"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-pruebas-unitarias"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-accesibilidad-web"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "inteligencia-artificial-fundamentos"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "graficos-e-interaccion"
+      }
+    ],
+    "prerrequisitos": [
+      "Haber leído Ingeniería de software, Pruebas de software, Documentación y colaboración y Compilación, despliegue y CI",
+      "Haber leído HCI y accesibilidad y Ética, licencias y profesión; Seguridad en sistemas para el manejo de datos y permisos",
+      "Haber completado el Proyecto de Nivel 3 o demostrar experiencia equivalente con SQLite, HTTP local, pruebas y Git",
+      "Tener Python 3.8 o superior, Git, un editor, y tidy, node y un navegador si eliges la opción web"
+    ],
+    "fundamentos": [
+      "Un requisito se puede verificar con una prueba o una observación documentada",
+      "Separar dominio, persistencia e interfaz permite probar y cambiar cada parte sin romper las demás",
+      "SQLite con restricciones y transacciones protege la integridad de los datos",
+      "Una suite de pruebas unitarias, de integración y de sistema es la red de seguridad del proyecto",
+      "La accesibilidad y la seguridad son requisitos, no extras al final",
+      "Documentación, versiones, licencia y una presentación honesta hacen que el trabajo sea evaluable y mantenible"
+    ],
+    "fuentes": [
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/",
+      "ACM, IEEE-CS y AAAI (2024) — CS2023: Society, Ethics, and Professionalism — https://csed.acm.org/society-ethics-and-professionalism/",
+      "IEEE Computer Society — «Software Engineering Body of Knowledge (SWEBOK)» — https://www.computer.org/education/bodies-of-knowledge/software-engineering",
+      "Beck et al. (2001) — «Manifiesto por el Desarrollo Ágil de Software» — https://agilemanifesto.org/iso/es/manifesto.html",
+      "Chacon y Straub — Pro Git (2.ª edición) — https://git-scm.com/book/es/v2",
+      "Diátaxis — «A systematic framework for technical documentation» — https://diataxis.fr/",
+      "Semantic Versioning — «Versionado Semántico 2.0.0» — https://semver.org/lang/es/",
+      "Keep a Changelog — https://keepachangelog.com/es-ES/1.1.0/",
+      "W3C — «WCAG 2.2 Quick Reference» — https://www.w3.org/WAI/WCAG22/quickref/",
+      "W3C — «Forms Tutorial» — https://www.w3.org/WAI/tutorials/forms/",
+      "W3C — «The W3C Markup Validation Service» — https://validator.w3.org/",
+      "MDN Web Docs — «Accesibilidad» — https://developer.mozilla.org/es/docs/Web/Accessibility",
+      "The Twelve-Factor App — https://12factor.net/es/",
+      "Reproducible Builds — «Reproducible builds» — https://reproducible-builds.org/",
+      "SLSA — «Supply-chain Levels for Software Artifacts» — https://slsa.dev/",
+      "GitHub Docs — «Security hardening for GitHub Actions» — https://docs.github.com/es/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "Python Software Foundation — «unittest — Unit testing framework» — https://docs.python.org/es/3/library/unittest.html",
+      "Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — https://docs.python.org/es/3/library/sqlite3.html",
+      "Open Source Initiative — «The Open Source Definition» — https://opensource.org/osd",
+      "Free Software Foundation — «Preguntas frecuentes sobre la Licencia Pública General de GNU (GPL)» — https://www.gnu.org/licenses/gpl-faq.es.html",
+      "Association for Computing Machinery — «ACM Code of Ethics and Professional Conduct» — https://www.acm.org/code-of-ethics"
+    ],
+    "limites": [
+      "Proyecto de bajo riesgo: se realiza en una VM, contenedor o carpeta temporal con datos inventados; no usa datos personales reales, no se publica en internet y no conecta con servicios externos.",
+      "Si eliges la opción web, el servicio escucha solo en 127.0.0.1; no incluye autenticación, TLS ni protección para redes compartidas y no sirve para producción.",
+      "SQLite es local a una máquina; no hay replicación, respaldo automático ni varios nodos. El proyecto es de una sola persona o equipo pequeño y no cubre infraestructura en la nube.",
+      "La rúbrica es de autoevaluación y no otorga una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes.",
+      "Si usas ayuda de otra persona o de una herramienta de IA, debes declararla en `entrega.md` y poder explicar y sostener cada parte del trabajo."
+    ]
+  },
+  {
     "id": "proyecto-nivel-1",
     "slug": "proyecto-nivel-1",
     "titulo": "Proyecto de Nivel 1 — contador de texto por línea de comandos",
@@ -3613,6 +4564,10 @@
       {
         "tipo": "relacionado_con",
         "destino": "proyecto-nivel-2"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "proyecto-integrador-informatica"
       }
     ],
     "prerrequisitos": [

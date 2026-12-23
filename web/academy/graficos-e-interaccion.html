@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gráficos e interacción: raster, vector, canvas, animación y rendimiento — DatherX Academia</title>
+<meta name="description" content="Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/graficos-e-interaccion.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/graficos-e-interaccion.html">
+<meta property="og:title" content="Gráficos e interacción: raster, vector, canvas, animación y rendimiento — DatherX Academia">
+<meta property="og:description" content="Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gráficos e interacción: raster, vector, canvas, animación y rendimiento — DatherX Academia">
+<meta name="twitter:description" content="Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Gráficos 2D, SVG, canvas, animación con requestAnimationFrame, interacción y rendimiento</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Gráficos e interacción: raster, vector, canvas, animación y rendimiento</h1>
+    <p class="entrada">Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Gráficos 2D, SVG, canvas, animación con requestAnimationFrame, interacción y rendimiento</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 12 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/graficos-e-interaccion.md" rel="noopener noreferrer">academy/fichas/disciplinas/graficos-e-interaccion.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/graficos-e-interaccion.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#raster-vector-y-color">Raster, vector y color</a></li><li><a href="#canvas-svg-y-webgl-cuando-usar-cada-uno">Canvas, SVG y WebGL: cuándo usar cada uno</a></li><li><a href="#animacion-con-requestanimationframe">Animación con requestAnimationFrame</a></li><li><a href="#ejemplo-trabajado-particulas-en-canvas-con-pausa-accesible">Ejemplo trabajado: partículas en canvas con pausa accesible</a></li><li><a href="#svg-e-interaccion">SVG e interacción</a></li><li><a href="#rendimiento-medir-antes-de-optimizar">Rendimiento: medir antes de optimizar</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar las diferencias entre raster y vector, elegir entre canvas, SVG y WebGL según el caso, animar un canvas con <code>requestAnimationFrame</code> usando tiempo delta, capturar eventos de puntero y teclado, y aplicar pausas, respeto por <code>prefers-reduced-motion</code> y límites de rendimiento en una página web.</p>
+<h2 id="raster-vector-y-color">Raster, vector y color</h2>
+<p>Una imagen <strong>raster</strong> (o mapa de bits) es una rejilla de píxeles: cada píxel guarda un color. Una fotografía es raster. Su ventaja es que representa gran detalle y color; su desventaja es que al ampliarla se ven los píxeles y ocupa más espacio en pantallas de alta densidad. Formatos típicos: PNG (lossless, con transparencia), JPEG (con pérdida, bueno para fotos), WebP o AVIF (modernos, con variantes con y sin pérdida).</p>
+<p>Una imagen <strong>vector</strong> describe formas geométricas (trazos, curvas, rellenos) con coordenadas y atributos. Un logotipo, un icono o un diagrama son buenos candidatos. Se escala sin perder definición y suele ocupar menos en gráficos simples; en cambio, no sirve para fotografías complejas. En la web, el formato vectorial estándar es <strong>SVG</strong>.</p>
+<p>El <strong>color</strong> en pantalla suele expresarse en RGB (rojo, verde, azul) con canales de 0 a 255, o en HSL (tono, saturación, luminosidad). En CSS puedes usar <code>#c9a227</code>, <code>rgb(201 162 39)</code>, <code>hsl(46 73% 47%)</code> o <code>oklch(...)</code>. Al elegir colores para una interfaz, recuerda <a href="hci-y-accesibilidad.html" class="enlace">HCI y accesibilidad</a>: el contraste y no depender solo del color son requisitos, no adornos. Para animaciones con transparencia, recuerda que componer muchas capas translúcidas cuesta más que dibujar colores opacos.</p>
+<h2 id="canvas-svg-y-webgl-cuando-usar-cada-uno">Canvas, SVG y WebGL: cuándo usar cada uno</h2>
+<div class="tabla-env"><table><thead><tr><th>Tecnología</th><th>Qué es</th><th>Ventajas</th><th>Límites</th><th>Buen caso de uso</th></tr></thead><tbody><tr><td><strong>Canvas 2D</strong></td><td>Superficie de píxeles que se dibuja con JavaScript</td><td>Control directo por cuadro, buen rendimiento con muchos elementos dibujados</td><td>No tiene DOM por elemento; no es accesible por sí solo; sin eventos por forma</td><td>Juegos 2D, simulaciones, gráficas animadas, partículas</td></tr><tr><td><strong>SVG</strong></td><td>Documento XML con formas vectoriales en el DOM</td><td>Escala sin perder calidad; cada forma es un nodo accesible y con eventos; se puede estilizar con CSS</td><td>Muchos nodos animados pueden degradar el rendimiento; no ideal para miles de partículas</td><td>Iconos, logotipos, diagramas, mapas interactivos, animaciones sencillas</td></tr><tr><td><strong>WebGL</strong></td><td>API de render 3D acelerado por GPU sobre canvas</td><td>Gran volumen de geometría y efectos en 3D</td><td>Curva de aprendizaje alta, más código, shaders, manejo explícito de contexto y pérdida de contexto</td><td>Videojuegos 3D, visualizaciones densas, shaders</td></tr></tbody></table></div>
+<p>La decisión práctica:</p>
+<ul>
+<li>Si necesitas una imagen que sea parte de la estructura y deba leerse con tecnologías de apoyo, <strong>SVG</strong> o HTML/CSS suelen ser la primera opción.</li>
+<li>Si necesitas dibujar cientos o miles de elementos por cuadro, <strong>canvas</strong> es más adecuado.</li>
+<li>Si necesitas 3D o shaders y el rendimiento importa, <strong>WebGL</strong>; para un proyecto introductorio, probablemente no lo necesites.</li>
+</ul>
+<p>Un canvas es un elemento HTML con dos tamaños que suelen confundirse: el <strong>tamaño del búfer</strong> (<code>width</code> y <code>height</code> como atributos, en píxeles reales) y el <strong>tamaño mostrado</strong> (CSS, en píxeles de layout). Si son distintos, el navegador escala la imagen. Para pantallas de alta densidad (<code>devicePixelRatio</code> mayor que 1) se puede multiplicar el tamaño interno y escalar el contexto; si no se hace, el dibujo se ve ligeramente borroso.</p>
+<h2 id="animacion-con-requestanimationframe">Animación con requestAnimationFrame</h2>
+<p>La forma correcta de animar en la web es <code>requestAnimationFrame(callback)</code>: el navegador llama a tu función antes del siguiente repintado, típicamente 60 veces por segundo (o la tasa de la pantalla). Ventajas sobre <code>setInterval</code>:</p>
+<ul>
+<li>Se sincroniza con el refresco de pantalla y evita saltos.</li>
+<li>Se pausa sola cuando la pestaña está oculta en muchos navegadores (aunque conviene ser explícito).</li>
+<li>El callback recibe una marca de tiempo de alta resolución para calcular el <strong>tiempo delta</strong> (<code>dt</code>), de modo que la velocidad no dependa de los cuadros por segundo.</li>
+</ul>
+<p>Regla de oro: <strong>no muevas las cosas una cantidad fija por cuadro</strong>. Si mueves 2 píxeles por cuadro, a 144 Hz irá más rápido que a 60 Hz. Mueve <code>velocidad * dt</code> (con <code>dt</code> en segundos o normalizado a 60 fps). Limita <code>dt</code> a un máximo (por ejemplo 50 ms) para que, al volver de una pestaña oculta, los objetos no salten de golpe.</p>
+<h3 id="cuando-detener-el-bucle">Cuándo detener el bucle</h3>
+<p>Un bucle <code>requestAnimationFrame</code> que sigue corriendo sin dibujar nada consume CPU y batería. Páusalo cuando:</p>
+<ul>
+<li>La animación está en pausa por una acción de la persona.</li>
+<li>La pestaña está oculta (<code>document.hidden</code> viaja con el evento <code>visibilitychange</code>).</li>
+<li>El canvas no está visible en la pantalla (puedes usar <code>IntersectionObserver</code>).</li>
+<li>El sistema pidió reducir movimiento (<code>prefers-reduced-motion: reduce</code>).</li>
+</ul>
+<p>Al reanudar, reinicia el cálculo de delta para no arrastrar un salto enorme. Y si la persona pausó la animación, el botón debe comunicar el estado con texto y <code>aria-pressed</code> o un texto claro («Pausar» / «Reanudar»).</p>
+<h2 id="ejemplo-trabajado-particulas-en-canvas-con-pausa-accesible">Ejemplo trabajado: partículas en canvas con pausa accesible</h2>
+<p>Crea una carpeta temporal con tres archivos: <code>index.html</code>, <code>estilos.css</code> y <code>animacion.js</code>.</p>
+<p><code>index.html</code>:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Partículas con pausa accesible&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Animación de partículas&lt;/h1&gt;
+    &lt;p&gt;El canvas es decorativo; la información importante está en este texto.&lt;/p&gt;
+    &lt;canvas id=&quot;lienzo&quot; width=&quot;640&quot; height=&quot;360&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+    &lt;p&gt;&lt;button id=&quot;pausar&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Pausar animación&lt;/button&gt;&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;script src=&quot;animacion.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>estilos.css</code>:</p>
+<pre><code class="language-css">:root { color-scheme: dark; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0b0b0c; color: #f2f0eb; }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+canvas { display: block; width: 100%; height: auto; background: #15151a; border: 1px solid #2a2a33; }
+button { min-height: 44px; padding: 0.5rem 1rem; font: inherit; background: #c9a227; color: #0b0b0c; border: 0; border-radius: 0.5rem; cursor: pointer; }
+button:focus-visible { outline: 3px solid #e0bc48; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #pausar { display: none; }
+}</code></pre>
+<p><code>animacion.js</code>:</p>
+<pre><code class="language-js">const canvas = document.getElementById(&quot;lienzo&quot;);
+const ctx = canvas.getContext(&quot;2d&quot;);
+const boton = document.getElementById(&quot;pausar&quot;);
+const reducir = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+const puntos = Array.from({ length: 60 }, (_, i) =&gt; ({
+  x: (i * 97) % canvas.width,
+  y: (i * 53) % canvas.height,
+  vx: ((i % 5) - 2) * 0.4,
+  vy: (((i * 3) % 5) - 2) * 0.3,
+}));
+
+let animando = true;
+let raf = null;
+let ultimo = 0;
+
+function dibujar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = &quot;#c9a227&quot;;
+  for (const p of puntos) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function actualizar(dt) {
+  const factor = dt / 16.67;
+  for (const p of puntos) {
+    p.x = (p.x + p.vx * factor + canvas.width) % canvas.width;
+    p.y = (p.y + p.vy * factor + canvas.height) % canvas.height;
+  }
+}
+
+function bucle(ts) {
+  if (!ultimo) ultimo = ts;
+  const dt = Math.min(ts - ultimo, 50);
+  ultimo = ts;
+  actualizar(dt);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+
+function activo() {
+  return animando &amp;&amp; !document.hidden &amp;&amp; !reducir.matches;
+}
+
+function sincronizar() {
+  if (activo()) {
+    if (raf === null) {
+      ultimo = 0;
+      raf = requestAnimationFrame(bucle);
+    }
+  } else {
+    if (raf !== null) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+    dibujar();
+  }
+  boton.hidden = reducir.matches;
+  boton.textContent = animando ? &quot;Pausar animación&quot; : &quot;Reanudar animación&quot;;
+  boton.setAttribute(&quot;aria-pressed&quot;, String(!animando));
+}
+
+boton.addEventListener(&quot;click&quot;, () =&gt; {
+  animando = !animando;
+  sincronizar();
+});
+document.addEventListener(&quot;visibilitychange&quot;, sincronizar);
+reducir.addEventListener(&quot;change&quot;, sincronizar);
+
+sincronizar();</code></pre>
+<p>Para comprobar que el ejemplo no tiene errores de sintaxis:</p>
+<pre><code class="language-sh">node --check animacion.js &amp;&amp; echo &quot;JS OK&quot;
+tidy -qe index.html &amp;&amp; echo &quot;HTML OK&quot;</code></pre>
+<p><code>node --check</code> valida la sintaxis de JavaScript sin ejecutarlo; <code>tidy</code> marca errores de marcado (puede emitir avisos por atributos ARIA, pero no debería mostrar líneas <code>Error:</code>). Abre <code>index.html</code> en el navegador: las partículas se mueven, el botón pausa y reanuda, y si cierras la pestaña o la ocultas, el bucle se detiene. Si activas «reducir movimiento» en tu sistema o en las herramientas del navegador, el canvas muestra un fotograma fijo y el botón desaparece.</p>
+<p>Observa las decisiones del código:</p>
+<ul>
+<li><strong>Tamaño fijo del búfer</strong> (640 × 360) y ancho fluido por CSS: el ejemplo no desborda en pantallas estrechas.</li>
+<li><strong>Delta limitado</strong> a 50 ms: al volver de una pestaña oculta no hay saltos.</li>
+<li><strong>Un solo <code>requestAnimationFrame</code> activo</strong> como máximo (<code>raf === null</code> antes de pedir otro).</li>
+<li><strong>El botón usa <code>aria-pressed</code></strong> y cambia su texto; además es un <code>&lt;button&gt;</code> real, alcanzable con teclado.</li>
+<li><strong><code>aria-hidden=&quot;true&quot;</code> en el canvas</strong> porque es decorativo y la información está en el texto. Si el canvas mostrara datos que importan, habría que ofrecer una alternativa textual o una tabla equivalente, no ocultarlo.</li>
+<li><strong><code>prefers-reduced-motion</code></strong> se consulta con <code>matchMedia</code> y se escucha por si la preferencia cambia mientras la página está abierta.</li>
+</ul>
+<h2 id="svg-e-interaccion">SVG e interacción</h2>
+<p>Un SVG en línea puede ser accesible y escalable:</p>
+<pre><code class="language-html">&lt;svg viewBox=&quot;0 0 120 60&quot; width=&quot;240&quot; height=&quot;120&quot; role=&quot;img&quot; aria-labelledby=&quot;titulo-svg&quot;&gt;
+  &lt;title id=&quot;titulo-svg&quot;&gt;Tanque de agua lleno a la mitad&lt;/title&gt;
+  &lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;116&quot; height=&quot;56&quot; rx=&quot;8&quot; fill=&quot;none&quot; stroke=&quot;#f2f0eb&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;rect x=&quot;8&quot; y=&quot;30&quot; width=&quot;104&quot; height=&quot;24&quot; rx=&quot;4&quot; fill=&quot;#c9a227&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+<ul>
+<li><code>viewBox</code> define el sistema de coordenadas; el dibujo se escala al tamaño que le des con CSS o atributos.</li>
+<li><code>role=&quot;img&quot;</code> con <code>&lt;title&gt;</code> da un nombre accesible; si el SVG es solo decorativo, usa <code>aria-hidden=&quot;true&quot;</code> y <code>focusable=&quot;false&quot;</code>.</li>
+<li>Las animaciones CSS dentro de SVG deben respetar <code>@media (prefers-reduced-motion: reduce)</code> y no ser imprescindibles para entender.</li>
+</ul>
+<h3 id="interaccion">Interacción</h3>
+<p>Para recibir clics y arrastres en canvas o en cualquier elemento, usa <strong>Pointer Events</strong> (<code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>, <code>pointercancel</code>), que unifican ratón, táctil y lápiz. Para dibujar en el canvas a partir de coordenadas del cliente, convierte con <code>getBoundingClientRect()</code> y la escala entre el tamaño CSS y el tamaño del búfer:</p>
+<pre><code class="language-js">canvas.addEventListener(&quot;pointerdown&quot;, (evento) =&gt; {
+  const rect = canvas.getBoundingClientRect();
+  const x = (evento.clientX - rect.left) * (canvas.width / rect.width);
+  const y = (evento.clientY - rect.top) * (canvas.height / rect.height);
+  console.log(&quot;clic en&quot;, Math.round(x), Math.round(y));
+});</code></pre>
+<p>No dependas solo del ratón: si la interacción es esencial, ofrece controles con teclado (botones, campos, enlaces) y asegúrate de que el foco sea visible. Para atajos de teclado, escucha <code>keydown</code> en un elemento enfocable y no secuestres teclas del navegador (como <code>Tab</code> o el lector de pantalla) sin una buena razón. En gráficos con muchos elementos, separa la lógica de datos del dibujo y guarda solo lo necesario en cada cuadro.</p>
+<h2 id="rendimiento-medir-antes-de-optimizar">Rendimiento: medir antes de optimizar</h2>
+<p>El rendimiento importa especialmente en móviles y equipos modestos. Ideas prácticas:</p>
+<ul>
+<li><strong>Menos trabajo por cuadro:</strong> dibuja solo lo que cambió o reduce el número de elementos; 60 partículas se dibujan sin esfuerzo, 60 000 no.</li>
+<li><strong>Reutiliza objetos y evita asignar memoria</strong> dentro del bucle (no crees arrays o funciones nuevas en cada cuadro si puedes evitarlo).</li>
+<li><strong>Cuidado con las sombras, filtros y transparencias:</strong> son operaciones caras en canvas 2D; úsalas con moderación.</li>
+<li><strong>Capas:</strong> un canvas para el fondo estático y otro para la animación evita redibujar lo que no cambia.</li>
+<li><strong><code>devicePixelRatio</code> con tope:</strong> multiplicar por 3 la resolución de un canvas grande cuadruplica los píxeles a procesar; limita a 2 si no necesitas más.</li>
+<li><strong>Pausa fuera de pantalla:</strong> <code>IntersectionObserver</code> para detener animaciones que no se ven; <code>visibilitychange</code> para pestañas ocultas.</li>
+<li><strong>Mide:</strong> usa las herramientas de desarrollo del navegador (rendimiento, FPS, tiempo por cuadro); no optimices a ciegas. Un bucle que consume 2 ms por cuadro está bien; uno que consume 30 ms hace que la página se sienta lenta.</li>
+<li><strong>Respeta la batería y el movimiento:</strong> pausar y reducir animaciones no es solo accesibilidad; también ahorra energía.</li>
+</ul>
+<p>Nada de esto justifica sacrificar claridad. Primero escribe un código comprensible y correcto; después mide dónde está el cuello de botella y optimiza lo que de verdad lo necesita.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Mover con una cantidad fija por cuadro.</strong> La velocidad depende de la frecuencia de pantalla; usa tiempo delta.</li>
+<li><strong>Usar <code>setInterval</code> para animar.</strong> Se desincroniza, sigue corriendo en pestañas ocultas y no se alinea con el refresco.</li>
+<li><strong>No detener el bucle.</strong> Una animación pausada u oculta que sigue pidiendo cuadros gasta CPU y batería.</li>
+<li><strong>Confundir tamaño de búfer con tamaño CSS.</strong> El dibujo se ve borroso o deformado; ajusta ambos y considera <code>devicePixelRatio</code>.</li>
+<li><strong>Depender solo del ratón.</strong> Quien usa teclado, táctil o lector de pantalla no puede interactuar; usa Pointer Events y controles nativos.</li>
+<li><strong>Animar sin alternativa.</strong> El movimiento puede causar mareo; ofrece pausa, respeta <code>prefers-reduced-motion</code> y evita parpadeos.</li>
+<li><strong>Usar canvas para texto o datos que deben ser accesibles.</strong> El canvas no expone texto al lector de pantalla; usa HTML o acompaña con una alternativa equivalente.</li>
+<li><strong>Copiar un SVG sin <code>viewBox</code> ni título.</strong> Se corta al escalar o queda inaccesible; define <code>viewBox</code> y nombre accesible cuando corresponde.</li>
+<li><strong>Optimizar sin medir.</strong> Cambiar código por corazonada puede volverlo más complejo sin mejorar el rendimiento.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>¿Cuándo elegirías SVG en lugar de canvas y cuándo lo contrario? Respuesta esperada: SVG para iconos, diagramas y pocos elementos que necesitan DOM, escalado y accesibilidad; canvas para muchos elementos redibujados por cuadro, simulaciones o juegos 2D.</li>
+<li>Ejecuta el ejemplo, oculta la pestaña y vuelve a mostrarla. ¿Qué pasa con las partículas y por qué no saltan? Respuesta esperada: el bucle se detiene con <code>visibilitychange</code>; al volver se reinicia <code>ultimo</code> y <code>dt</code> se limita a 50 ms, así que no hay salto gigante.</li>
+<li>Cambia <code>const dt = Math.min(ts - ultimo, 50);</code> por <code>const dt = 1;</code> y explica qué ocurre en una pantalla de 60 Hz y en una de 120 Hz. Respuesta esperada: la velocidad se duplica en 120 Hz porque se avanza una cantidad fija por cuadro.</li>
+<li>¿Por qué el canvas del ejemplo lleva <code>aria-hidden=&quot;true&quot;</code> y cuándo no deberías ponerlo? Respuesta esperada: porque es decorativo y la información está en el texto; si el canvas comunica datos necesarios, hay que ofrecer una alternativa textual o una tabla y no ocultarlo sin más.</li>
+<li>Escribe un manejador <code>pointerdown</code> que convierta las coordenadas del evento al sistema del canvas. Respuesta esperada: usar <code>getBoundingClientRect()</code> y multiplicar por <code>canvas.width / rect.width</code> y <code>canvas.height / rect.height</code>.</li>
+<li>Menciona tres formas de reducir el consumo de una animación con muchas partículas. Respuesta esperada: reducir el número de partículas, pausar cuando la pestaña está oculta o el canvas fuera de pantalla, dibujar en un canvas más pequeño o limitar la resolución, evitar sombras y filtros costosos.</li>
+</ol>
+<p>Lleva la animación a una página accesible con <a href="practica-accesibilidad-web.html" class="enlace">Práctica — accesibilidad web</a> y revisa los principios de interacción en <a href="hci-y-accesibilidad.html" class="enlace">HCI y accesibilidad</a>. Puedes integrar un gráfico o animación en el <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a> siempre que sea mejora progresiva y no la única forma de acceder a la información.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cómo cambia el rendimiento de canvas cuando se dibujan 10 000 partículas frente a 100?</li>
+<li>¿Qué es un shader y para qué se usa en WebGL?</li>
+<li>¿Cómo harías accesible una gráfica de datos dibujada en canvas?</li>
+<li>¿Qué diferencia hay entre animar con CSS y animar con JavaScript, y cuándo conviene cada una?</li>
+<li>¿Cómo manejarías la pérdida de contexto de WebGL (<code>webglcontextlost</code>) en una aplicación real?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La ficha es una introducción a gráficos 2D y animación web; no cubre motores de videojuegos, gráficos 3D avanzados, shaders ni animación profesional.</li><li>Los ejemplos usan canvas y SVG en una página local con datos inventados; no se emplean bibliotecas externas ni recursos de terceros.</li><li>El rendimiento depende del dispositivo y del navegador; las recomendaciones son cualitativas y deben medirse con herramientas de desarrollo.</li><li>La accesibilidad de animaciones y controles se complementa con [HCI y accesibilidad](hci-y-accesibilidad.html); una animación vistosa no justifica contenido inaccesible.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Representación de datos y HTTP y web estática</li><li>Saber editar HTML, CSS y JavaScript básicos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li aria-current="step"><strong>Gráficos e interacción: raster, vector, canvas, animación y rendimiento</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Raster almacena píxeles; vector almacena formas y se escala sin perder definición</li><li>Canvas dibuja píxeles con JavaScript; SVG conserva un DOM de elementos accesible y escalable</li><li>Una animación fluida usa requestAnimationFrame y tiempo delta, no setInterval</li><li>Las animaciones deben pausarse cuando la pestaña está oculta y respetar prefers-reduced-motion</li><li>La interacción no puede depender solo del ratón: teclado y foco también deben funcionar</li><li>El rendimiento se mide: menos operaciones por cuadro y menos repintado suelen ganar</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Graphics and Interactive Techniques — <a class="enlace" href="https://csed.acm.org/graphics-and-interactive-techniques/" rel="noopener noreferrer">https://csed.acm.org/graphics-and-interactive-techniques/</a></li><li>MDN Web Docs — «Canvas API» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/API/Canvas_API" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/API/Canvas_API</a></li><li>MDN Web Docs — «Canvas API tutorial» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial</a></li><li>MDN Web Docs — «CanvasRenderingContext2D» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/API/CanvasRenderingContext2D" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/API/CanvasRenderingContext2D</a></li><li>MDN Web Docs — «Window.requestAnimationFrame()» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/API/Window/requestAnimationFrame</a></li><li>MDN Web Docs — «SVG» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/SVG" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/SVG</a></li><li>MDN Web Docs — «SVG tutorial» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial</a></li><li>W3C — «Scalable Vector Graphics (SVG) 2» — <a class="enlace" href="https://www.w3.org/TR/SVG2/" rel="noopener noreferrer">https://www.w3.org/TR/SVG2/</a></li><li>MDN Web Docs — «WebGL API» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/API/WebGL_API</a></li><li>MDN Web Docs — «Pointer events» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events</a></li><li>MDN Web Docs — «KeyboardEvent» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/API/KeyboardEvent" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/API/KeyboardEvent</a></li><li>MDN Web Docs — «CSS colors» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_colors" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/CSS/CSS_colors</a></li><li>MDN Web Docs — «prefers-reduced-motion» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="graficos-e-interaccion">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Documentación y colaboración: README, commits, revisión de código y equipo — DatherX Academia</title>
+<meta name="description" content="Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/documentacion-y-colaboracion.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/documentacion-y-colaboracion.html">
+<meta property="og:title" content="Documentación y colaboración: README, commits, revisión de código y equipo — DatherX Academia">
+<meta property="og:description" content="Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentación y colaboración: README, commits, revisión de código y equipo — DatherX Academia">
+<meta name="twitter:description" content="Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Documentación técnica, mensajes de commit, revisión de código y colaboración</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Documentación y colaboración: README, commits, revisión de código y equipo</h1>
+    <p class="entrada">Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Documentación técnica, mensajes de commit, revisión de código y colaboración</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 12 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/documentacion-y-colaboracion.md" rel="noopener noreferrer">academy/fichas/disciplinas/documentacion-y-colaboracion.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/documentacion-y-colaboracion.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#por-que-documentar-y-para-quien">Por qué documentar y para quién</a></li><li><a href="#tipos-de-documentacion">Tipos de documentación</a></li><li><a href="#documentacion-dentro-del-codigo">Documentación dentro del código</a></li><li><a href="#mensajes-de-commit-y-cambios-revisables">Mensajes de commit y cambios revisables</a></li><li><a href="#revision-de-codigo">Revisión de código</a></li><li><a href="#versiones-changelog-y-memoria-del-proyecto">Versiones, changelog y memoria del proyecto</a></li><li><a href="#documentar-la-colaboracion-y-los-limites">Documentar la colaboración y los límites</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás escribir un README que permita ejecutar tu proyecto sin ayuda, distinguir los tipos de documentación técnica y cuándo usar cada uno, redactar mensajes de commit claros con un estilo consistente, preparar un cambio pequeño para revisión, revisar el código de otra persona con comentarios accionables y respetuosos, y mantener un changelog y registro de decisiones.</p>
+<h2 id="por-que-documentar-y-para-quien">Por qué documentar y para quién</h2>
+<p>Escribir documentación es una forma de <strong>pensar más claro</strong> y de respetar el tiempo de quien llega después, que muchas veces serás tú mismo en unas semanas. Un proyecto sin documentación obliga a leer todo el código para descubrir cómo se ejecuta, qué datos necesita y qué no hace. Con documentación, cualquier persona puede evaluarlo, usarlo o colaborar.</p>
+<p>Antes de escribir, responde:</p>
+<ul>
+<li><strong>¿Quién es la persona lectora?</strong> ¿Alguien que solo quiere usar el programa, alguien que va a instalarlo, alguien que va a modificarlo o tu yo del futuro?</li>
+<li><strong>¿Qué necesita hacer?</strong> ¿Aprender desde cero, resolver una tarea concreta, consultar una función o entender por qué se tomó una decisión?</li>
+<li><strong>¿Cuándo la leerá?</strong> La guía de inicio se lee una vez; la referencia se consulta muchas veces; las decisiones se leen cuando alguien quiere cambiar algo.</li>
+</ul>
+<p>La documentación que no responde a una necesidad concreta se vuelve ruido. Y la que miente es peor que la que falta: si cambias el código y no actualizas la guía, la próxima persona perderá tiempo confiando en ella.</p>
+<h2 id="tipos-de-documentacion">Tipos de documentación</h2>
+<p>El marco <strong>Diátaxis</strong> propone cuatro tipos según dos ejes: estudiar frente a trabajar, y entender frente a hacer.</p>
+<div class="tabla-env"><table><thead><tr><th>Tipo</th><th>Para qué sirve</th><th>Ejemplo en un proyecto</th></tr></thead><tbody><tr><td>Tutorial</td><td>Guiar a una persona novata paso a paso en un primer aprendizaje</td><td>«Primeros pasos: crea tu primera reserva en 5 minutos»</td></tr><tr><td>Guía práctica (<em>how-to</em>)</td><td>Resolver una tarea concreta sin enseñar todo desde cero</td><td>«Cómo importar datos desde un archivo CSV»</td></tr><tr><td>Referencia</td><td>Describir con precisión la interfaz, opciones, códigos y formatos</td><td>Tabla de subcomandos, formato de la base, códigos HTTP</td></tr><tr><td>Explicación</td><td>Aclarar conceptos, decisiones y por qué el sistema funciona así</td><td>«Por qué el servicio escucha solo en 127.0.0.1»</td></tr></tbody></table></div>
+<p>No todas las fichas de un proyecto necesitan los cuatro tipos. Lo importante es no mezclarlos en un solo archivo interminable: un tutorial no debería ser también una referencia completa, y una referencia no debería obligar a leer un tutorial. Para un proyecto personal, un buen <strong>README</strong> y una guía de uso suelen cubrir el 80 % de las necesidades.</p>
+<h3 id="estructura-de-un-buen-readme">Estructura de un buen README</h3>
+<p>Un README es la puerta de entrada al repositorio. Para que otra persona pueda ejecutar tu proyecto sin preguntarte, incluye:</p>
+<ol>
+<li><strong>Nombre y una frase</strong> que diga qué hace el proyecto y para quién.</li>
+<li><strong>Estado</strong> (versión, en desarrollo, limitaciones conocidas).</li>
+<li><strong>Requisitos</strong> (versión de Python, sistema operativo, herramientas necesarias).</li>
+<li><strong>Instalación o preparación</strong> con comandos copiables y rutas de ejemplo.</li>
+<li><strong>Uso</strong> con un ejemplo real y su salida esperada.</li>
+<li><strong>Cómo correr las pruebas</strong> y qué debe aparecer si todo va bien.</li>
+<li><strong>Estructura del proyecto</strong> (breve) y decisiones relevantes.</li>
+<li><strong>Límites y seguridad</strong> (qué no hace, qué datos no debe recibir).</li>
+<li><strong>Licencia</strong> y cómo citar o contribuir.</li>
+</ol>
+<p>Evita:</p>
+<ul>
+<li>Instrucciones que asumen que la otra persona tiene tu mismo usuario, carpeta o sistema. Usa rutas relativas o <code>/tmp/...</code> y explica cómo adaptarlas.</li>
+<li>Copiar salidas inventadas. Mejor pegar una salida real y breve.</li>
+<li>Un README que promete funciones que aún no están; si algo está planeado, márcalo como «planificado» o déjalo fuera.</li>
+<li>Credenciales, rutas personales, direcciones de servidores internos ni nombres de personas sin permiso.</li>
+</ul>
+<h2 id="documentacion-dentro-del-codigo">Documentación dentro del código</h2>
+<p>El código bien escrito ya dice <strong>qué</strong> hace; los comentarios deben decir <strong>por qué</strong> o advertir consecuencias:</p>
+<pre><code class="language-python"># Mal: repite lo que el código ya dice
+# suma uno al contador
+contador += 1
+
+# Mejor: explica una decisión que no se deduce del código
+# El límite es 999 por la restricción CHECK de la base;
+# cambiarlo aquí exige migrar la tabla.
+if cantidad &gt; 999:
+    raise ValueError(&quot;cantidad fuera de rango&quot;)</code></pre>
+<p>Convenciones útiles:</p>
+<ul>
+<li><strong>Nombres claros:</strong> <code>calcular_total</code>, <code>reservas_activas</code>, <code>validar_fecha</code>; evita <code>x</code>, <code>aux</code>, <code>cosa2</code>.</li>
+<li><strong>Docstrings</strong> en funciones públicas y módulos: qué hace, parámetros, retorno y errores que lanza. No sustituyen a las pruebas, pero ayudan a usar la interfaz.</li>
+<li><strong>Ejemplos en docstrings</strong> con <code>doctest</code> cuando son estables; si el ejemplo se desactualiza, se convierte en ruido.</li>
+<li><strong>Comentarios de bloque</strong> para explicar una decisión, una fórmula, un formato externo o una restricción; no para narrar cada línea.</li>
+<li><strong>Registro de decisiones</strong> (ADR) para lo arquitectónico: contexto, decisión, alternativas y consecuencias, como se explica en <a href="ingenieria-de-software.html" class="enlace">Ingeniería de software</a>.</li>
+</ul>
+<h2 id="mensajes-de-commit-y-cambios-revisables">Mensajes de commit y cambios revisables</h2>
+<p>Un <strong>commit</strong> es una unidad de cambio con un mensaje que explica por qué existe. Un buen mensaje permite a otra persona (o a ti dentro de un mes) entender qué se hizo, sin abrir el diff completo.</p>
+<p>Características de un buen mensaje:</p>
+<ul>
+<li><strong>Asunto breve</strong> (idealmente 50-72 caracteres), en imperativo: «Añade validación de cupo», no «Añadí validación» ni «cambios».</li>
+<li><strong>Por qué</strong>, si no es obvio: «Evita reservas duplicadas», «Corrige el redondeo de centavos».</li>
+<li><strong>Un solo tema por commit.</strong> Mezclar un arreglo, una refactorización y un cambio de estilo en un commit dificulta revisar y revertir.</li>
+<li><strong>Cuerpo opcional</strong> cuando hace falta contexto, enlaces o una decisión pendiente.</li>
+</ul>
+<p>Un estilo muy extendido es <strong>Conventional Commits</strong>: <code>tipo(alcance): descripción</code>, con tipos como <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>test</code>, <code>refactor</code>, <code>build</code>, <code>ci</code> y <code>chore</code>. Un ejemplo:</p>
+<pre><code class="language-text">feat(reservas): rechaza cursos duplicados por persona
+
+Evita que una misma persona ocupe dos lugares del mismo taller.
+Añade una restricción UNIQUE y una prueba de integración.</code></pre>
+<p>No es obligatorio usar Conventional Commits en un proyecto personal, pero sí lo es que los mensajes sean claros y consistentes. Los mensajes pueden enlazar una incidencia o un ADR.</p>
+<h3 id="ramas-cambios-pequenos-y-github-flow">Ramas, cambios pequeños y GitHub flow</h3>
+<p>El flujo <strong>GitHub flow</strong> es sencillo:</p>
+<ol>
+<li><code>main</code> siempre debe estar en estado funcional.</li>
+<li>Para cada cambio, crea una rama corta (<code>mejora/validar-cupo</code>).</li>
+<li>Haz commits pequeños y claros.</li>
+<li>Abre una propuesta de cambio (<em>pull request</em> o <em>merge request</em>) cuando quieras retroalimentación.</li>
+<li>Solicita revisión, ajusta si hace falta y ejecuta las pruebas.</li>
+<li>Fusiona en <code>main</code> cuando esté aprobado y las validaciones pasen; borra la rama.</li>
+</ol>
+<p>En proyectos locales sin plataforma remota, el mismo ciclo se puede hacer con ramas y una revisión propia cuidadosa, o pidéndole a otra persona que lea el diff. Los principios son:</p>
+<ul>
+<li><strong>Cambios pequeños:</strong> más fáciles de revisar y de revertir.</li>
+<li><strong>Un tema por rama:</strong> si la rama crece demasiado, divídela.</li>
+<li><strong>Integración frecuente:</strong> no dejes una rama meses sin fusionar; los conflictos crecen.</li>
+<li><strong>Mensajes que expliquen:</strong> un título de PR debe resumir el cambio; la descripción dice qué se probó y qué queda pendiente.</li>
+</ul>
+<h2 id="revision-de-codigo">Revisión de código</h2>
+<p>Revisar código no es buscar culpables. Es una conversación sobre el cambio: ¿resuelve el problema?, ¿es claro?, ¿tiene pruebas?, ¿introduce riesgos?, ¿respeta el estilo y los límites del proyecto? Una buena revisión mejora el producto y comparte conocimiento en ambas direcciones.</p>
+<h3 id="para-quien-revisa">Para quien revisa</h3>
+<ul>
+<li><strong>Empieza por lo importante:</strong> corrección, seguridad, pruebas, datos y compatibilidad; después estilo y detalles.</li>
+<li><strong>Sé específico y accionable:</strong> «En <code>reservar</code>, si el taller no existe se lanza <code>KeyError</code>; ¿qué código HTTP debería devolver?» es mejor que «esto está mal».</li>
+<li><strong>Separa bloqueantes de sugerencias:</strong> marca lo que impide fusionar y lo que es una idea opcional; no todo comentario tiene la misma urgencia.</li>
+<li><strong>Explica el porqué:</strong> cita el requisito, el caso límite o la convención que motiva el comentario.</li>
+<li><strong>Reconoce lo bueno:</strong> si una prueba cubre un caso difícil o el código queda más simple, dilo; la revisión no es solo una lista de defectos.</li>
+<li><strong>No reescribas todo a tu gusto:</strong> distingue «esto es un error» de «yo lo haría distinto». Las preferencias de estilo deben estar en una guía o dejarse pasar.</li>
+<li><strong>Vuelve a revisar</strong> después de los cambios y cierra las conversaciones cuando estén resueltas.</li>
+</ul>
+<h3 id="para-quien-recibe-la-revision">Para quien recibe la revisión</h3>
+<ul>
+<li><strong>No lo tomes como algo personal:</strong> el comentario es sobre el código, no sobre ti.</li>
+<li><strong>Pregunta si algo no está claro</strong> y propón alternativas con argumentos.</li>
+<li><strong>Responde cada comentario</strong> con lo que hiciste o por qué no lo aplicaste.</li>
+<li><strong>Agrupa tus respuestas</strong> en commits nuevos; evita reescribir la historia de una rama ya compartida sin necesidad.</li>
+<li><strong>Agradece:</strong> revisar lleva tiempo y beneficia al proyecto.</li>
+</ul>
+<h3 id="lista-de-comprobacion-para-revisar-un-cambio">Lista de comprobación para revisar un cambio</h3>
+<ol>
+<li>¿El título y la descripción explican qué problema resuelve?</li>
+<li>¿El cambio hace lo que dice sin romper lo anterior?</li>
+<li>¿Hay pruebas para el caso normal, los límites y los errores?</li>
+<li>¿Los datos se validan y las consultas están parametrizadas?</li>
+<li>¿Se manejan los errores sin filtrar información interna?</li>
+<li>¿La documentación y el changelog se actualizaron si hace falta?</li>
+<li>¿Hay secretos, rutas personales o datos reales?</li>
+<li>¿Los nombres y la estructura son coherentes con el resto del proyecto?</li>
+<li>¿El cambio es suficientemente pequeño y está en el lugar correcto?</li>
+<li>¿Quedan pendientes declarados y se puede revertir con facilidad?</li>
+</ol>
+<h2 id="versiones-changelog-y-memoria-del-proyecto">Versiones, changelog y memoria del proyecto</h2>
+<p>El <strong>versionado semántico</strong> propone <code>MAYOR.MENOR.PARCHE</code>:</p>
+<ul>
+<li><code>MAYOR</code>: cambios incompatibles en la interfaz o el formato de datos.</li>
+<li><code>MENOR</code>: funcionalidad nueva compatible.</li>
+<li><code>PARCHE</code>: correcciones compatibles.</li>
+</ul>
+<p>Un proyecto de práctica puede quedarse en <code>0.x</code> mientras su interfaz cambia; el número debe ser coherente con lo que prometes. Cuando publiques una versión, etiqueta el commit (<code>git tag -a v0.3.0 -m &quot;Versión 0.3.0&quot;</code>) y registra los cambios.</p>
+<p>Un <strong>CHANGELOG</strong> legible (por ejemplo, siguiendo <em>Keep a Changelog</em>) agrupa los cambios por versión y por tipo: añadido, cambiado, corregido, eliminado, seguridad. No es una copia de <code>git log</code>; es un resumen para personas que usan el proyecto. Ejemplo:</p>
+<pre><code class="language-markdown">## [0.3.0] - 2026-12-20
+
+### Añadido
+- Comando `listar` con filtro por fecha y taller.
+
+### Corregido
+- El cupo vuelve a estar disponible al cancelar una reserva.</code></pre>
+<p>Junto con los commits, las etiquetas, los ADR y las incidencias, el changelog forma la <strong>memoria del proyecto</strong>. Sin ella, las decisiones se pierden y se repiten discusiones ya resueltas.</p>
+<h2 id="documentar-la-colaboracion-y-los-limites">Documentar la colaboración y los límites</h2>
+<p>Si trabajas con otras personas, acuerda de forma explícita:</p>
+<ul>
+<li><strong>Dónde se discute:</strong> incidencias para tareas y errores, propuestas de cambio para revisar código, chat solo para lo urgente o informal.</li>
+<li><strong>Cómo se decide:</strong> quién puede fusionar, cuándo se necesita revisión, cómo se resuelven desacuerdos técnicos.</li>
+<li><strong>Reglas de conducta:</strong> trato respetuoso, sin acoso ni comentarios despectivos; si el proyecto es público, conviene un archivo de contribución y un código de conducta.</li>
+<li><strong>Licencia y propiedad:</strong> quién es titular de los derechos, bajo qué licencia se publica y cómo se atribuyen contribuciones externas (ver <a href="etica-licencias-y-profesion.html" class="enlace">Ética, licencias y profesión</a>).</li>
+<li><strong>Declaración de ayuda de IA:</strong> si usas asistentes de IA para escribir código o documentación, indícalo y asegúrate de poder explicar y mantener cada línea que entregas.</li>
+</ul>
+<p>En un proyecto individual también aplican algunas de estas reglas: documenta tus decisiones, escribe para tu yo futuro y pide revisión cuando puedas. La colaboración empieza por hacer que otra persona pueda entender tu trabajo sin interrogarte.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>README desactualizado.</strong> Cambias un comando y la guía sigue mostrando el anterior; incluir el README en la lista de comprobación de los cambios evita que se seque.</li>
+<li><strong>Documentación que repite el código.</strong> Comentar cada línea con lo que ya dice el código agrega ruido; comenta el porqué, las restricciones y los casos raros.</li>
+<li><strong>Commits gigantes con mensajes como «varios cambios».</strong> No se pueden revisar ni revertir bien; divide por tema.</li>
+<li><strong>Pull requests eternos.</strong> Ramas abiertas semanas acumulan conflictos y pierden contexto; integra con frecuencia.</li>
+<li><strong>Revisión como ataque personal.</strong> Comentarios vagos o sarcásticos desalientan; critica el código con argumentos y ofrece alternativas.</li>
+<li><strong>Ignorar la revisión.</strong> Fusionar sin leer cuando otro pidió cambios rompe la confianza y deja pasar errores.</li>
+<li><strong>Sin changelog ni versiones.</strong> Quien usa el proyecto no sabe qué cambió ni si puede actualizar sin romper flujos.</li>
+<li><strong>Ocultar límites.</strong> Un README que presenta el proyecto como «seguro» o «completo» cuando falta autenticación o revisión engaña a quien confía en él.</li>
+<li><strong>Publicar datos personales en ejemplos.</strong> Usa datos inventados y correos en <code>example.invalid</code>; nunca copies registros reales en documentación o capturas.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Reescribe este mensaje de commit para que sea útil: <code>cambios</code>. Respuesta esperada: uno que diga el tema y el porqué, por ejemplo <code>fix(reservas): libera el cupo al cancelar una reserva</code>.</li>
+<li>Enumera los cuatro tipos de documentación de Diátaxis y da un ejemplo de cada uno para tu proyecto. Respuesta esperada: tutorial (primeros pasos), guía práctica (cómo importar datos), referencia (subcomandos), explicación (por qué se usa SQLite).</li>
+<li>Toma una función tuya sin docstring y escribe uno que explique parámetros, retorno y errores. Respuesta esperada: docstring breve y veraz; no debe redundar con el nombre ni prometer lo que no hace.</li>
+<li>Escribe tres comentarios de revisión para un cambio que añade una ruta HTTP sin validar el tamaño del cuerpo. Respuesta esperada: uno bloqueante sobre el límite de tamaño, uno que pida una prueba para el 413 y una sugerencia sobre el mensaje de error; todos específicos y con el porqué.</li>
+<li>¿Por qué un changelog no debe ser simplemente la salida de <code>git log</code>? Respuesta esperada: porque quien lo lee busca qué cambió en cada versión y su impacto, no la lista de commits internos.</li>
+<li>Explica qué información nunca debería aparecer en un README público. Respuesta esperada: credenciales, tokens, rutas personales, datos de personas reales, direcciones internas que faciliten ataques y cualquier información confidencial.</li>
+</ol>
+<p>Aplica estas ideas en el <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a> y revisa <a href="compilacion-despliegue-y-ci.html" class="enlace">Compilación, despliegue y CI</a> para automatizar las comprobaciones.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cómo decidirías si una decisión merece un ADR o basta un comentario en el código?</li>
+<li>¿Qué diferencia hay entre una guía de contribución y un código de conducta?</li>
+<li>¿Cómo documentarías una API para que otra persona pueda usarla sin leer el código fuente?</li>
+<li>¿Qué riesgos tiene copiar documentación generada por una herramienta sin revisarla?</li>
+<li>¿Cómo medirías si tu documentación sirve sin preguntar directamente a todas las personas que la usan?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La ficha se enfoca en documentación técnica y colaboración en repositorios Git; no cubre manuales de usuario extensos, documentación regulada ni gestión de proyectos de una organización grande.</li><li>Se mencionan GitHub y sus flujos como ejemplo; los principios aplican a otros hospedadores y a trabajo local con ramas.</li><li>Las plantillas son mínimas y deben adaptarse al tamaño del proyecto; un proyecto personal no necesita la burocracia de uno con decenas de colaboradores.</li><li>Los ejemplos usan datos y autores inventados; no se incluye información personal real ni credenciales.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Control de versiones</li><li>Haber leído Ingeniería de software o entender requisitos y diseño</li><li>Haber publicado o compartido algún proyecto pequeño</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li aria-current="step"><strong>Documentación y colaboración: README, commits, revisión de código y equipo</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La documentación es parte del producto, no un adorno que se escribe al final si sobra tiempo</li><li>Cada documento sirve a una necesidad: aprender, resolver, consultar o entender</li><li>Un buen mensaje de commit explica el porqué y facilita revertir o revisar</li><li>La revisión de código mejora el producto y comparte conocimiento; no es una auditoría punitiva</li><li>Los cambios pequeños, con un solo tema, son más fáciles de revisar y de corregir</li><li>El control de versiones, el changelog y las decisiones registradas conservan la memoria del proyecto</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — <a class="enlace" href="https://csed.acm.org/software-engineering/" rel="noopener noreferrer">https://csed.acm.org/software-engineering/</a></li><li>Diátaxis — «A systematic framework for technical documentation» — <a class="enlace" href="https://diataxis.fr/" rel="noopener noreferrer">https://diataxis.fr/</a></li><li>Write the Docs — «Guide» — <a class="enlace" href="https://www.writethedocs.org/guide/index.html" rel="noopener noreferrer">https://www.writethedocs.org/guide/index.html</a></li><li>Chacon y Straub — Pro Git (2.ª edición) — <a class="enlace" href="https://git-scm.com/book/es/v2" rel="noopener noreferrer">https://git-scm.com/book/es/v2</a></li><li>Conventional Commits — «Especificación de Conventional Commits» — <a class="enlace" href="https://www.conventionalcommits.org/es/v1.0.0/" rel="noopener noreferrer">https://www.conventionalcommits.org/es/v1.0.0/</a></li><li>Keep a Changelog — «Keep a Changelog» — <a class="enlace" href="https://keepachangelog.com/es-ES/1.1.0/" rel="noopener noreferrer">https://keepachangelog.com/es-ES/1.1.0/</a></li><li>Semantic Versioning — «Versionado Semántico 2.0.0» — <a class="enlace" href="https://semver.org/lang/es/" rel="noopener noreferrer">https://semver.org/lang/es/</a></li><li>GitHub Docs — «GitHub flow» — <a class="enlace" href="https://docs.github.com/es/get-started/using-github/github-flow" rel="noopener noreferrer">https://docs.github.com/es/get-started/using-github/github-flow</a></li><li>W3C — «Style Guide for Online Hypertext» — <a class="enlace" href="https://www.w3.org/Provider/Style/URI" rel="noopener noreferrer">https://www.w3.org/Provider/Style/URI</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="documentacion-y-colaboracion">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

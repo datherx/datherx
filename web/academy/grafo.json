@@ -45,7 +45,7 @@
       "nivel": "inicial",
       "estado": "propuesta",
       "fecha_revision": "2026-12-22",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2 y 3 tienen primera versión escrita; el nivel 4 sigue en diseño.",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita; la disciplina sigue en construcción y pendiente de revisión y prueba con estudiantes.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
@@ -325,6 +325,27 @@
       "ruta": "academy/colecciones-basicas.html"
     },
     {
+      "id": "compilacion-despliegue-y-ci",
+      "slug": "compilacion-despliegue-y-ci",
+      "titulo": "Compilación, despliegue y CI: de las fuentes a un artefacto verificable",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Construcción reproducible, empaquetado, versionado, despliegue e integración continua",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo convertir las fuentes de un proyecto en un artefacto reproducible, por qué fijar dependencias y versiones, cómo automatizar validaciones con integración continua, cómo desplegar un sitio estático o un servicio local con mínimos privilegios y cómo comprobar que lo publicado coincide con lo construido.",
+      "conceptos": [
+        "Un artefacto debe poder reconstruirse a partir de fuentes y versiones fijadas",
+        "La integración continua ejecuta validaciones automáticas sobre cada cambio",
+        "Separar configuración, secretos y código evita filtraciones y facilita el despliegue",
+        "Un despliegue seguro es repetible, verificable y reversible",
+        "Los permisos del pipeline y de las acciones externas son superficie de ataque",
+        "Publicar solo lo revisado y comparar hashes asegura que el sitio coincide con lo construido"
+      ],
+      "ruta": "academy/compilacion-despliegue-y-ci.html"
+    },
+    {
       "id": "complejidad-algoritmica",
       "slug": "complejidad-algoritmica",
       "titulo": "Complejidad algorítmica: contar operaciones y entender Big-O",
@@ -405,6 +426,27 @@
       "ruta": "academy/control-de-versiones.html"
     },
     {
+      "id": "documentacion-y-colaboracion",
+      "slug": "documentacion-y-colaboracion",
+      "titulo": "Documentación y colaboración: README, commits, revisión de código y equipo",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Documentación técnica, mensajes de commit, revisión de código y colaboración",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.",
+      "conceptos": [
+        "La documentación es parte del producto, no un adorno que se escribe al final si sobra tiempo",
+        "Cada documento sirve a una necesidad: aprender, resolver, consultar o entender",
+        "Un buen mensaje de commit explica el porqué y facilita revertir o revisar",
+        "La revisión de código mejora el producto y comparte conocimiento; no es una auditoría punitiva",
+        "Los cambios pequeños, con un solo tema, son más fáciles de revisar y de corregir",
+        "El control de versiones, el changelog y las decisiones registradas conservan la memoria del proyecto"
+      ],
+      "ruta": "academy/documentacion-y-colaboracion.html"
+    },
+    {
       "id": "escalas-mayores-y-menores",
       "slug": "escalas-mayores-y-menores",
       "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
@@ -423,6 +465,27 @@
         "Las tonalidades relativas comparten armadura; las paralelas comparten tónica"
       ],
       "ruta": "academy/escalas-mayores-y-menores.html"
+    },
+    {
+      "id": "etica-licencias-y-profesion",
+      "slug": "etica-licencias-y-profesion",
+      "titulo": "Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Ética profesional, privacidad, licencias de software y contenido, atribución y divulgación responsable",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo actuar con responsabilidad profesional en Informática, proteger la privacidad y la seguridad de las personas, distinguir software libre, código abierto y propietario, elegir y cumplir licencias de software, contenido y datos, atribuir fuentes y declarar el uso de IA.",
+      "conceptos": [
+        "La ética profesional busca minimizar daños y actuar con honestidad, justicia y responsabilidad",
+        "La privacidad exige minimizar datos, pedir consentimiento cuando corresponde y proteger lo recopilado",
+        "Sin licencia explícita, el código y el contenido tienen derechos reservados por defecto",
+        "Software libre y código abierto no son sinónimos exactos, aunque comparten libertades prácticas",
+        "Las licencias permisivas y las copyleft tienen reglas distintas de atribución y redistribución",
+        "La divulgación responsable de vulnerabilidades y la transparencia sobre la IA son deberes profesionales"
+      ],
+      "ruta": "academy/etica-licencias-y-profesion.html"
     },
     {
       "id": "funciones-y-modularidad",
@@ -445,6 +508,48 @@
       "ruta": "academy/funciones-y-modularidad.html"
     },
     {
+      "id": "graficos-e-interaccion",
+      "slug": "graficos-e-interaccion",
+      "titulo": "Gráficos e interacción: raster, vector, canvas, animación y rendimiento",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Gráficos 2D, SVG, canvas, animación con requestAnimationFrame, interacción y rendimiento",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.",
+      "conceptos": [
+        "Raster almacena píxeles; vector almacena formas y se escala sin perder definición",
+        "Canvas dibuja píxeles con JavaScript; SVG conserva un DOM de elementos accesible y escalable",
+        "Una animación fluida usa requestAnimationFrame y tiempo delta, no setInterval",
+        "Las animaciones deben pausarse cuando la pestaña está oculta y respetar prefers-reduced-motion",
+        "La interacción no puede depender solo del ratón: teclado y foco también deben funcionar",
+        "El rendimiento se mide: menos operaciones por cuadro y menos repintado suelen ganar"
+      ],
+      "ruta": "academy/graficos-e-interaccion.html"
+    },
+    {
+      "id": "hci-y-accesibilidad",
+      "slug": "hci-y-accesibilidad",
+      "titulo": "HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Interacción humano-computadora, usabilidad, accesibilidad WCAG y medición de contraste",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.",
+      "conceptos": [
+        "La usabilidad se evalúa con personas reales en tareas reales, no solo con opiniones del diseñador",
+        "La accesibilidad beneficia a personas con discapacidad y a cualquier persona en situaciones temporales o entornos limitados",
+        "WCAG 2.2 se organiza en cuatro principios (perceptible, operable, comprensible, robusto) y niveles A, AA y AAA",
+        "El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para texto grande y componentes de interfaz",
+        "El teclado, el foco visible, los nombres accesibles y la estructura semántica son requisitos básicos",
+        "Las herramientas automáticas detectan una parte de los problemas; la revisión humana sigue haciendo falta"
+      ],
+      "ruta": "academy/hci-y-accesibilidad.html"
+    },
+    {
       "id": "http-y-web-estatica",
       "slug": "http-y-web-estatica",
       "titulo": "HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación",
@@ -463,6 +568,48 @@
         "Publicar en un hosting estático exige probar antes, cuidar enlaces y no incluir secretos ni datos personales"
       ],
       "ruta": "academy/http-y-web-estatica.html"
+    },
+    {
+      "id": "ingenieria-de-software",
+      "slug": "ingenieria-de-software",
+      "titulo": "Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Requisitos, diseño, ciclos de vida, deuda técnica y mantenimiento",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.",
+      "conceptos": [
+        "El software es un sistema sociotécnico: personas, requisitos, código y operación cambian juntos",
+        "Un requisito útil es observable y verificable; una lista de deseos no sirve para decidir si está terminado",
+        "El diseño separa responsabilidades y permite cambiar una parte sin romper todo",
+        "Los ciclos de vida (cascada, iterativo, ágil) son marcos para gestionar riesgo, no dogmas",
+        "La deuda técnica es una decisión que se registra y se paga con criterio, no una excusa",
+        "Mantener cuesta más que escribir; legibilidad, pruebas y documentación son inversión"
+      ],
+      "ruta": "academy/ingenieria-de-software.html"
+    },
+    {
+      "id": "inteligencia-artificial-fundamentos",
+      "slug": "inteligencia-artificial-fundamentos",
+      "titulo": "Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Datos, aprendizaje supervisado, evaluación, sesgos, límites y IA generativa",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.",
+      "conceptos": [
+        "La inteligencia artificial abarca programas que realizan tareas asociadas a la inteligencia humana; no todos aprenden de datos",
+        "El aprendizaje supervisado aprende de ejemplos con etiquetas y debe evaluarse con datos no vistos",
+        "La exactitud sola engaña con clases desbalanceadas; precisión, recall, F1 y la matriz de confusión muestran más",
+        "El sobreajuste ocurre cuando el modelo memoriza los datos de entrenamiento y falla en datos nuevos",
+        "Los datos pueden contener sesgos históricos y los modelos pueden amplificarlos",
+        "La IA generativa predice secuencias probables; puede inventar y no verificarse a sí misma"
+      ],
+      "ruta": "academy/inteligencia-artificial-fundamentos.html"
     },
     {
       "id": "lenguajes-y-compilacion",
@@ -583,6 +730,27 @@
         "Los errores son información sobre el programa, no un veredicto sobre ti"
       ],
       "ruta": "academy/primer-programa-python.html"
+    },
+    {
+      "id": "pruebas-de-software",
+      "slug": "pruebas-de-software",
+      "titulo": "Pruebas de software: unitarias, integración, regresión y límites",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Pruebas unitarias, integración, regresión, cobertura y propiedades",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.",
+      "conceptos": [
+        "Una prueba compara el resultado observado con el resultado esperado en condiciones controladas",
+        "Las unitarias aíslan una unidad pequeña; las de integración comprueban piezas reales juntas",
+        "Las particiones de equivalencia y los valores frontera cubren más con menos casos",
+        "Las pruebas de regresión impiden que un error ya corregido vuelva",
+        "La cobertura mide líneas ejecutadas, no comportamientos verificados",
+        "Una prueba debe ser determinista, independiente y fallar por la razón correcta"
+      ],
+      "ruta": "academy/pruebas-de-software.html"
     },
     {
       "id": "pulso-compas-y-subdivision",
@@ -820,6 +988,27 @@
       "ruta": "academy/laboratorio-aislado-verificacion.html"
     },
     {
+      "id": "practica-accesibilidad-web",
+      "slug": "practica-accesibilidad-web",
+      "titulo": "Práctica — página de inscripción accesible y auditoría WCAG",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "HTML semántico, formulario accesible, contraste WCAG, teclado, reflujo y auditoría con evidencia",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.",
+      "conceptos": [
+        "El HTML semántico da estructura y roles que las tecnologías de apoyo pueden interpretar",
+        "Cada campo de formulario necesita una etiqueta visible asociada y errores descritos con texto",
+        "El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para componentes e indicadores de foco",
+        "Todo control debe funcionar con teclado, con foco visible y orden lógico",
+        "El diseño debe refluir sin desplazamiento horizontal a 320 px y soportar zoom del 200 %",
+        "Las herramientas automáticas detectan parte de los problemas; la revisión manual y con personas es necesaria"
+      ],
+      "ruta": "academy/practica-accesibilidad-web.html"
+    },
+    {
       "id": "practica-acidez-con-col-morada",
       "slug": "practica-acidez-con-col-morada",
       "titulo": "Práctica — medir acidez con col morada",
@@ -1030,6 +1219,27 @@
       "ruta": "academy/practica-primer-programa.html"
     },
     {
+      "id": "practica-pruebas-unitarias",
+      "slug": "practica-pruebas-unitarias",
+      "titulo": "Práctica — pruebas unitarias, cobertura y TDD en Python",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.",
+      "conceptos": [
+        "Una prueba prepara un estado, ejecuta una acción y compara el resultado con lo esperado",
+        "Las particiones de equivalencia y los valores frontera eligen casos útiles con pocos ejemplos",
+        "Las pruebas de error comprueban que una entrada inválida falla con la excepción correcta",
+        "Una prueba debe poder ejecutarse sola, en cualquier orden y sin depender del entorno",
+        "La cobertura mide líneas ejecutadas, no la calidad de las afirmaciones",
+        "En TDD se escribe primero una prueba que falla, luego el código mínimo y después se refactoriza"
+      ],
+      "ruta": "academy/practica-pruebas-unitarias.html"
+    },
+    {
       "id": "practica-red-local",
       "slug": "practica-red-local",
       "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
@@ -1128,6 +1338,27 @@
         "Una comparación justa cambia una variable a la vez y mantiene iguales las demás"
       ],
       "ruta": "academy/practica-velocidad-disolucion.html"
+    },
+    {
+      "id": "proyecto-integrador-informatica",
+      "slug": "proyecto-integrador-informatica",
+      "titulo": "Proyecto integrador de Informática — sistema local completo con calidad verificable",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Proyecto final integrador: requisitos, diseño, código, pruebas, documentación, CI, accesibilidad, seguridad y ética",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-22",
+      "resumen": "Proyecto final del piloto de Informática para construir, en una VM o entorno aislado, un sistema local completo de gestión de talleres y reservas (CLI o web local) con requisitos verificables, diseño documentado, validación estricta, SQLite, pruebas automatizadas, documentación, integración continua, accesibilidad si es web, licencia y presentación con rúbrica.",
+      "conceptos": [
+        "Un requisito se puede verificar con una prueba o una observación documentada",
+        "Separar dominio, persistencia e interfaz permite probar y cambiar cada parte sin romper las demás",
+        "SQLite con restricciones y transacciones protege la integridad de los datos",
+        "Una suite de pruebas unitarias, de integración y de sistema es la red de seguridad del proyecto",
+        "La accesibilidad y la seguridad son requisitos, no extras al final",
+        "Documentación, versiones, licencia y una presentación honesta hacen que el trabajo sea evaluable y mantenible"
+      ],
+      "ruta": "academy/proyecto-integrador-informatica.html"
     },
     {
       "id": "proyecto-nivel-1",
@@ -1655,6 +1886,62 @@
       "destino_slug": "informatica-mapa"
     },
     {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "ingenieria-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "ingenieria-de-software"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "pruebas-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "documentacion-y-colaboracion",
+      "tipo": "prerrequisito",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "documentacion-y-colaboracion"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "http-y-web-estatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "compilacion-despliegue-y-ci",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "compilacion-despliegue-y-ci",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
       "origen": "complejidad-algoritmica",
       "destino": "algoritmos-y-pseudocodigo",
       "tipo": "prerrequisito",
@@ -1816,6 +2103,48 @@
       "destino_slug": "proyecto-nivel-1"
     },
     {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "ingenieria-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "ingenieria-de-software"
+    },
+    {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "compilacion-despliegue-y-ci",
+      "tipo": "relacionado_con",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "compilacion-despliegue-y-ci"
+    },
+    {
+      "origen": "documentacion-y-colaboracion",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "documentacion-y-colaboracion",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
       "origen": "escalas-mayores-y-menores",
       "destino": "pulso-compas-y-subdivision",
       "tipo": "relacionado_con",
@@ -1837,6 +2166,62 @@
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "investigar-y-verificar",
+      "tipo": "prerrequisito",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "documentacion-y-colaboracion",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "documentacion-y-colaboracion"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "etica-licencias-y-profesion",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-licencias-y-profesion",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
       "origen": "funciones-y-modularidad",
       "destino": "control-de-flujo",
       "tipo": "prerrequisito",
@@ -1856,6 +2241,90 @@
       "tipo": "amplia",
       "origen_slug": "funciones-y-modularidad",
       "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "graficos-e-interaccion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "graficos-e-interaccion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "graficos-e-interaccion",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "graficos-e-interaccion",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "graficos-e-interaccion",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "graficos-e-interaccion",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "graficos-e-interaccion",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "graficos-e-interaccion",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "graficos-e-interaccion",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "graficos-e-interaccion",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "practica-accesibilidad-web",
+      "tipo": "relacionado_con",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "practica-accesibilidad-web"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "graficos-e-interaccion",
+      "tipo": "relacionado_con",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "graficos-e-interaccion"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "hci-y-accesibilidad",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "hci-y-accesibilidad",
+      "destino_slug": "proyecto-integrador-informatica"
     },
     {
       "origen": "http-y-web-estatica",
@@ -1905,6 +2374,118 @@
       "tipo": "relacionado_con",
       "origen_slug": "http-y-web-estatica",
       "destino_slug": "academy-sin-backend"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "paradigmas-de-programacion",
+      "tipo": "prerrequisito",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "paradigmas-de-programacion"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "dos-versiones-mismo-archivo",
+      "tipo": "relacionado_con",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "dos-versiones-mismo-archivo"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "pruebas-de-software",
+      "tipo": "relacionado_con",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "documentacion-y-colaboracion",
+      "tipo": "relacionado_con",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "documentacion-y-colaboracion"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "ingenieria-de-software",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "ingenieria-de-software",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "representacion-de-datos",
+      "tipo": "prerrequisito",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "colecciones-basicas",
+      "tipo": "prerrequisito",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "colecciones-basicas"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "relacionado_con",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "inteligencia-artificial-fundamentos",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "inteligencia-artificial-fundamentos",
+      "destino_slug": "proyecto-integrador-informatica"
     },
     {
       "origen": "lenguajes-y-compilacion",
@@ -2192,6 +2773,83 @@
       "tipo": "relacionado_con",
       "origen_slug": "primer-programa-python",
       "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "ingenieria-de-software",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "ingenieria-de-software"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "paradigmas-de-programacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "paradigmas-de-programacion"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "practica-pruebas-unitarias",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "practica-pruebas-unitarias"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "pruebas-de-software",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "pruebas-de-software",
+      "destino_slug": "proyecto-integrador-informatica"
     },
     {
       "origen": "pulso-compas-y-subdivision",
@@ -2607,6 +3265,55 @@
       "destino_slug": "recurso-compartido-arranque"
     },
     {
+      "origen": "practica-accesibilidad-web",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "http-y-web-estatica",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "http-y-web-estatica",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "http-y-web-estatica"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "graficos-e-interaccion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "graficos-e-interaccion"
+    },
+    {
+      "origen": "practica-accesibilidad-web",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-accesibilidad-web",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
       "origen": "practica-acidez-con-col-morada",
       "destino": "laboratorio-aislado-verificacion",
       "tipo": "aplicacion_de",
@@ -2943,6 +3650,69 @@
       "destino_slug": "proyecto-nivel-1"
     },
     {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "pruebas-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "funciones-y-modularidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "funciones-y-modularidad"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "control-de-flujo",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "control-de-flujo"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "pruebas-de-software",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "practica-primer-programa",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "practica-primer-programa"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "practica-pruebas-unitarias",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-pruebas-unitarias",
+      "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
       "origen": "practica-red-local",
       "destino": "redes-tcp-ip",
       "tipo": "prerrequisito",
@@ -3153,6 +3923,160 @@
       "destino_slug": "practica-densidad-con-agua"
     },
     {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "ingenieria-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "ingenieria-de-software"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "pruebas-de-software",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "documentacion-y-colaboracion",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "documentacion-y-colaboracion"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "compilacion-despliegue-y-ci",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "compilacion-despliegue-y-ci"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "control-de-versiones",
+      "tipo": "prerrequisito",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "ingenieria-de-software",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "ingenieria-de-software"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "pruebas-de-software",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "pruebas-de-software"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "documentacion-y-colaboracion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "documentacion-y-colaboracion"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "compilacion-despliegue-y-ci",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "compilacion-despliegue-y-ci"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "proyecto-nivel-1",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "proyecto-nivel-2",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "proyecto-nivel-3",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "practica-pruebas-unitarias",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "practica-pruebas-unitarias"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "practica-accesibilidad-web",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "practica-accesibilidad-web"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "proyecto-integrador-informatica",
+      "destino": "graficos-e-interaccion",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-integrador-informatica",
+      "destino_slug": "graficos-e-interaccion"
+    },
+    {
       "origen": "proyecto-nivel-1",
       "destino": "informatica-mapa",
       "tipo": "parte_de",
@@ -3361,6 +4285,13 @@
       "tipo": "relacionado_con",
       "origen_slug": "proyecto-nivel-3",
       "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "proyecto-nivel-3",
+      "destino": "proyecto-integrador-informatica",
+      "tipo": "relacionado_con",
+      "origen_slug": "proyecto-nivel-3",
+      "destino_slug": "proyecto-integrador-informatica"
     }
   ]
 }

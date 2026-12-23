@@ -1,11 +1,12 @@
 # Diseño de la disciplina piloto: Informática
 
-> **Estado:** diseño aprobado por delegación del usuario y Bloques A, B y C
-> (niveles 1, 2 y 3) escritos en local el 2026-12-22: 1 mapa, 26 fichas de
-> disciplina, 7 prácticas y 3 proyectos (37 artículos nuevos). Todo sigue
-> **sin push y sin publicar**; el nivel 4 solo está diseñado. Los Bloques A y B
-> quedaron en commits locales (`138a5d2` y `0b73f86`); el Bloque C se valida y
-> se commitea aparte en local. Objetivo: definir qué significa «Informática
+> **Estado:** diseño aprobado por delegación del usuario y Bloques A, B, C y D
+> (niveles 1 a 4) escritos en local el 2026-12-22: 1 mapa, 34 fichas de
+> disciplina, 9 prácticas y 4 proyectos (3 de nivel y 1 integrador), más los 5
+> casos/conexión previos: 53 artículos de Informática (el Bloque D suma 11).
+> Todo sigue **sin push y sin publicar**. Los Bloques A, B y C quedaron en
+> commits locales (`138a5d2`, `0b73f86` y `1891933`); el Bloque D se valida y se
+> commitea aparte en local. Objetivo: definir qué significa «Informática
 > completa» en DatherX Academia y qué falta para llegar ahí con honestidad.
 
 ## 1. Decisión de alcance
@@ -168,7 +169,7 @@ al crear la ficha.
   (CLI o web local) con requisitos, diseño, código, pruebas, documentación,
   seguridad y presentación; rúbrica explícita.
 
-**Resumen:** 34 fichas de disciplina, 9 prácticas y 5 proyectos (4 de nivel +
+**Resumen:** 34 fichas de disciplina, 9 prácticas y 4 proyectos (3 de nivel +
 1 integrador), más las fichas de entrada y los 5 casos/conexión existentes.
 
 ## 5. Estándar de contenido
@@ -221,8 +222,13 @@ Se considera completa solo cuando:
    servicio local con SQLite, concurrencia y bitácora encadenada con hashes);
    pendiente revisión competente y prueba con estudiantes.
 5. **Bloque D — Nivel 4 y cierre:** 8 fichas + 2 prácticas + integrador.
+   *Estado 22-12-2026:* escrito y validado en local (con `practica-pruebas-unitarias`,
+   `practica-accesibilidad-web` y `proyecto-integrador-informatica`, además de las
+   8 fichas del Nivel 4); pendiente revisión competente y prueba con estudiantes.
 6. **Auditoría final de cobertura** y, con autorización expresa, commit/push y
-   publicación de la marca «completa».
+   publicación de la marca «completa». El contenido de los cuatro bloques está
+   escrito, pero la disciplina sigue «en construcción» hasta cumplir los
+   criterios de la sección 6.
 
 Cada bloque se trabaja en local, se valida con las herramientas del repo y no se
 publica ni se hace push sin autorización; los commits locales forman parte del

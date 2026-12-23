@@ -164,6 +164,56 @@
       "ruta": "academy/laboratorio-aislado-verificacion.html"
     },
     {
+      "id": "practica-accesibilidad-web",
+      "slug": "practica-accesibilidad-web",
+      "titulo": "Práctica — página de inscripción accesible y auditoría WCAG",
+      "disciplina": "Informática",
+      "tema": "HTML semántico, formulario accesible, contraste WCAG, teclado, reflujo y auditoría con evidencia",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.",
+      "fundamentos": [
+        "El HTML semántico da estructura y roles que las tecnologías de apoyo pueden interpretar",
+        "Cada campo de formulario necesita una etiqueta visible asociada y errores descritos con texto",
+        "El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para componentes e indicadores de foco",
+        "Todo control debe funcionar con teclado, con foco visible y orden lógico",
+        "El diseño debe refluir sin desplazamiento horizontal a 320 px y soportar zoom del 200 %",
+        "Las herramientas automáticas detectan parte de los problemas; la revisión manual y con personas es necesaria"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "hci-y-accesibilidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "hci-y-accesibilidad"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "http-y-web-estatica"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "graficos-e-interaccion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-integrador-informatica"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-accesibilidad-web.md",
+      "ruta": "academy/practica-accesibilidad-web.html"
+    },
+    {
       "id": "practica-acidez-con-col-morada",
       "slug": "practica-acidez-con-col-morada",
       "titulo": "Práctica — medir acidez con col morada",
@@ -577,6 +627,64 @@
       "ruta": "academy/practica-primer-programa.html"
     },
     {
+      "id": "practica-pruebas-unitarias",
+      "slug": "practica-pruebas-unitarias",
+      "titulo": "Práctica — pruebas unitarias, cobertura y TDD en Python",
+      "disciplina": "Informática",
+      "tema": "Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Práctica guiada para escribir un módulo de cálculo de totales con reglas de validación y redondeo, probarlo con unittest usando casos normales, límite y de error, comprobar que las pruebas detectan un error introducido a propósito y agregar una función nueva siguiendo el ciclo rojo-verde-refactor de TDD.",
+      "fundamentos": [
+        "Una prueba prepara un estado, ejecuta una acción y compara el resultado con lo esperado",
+        "Las particiones de equivalencia y los valores frontera eligen casos útiles con pocos ejemplos",
+        "Las pruebas de error comprueban que una entrada inválida falla con la excepción correcta",
+        "Una prueba debe poder ejecutarse sola, en cualquier orden y sin depender del entorno",
+        "La cobertura mide líneas ejecutadas, no la calidad de las afirmaciones",
+        "En TDD se escribe primero una prueba que falla, luego el código mínimo y después se refactoriza"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "pruebas-de-software"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "funciones-y-modularidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-flujo"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "pruebas-de-software"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-primer-programa"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-integrador-informatica"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-pruebas-unitarias.md",
+      "ruta": "academy/practica-pruebas-unitarias.html"
+    },
+    {
       "id": "practica-red-local",
       "slug": "practica-red-local",
       "titulo": "Práctica — red local en loopback: sockets TCP y HTTP estático",
@@ -802,6 +910,116 @@
       "ruta": "academy/practica-velocidad-disolucion.html"
     },
     {
+      "id": "proyecto-integrador-informatica",
+      "slug": "proyecto-integrador-informatica",
+      "titulo": "Proyecto integrador de Informática — sistema local completo con calidad verificable",
+      "disciplina": "Informática",
+      "tema": "Proyecto final integrador: requisitos, diseño, código, pruebas, documentación, CI, accesibilidad, seguridad y ética",
+      "nivel": "profundo",
+      "estado": "verificado",
+      "resumen": "Proyecto final del piloto de Informática para construir, en una VM o entorno aislado, un sistema local completo de gestión de talleres y reservas (CLI o web local) con requisitos verificables, diseño documentado, validación estricta, SQLite, pruebas automatizadas, documentación, integración continua, accesibilidad si es web, licencia y presentación con rúbrica.",
+      "fundamentos": [
+        "Un requisito se puede verificar con una prueba o una observación documentada",
+        "Separar dominio, persistencia e interfaz permite probar y cambiar cada parte sin romper las demás",
+        "SQLite con restricciones y transacciones protege la integridad de los datos",
+        "Una suite de pruebas unitarias, de integración y de sistema es la red de seguridad del proyecto",
+        "La accesibilidad y la seguridad son requisitos, no extras al final",
+        "Documentación, versiones, licencia y una presentación honesta hacen que el trabajo sea evaluable y mantenible"
+      ],
+      "relaciones": [
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "ingenieria-de-software"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "pruebas-de-software"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "documentacion-y-colaboracion"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "compilacion-despliegue-y-ci"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "hci-y-accesibilidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "etica-licencias-y-profesion"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "ingenieria-de-software"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "pruebas-de-software"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "documentacion-y-colaboracion"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "compilacion-despliegue-y-ci"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "hci-y-accesibilidad"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "etica-licencias-y-profesion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-1"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-2"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-nivel-3"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-pruebas-unitarias"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-accesibilidad-web"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "inteligencia-artificial-fundamentos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "graficos-e-interaccion"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-integrador-informatica.md",
+      "ruta": "academy/proyecto-integrador-informatica.html"
+    },
+    {
       "id": "proyecto-nivel-1",
       "slug": "proyecto-nivel-1",
       "titulo": "Proyecto de Nivel 1 — contador de texto por línea de comandos",
@@ -980,6 +1198,10 @@
         {
           "tipo": "relacionado_con",
           "destino": "proyecto-nivel-2"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "proyecto-integrador-informatica"
         }
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-3.md",

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites — DatherX Academia</title>
+<meta name="description" content="Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/inteligencia-artificial-fundamentos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/inteligencia-artificial-fundamentos.html">
+<meta property="og:title" content="Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites — DatherX Academia">
+<meta property="og:description" content="Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites — DatherX Academia">
+<meta name="twitter:description" content="Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="genealogia.html">Genealogía</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="linea-temporal.html">Línea temporal</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a href="vision.html">Visión (56)</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Datos, aprendizaje supervisado, evaluación, sesgos, límites y IA generativa</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</h1>
+    <p class="entrada">Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Datos, aprendizaje supervisado, evaluación, sesgos, límites y IA generativa</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 11 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/inteligencia-artificial-fundamentos.md" rel="noopener noreferrer">academy/fichas/disciplinas/inteligencia-artificial-fundamentos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/inteligencia-artificial-fundamentos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#que-es-y-que-no-es-la-inteligencia-artificial">Qué es y qué no es la inteligencia artificial</a></li><li><a href="#datos-caracteristicas-y-etiquetas">Datos, características y etiquetas</a></li><li><a href="#ejemplo-trabajado-k-nn-con-datos-inventados">Ejemplo trabajado: k-NN con datos inventados</a></li><li><a href="#sesgos-privacidad-y-responsabilidad">Sesgos, privacidad y responsabilidad</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás distinguir sistemas basados en reglas de sistemas que aprenden de datos, entrenar y evaluar un clasificador sencillo con Python estándar, interpretar exactitud, precisión, recall y matriz de confusión, explicar qué es el sobreajuste y por qué la exactitud puede engañar en clases desbalanceadas, y reconocer sesgos, límites y riesgos de la IA generativa.</p>
+<h2 id="que-es-y-que-no-es-la-inteligencia-artificial">Qué es y qué no es la inteligencia artificial</h2>
+<p>La <strong>inteligencia artificial</strong> (IA) es el campo de la Informática que estudia programas capaces de realizar tareas asociadas con la inteligencia humana: reconocer patrones, clasificar, planear, entender lenguaje o recomendar. No toda IA «aprende» de datos:</p>
+<ul>
+<li>Un <strong>sistema basado en reglas</strong> sigue condiciones escritas por personas: «si la humedad es menor a 30 % y la luz es mayor a 60 %, recomendar regar». Es predecible y explicable, pero cuesta mantenerlo cuando las situaciones se vuelven complejas.</li>
+<li>El <strong>aprendizaje automático</strong> (<em>machine learning</em>) construye un modelo a partir de ejemplos. En lugar de escribir todas las reglas, se le muestran datos históricos con su resultado y el modelo ajusta sus parámetros para predecir casos nuevos.</li>
+</ul>
+<p>Tipos principales de aprendizaje automático:</p>
+<div class="tabla-env"><table><thead><tr><th>Tipo</th><th>Qué tiene</th><th>Ejemplo sencillo</th></tr></thead><tbody><tr><td>Supervisado</td><td>Ejemplos con etiqueta conocida</td><td>Clasificar si un correo es spam o no; predecir el precio de una casa</td></tr><tr><td>No supervisado</td><td>Datos sin etiqueta</td><td>Agrupar clientes por comportamiento similar; encontrar temas en textos</td></tr><tr><td>Por refuerzo</td><td>Un agente actúa y recibe recompensas o castigos</td><td>Un programa que aprende a jugar un juego</td></tr></tbody></table></div>
+<p>En esta ficha trabajamos <strong>aprendizaje supervisado</strong> con un clasificador k-NN (k vecinos más cercanos), porque no requiere bibliotecas externas y deja ver el proceso completo: datos, entrenamiento, predicción, evaluación y errores. La idea de k-NN es intuitiva: para predecir un caso nuevo, busca los <code>k</code> ejemplos de entrenamiento más cercanos (según una medida de distancia) y vota con la etiqueta mayoritaria.</p>
+<h2 id="datos-caracteristicas-y-etiquetas">Datos, características y etiquetas</h2>
+<p>Un conjunto de datos supervisado se organiza en ejemplos (filas) y <strong>características</strong> o variables (columnas), más la <strong>etiqueta</strong> que queremos predecir. Para un sistema inventado de riego:</p>
+<ul>
+<li>Características: <code>humedad</code> (0-100) y <code>luz</code> (0-100).</li>
+<li>Etiqueta: <code>regar</code> (1 = conviene regar, 0 = esperar).</li>
+</ul>
+<p>La calidad de los datos importa más que la sofisticación del modelo:</p>
+<ul>
+<li><strong>Representatividad:</strong> ¿los ejemplos se parecen a los casos donde se usará el modelo? Un modelo entrenado con un solo tipo de planta no sirve para todas.</li>
+<li><strong>Etiquetas correctas:</strong> si quien etiquetó se equivocó o tenía criterios inconsistentes, el modelo aprenderá esos errores.</li>
+<li><strong>Valores faltantes o atípicos:</strong> un sensor descompuesto que marca 999 puede distorsionar todo.</li>
+<li><strong>Fuga de información:</strong> incluir una característica que en realidad depende del resultado (por ejemplo, «el jardinero ya regó» para predecir si hay que regar) da métricas altísimas que no se sostienen en la práctica.</li>
+<li><strong>Escalas:</strong> si una característica va de 0 a 1 000 000 y otra de 0 a 1, la distancia se decide por la primera; normaliza o estandariza cuando uses métodos basados en distancia (el ejemplo usa dos escalas parecidas de 0 a 100 para evitar ese efecto).</li>
+</ul>
+<h3 id="dividir-antes-de-evaluar">Dividir antes de evaluar</h3>
+<p>Nunca se evalúa un modelo con los mismos ejemplos con los que se entrenó: un modelo puede memorizar y parecer perfecto. Se separan los datos en:</p>
+<ul>
+<li><strong>Entrenamiento:</strong> se usa para ajustar el modelo (al k-NN le «entrena» guardar los ejemplos).</li>
+<li><strong>Prueba:</strong> se reserva desde el inicio y solo se usa para medir el desempeño final en casos no vistos.</li>
+<li><strong>Validación:</strong> (cuando hay que elegir hiperparámetros, como <code>k</code>) una tercera partición o validación cruzada sobre el entrenamiento.</li>
+</ul>
+<p>Si ajustas <code>k</code> mirando repetidamente la partición de prueba, terminas sobreajustando también la prueba. La evaluación final debe ser sobre datos que no participaron en ninguna decisión.</p>
+<h2 id="ejemplo-trabajado-k-nn-con-datos-inventados">Ejemplo trabajado: k-NN con datos inventados</h2>
+<p>Crea una carpeta temporal y guarda <code>riego.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;k-NN simple con dos características y datos inventados de sensores.&quot;&quot;&quot;
+from math import dist
+
+ENTRENAMIENTO = [
+    ((20, 80), 1),
+    ((25, 75), 1),
+    ((30, 70), 1),
+    ((35, 65), 1),
+    ((70, 80), 0),
+    ((75, 60), 0),
+    ((80, 70), 0),
+    ((60, 20), 0),
+    ((65, 15), 0),
+]
+
+PRUEBA = [
+    ((28, 72), 1),
+    ((33, 68), 1),
+    ((72, 55), 0),
+    ((62, 18), 0),
+    ((55, 30), 0),
+    ((78, 40), 0),
+]
+
+
+def predecir(entrenamiento, x, k=3):
+    vecinos = sorted(entrenamiento, key=lambda par: dist(x, par[0]))[:k]
+    votos = sum(etiqueta for _, etiqueta in vecinos)
+    return 1 if votos * 2 &gt; k else 0
+
+
+def evaluar(entrenamiento, prueba, k=3):
+    aciertos = 0
+    tp = fp = fn = tn = 0
+    for x, real in prueba:
+        pred = predecir(entrenamiento, x, k)
+        aciertos += int(pred == real)
+        if pred == 1 and real == 1:
+            tp += 1
+        elif pred == 1 and real == 0:
+            fp += 1
+        elif pred == 0 and real == 1:
+            fn += 1
+        else:
+            tn += 1
+    return {
+        &quot;exactitud&quot;: aciertos / len(prueba),
+        &quot;tp&quot;: tp, &quot;fp&quot;: fp, &quot;fn&quot;: fn, &quot;tn&quot;: tn,
+    }
+
+
+if __name__ == &quot;__main__&quot;:
+    for k in (1, 3, 5):
+        r = evaluar(ENTRENAMIENTO, PRUEBA, k)
+        print(f&quot;k={k}: exactitud={r[&#x27;exactitud&#x27;]:.2f} tp={r[&#x27;tp&#x27;]} fp={r[&#x27;fp&#x27;]} fn={r[&#x27;fn&#x27;]} tn={r[&#x27;tn&#x27;]}&quot;)
+    print(&quot;Predicción de (22, 78):&quot;, predecir(ENTRENAMIENTO, (22, 78), 3))</code></pre>
+<p>Ejecuta:</p>
+<pre><code class="language-sh">python3 riego.py</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">k=1: exactitud=1.00 tp=2 fp=0 fn=0 tn=4
+k=3: exactitud=1.00 tp=2 fp=0 fn=0 tn=4
+k=5: exactitud=1.00 tp=2 fp=0 fn=0 tn=4
+Predicción de (22, 78): 1</code></pre>
+<p>Con estos datos tan limpios y separados, todos los valores de <code>k</code> aciertan. En un problema real las clases suelen solaparse y <code>k</code> cambia el resultado: un <code>k</code> muy pequeño es sensible al ruido; uno muy grande suaviza demasiado y puede sesgarse hacia la clase mayoritaria. Elegir <code>k</code> con datos de validación y no con la prueba es parte del oficio.</p>
+<h3 id="exactitud-precision-recall-y-f1">Exactitud, precisión, recall y F1</h3>
+<p>Con la matriz de confusión se calculan métricas más informativas:</p>
+<ul>
+<li><strong>Exactitud:</strong> <code>(tp + tn) / total</code>. Proporción de aciertos; puede engañar si las clases están desbalanceadas.</li>
+<li><strong>Precisión:</strong> <code>tp / (tp + fp)</code>. De lo que el modelo dijo que era positivo, ¿cuánto lo era?</li>
+<li><strong>Recall (sensibilidad):</strong> <code>tp / (tp + fn)</code>. De los positivos reales, ¿cuántos detectó?</li>
+<li><strong>F1:</strong> media armónica de precisión y recall: <code>2 * (precisión * recall) / (precisión + recall)</code>. Útil cuando ambas importan y las clases están desbalanceadas.</li>
+</ul>
+<p>Ejemplo de por qué la exactitud engaña: si en 100 casos solo 10 requieren riego, un modelo que <strong>siempre</strong> responde «esperar» acierta 90 de 100 (exactitud 90 %), pero su recall para «regar» es 0: no detecta ningún caso que importaba. Para un sistema real hay que decidir qué error es más costoso: un falso negativo (no regar cuando hacía falta) o un falso positivo (regar de más). Esa decisión es del dominio y de las personas, no de la métrica.</p>
+<p>La <strong>validación cruzada</strong> (por ejemplo, dividir los datos en 5 pliegues, entrenar con 4 y evaluar con el restante, rotando) da una estimación más estable cuando hay pocos datos. <code>scikit-learn</code> ofrece <code>train_test_split</code>, <code>cross_val_score</code>, <code>confusion_matrix</code> y <code>classification_report</code>; cuando el proyecto crece, conviene usar estas herramientas y no reimplementar todo.</p>
+<h3 id="sobreajuste-y-sesgo">Sobreajuste y sesgo</h3>
+<ul>
+<li><strong>Sobreajuste:</strong> el modelo va muy bien en entrenamiento y mal en datos nuevos; en k-NN ocurre con <code>k=1</code> y datos ruidosos, porque memoriza excepciones.</li>
+<li><strong>Subajuste:</strong> el modelo es demasiado simple para capturar el patrón; falla tanto en entrenamiento como en prueba.</li>
+<li><strong>Sesgo inductivo:</strong> todo modelo hace suposiciones (k-NN supone que casos parecidos tienen etiquetas parecidas y que la distancia elegida es significativa).</li>
+<li><strong>Datos sesgados:</strong> si el conjunto histórico excluyó a cierto grupo o tiene etiquetas injustas, el modelo aprende y puede amplificar ese sesgo. Un modelo «objetivo» entrenado con datos sesgados no es neutral. Revisa la representación de los grupos, las etiquetas, las métricas por subgrupo y el contexto de uso.</li>
+</ul>
+<h2 id="sesgos-privacidad-y-responsabilidad">Sesgos, privacidad y responsabilidad</h2>
+<p>La IA no es solo un problema de algoritmos. Antes de entrenar o desplegar un modelo, pregunta:</p>
+<ol>
+<li><strong>¿Para qué y para quién?</strong> ¿Qué decisión apoya? ¿Podría alguien salir perjudicado?</li>
+<li><strong>¿Qué datos se usan?</strong> ¿Tenían consentimiento? ¿Son necesarios todos? ¿Se pueden minimizar o anonimizar? La anonimización no es infalible: cruzando datos se puede reidentificar a personas.</li>
+<li><strong>¿Qué errores son aceptables?</strong> Un falso positivo y un falso negativo no cuestan lo mismo en salud, crédito, educación o seguridad.</li>
+<li><strong>¿Cómo se explica y revisa?</strong> ¿Puede una persona afectada impugnar una decisión? ¿Hay auditoría de los datos y del modelo?</li>
+<li><strong>¿Qué pasa al cambiar el contexto?</strong> Un modelo entrenado en una población o época puede degradarse en otra; hace falta monitoreo y actualización responsable.</li>
+</ol>
+<p>Documentar el modelo ayuda: una <strong>model card</strong> resume uso previsto, datos de entrenamiento, métricas por grupo, límites y consideraciones éticas; una <strong>datasheet</strong> describe el conjunto de datos: origen, composición, recolección, consentimiento, sesgos conocidos y usos recomendados. El <strong>AI Risk Management Framework</strong> del NIST organiza el riesgo en funciones como gobernar, mapear, medir y gestionar. Para un proyecto pequeño, basta empezar por escribir el propósito, los datos, las métricas, los errores conocidos y lo que el sistema <strong>no</strong> debe hacer.</p>
+<h3 id="ia-generativa-y-modelos-de-lenguaje">IA generativa y modelos de lenguaje</h3>
+<p>Los modelos de lenguaje grandes generan texto prediciendo la siguiente pieza (token) más probable a partir de patrones aprendidos de enormes corpus. Eso los hace útiles para redactar, resumir o programar, pero también explica sus límites:</p>
+<ul>
+<li><strong>Pueden inventar</strong> datos, citas o código que parece plausible pero es falso (alucinaciones). Un texto fluido no es una fuente verificable.</li>
+<li><strong>No verifican por sí mismos:</strong> que el modelo diga que algo es cierto no es evidencia; hay que comprobar con fuentes o ejecutando código.</li>
+<li><strong>Reproducen sesgos</strong> presentes en los datos de entrenamiento y pueden reforzar estereotipos.</li>
+<li><strong>Privacidad:</strong> no introduzcas datos personales, secretos ni material confidencial en servicios externos sin autorización y sin conocer cómo se usan y retienen las conversaciones.</li>
+<li><strong>Autoría y responsabilidad:</strong> si usas IA para escribir código o un texto, decláralo y asegúrate de poder explicar y sostener lo entregado.</li>
+</ul>
+<p>En esta misma Academia, la IA es <strong>opcional</strong>: un proveedor externo solo puede proponer un borrador en estado <code>propuesta</code> tras el consentimiento y nunca valida afirmaciones. El flujo está documentado en <a href="arquitectura.html" class="enlace">Arquitectura</a>. Es un ejemplo del principio: la IA puede ayudar a redactar o generar ideas, pero la verificación, la decisión y la responsabilidad son humanas.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Evaluar con los datos de entrenamiento.</strong> Da métricas optimistas; separa siempre prueba y entrenamiento, y no ajustes con la prueba.</li>
+<li><strong>Mirar solo la exactitud.</strong> Con clases desbalanceadas, un modelo inútil puede parecer bueno; usa matriz de confusión, precisión, recall y F1, y métricas por grupo.</li>
+<li><strong>Confundir correlación con causalidad.</strong> Un modelo que predice bien no demuestra que una variable cause el resultado ni que intervenir en ella lo cambie.</li>
+<li><strong>Ignorar la calidad y el sesgo de los datos.</strong> Un algoritmo limpio sobre datos sesgados produce decisiones sesgadas; revisa origen, etiquetas y grupos afectados.</li>
+<li><strong>Elegir el modelo por moda.</strong> Para un problema pequeño y explicable, reglas o un método simple pueden ser mejores que una red profunda; empieza simple.</li>
+<li><strong>No documentar límites.</strong> Quien usa el sistema debe saber para qué no sirve y con qué datos puede fallar.</li>
+<li><strong>Tratar la salida de un LLM como verdad.</strong> Puede inventar; verifica con fuentes, ejecuta el código y contrasta.</li>
+<li><strong>Exponer datos personales o secretos en servicios de IA.</strong> Aplica minimización, permisos y consentimiento; si no es necesario, no lo envíes.</li>
+<li><strong>Creer que la anonimización es irreversible.</strong> Combinar datos puede reidentificar a personas; reduce y protege la información sensible.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta <code>riego.py</code> y cambia <code>k=1</code> por <code>k=9</code> (usa todos los vecinos). ¿Qué predice para <code>(22, 78)</code> y por qué? Respuesta esperada: con 9 vecinos hay 4 positivos y 5 negativos; la votación da 0 porque la mayoría de entrenamiento es negativa; el ejemplo muestra que un <code>k</code> grande suaviza y puede sesgarse a la clase mayoritaria.</li>
+<li>Con un conjunto de 100 casos donde 5 son positivos, un modelo que siempre predice negativo tiene exactitud 95 %. Calcula su recall y explica el problema. Respuesta esperada: recall = 0 / 5 = 0; la exactitud no refleja que no detecta ningún positivo.</li>
+<li>Escribe la matriz de confusión para 10 casos: 3 positivos detectados, 1 falso positivo, 2 falsos negativos y 4 negativos correctos. Calcula precisión y recall. Respuesta esperada: precisión = 3/(3+1) = 0.75; recall = 3/(3+2) = 0.60; exactitud = 7/10 = 0.70.</li>
+<li>¿Qué es el sobreajuste y cómo lo detectarías en k-NN? Respuesta esperada: buen desempeño en entrenamiento y peor en prueba; con <code>k</code> muy pequeño y ruido, el modelo memoriza excepciones y falla en casos nuevos.</li>
+<li>Enumera tres riesgos de usar un chatbot para estudiar o programar y una medida para cada uno. Respuesta esperada: inventar datos (verificar con fuentes), sesgo (contrastar y revisar grupos), privacidad (no enviar datos personales); también código inseguro (revisar y probar).</li>
+<li>¿Por qué un modelo entrenado con datos históricos puede ser injusto aunque el algoritmo no use el grupo de personas de forma explícita? Respuesta esperada: porque puede usar variables correlacionadas con el grupo y reproducir sesgos históricos de etiquetas o de recolección.</li>
+</ol>
+<p>Aplica estas ideas en el <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a> si decides incluir una función de recomendación o clasificación: documenta datos, métricas, límites y riesgos. Revisa también <a href="etica-licencias-y-profesion.html" class="enlace">Ética, licencias y profesión</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre un sistema basado en reglas y uno que aprende de datos, y cuándo preferirías el primero?</li>
+<li>¿Cómo elegirías el umbral de una decisión cuando un falso negativo es mucho más costoso que un falso positivo?</li>
+<li>¿Qué preguntas harías antes de aceptar un modelo entrenado por otra persona?</li>
+<li>¿Cómo se puede auditar un modelo para detectar sesgos por grupo sin acceder a datos personales?</li>
+<li>¿Qué responsabilidades tienes si publicas una herramienta que usa IA para recomendar algo?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="genealogia.html">Genealogía</a>
+          <a href="conexiones.html">Mapa de conexiones</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La ficha es una introducción conceptual y práctica; no cubre redes profundas, procesamiento de lenguaje natural avanzado, visión por computadora ni matemáticas de optimización.</li><li>Los ejemplos usan datos inventados de sensores y se ejecutan con Python estándar; no se entrenan modelos con datos personales ni se usan servicios externos de IA.</li><li>La evaluación de riesgos de IA depende del contexto de uso y de marcos regulatorios aplicables; esta ficha no sustituye asesoría legal ni auditoría algorítmica.</li><li>La IA en DatherX Academia es opcional y nunca verifica afirmaciones; la responsabilidad de comprobar fuentes y decisiones sigue siendo humana.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Representación de datos, Colecciones básicas y Funciones y modularidad</li><li>Saber escribir funciones y ciclos en Python</li><li>Manejar la terminal y una carpeta temporal</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li aria-current="step"><strong>Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La inteligencia artificial abarca programas que realizan tareas asociadas a la inteligencia humana; no todos aprenden de datos</li><li>El aprendizaje supervisado aprende de ejemplos con etiquetas y debe evaluarse con datos no vistos</li><li>La exactitud sola engaña con clases desbalanceadas; precisión, recall, F1 y la matriz de confusión muestran más</li><li>El sobreajuste ocurre cuando el modelo memoriza los datos de entrenamiento y falla en datos nuevos</li><li>Los datos pueden contener sesgos históricos y los modelos pueden amplificarlos</li><li>La IA generativa predice secuencias probables; puede inventar y no verificarse a sí misma</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Artificial Intelligence — <a class="enlace" href="https://csed.acm.org/artificial-intelligence/" rel="noopener noreferrer">https://csed.acm.org/artificial-intelligence/</a></li><li>scikit-learn — «User Guide» — <a class="enlace" href="https://scikit-learn.org/stable/user_guide.html" rel="noopener noreferrer">https://scikit-learn.org/stable/user_guide.html</a></li><li>scikit-learn — «Nearest Neighbors» — <a class="enlace" href="https://scikit-learn.org/stable/modules/neighbors.html" rel="noopener noreferrer">https://scikit-learn.org/stable/modules/neighbors.html</a></li><li>scikit-learn — «Metrics and scoring: quantified performance» — <a class="enlace" href="https://scikit-learn.org/stable/modules/model_evaluation.html" rel="noopener noreferrer">https://scikit-learn.org/stable/modules/model_evaluation.html</a></li><li>scikit-learn — «Cross-validation: evaluating estimator performance» — <a class="enlace" href="https://scikit-learn.org/stable/modules/cross_validation.html" rel="noopener noreferrer">https://scikit-learn.org/stable/modules/cross_validation.html</a></li><li>scikit-learn — «Confusion matrix» — <a class="enlace" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html" rel="noopener noreferrer">https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html</a></li><li>Google Developers — «Machine Learning Crash Course» — <a class="enlace" href="https://developers.google.com/machine-learning/crash-course" rel="noopener noreferrer">https://developers.google.com/machine-learning/crash-course</a></li><li>NIST — «AI Risk Management Framework» — <a class="enlace" href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer">https://www.nist.gov/itl/ai-risk-management-framework</a></li><li>Mitchell et al. (2019) — «Model Cards for Model Reporting» — <a class="enlace" href="https://arxiv.org/abs/1810.03993" rel="noopener noreferrer">https://arxiv.org/abs/1810.03993</a></li><li>Gebru et al. (2021) — «Datasheets for Datasets» — <a class="enlace" href="https://arxiv.org/abs/1803.09010" rel="noopener noreferrer">https://arxiv.org/abs/1803.09010</a></li><li>Python Software Foundation — «statistics — Mathematical statistics functions» — <a class="enlace" href="https://docs.python.org/es/3/library/statistics.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/statistics.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="inteligencia-artificial-fundamentos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h3>Conocimiento</h3>
+      <ul>
+        <li><a href="explorar.html">Explorar artículos</a></li>
+        <li><a href="wiki.html">Wiki viva</a></li>
+        <li><a href="genealogia.html">Árbol genealógico</a></li>
+        <li><a href="conexiones.html">Mapa de conexiones</a></li>
+        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aprender e investigar</h3>
+      <ul>
+        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Academia y DatherX</h3>
+      <ul>
+        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>
