@@ -6,8 +6,8 @@ disciplina: Informática
 tema: Mapa y ruta de la disciplina
 nivel: inicial
 estado: propuesta
-fecha_revision: 2026-12-22
-resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita; la disciplina sigue en construcción y pendiente de revisión y prueba con estudiantes.
+fecha_revision: 2026-12-23
+resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.
 prerrequisitos:
   - Ninguno para leer el mapa
   - Para recorrer el Nivel 1 conviene empezar por las fichas base que se enlazan abajo
@@ -24,10 +24,11 @@ fuentes:
   - ACM, IEEE-CS y AAAI (2024) — Computer Science Curricula 2023 (CS2023), informe final — https://csed.acm.org/
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Knowledge Areas — https://csed.acm.org/knowledge-areas/
   - DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md
+  - DatherX Academia (2026-12-23) — Auditoría CS2023 del piloto de Informática — academy/diseno/auditoria-cs2023.md
 limites:
   - Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes.
   - No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación.
-  - La comparación con CS2023 es de cobertura temática general y orientada a sistemas y software, no una equivalencia con una carrera completa.
+  - La auditoría CS2023 es de escritorio y de cobertura temática general; no es una certificación ni sustituye una revisión por persona competente.
   - La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes.
 ---
 
@@ -195,7 +196,20 @@ La disciplina solo se podrá presentar como **completa** cuando se cumplan estos
 - Una persona competente revisa el contenido antes de publicarlo y se declara como revisión, no como certificación.
 - El sitio muestra «completa» solo después de cumplir lo anterior; mientras tanto se muestra «en construcción» y dice qué falta.
 
-## Estado real al 22 de diciembre de 2026
+**Cumplimiento al 23 de diciembre de 2026:** todavía no se cumple. Hay fichas verificadas en las áreas de núcleo y en las introductorias, 9 prácticas y 4 proyectos, pero faltan prácticas dedicadas en FPL, MSF, AR, SEC y PDC, la matriz CS2023 tiene huecos abiertos y siguen pendientes la revisión competente y la prueba con estudiantes.
+
+## Auditoría CS2023 (23 de diciembre de 2026)
+
+Se auditaron de escritorio los 85 Knowledge Units del **CS Core** de CS2023 (de 162 KUs en total, 118 con KA Core y 50 con Non-core) contra los 53 artículos del piloto de Informática. Resultado con criterio estricto:
+
+- **3 Cubierta:** DM-Modeling, DM-Querying y SDF-Algorithms.
+- **70 Parcial:** hay contenido real, pero falta al menos un tema sustantivo del KU.
+- **12 Ausente:** AI-KRR, AL-Models, AR-IO, DM-Data, MSF-Probability, MSF-Statistics, MSF-Linear, PDC-Programs, SEP-History, SEP-Sustainability, SEP-Security y SF-Reliability.
+- **77 fuera del CS Core:** no cuentan como cobertura; se documentan con su acercamiento KA Core o Non-core.
+
+**Veredicto:** el piloto tiene una base amplia de introducción a la Informática, pero **no cumple todavía** el criterio de «Informática completa»; sigue **en construcción**. El detalle, la matriz de 162 filas, los huecos críticos y el plan de remediación están en el documento interno `academy/diseno/auditoria-cs2023.md` del repositorio (no se publica como página web). Esta auditoría es de escritorio y no equivale a una revisión por persona competente ni a una certificación.
+
+## Estado real al 23 de diciembre de 2026
 
 | Aspecto | Estado |
 |---|---|
@@ -203,9 +217,10 @@ La disciplina solo se podrá presentar como **completa** cuando se cumplan estos
 | Nivel 2 | 8 fichas de contenido, 2 prácticas y 1 proyecto escrito en primera versión |
 | Nivel 3 | 10 fichas de contenido, 3 prácticas y 1 proyecto escrito en primera versión |
 | Nivel 4 | 8 fichas de contenido, 2 prácticas y 1 proyecto integrador escrito en primera versión |
-| Fichas totales de Informática en el repositorio local | 53: 34 fichas de disciplina (8 + 8 + 10 + 8), 9 prácticas de nivel, 4 proyectos (3 de nivel y el integrador), 5 casos y conexiones previos y este mapa |
-| Fichas totales del sitio publicado | 23 fichas en 8 materias; los bloques A, B, C y D del piloto de Informática aún no se publican |
-| Bloques del piloto | A, B, C y D escritos y validados en local el 22-12-2026; sin push ni publicación |
+| Fichas totales de Informática | 53: 34 fichas de disciplina (8 + 8 + 10 + 8), 9 prácticas de nivel, 4 proyectos (3 de nivel y el integrador), 5 casos y conexiones previos y este mapa |
+| Fichas totales del sitio publicado | 71 fichas en 8 materias (Informática 53), publicadas el 23-12-2026 |
+| Bloques del piloto | A, B, C y D escritos, validados y publicados el 23-12-2026; la disciplina sigue «en construcción» |
+| Auditoría CS2023 | 23-12-2026: 85 KUs CS Core evaluados (3 Cubierta, 70 Parcial, 12 Ausente) y 77 KUs fuera del CS Core; no cumple «completa» |
 | Revisión por una persona experta externa | Pendiente |
 | Prueba de los proyectos con estudiantes | Pendiente |
 

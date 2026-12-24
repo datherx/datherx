@@ -95,94 +95,80 @@
   <div class="env">
     <p class="titulo">Disciplinas</p>
     <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">71 fichas en 8 disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
-
-    <div id="controles-disciplinas" class="controles oculto">
-      <label class="controles-busqueda">
-        Buscar ficha, tema o disciplina
-        <input id="filtro-disciplinas" type="search" autocomplete="off" placeholder="Ej. pulso, idioma, densidad, evidencia...">
-      </label>
-      <div id="contador-fichas" class="contador" aria-live="polite">71 fichas en 8 disciplinas</div>
-      <button id="btn-limpiar-disciplinas" class="boton secundario chico" type="button">Limpiar búsqueda</button>
-      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para enfocar la búsqueda.</span>
-    </div>
-
-    <p id="sin-resultados" class="estado-vacio oculto" role="status">No hay fichas que coincidan con tu búsqueda. Prueba con otra palabra o borra el filtro.</p>
+    <p class="parrafo">71 fichas en 8 disciplinas. Cada tarjeta presenta un área y su definición; al abrirla verás todas sus fichas con su tipo, nivel, estado, fuentes y límites. No necesitas saber programación ni conocer DatherX para empezar por cualquiera. ¿Buscas algo concreto? <a class="enlace" href="explorar.html">Usa el catálogo con filtros</a>.</p>
 
     <div class="rejilla-disciplinas">
 <article class="disc-card" id="disc-metodologia-de-la-investigacion">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 2 2 3.5-4"/></svg></span>
-    <span class="disc-cuenta">4 artículos</span>
+    <span class="disc-cuenta">4 fichas</span>
   </div>
   <h3>Metodología de la investigación</h3>
-  <p class="disc-desc">Investigar, comprobar y aprender sin perderte.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="como-usar-academy"><a href="como-usar-academy.html">Cómo usar Academia sin perderte</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="investigar-y-verificar"><a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="laboratorio-aislado-verificacion"><a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
-  <details class="disc-detalles"><summary>Ver los 4 artículos</summary><ul class="disc-lista disc-resto"><li data-slug="ruta-de-entrada"><a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li></ul></details>
+  <p class="disc-desc">Investigar, comprobar y aprender: cómo usar Academia, verificar fuentes y distinguir evidencia de suposición.</p>
+  <a class="disc-enlace" href="disc-metodologia-de-la-investigacion.html" aria-label="Ver la disciplina Metodología de la investigación">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-matematicas">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/></svg></span>
-    <span class="disc-cuenta">3 artículos</span>
+    <span class="disc-cuenta">3 fichas</span>
   </div>
   <h3>Matemáticas</h3>
-  <p class="disc-desc">Razones, sombras y precios para comparar.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="practica-precio-por-unidad"><a href="practica-precio-por-unidad.html">Práctica — comparar precio por unidad en el súper</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-medir-altura-con-sombra"><a href="practica-medir-altura-con-sombra.html">Práctica — medir una altura con sombra y triángulos semejantes</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="razones-y-fracciones-equivalentes"><a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Razones, proporciones y mediciones para comparar y resolver problemas cotidianos.</p>
+  <a class="disc-enlace" href="disc-matematicas.html" aria-label="Ver la disciplina Matemáticas">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-fisica">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
-    <span class="disc-cuenta">3 artículos</span>
+    <span class="disc-cuenta">3 fichas</span>
   </div>
   <h3>Física</h3>
-  <p class="disc-desc">Ondas, sonido y densidad con medidas caseras.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="musica-ondas-y-proporciones"><a href="musica-ondas-y-proporciones.html">Música, ondas y proporciones: por qué una octava es el doble</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="practica-octava-con-regla"><a href="practica-octava-con-regla.html">Práctica — comprobar una octava con una regla</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-densidad-con-agua"><a href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Ondas, sonido y densidad explicados con medidas y experimentos caseros.</p>
+  <a class="disc-enlace" href="disc-fisica.html" aria-label="Ver la disciplina Física">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-quimica">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg></span>
-    <span class="disc-cuenta">2 artículos</span>
+    <span class="disc-cuenta">2 fichas</span>
   </div>
   <h3>Química</h3>
-  <p class="disc-desc">Acidez, disolución y mezclas que cambian de color.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="practica-acidez-con-col-morada"><a href="practica-acidez-con-col-morada.html">Práctica — medir acidez con col morada</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-velocidad-disolucion"><a href="practica-velocidad-disolucion.html">Práctica — qué tan rápido se disuelve el azúcar: superficie, agitación y temperatura</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Acidez, disoluciones y mezclas que se pueden observar y medir.</p>
+  <a class="disc-enlace" href="disc-quimica.html" aria-label="Ver la disciplina Química">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-biologia">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/><path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/></svg></span>
-    <span class="disc-cuenta">2 artículos</span>
+    <span class="disc-cuenta">2 fichas</span>
   </div>
   <h3>Biología</h3>
-  <p class="disc-desc">Semillas, pulso y lo que puedes comprobar en casa.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="practica-germinacion-frijol"><a href="practica-germinacion-frijol.html">Práctica — germinar un frijol y probar qué necesita una semilla</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-medir-tu-pulso"><a href="practica-medir-tu-pulso.html">Práctica — medir tu pulso en reposo y después de moverte</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Germinación, pulso y fenómenos cotidianos que se pueden comprobar en casa.</p>
+  <a class="disc-enlace" href="disc-biologia.html" aria-label="Ver la disciplina Biología">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-ciencias-de-la-salud">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg></span>
-    <span class="disc-cuenta">2 artículos</span>
+    <span class="disc-cuenta">2 fichas</span>
   </div>
   <h3>Ciencias de la Salud</h3>
-  <p class="disc-desc">Circulación y cómo leer lo que consumimos.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="circulacion-y-corazon"><a href="circulacion-y-corazon.html">El corazón y la circulación sanguínea: fundamentos básicos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="practica-leer-etiqueta-nutricional"><a href="practica-leer-etiqueta-nutricional.html">Práctica — leer una etiqueta nutricional sin dejarte llevar por el frente</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Circulación y lectura crítica de la información nutricional; no sustituye la atención profesional.</p>
+  <a class="disc-enlace" href="disc-ciencias-de-la-salud.html" aria-label="Ver la disciplina Ciencias de la Salud">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-musica">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>
-    <span class="disc-cuenta">2 artículos</span>
+    <span class="disc-cuenta">2 fichas</span>
   </div>
   <h3>Música</h3>
-  <p class="disc-desc">Pulso, escalas y por qué una octava es el doble.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="escalas-mayores-y-menores"><a href="escalas-mayores-y-menores.html">Escalas mayores y menores: dos patrones sobre la misma octava</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="pulso-compas-y-subdivision"><a href="pulso-compas-y-subdivision.html">Pulso, compás y subdivisión: por qué 6/8 no es lo mismo que 3/4</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
+  <p class="disc-desc">Pulso, compás, escalas y proporciones en el sonido.</p>
+  <a class="disc-enlace" href="disc-musica.html" aria-label="Ver la disciplina Música">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
 <article class="disc-card" id="disc-informatica">
   <div class="disc-cabeza">
     <span class="disc-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>
-    <span class="disc-cuenta">53 artículos</span>
+    <span class="disc-cuenta">53 fichas</span>
   </div>
   <h3>Informática</h3>
-  <p class="disc-desc">Sistemas, arranque, versiones y sitios sin backend.</p>
-  <ul class="disc-lista disc-vista"><li data-slug="algoritmos-y-pseudocodigo"><a href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="arquitectura-de-computadoras"><a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="arranque-de-un-sistema"><a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul>
-  <details class="disc-detalles"><summary>Ver los 53 artículos</summary><ul class="disc-lista disc-resto"><li data-slug="bases-de-datos-relacionales"><a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="busqueda-y-ordenamiento"><a href="busqueda-y-ordenamiento.html">Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="colecciones-basicas"><a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="recurso-compartido-arranque"><a href="recurso-compartido-arranque.html">Compartir un recurso común sin borrar el de otro</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="compilacion-despliegue-y-ci"><a href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="complejidad-algoritmica"><a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="concurrencia-y-paralelismo"><a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="control-de-flujo"><a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="control-de-versiones"><a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="coordinacion-kernel-corazon"><a href="coordinacion-kernel-corazon.html">Coordinación en sistemas: del kernel al corazón (y dónde falla la analogía)</a><span class="disc-sub">Conexión interdisciplinaria</span><span class="marca-local"></span></li><li data-slug="academy-sin-backend"><a href="academy-sin-backend.html">Cómo se construyó Academia sin backend</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="documentacion-y-colaboracion"><a href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="dos-versiones-mismo-archivo"><a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="funciones-y-modularidad"><a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="inteligencia-artificial-fundamentos"><a href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="graficos-e-interaccion"><a href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="hci-y-accesibilidad"><a href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="http-y-web-estatica"><a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="informatica-mapa"><a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a><span class="disc-sub">Fundamento</span><span class="marca-local"></span></li><li data-slug="ingenieria-de-software"><a href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="lenguajes-y-compilacion"><a href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="listas-pilas-y-colas"><a href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="memoria-virtual-y-sistemas-de-archivos"><a href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="memoria-y-punteros-en-c"><a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="orden-ejecucion-idioma"><a href="orden-ejecucion-idioma.html">Orden de ejecución: por qué el idioma volvía a inglés</a><span class="disc-sub">Caso de estudio</span><span class="marca-local"></span></li><li data-slug="paradigmas-de-programacion"><a href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="proyecto-nivel-1"><a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="proyecto-nivel-2"><a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="proyecto-nivel-3"><a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="proyecto-integrador-informatica"><a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="pruebas-de-software"><a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="practica-sql"><a href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-complejidad"><a href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-primer-programa"><a href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-estructuras"><a href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-pruebas-unitarias"><a href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-accesibilidad-web"><a href="practica-accesibilidad-web.html">Práctica — página de inscripción accesible y auditoría WCAG</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-red-local"><a href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-servicio-local"><a href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="practica-terminal-segura"><a href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a><span class="disc-sub">Práctica aislada</span><span class="marca-local"></span></li><li data-slug="recursion"><a href="recursion.html">Recursión: funciones que se llaman a sí mismas</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="redes-tcp-ip"><a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="representacion-de-datos"><a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="seguridad-en-sistemas"><a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="sistemas-operativos-procesos"><a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="tablas-hash"><a href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="terminal-y-archivos"><a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="primer-programa-python"><a href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="arboles-y-grafos"><a href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li><li data-slug="etica-licencias-y-profesion"><a href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a><span class="disc-sub">Disciplina</span><span class="marca-local"></span></li></ul></details>
+  <p class="disc-desc">Programación, estructuras de datos, sistemas, redes, bases de datos, ingeniería de software y ética: piloto alineado con CS2023 y aún en construcción.</p>
+  <a class="disc-enlace" href="disc-informatica.html" aria-label="Ver la disciplina Informática">Ver disciplina <span aria-hidden="true">→</span></a>
 </article>
     </div>
     
@@ -199,12 +185,12 @@
       </div>
       <div class="tarjeta">
         <div class="rotulo">Fuentes y evidencia</div>
-        <p class="stat-num">453</p>
+        <p class="stat-num">454</p>
         <p class="muted" style="margin:0">listadas en las fichas</p>
       </div>
       <div class="tarjeta">
         <div class="rotulo">Última revisión</div>
-        <p class="stat-num fecha">2026-12-22</p>
+        <p class="stat-num fecha">2026-12-23</p>
         <p class="muted" style="margin:0">declarada por cada ficha</p>
       </div>
     </div>

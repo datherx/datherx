@@ -44,8 +44,8 @@
       "tema": "Mapa y ruta de la disciplina",
       "nivel": "inicial",
       "estado": "propuesta",
-      "fecha_revision": "2026-12-22",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita; la disciplina sigue en construcción y pendiente de revisión y prueba con estudiantes.",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",

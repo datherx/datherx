@@ -56,8 +56,8 @@
     "tema": "Mapa y ruta de la disciplina",
     "nivel": "inicial",
     "estado": "propuesta",
-    "fecha_revision": "2026-12-22",
-    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita; la disciplina sigue en construcción y pendiente de revisión y prueba con estudiantes.",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
     "ruta": "academy/informatica-mapa.html",
     "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/informatica-mapa.md",
     "relaciones": [
@@ -87,12 +87,13 @@
     "fuentes": [
       "ACM, IEEE-CS y AAAI (2024) — Computer Science Curricula 2023 (CS2023), informe final — https://csed.acm.org/",
       "ACM, IEEE-CS y AAAI (2024) — CS2023: Knowledge Areas — https://csed.acm.org/knowledge-areas/",
-      "DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md"
+      "DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md",
+      "DatherX Academia (2026-12-23) — Auditoría CS2023 del piloto de Informática — academy/diseno/auditoria-cs2023.md"
     ],
     "limites": [
       "Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes.",
       "No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación.",
-      "La comparación con CS2023 es de cobertura temática general y orientada a sistemas y software, no una equivalencia con una carrera completa.",
+      "La auditoría CS2023 es de escritorio y de cobertura temática general; no es una certificación ni sustituye una revisión por persona competente.",
       "La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes."
     ]
   },

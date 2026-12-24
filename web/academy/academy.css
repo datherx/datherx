@@ -344,7 +344,7 @@ kbd {
 .oculto { display: none !important; }
 
 /* Tarjetas de disciplina */
-.rejilla-disciplinas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; }
+.rejilla-disciplinas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: stretch; }
 .disc-card {
   position: relative; overflow: hidden;
   background: linear-gradient(165deg, var(--panel-2), var(--panel) 58%);
@@ -358,6 +358,7 @@ kbd {
   opacity: .7;
 }
 .disc-card:hover { border-color: rgba(201, 162, 39, .45); transform: translateY(-2px); }
+.disc-card:focus-within { border-color: var(--oro-claro); box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); }
 .disc-card:target { border-color: var(--oro-claro); box-shadow: 0 0 0 3px rgba(201, 162, 39, .12); }
 .disc-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .disc-icono {
@@ -372,28 +373,22 @@ kbd {
 }
 .disc-card h3 { margin: 4px 0 0; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; font-weight: 600; }
 .disc-desc { margin: 0; color: var(--gris); font-size: 14px; line-height: 1.55; }
-.disc-lista {
-  list-style: none; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea);
-  display: flex; flex-direction: column; gap: 10px;
+.disc-enlace {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linea);
+  display: flex; align-items: center; gap: 6px;
+  color: var(--oro-claro); font-size: 13.5px; font-weight: 600;
+  text-decoration: none;
 }
-.disc-lista li { display: flex; flex-direction: column; gap: 3px; margin: 0; }
-.disc-lista a, .disc-lista a.enlace { color: var(--hueso); font-size: 14.5px; line-height: 1.45; border-bottom: 0; }
-.disc-lista a:hover { color: var(--oro-claro); }
-.disc-sub { color: var(--gris); font-size: 11.5px; line-height: 1.4; }
-.disc-lista .marca-local { color: var(--oro-claro); font-size: 11.5px; line-height: 1.4; }
-.disc-lista .marca-local:empty { display: none; }
-.disc-detalles { margin-top: 2px; }
-.disc-detalles summary {
-  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
-  margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--linea);
-  color: var(--oro-claro); font-size: 13px; font-weight: 600;
+.disc-enlace::after { content: ""; position: absolute; inset: 0; border-radius: var(--radio); }
+.disc-enlace:focus-visible { outline: none; }
+.disc-card:hover .disc-enlace { color: var(--hueso); }
+.grupo-disciplina { margin-top: 34px; }
+.grupo-disciplina:first-child { margin-top: 0; }
+.grupo-disciplina-cabeza {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
 }
-.disc-detalles summary::-webkit-details-marker { display: none; }
-.disc-detalles summary::after { content: "+"; margin-left: auto; font-size: 16px; line-height: 1; }
-.disc-detalles[open] summary::after { content: "−"; }
-.disc-detalles summary:hover { color: var(--hueso); }
-.disc-detalles summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 4px; border-radius: 6px; }
-.disc-detalles .disc-lista { border-top: 0; padding-top: 8px; margin-top: 2px; }
+.grupo-disciplina-cabeza h2 { margin: 0; font-size: 24px; }
 
 /* Insignias */
 .insignias { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
@@ -989,8 +984,6 @@ article.contenido nav.indice-ficha li.nivel-3 { margin-left: 14px; font-size: 13
 article.contenido nav.indice-vision li.nivel-3 a,
 article.contenido nav.indice-ficha li.nivel-3 a { color: var(--gris); }
 pre code.language-sh, pre code.language-python { color: var(--texto); }
-.disc-vista { margin-top: 6px; }
-.disc-resto { margin-top: 0; }
 .pie-acciones { margin: 10px 0 0; }
 
 @media (max-width: 960px) {
@@ -1191,13 +1184,8 @@ h3 { font-weight: 600; }
 .disc-cuenta { color: var(--gris); background: rgba(242, 240, 235, .035); border-color: var(--linea); }
 .disc-card h3 { letter-spacing: -.015em; }
 .disc-desc { color: var(--gris); }
-.disc-lista a, .disc-lista a.enlace { color: var(--hueso); }
-.disc-lista a:hover { color: var(--oro-claro); }
-.disc-lista .marca-local { color: var(--oro-claro); }
-.disc-detalles summary { color: var(--oro-claro); }
-.disc-detalles summary:hover { color: var(--hueso); }
-.disc-sub { color: var(--gris); }
-.disc-detalles .disc-lista { border-top-color: var(--linea); }
+.disc-enlace { color: var(--oro-claro); border-top-color: var(--linea); }
+.disc-card:hover .disc-enlace { color: var(--hueso); }
 
 /* Insignias y estados sobre ónix */
 .badge {
@@ -1372,9 +1360,8 @@ footer .legal .enlace:hover { color: var(--hueso); }
   .cabecera-seccion p, .nota { color: #222; }
   .disc-card::before { display: none; }
   .disc-icono { color: #111; border-color: #777; background: none; }
-  .disc-desc, .disc-sub, .disc-cuenta { color: #444; border-color: #bbb; }
-  .disc-detalles > summary { display: none; }
-  .disc-detalles .disc-lista { display: flex !important; }
+  .disc-desc, .disc-cuenta { color: #444; border-color: #bbb; }
+  .disc-enlace { color: #111; border-top-color: #999; }
   .meta-item span, .caja-lateral h3, .titulo, .kicker, .rotulo,
   .bloque .rotulo, .paso-ciclo .num { color: #444; }
   .meta-item strong, .caja-lateral h3, h2, h3, strong, .bloque h3 { color: #111; }

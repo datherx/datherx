@@ -773,32 +773,29 @@ def main(argv=None) -> int:
     prueba("Teclado: atajo / y Escape en búsqueda", t_atajo_busqueda)
 
     # ------------------------------------------------------ filtros y cuaderno
-    def t_filtros_portada():
+    def t_portada_disciplinas():
         sesion.limpiar_estado("academy/index.html")
-        total = sesion.js("return document.querySelectorAll('.rejilla-disciplinas .disc-card').length;")
-        sesion.set_valor("#filtro-disciplinas", "música", eventos=("input",))
-        visibles = sesion.js(
-            "return Array.from(document.querySelectorAll('.rejilla-disciplinas .disc-card')).filter(c => !c.classList.contains('oculto')).length;"
+        tarjetas = sesion.js(
+            "return Array.from(document.querySelectorAll('.rejilla-disciplinas .disc-card')).map(c => ({"
+            " titulo: (c.querySelector('h3')||{}).textContent || '',"
+            " desc: (c.querySelector('.disc-desc')||{}).textContent || '',"
+            " href: (c.querySelector('a.disc-enlace')||{}).getAttribute ? c.querySelector('a.disc-enlace').getAttribute('href') : '',"
+            " listas: c.querySelectorAll('.disc-lista, details').length }));"
         )
-        texto_contador = sesion.texto("#contador-fichas")
-        total_fichas = len(json.loads((WEB / "academy" / "catalogo.json").read_text(encoding="utf-8")))
+        runner.exigir(len(tarjetas) == 8, f"portada: se esperaban 8 tarjetas de disciplina, hay {len(tarjetas)}")
         runner.exigir(
-            visibles == 2 and f"3 de {total_fichas}" in texto_contador,
-            f"filtro música dio {visibles} tarjetas y contador {texto_contador!r}",
+            all(t["titulo"] and t["desc"] and t["href"] for t in tarjetas),
+            "portada: alguna tarjeta no tiene título, definición o enlace",
         )
-        sesion.set_valor("#filtro-disciplinas", "zzzz-sin-resultados", eventos=("input",))
-        runner.exigir(
-            sesion.js("return !document.getElementById('sin-resultados').classList.contains('oculto');"),
-            "no apareció el estado vacío de búsqueda",
-        )
-        sesion.click("#btn-limpiar-disciplinas")
-        runner.exigir(
-            sesion.js("return document.getElementById('filtro-disciplinas').value === '' && document.activeElement.id === 'filtro-disciplinas';"),
-            "limpiar búsqueda no repone el filtro y el foco",
-        )
-        return "filtro de materias, estado vacío y limpieza con foco"
+        runner.exigir(all(t["listas"] == 0 for t in tarjetas), "portada: una tarjeta de disciplina aún lista fichas")
+        sesion.click(".rejilla-disciplinas .disc-card a.disc-enlace")
+        sesion.esperar("return location.pathname.endsWith('disc-metodologia-de-la-investigacion.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 4;")
+        sesion.url("academy/index.html")
+        sesion.click("#disc-informatica a.disc-enlace")
+        sesion.esperar("return location.pathname.endsWith('disc-informatica.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 53;")
+        return "portada: 8 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4 y 53 fichas)"
 
-    prueba("Portada: filtro de materias y estado vacío", t_filtros_portada)
+    prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 
     def t_filtros_explorar_wiki_conexiones():
         sesion.limpiar_estado("academy/explorar.html")

@@ -1,13 +1,15 @@
 # Diseño de la disciplina piloto: Informática
 
 > **Estado:** diseño aprobado por delegación del usuario y Bloques A, B, C y D
-> (niveles 1 a 4) escritos en local el 2026-12-22: 1 mapa, 34 fichas de
+> (niveles 1 a 4) escritos y **publicados el 2026-12-23**: 1 mapa, 34 fichas de
 > disciplina, 9 prácticas y 4 proyectos (3 de nivel y 1 integrador), más los 5
 > casos/conexión previos: 53 artículos de Informática (el Bloque D suma 11).
-> Todo sigue **sin push y sin publicar**. Los Bloques A, B y C quedaron en
-> commits locales (`138a5d2`, `0b73f86` y `1891933`); el Bloque D se valida y se
-> commitea aparte en local. Objetivo: definir qué significa «Informática
-> completa» en DatherX Academia y qué falta para llegar ahí con honestidad.
+> La **auditoría CS2023 de escritorio** del 2026-12-23 (ver
+> [`auditoria-cs2023.md`](auditoria-cs2023.md)) evaluó los 85 KUs del CS Core:
+> 3 Cubierta, 70 Parcial y 12 Ausente, con 77 KUs fuera del CS Core. Veredicto:
+> **no cumple todavía** el criterio de «Informática completa»; sigue «en
+> construcción». Objetivo: definir qué significa «Informática completa» en
+> DatherX Academia y qué falta para llegar ahí con honestidad.
 
 ## 1. Decisión de alcance
 
@@ -75,6 +77,14 @@ clasifica así:
 | Human-Computer Interaction | HCI | Introducción — nivel 4 |
 | Graphics and Interactive Techniques | GIT | Introducción — nivel 4 |
 | Specialized Platform Development | SPD | Conexiones optativas (web local, estáticos) |
+
+La auditoría de escritorio del 2026-12-23 de los 85 KUs del CS Core (detalle en
+[`auditoria-cs2023.md`](auditoria-cs2023.md)) encontró 3 KUs `Cubierta`
+(DM-Modeling, DM-Querying y SDF-Algorithms), 70 `Parcial` y 12 `Ausente`; los
+77 KUs sin CS Core se documentan aparte con su acercamiento KA Core o
+Non-core. El piloto **no cumple todavía** el criterio de cobertura completa;
+los huecos críticos están en MSF, AL (modelos y estrategias), AR-IO, SF,
+FPL, GIT, SPD, SEP (historia, sostenibilidad y seguridad), entre otros.
 
 Las cinco fichas previas de Informática son **casos DatherX y una conexión**,
 no contenido de disciplina. Se conservan como evidencia y se enlazarán con la
@@ -205,6 +215,13 @@ Se considera completa solo cuando:
       y se declara como revisión, no como certificación.
 - [ ] El sitio muestra «completa» solo después de cumplir lo anterior; mientras
       tanto se muestra «en construcción» y qué falta.
+
+**Resultado de la auditoría del 2026-12-23:** la mayoría de los criterios
+tienen primera versión, pero la disciplina **no está completa**. La «práctica
+asociada» por área no existe todavía para FPL, MSF, AR, SEC y PDC; la matriz
+CS2023 tiene huecos documentados pero abiertos (solo 3 de 85 KUs CS Core
+cubiertas); y la revisión por persona competente y la prueba con estudiantes
+siguen pendientes. El sitio debe permanecer en «en construcción».
 
 ## 7. Plan de ejecución
 

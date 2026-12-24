@@ -65,7 +65,7 @@ ICONO_DISCIPLINA_DEFECTO = _svg('<circle cx="12" cy="12" r="7"/>')
 DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     "Metodología de la investigación": {
         "orden": 1,
-        "descripcion": "Investigar, comprobar y aprender sin perderte.",
+        "descripcion": "Investigar, comprobar y aprender: cómo usar Academia, verificar fuentes y distinguir evidencia de suposición.",
         "icono": _svg(
             '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/>'
             '<path d="m8.5 11 2 2 3.5-4"/>'
@@ -73,19 +73,19 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Matemáticas": {
         "orden": 2,
-        "descripcion": "Razones, sombras y precios para comparar.",
+        "descripcion": "Razones, proporciones y mediciones para comparar y resolver problemas cotidianos.",
         "icono": _svg('<path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/>'),
     },
     "Física": {
         "orden": 3,
-        "descripcion": "Ondas, sonido y densidad con medidas caseras.",
+        "descripcion": "Ondas, sonido y densidad explicados con medidas y experimentos caseros.",
         "icono": _svg(
             '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>'
         ),
     },
     "Química": {
         "orden": 4,
-        "descripcion": "Acidez, disolución y mezclas que cambian de color.",
+        "descripcion": "Acidez, disoluciones y mezclas que se pueden observar y medir.",
         "icono": _svg(
             '<path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/>'
             '<path d="M7.5 15h9"/>'
@@ -93,7 +93,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Biología": {
         "orden": 5,
-        "descripcion": "Semillas, pulso y lo que puedes comprobar en casa.",
+        "descripcion": "Germinación, pulso y fenómenos cotidianos que se pueden comprobar en casa.",
         "icono": _svg(
             '<path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/>'
             '<path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/>'
@@ -101,21 +101,21 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Ciencias de la Salud": {
         "orden": 6,
-        "descripcion": "Circulación y cómo leer lo que consumimos.",
+        "descripcion": "Circulación y lectura crítica de la información nutricional; no sustituye la atención profesional.",
         "icono": _svg(
             '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/>'
         ),
     },
     "Música": {
         "orden": 7,
-        "descripcion": "Pulso, escalas y por qué una octava es el doble.",
+        "descripcion": "Pulso, compás, escalas y proporciones en el sonido.",
         "icono": _svg(
             '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'
         ),
     },
     "Informática": {
         "orden": 8,
-        "descripcion": "Sistemas, arranque, versiones y sitios sin backend.",
+        "descripcion": "Programación, estructuras de datos, sistemas, redes, bases de datos, ingeniería de software y ética: piloto alineado con CS2023 y aún en construcción.",
         "icono": _svg(
             '<rect x="7" y="7" width="10" height="10" rx="2"/>'
             '<path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>'
@@ -137,25 +137,17 @@ def slug_disciplina(nombre: str) -> str:
     return f"disc-{base or 'disciplina'}"
 
 
-DISC_VISTA_PREVIA = 3
+def pagina_disciplina(nombre: str) -> str:
+    return f"{slug_disciplina(nombre)}.html"
 
 
-def tarjeta_disciplina(nombre: str, total: int, items: list[str]) -> str:
+def tarjeta_disciplina(nombre: str, total: int) -> str:
     info = DISCIPLINAS_INFO.get(nombre, {})
     descripcion = str(info.get("descripcion", ""))
     icono = str(info.get("icono", ICONO_DISCIPLINA_DEFECTO))
     desc_html = f'\n  <p class="disc-desc">{html.escape(descripcion)}</p>' if descripcion else ""
-    cuenta = f"{total} {'artículo' if total == 1 else 'artículos'}"
-    vista = items[:DISC_VISTA_PREVIA]
-    resto = items[DISC_VISTA_PREVIA:]
-    listas = f'  <ul class="disc-lista disc-vista">{"".join(vista)}</ul>'
-    if resto:
-        listas += (
-            f'\n  <details class="disc-detalles">'
-            f'<summary>Ver los {total} artículos</summary>'
-            f'<ul class="disc-lista disc-resto">{"".join(resto)}</ul>'
-            f'</details>'
-        )
+    cuenta = f"{total} {'ficha' if total == 1 else 'fichas'}"
+    pagina = pagina_disciplina(nombre)
     return (
         f'<article class="disc-card" id="{slug_disciplina(nombre)}">\n'
         f'  <div class="disc-cabeza">\n'
@@ -163,7 +155,9 @@ def tarjeta_disciplina(nombre: str, total: int, items: list[str]) -> str:
         f'    <span class="disc-cuenta">{cuenta}</span>\n'
         f'  </div>\n'
         f'  <h3>{html.escape(nombre)}</h3>{desc_html}\n'
-        f'{listas}\n'
+        f'  <a class="disc-enlace" href="{html.escape(pagina, quote=True)}" '
+        f'aria-label="Ver la disciplina {html.escape(nombre, quote=True)}">Ver disciplina '
+        f'<span aria-hidden="true">→</span></a>\n'
         f'</article>'
     )
 
@@ -989,20 +983,10 @@ def render_conexiones(fichas: list[dict[str, Any]]) -> str:
     for f in fichas:
         d = str(f["meta"].get("disciplina", ""))
         por_disc.setdefault(d, []).append(f)
-    bloques_disc = []
-    for disc in sorted(por_disc.keys(), key=orden_disciplina):
-        fs = sorted(por_disc[disc], key=lambda x: str(x["meta"]["titulo"]))
-        lis = []
-        for f in fs:
-            m = f["meta"]
-            rels = normalizar_relaciones(m)
-            salientes = len(rels)
-            entrantes = sum(1 for x in fichas for r in normalizar_relaciones(x["meta"]) if r["destino"] == m["slug"])
-            lis.append(
-                f'<li><a class="enlace" href="{html.escape(m["slug"], quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
-                f'<span class="disc-sub">{salientes} sale · {entrantes} entra</span></li>'
-            )
-        bloques_disc.append(tarjeta_disciplina(disc, len(fs), lis))
+    bloques_disc = [
+        tarjeta_disciplina(disc, len(por_disc[disc]))
+        for disc in sorted(por_disc.keys(), key=orden_disciplina)
+    ]
 
     # cadenas de prerrequisitos (declaradas)
     prereqs = [(a["origen"], a["destino"], a["origen_titulo"], a["destino_titulo"]) for a in por_tipo.get("prerrequisito", [])]
@@ -1140,6 +1124,92 @@ def _badges_meta(meta: dict[str, Any]) -> str:
         f'<span class="badge">{html.escape(disc)}</span>'
         f'<span class="badge">{html.escape(NIVELES_VALIDOS.get(nivel, nivel))}</span>'
         f'<span class="badge estado-{html.escape(estado, quote=True)}">{html.escape(ESTADOS_VALIDOS.get(estado, estado))}</span>'
+    )
+
+
+ORDEN_TIPO_DISCIPLINA = ["disciplina", "practica", "fundamento", "caso", "conexion"]
+
+
+def render_disciplina(nombre: str, fichas: list[dict[str, Any]]) -> str:
+    info = DISCIPLINAS_INFO.get(nombre, {})
+    descripcion = str(info.get("descripcion", ""))
+    icono = str(info.get("icono", ICONO_DISCIPLINA_DEFECTO))
+    de_esa = sorted(
+        (f for f in fichas if str(f["meta"].get("disciplina", "")) == nombre),
+        key=lambda x: (
+            ORDEN_TIPO_DISCIPLINA.index(str(x["meta"].get("tipo", "")))
+            if str(x["meta"].get("tipo", "")) in ORDEN_TIPO_DISCIPLINA
+            else 99,
+            str(x["meta"].get("titulo", "")),
+        ),
+    )
+    por_tipo: dict[str, list[dict[str, Any]]] = {}
+    for f in de_esa:
+        por_tipo.setdefault(str(f["meta"].get("tipo", "")), []).append(f)
+
+    bloques: list[str] = []
+    for tipo in ORDEN_TIPO_DISCIPLINA + [t for t in por_tipo if t not in ORDEN_TIPO_DISCIPLINA]:
+        fs = por_tipo.get(tipo, [])
+        if not fs:
+            continue
+        tarjetas: list[str] = []
+        for f in fs:
+            m = f["meta"]
+            slug = str(m["slug"])
+            tarjetas.append(
+                f'<article class="tarjeta articulo-card" data-slug="{html.escape(slug, quote=True)}">'
+                f'<div class="rotulo">{html.escape(TIPOS_VALIDOS.get(str(m["tipo"]), str(m["tipo"])))}</div>'
+                f'<h3><a href="{html.escape(slug, quote=True)}.html">{html.escape(str(m["titulo"]))}</a></h3>'
+                f'<p>{html.escape(str(m["resumen"]))}</p>'
+                f'<div class="insignias">{_badges_meta(m)}</div>'
+                f'<span class="marca-local" data-slug="{html.escape(slug, quote=True)}"></span>'
+                f'<div class="pie-tarjeta"><span>{html.escape(str(m["tema"]))}</span>'
+                f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">Leer →</a></div>'
+                f'</article>'
+            )
+        etiqueta = TIPOS_VALIDOS.get(tipo, tipo)
+        plural = "ficha" if len(fs) == 1 else "fichas"
+        bloques.append(
+            f'<section class="grupo-disciplina" id="tipo-{html.escape(tipo, quote=True)}">\n'
+            f'  <div class="grupo-disciplina-cabeza"><h2>{html.escape(etiqueta)}</h2>'
+            f'<span class="badge">{len(fs)} {plural}</span></div>\n'
+            f'  <div class="rejilla">{chr(10).join(tarjetas)}</div>\n'
+            f'</section>'
+        )
+
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <p class="migas"><a href="index.html">Inicio</a> / <a href="index.html#disciplinas">Disciplinas</a> / {html.escape(nombre)}</p>
+    <div class="disc-cabeza">
+      <span class="disc-icono" aria-hidden="true">{icono}</span>
+      <span class="rotulo">Disciplina</span>
+    </div>
+    <h1>{html.escape(nombre)}</h1>
+    <p>{html.escape(descripcion)}</p>
+    <div class="insignias" style="margin-top:16px">
+      <span class="badge oro">{len(de_esa)} {'ficha' if len(de_esa) == 1 else 'fichas'}</span>
+      <span class="badge">Fuentes y límites declarados en cada ficha</span>
+    </div>
+    <nav class="subnav" aria-label="Más formas de explorar">
+      <a href="explorar.html">Catálogo completo</a>
+      <a href="conexiones.html">Conexiones</a>
+      <a href="aprender.html">Aprender</a>
+    </nav>
+  </div>
+</section>
+
+<section id="fichas-disciplina">
+  <div class="env">
+    {chr(10).join(bloques)}
+  </div>
+</section>
+"""
+    return envolver_pagina(
+        titulo=f"{nombre} — DatherX Academia",
+        descripcion=f"{nombre}: {descripcion} {len(de_esa)} fichas con fuentes y límites.",
+        canonical_rel=f"academy/{pagina_disciplina(nombre)}",
+        cuerpo_html=cuerpo,
     )
 
 
@@ -1387,20 +1457,10 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
             f'</tr>'
         )
 
-    bloques_disc: list[str] = []
-    for d in disciplinas:
-        de_esa = sorted(
-            (f for f in fichas if f["meta"]["disciplina"] == d),
-            key=lambda x: str(x["meta"]["titulo"]),
-        )
-        enlaces = [
-            (
-                f'<li><a href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
-                f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])} · {html.escape(ESTADOS_VALIDOS[f["meta"]["estado"]])}</span></li>'
-            )
-            for f in de_esa
-        ]
-        bloques_disc.append(tarjeta_disciplina(d, len(de_esa), enlaces))
+    bloques_disc = [
+        tarjeta_disciplina(d, sum(1 for f in fichas if f["meta"]["disciplina"] == d))
+        for d in disciplinas
+    ]
 
     opciones_tipo = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_VALIDOS[t])}</option>'
@@ -3400,22 +3460,10 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       </div>
     </div>"""
 
-    bloques_disc: list[str] = []
-    for d in disciplinas:
-        de_esa = sorted(
-            (f for f in fichas if f["meta"]["disciplina"] == d),
-            key=lambda x: str(x["meta"]["titulo"]),
-        )
-        enlaces = [
-            (
-                f'<li data-slug="{html.escape(f["meta"]["slug"], quote=True)}">'
-                f'<a href="{html.escape(f["meta"]["slug"], quote=True)}.html">{html.escape(str(f["meta"]["titulo"]))}</a>'
-                f'<span class="disc-sub">{html.escape(TIPOS_VALIDOS[f["meta"]["tipo"]])}</span>'
-                f'<span class="marca-local"></span></li>'
-            )
-            for f in de_esa
-        ]
-        bloques_disc.append(tarjeta_disciplina(d, len(de_esa), enlaces))
+    bloques_disc = [
+        tarjeta_disciplina(d, sum(1 for f in fichas if f["meta"]["disciplina"] == d))
+        for d in disciplinas
+    ]
 
     cuerpo = f"""
 <div class="hero">
@@ -3446,19 +3494,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Disciplinas</p>
     <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">{len(fichas)} fichas en {len(disciplinas)} disciplinas. Cada tarjeta reúne las fichas de un área; no necesitas saber programación ni conocer DatherX para empezar por cualquiera. Todas declaran su tipo, fuentes y límites.</p>
-
-    <div id="controles-disciplinas" class="controles oculto">
-      <label class="controles-busqueda">
-        Buscar ficha, tema o disciplina
-        <input id="filtro-disciplinas" type="search" autocomplete="off" placeholder="Ej. pulso, idioma, densidad, evidencia...">
-      </label>
-      <div id="contador-fichas" class="contador" aria-live="polite">{len(fichas)} fichas en {len(disciplinas)} disciplinas</div>
-      <button id="btn-limpiar-disciplinas" class="boton secundario chico" type="button">Limpiar búsqueda</button>
-      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para enfocar la búsqueda.</span>
-    </div>
-
-    <p id="sin-resultados" class="estado-vacio oculto" role="status">No hay fichas que coincidan con tu búsqueda. Prueba con otra palabra o borra el filtro.</p>
+    <p class="parrafo">{len(fichas)} fichas en {len(disciplinas)} disciplinas. Cada tarjeta presenta un área y su definición; al abrirla verás todas sus fichas con su tipo, nivel, estado, fuentes y límites. No necesitas saber programación ni conocer DatherX para empezar por cualquiera. ¿Buscas algo concreto? <a class="enlace" href="explorar.html">Usa el catálogo con filtros</a>.</p>
 
     <div class="rejilla-disciplinas">
 {chr(10).join(bloques_disc)}
@@ -3556,7 +3592,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     )
 
 
-def actualizar_sitemap(slugs: list[str], fecha_def: str) -> str:
+def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] | None = None) -> str:
     urls_existentes: list[tuple[str, str, str, str]] = []
     if SITEMAP_PATH.exists():
         raw = SITEMAP_PATH.read_text(encoding="utf-8")
@@ -3588,8 +3624,19 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str) -> str:
     ]
     for ruta, freq, prio in fijas:
         urls_existentes.append((f"{BASE_PUBLICA}/academy/{ruta}", fecha_def, freq, prio))
+    for disc in sorted(disciplinas or [], key=orden_disciplina):
+        urls_existentes.append((f"{BASE_PUBLICA}/academy/{pagina_disciplina(disc)}", fecha_def, "monthly", "0.8"))
     for slug, fecha in slugs:
         urls_existentes.append((f"{BASE_PUBLICA}/academy/{slug}.html", fecha, "monthly", "0.7"))
+
+    vistos_url: set[str] = set()
+    unicas: list[tuple[str, str, str, str]] = []
+    for item in urls_existentes:
+        if item[0] in vistos_url:
+            continue
+        vistos_url.add(item[0])
+        unicas.append(item)
+    urls_existentes = unicas
 
     bloques = [
         f"""  <url>
@@ -3645,6 +3692,7 @@ def cargar_fichas() -> tuple[list[dict[str, Any]], list[str]]:
     mapa = {str(f["meta"].get("slug")): f for f in fichas if f["meta"].get("slug")}
 
     # Validar enlaces internos entre fichas (relaciones/conexiones y links .html en markdown).
+    paginas_disc = {pagina_disciplina(str(f["meta"].get("disciplina", ""))) for f in fichas}
     for f in fichas:
         m = f["meta"]
         for rel in normalizar_relaciones(m):
@@ -3659,7 +3707,7 @@ def cargar_fichas() -> tuple[list[dict[str, Any]], list[str]]:
                 base = Path(enlace).name
             else:
                 base = enlace
-            if base in PAGINAS_FIJAS:
+            if base in PAGINAS_FIJAS or base in paginas_disc:
                 continue
             if base.replace(".html", "") not in mapa:
                 errores.append(f"{f['archivo']}: enlace interno roto a '{enlace}'")
@@ -3703,7 +3751,10 @@ def main() -> int:
     rutas = construir_rutas(fichas)
     experiencias = construir_experiencias(fichas)
     esperados: dict[Path, str] = {}
+    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
     esperados[SALIDA_DIR / "index.html"] = render_portada(fichas)
+    for disc in disciplinas:
+        esperados[SALIDA_DIR / pagina_disciplina(disc)] = render_disciplina(disc, fichas)
     esperados[SALIDA_DIR / "explorar.html"] = render_explorar(fichas)
     esperados[SALIDA_DIR / "wiki.html"] = render_wiki(fichas)
     esperados[SALIDA_DIR / "genealogia.html"] = render_genealogia(fichas)
@@ -3800,7 +3851,7 @@ def main() -> int:
     fechas = sorted(str(f["meta"]["fecha_revision"]) for f in fichas)
     fecha_max = fechas[-1] if fechas else "2026-12-13"
     slugs_sitemap = [(f["meta"]["slug"], str(f["meta"]["fecha_revision"])) for f in fichas]
-    esperados[SITEMAP_PATH] = actualizar_sitemap(slugs_sitemap, fecha_max)
+    esperados[SITEMAP_PATH] = actualizar_sitemap(slugs_sitemap, fecha_max, disciplinas)
 
     if args.check:
         desactualizados: list[Path] = []
