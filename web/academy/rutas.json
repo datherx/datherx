@@ -4544,6 +4544,142 @@
         }
       ],
       "directo": false
+    },
+    {
+      "slug": "historia-fuentes-y-metodo",
+      "titulo": "Historia: fuentes, método y pensamiento histórico",
+      "disciplina": "Historia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "historia-fuentes-y-metodo",
+          "titulo": "Historia: fuentes, método y pensamiento histórico",
+          "disciplina": "Historia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-leer-una-fuente-primaria",
+      "titulo": "Práctica — leer una fuente primaria con preguntas",
+      "disciplina": "Historia",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-leer-una-fuente-primaria",
+          "titulo": "Práctica — leer una fuente primaria con preguntas",
+          "disciplina": "Historia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "filosofia-argumentos-y-etica",
+      "titulo": "Filosofía: argumentos, evidencia y ética",
+      "disciplina": "Filosofía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "filosofia-argumentos-y-etica",
+          "titulo": "Filosofía: argumentos, evidencia y ética",
+          "disciplina": "Filosofía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-analizar-un-argumento",
+      "titulo": "Práctica — reconstruir y evaluar un argumento",
+      "disciplina": "Filosofía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-analizar-un-argumento",
+          "titulo": "Práctica — reconstruir y evaluar un argumento",
+          "disciplina": "Filosofía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "arquitectura-espacio-escala-y-estructura",
+      "titulo": "Arquitectura: espacio, escala y estructura",
+      "disciplina": "Arquitectura",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "arquitectura-espacio-escala-y-estructura",
+          "titulo": "Arquitectura: espacio, escala y estructura",
+          "disciplina": "Arquitectura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-analizar-un-espacio",
+      "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+      "disciplina": "Arquitectura",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-analizar-un-espacio",
+          "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+          "disciplina": "Arquitectura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "economia-escasez-y-costo-de-oportunidad",
+      "titulo": "Economía: escasez, costo de oportunidad y decisiones",
+      "disciplina": "Economía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "economia-escasez-y-costo-de-oportunidad",
+          "titulo": "Economía: escasez, costo de oportunidad y decisiones",
+          "disciplina": "Economía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+      "disciplina": "Economía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-costo-de-oportunidad-y-presupuesto",
+          "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+          "disciplina": "Economía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
     }
   ],
   "por_disciplina": [
@@ -5188,6 +5324,98 @@
           "titulo": "Práctica — servicio local con /salud, /contador y unidad de systemd",
           "disciplina": "Informática",
           "nivel": "profundo",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Historia",
+      "articulos": [
+        "historia-fuentes-y-metodo",
+        "practica-leer-una-fuente-primaria"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "historia-fuentes-y-metodo",
+          "titulo": "Historia: fuentes, método y pensamiento histórico",
+          "disciplina": "Historia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-leer-una-fuente-primaria",
+          "titulo": "Práctica — leer una fuente primaria con preguntas",
+          "disciplina": "Historia",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Filosofía",
+      "articulos": [
+        "filosofia-argumentos-y-etica",
+        "practica-analizar-un-argumento"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "filosofia-argumentos-y-etica",
+          "titulo": "Filosofía: argumentos, evidencia y ética",
+          "disciplina": "Filosofía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-analizar-un-argumento",
+          "titulo": "Práctica — reconstruir y evaluar un argumento",
+          "disciplina": "Filosofía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Arquitectura",
+      "articulos": [
+        "arquitectura-espacio-escala-y-estructura",
+        "practica-analizar-un-espacio"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "arquitectura-espacio-escala-y-estructura",
+          "titulo": "Arquitectura: espacio, escala y estructura",
+          "disciplina": "Arquitectura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-analizar-un-espacio",
+          "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+          "disciplina": "Arquitectura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Economía",
+      "articulos": [
+        "economia-escasez-y-costo-de-oportunidad",
+        "practica-costo-de-oportunidad-y-presupuesto"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "economia-escasez-y-costo-de-oportunidad",
+          "titulo": "Economía: escasez, costo de oportunidad y decisiones",
+          "disciplina": "Economía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-costo-de-oportunidad-y-presupuesto",
+          "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+          "disciplina": "Economía",
+          "nivel": "inicial",
           "estado": "verificado"
         }
       ]

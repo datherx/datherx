@@ -246,6 +246,66 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-analizar-un-argumento",
+      "slug": "practica-analizar-un-argumento",
+      "titulo": "Práctica — reconstruir y evaluar un argumento",
+      "disciplina": "Filosofía",
+      "tema": "Reconstrucción y evaluación de argumentos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Reconstruir un argumento en premisas y conclusión, distinguir deducción de inducción, revisar la verdad de las premisas, detectar posibles falacias y escribir un veredicto razonado que también considere la versión más fuerte de la posición contraria.",
+      "fundamentos": [
+        "Reconstruir un argumento exige separar premisas de conclusión y explicitar supuestos",
+        "La validez de la inferencia y la verdad de las premisas se evalúan por separado",
+        "Una falacia informal indica que el apoyo dado a la conclusión falla, pero no decide por sí sola sobre la conclusión",
+        "Un buen veredicto señala qué evidencia lo cambiaría"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "filosofia-argumentos-y-etica"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-analizar-un-argumento.md",
+      "ruta": "academy/practica-analizar-un-argumento.html"
+    },
+    {
+      "id": "practica-analizar-un-espacio",
+      "slug": "practica-analizar-un-espacio",
+      "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+      "disciplina": "Arquitectura",
+      "tema": "Lectura de espacio, escala, estructura y confort",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Medir una habitación o un espacio de uso público, dibujarlo a escala sencilla, observar luz, estructura y accesibilidad, y equilibrar una regla con monedas para entender los torques en un objeto cotidiano.",
+      "fundamentos": [
+        "La planta, el corte y la observación directa aportan información distinta sobre un espacio",
+        "La escala de un dibujo es una razón entre la medida dibujada y la medida real",
+        "El equilibrio de una regla con monedas depende de que los torques a ambos lados del pivote se cancelen",
+        "La luz, la ventilación y la accesibilidad se pueden observar con criterios sencillos"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "arquitectura-espacio-escala-y-estructura"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-medir-altura-con-sombra"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-analizar-un-espacio.md",
+      "ruta": "academy/practica-analizar-un-espacio.html"
+    },
+    {
       "id": "practica-complejidad",
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -296,6 +356,38 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-complejidad.md",
       "ruta": "academy/practica-complejidad.html"
+    },
+    {
+      "id": "practica-costo-de-oportunidad-y-presupuesto",
+      "slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+      "disciplina": "Economía",
+      "tema": "Presupuesto, costo de oportunidad e inflación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Construir un presupuesto mensual con montos ficticios o redondeados, calcular porcentajes y tasa de ahorro, comparar alternativas por su costo de oportunidad y simular una caída de ingreso o un aumento de precios.",
+      "fundamentos": [
+        "Un presupuesto registra ingresos y gastos y permite calcular el balance y la tasa de ahorro",
+        "El costo de oportunidad de un gasto es la mejor alternativa que se deja de hacer",
+        "Comparar alternativas al margen ayuda a decidir cuánto destinar a cada categoría",
+        "Una variación porcentual en ingreso o precios cambia las opciones disponibles"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "economia-escasez-y-costo-de-oportunidad"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-precio-por-unidad"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-costo-de-oportunidad-y-presupuesto.md",
+      "ruta": "academy/practica-costo-de-oportunidad-y-presupuesto.html"
     },
     {
       "id": "practica-densidad-con-agua",
@@ -440,6 +532,34 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-etiqueta-nutricional.md",
       "ruta": "academy/practica-leer-etiqueta-nutricional.html"
+    },
+    {
+      "id": "practica-leer-una-fuente-primaria",
+      "slug": "practica-leer-una-fuente-primaria",
+      "titulo": "Práctica — leer una fuente primaria con preguntas",
+      "disciplina": "Historia",
+      "tema": "Análisis de fuentes primarias",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Elegir una fuente primaria digital, describirla sin adelantar conclusiones, contextualizarla, corroborarla con otra fuente y redactar una afirmación histórica breve con evidencia y una duda explícita.",
+      "fundamentos": [
+        "Analizar una fuente empieza por describir qué es y qué contiene antes de juzgarla",
+        "El origen, la intención y la audiencia condicionan lo que la fuente permite afirmar",
+        "La corroboración compara fuentes y también revisa su independencia",
+        "Una afirmación histórica debe indicar su evidencia y sus límites"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "historia-fuentes-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-una-fuente-primaria.md",
+      "ruta": "academy/practica-leer-una-fuente-primaria.html"
     },
     {
       "id": "practica-medir-altura-con-sombra",

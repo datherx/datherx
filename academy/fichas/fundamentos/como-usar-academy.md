@@ -54,7 +54,6 @@ Academia tiene varias formas de recorrer el mismo conocimiento. No son sitios di
 - **Investigar (`investigar.html`):** proceso de diez pasos y cuaderno local para registrar preguntas, fuentes y conclusiones.
 - **Laboratorios (`laboratorios.html`):** prácticas de bajo riesgo y cuaderno local de experimentos.
 - **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, laboratorios y respaldo.
-- **Visión (`vision.html`):** especificación maestra de 56 secciones.
 - **Arquitectura (`arquitectura.html`):** qué existe de verdad, cómo se prueba y qué limitaciones quedan.
 
 ## Cómo leer un artículo

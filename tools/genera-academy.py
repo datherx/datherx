@@ -122,6 +122,40 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
             '<rect x="10" y="10" width="4" height="4" rx="1"/>'
         ),
     },
+    "Historia": {
+        "orden": 9,
+        "descripcion": "Fuentes primarias, método y pensamiento histórico: cómo se interroga, contextualiza y corrobora un documento para reconstruir el pasado.",
+        "icono": _svg(
+            '<path d="M12 6c-2-1.5-4.5-2-7-1v13c2.5-1 5-.5 7 1 2-1.5 4.5-2 7-1V5c-2.5-1-5-.5-7 1Z"/>'
+            '<path d="M12 6v13"/>'
+        ),
+    },
+    "Filosofía": {
+        "orden": 10,
+        "descripcion": "Argumentos, falacias y ética: cómo evaluar razones y cómo justifican sus decisiones las principales tradiciones morales.",
+        "icono": _svg(
+            '<path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/>'
+            '<path d="M4 7l-2.5 5a2.5 2.5 0 0 0 5 0L4 7Z"/>'
+            '<path d="M20 7l-2.5 5a2.5 2.5 0 0 0 5 0L20 7Z"/>'
+        ),
+    },
+    "Arquitectura": {
+        "orden": 11,
+        "descripcion": "Espacio, escala, estructura y confort: cómo se lee y se diseña el entorno construido, del objeto al territorio.",
+        "icono": _svg(
+            '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/>'
+            '<path d="M9 21v-6a3 3 0 0 1 6 0v6"/>'
+        ),
+    },
+    "Economía": {
+        "orden": 12,
+        "descripcion": "Escasez, costo de oportunidad, mercados e inflación: cómo se toman decisiones con recursos y presupuestos limitados.",
+        "icono": _svg(
+            '<path d="M4 4v16h16"/>'
+            '<path d="m7 15 4-4 3 3 5-7"/>'
+            '<path d="M15 7h4v4"/>'
+        ),
+    },
 }
 
 
@@ -237,7 +271,6 @@ PAGINAS_FIJAS = {
     "investigar.html",
     "laboratorios.html",
     "mi-aprendizaje.html",
-    "vision.html",
     "arquitectura.html",
 }
 
@@ -252,7 +285,6 @@ NAV_PRINCIPAL = [
     ("investigar.html", "Investigar", "investigar"),
     ("laboratorios.html", "Laboratorios", "laboratorios"),
     ("mi-aprendizaje.html", "Mi aprendizaje", "mi-aprendizaje"),
-    ("vision.html", "Visión (56)", "vision"),
 ]
 
 ARQUITECTURA_PATH = RAIZ / "academy" / "arquitectura.md"
@@ -896,7 +928,6 @@ def envolver_pagina(
     <div>
       <h3>Academia y DatherX</h3>
       <ul>
-        <li><a href="vision.html">Especificación maestra (56 secciones)</a></li>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
@@ -2842,7 +2873,7 @@ def render_arquitectura() -> str:
     cuerpo = f"""
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="vision.html">Visión</a> / Arquitectura</div>
+    <div class="migas"><a href="index.html">Academia</a> / Arquitectura</div>
     <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-claro);margin-bottom:12px">Documentación técnica · {len(secciones)} apartados</div>
     <h1>{html.escape(titulo)}</h1>
     <p class="entrada">{html.escape(_con_punto(subtitulo))}</p>
@@ -2885,7 +2916,6 @@ def render_arquitectura() -> str:
       <div class="caja-lateral">
         <h3>Volver a la práctica</h3>
         <ul>
-          <li><a class="enlace" href="vision.html">Especificación maestra</a></li>
           <li><a class="enlace" href="wiki.html">Wiki viva</a></li>
           <li><a class="enlace" href="aprender.html">Guía de aprendizaje</a></li>
           <li><a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio en GitHub</a></li>
@@ -3244,114 +3274,6 @@ def _con_punto(texto: str) -> str:
     return t if t.endswith((".", "!", "?", ":")) else t + "."
 
 
-def render_vision() -> str:
-    texto = VISION_PATH.read_text(encoding="utf-8")
-    lineas = texto.splitlines()
-    titulo = "DatherX Academia"
-    if lineas and lineas[0].startswith("# "):
-        titulo = lineas[0][2:].strip()
-        resto = lineas[1:]
-    else:
-        resto = lineas
-
-    inicio = next((i for i, l in enumerate(resto) if l.strip().startswith("## ")), len(resto))
-    intro = [
-        l.strip()
-        for l in resto[:inicio]
-        if l.strip() and not re.fullmatch(r"-{3,}", l.strip())
-    ]
-    subtitulo = intro[0] if intro else "Especificación maestra definitiva"
-    descripcion = intro[1] if len(intro) > 1 else "Visión, filosofía, arquitectura y criterios de aceptación"
-    lema = intro[2] if len(intro) > 2 else ""
-    extras = intro[3:] if len(intro) > 3 else []
-
-    md_cuerpo = "\n".join(resto[inicio:]).strip() + "\n"
-    indice, secciones = _documento_intro_y_toc(md_cuerpo)
-    cuerpo_render = md_a_html(md_cuerpo)
-
-    lema_html = (
-        f'<p style="margin:14px 0 0;color:var(--oro-claro);font-size:clamp(16px,2vw,19px)">{html.escape(lema)}</p>'
-        if lema
-        else ""
-    )
-    extras_html = (
-        '<p style="margin:12px 0 0;color:var(--gris);font-size:14.5px">'
-        + "<br>".join(html.escape(x) for x in extras)
-        + "</p>"
-        if extras
-        else ""
-    )
-
-    cuerpo = f"""
-<div class="cabecera-ficha">
-  <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="arquitectura.html">Arquitectura</a> / Especificación maestra</div>
-    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-claro);margin-bottom:12px">Especificación maestra · {len(secciones)} apartados</div>
-    <h1>{html.escape(titulo)}</h1>
-    <p class="entrada">{html.escape(_con_punto(subtitulo))} {html.escape(_con_punto(descripcion))}</p>
-    {lema_html}
-    {extras_html}
-  </div>
-</div>
-
-<div class="env">
-  <div class="cuerpo-ficha">
-    <article class="contenido">
-      <nav class="indice-vision" aria-label="Contenido del documento">
-        <h2>En esta página</h2>
-        <ol>{indice}</ol>
-      </nav>
-      {cuerpo_render}
-      <p class="subnav" style="margin-top:36px"><a href="#contenido">Volver arriba</a></p>
-    </article>
-
-    <aside class="lateral">
-      <div class="caja-lateral alerta">
-        <h3>Estado del documento</h3>
-        <ul>
-          <li>Es la especificación maestra vigente (revisión 2026-12-16): define identidad, arquitectura y criterios de aceptación.</li>
-          <li>No es una promesa de funciones ya implementadas. El estado real, las pruebas y las limitaciones están en <a class="enlace" href="arquitectura.html">Arquitectura y limitaciones</a>.</li>
-          <li>La visión anterior de 27 secciones se conserva como historial en <a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/historial/vision-2026-12-13.md" rel="noopener noreferrer">academy/historial/vision-2026-12-13.md</a>.</li>
-          <li>Las capacidades se incorporan por fases, con evidencia y verificación.</li>
-        </ul>
-        <p class="caja-pie"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
-      </div>
-
-      <div class="caja-lateral">
-        <h3>Cómo leerlo</h3>
-        <ul>
-          <li>Partes I a III (1–15): identidad, conocimiento y aprendizaje adaptativo.</li>
-          <li>Parte IV (16–22): experiencias de DatherX y ejemplos.</li>
-          <li>Partes V a VII (23–36): arquitectura algorithm-first, automatización y seguridad.</li>
-          <li>Partes VIII a IX (37–45): experiencia de usuario y arquitectura técnica.</li>
-          <li>Partes X a XII (46–56): construcción progresiva, criterios y futuro.</li>
-          <li>Instrucciones finales A–F para implementación.</li>
-        </ul>
-      </div>
-
-      <div class="caja-lateral">
-        <h3>Volver a la práctica</h3>
-        <ul>
-          <li><a class="enlace" href="explorar.html">Explorar artículos por disciplina</a></li>
-          <li><a class="enlace" href="aprender.html">Guía de aprendizaje algorítmica</a></li>
-          <li><a class="enlace" href="arquitectura.html">Arquitectura, pruebas y limitaciones</a></li>
-          <li><a class="enlace" href="como-usar-academy.html">Cómo usar Academia sin perderte</a></li>
-          <li><a class="enlace" href="../index.html">Sitio principal de DatherX</a></li>
-        </ul>
-      </div>
-    </aside>
-  </div>
-</div>
-"""
-    return envolver_pagina(
-        titulo=f"{titulo} — Especificación maestra",
-        descripcion="Especificación maestra de DatherX Academia: visión, filosofía, arquitectura algorithm-first, aprendizaje adaptativo, seguridad y criterios de aceptación.",
-        canonical_rel="academy/vision.html",
-        cuerpo_html=cuerpo,
-        activo="vision",
-    )
-
-
 def render_portada(fichas: list[dict[str, Any]]) -> str:
     disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
     guia = next((f["meta"]["slug"] for f in fichas if f["meta"]["slug"] == "como-usar-academy"), None)
@@ -3479,7 +3401,6 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     <div class="acciones">
       <a class="boton" href="#disciplinas">Explorar por disciplina</a>
       <a class="boton secundario" href="conexiones.html">Ver mapa de conexiones</a>
-      <a class="boton secundario" href="vision.html">Leer la visión (56 secciones)</a>
     </div>
 {enlace_guia}
     <div class="insignias" style="margin-top:18px">
@@ -3567,7 +3488,6 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
           <li>Las conexiones entre disciplinas muestran tanto semejanzas como <strong>dónde dejan de aplicar</strong>.</li>
           <li>Cada ficha indica su estado real: <em>Verificado</em>, <em>Experiencia</em>, <em>Simulación</em> o <em>Propuesta</em>.</li>
         </ul>
-        <p style="margin:14px 0 0"><a class="enlace" href="vision.html">Leer la visión completa →</a></p>
       </div>
       <div class="bloque">
         <div class="rotulo">Independencia y transparencia</div>
@@ -3619,7 +3539,6 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] 
         ("investigar.html", "monthly", "0.7"),
         ("laboratorios.html", "monthly", "0.7"),
         ("mi-aprendizaje.html", "monthly", "0.6"),
-        ("vision.html", "monthly", "0.8"),
         ("arquitectura.html", "monthly", "0.7"),
     ]
     for ruta, freq, prio in fijas:
@@ -3764,7 +3683,6 @@ def main() -> int:
     esperados[SALIDA_DIR / "investigar.html"] = render_investigar(fichas)
     esperados[SALIDA_DIR / "laboratorios.html"] = render_laboratorios(fichas)
     esperados[SALIDA_DIR / "mi-aprendizaje.html"] = render_mi_aprendizaje(fichas)
-    esperados[SALIDA_DIR / "vision.html"] = render_vision()
     esperados[SALIDA_DIR / "arquitectura.html"] = render_arquitectura()
     for f in fichas:
         slug = f["meta"]["slug"]

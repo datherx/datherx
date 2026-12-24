@@ -185,7 +185,7 @@
     ],
     "fuentes": [
       "DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json",
-      "DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html"
+      "DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — https://github.com/datherx/datherx/blob/main/academy/vision.md"
     ],
     "limites": [
       "Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo.",
@@ -562,6 +562,69 @@
       "No se cubren a detalle pipeline, predicción de ramas, caché multinivel, GPUs ni aceleradores.",
       "Las cifras de latencia son órdenes de magnitud aproximados que varían por máquina, carga y tecnología; no son constantes universales.",
       "Es una base para leer código y razonar sobre el costo de acceder a memoria, no un sustituto de un curso con laboratorio de arquitectura."
+    ]
+  },
+  {
+    "id": "arquitectura-espacio-escala-y-estructura",
+    "slug": "arquitectura-espacio-escala-y-estructura",
+    "titulo": "Arquitectura: espacio, escala y estructura",
+    "tipo": "disciplina",
+    "disciplina": "Arquitectura",
+    "tema": "Espacio, escala, estructura y confort",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Cómo la arquitectura diseña espacios a distintas escalas, cómo se leen la escala y la proporción de un edificio, qué condiciones físicas mantienen su estructura en equilibrio y cómo el clima, el entorno y las personas orientan las decisiones de diseño.",
+    "ruta": "academy/arquitectura-espacio-escala-y-estructura.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/arquitectura-espacio-escala-y-estructura.md",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-medir-altura-con-sombra"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "hci-y-accesibilidad"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "historia-fuentes-y-metodo"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "practica-analizar-un-espacio"
+      }
+    ],
+    "prerrequisitos": [
+      "Medir longitudes y calcular áreas de rectángulos",
+      "Nociones de proporciones, fracciones y porcentajes"
+    ],
+    "fundamentos": [
+      "La arquitectura diseña el entorno construido desde el objeto hasta el territorio, no solo edificios aislados",
+      "Los planos, cortes y alzados representan un espacio que también se experimenta al recorrerlo",
+      "La escala relaciona medidas, función y cuerpo humano; la proporción compara partes entre sí",
+      "El equilibrio estático exige que la suma de fuerzas externas y la suma de torques externos sean cero",
+      "El diseño responde al clima, la luz, la accesibilidad, el contexto cultural y las personas"
+    ],
+    "fuentes": [
+      "MIT OpenCourseWare — «4.111 Introduction to Architecture & Environmental Design» (primavera 2014, Lorena Bello Gómez) — https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/",
+      "MIT OpenCourseWare — «4.605 Introduction to the History and Theory of Architecture» (primavera 2012, Mark Jarzombek) — https://ocw.mit.edu/courses/4-605-introduction-to-the-history-and-theory-of-architecture-spring-2012/",
+      "OpenStax — «College Physics 2e» (2022) — «9.1 The First Condition for Equilibrium» — https://openstax.org/books/college-physics-2e/pages/9-1-the-first-condition-for-equilibrium",
+      "OpenStax — «College Physics 2e» (2022) — «9.2 The Second Condition for Equilibrium» — https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+      "U.S. Department of Energy — «ZEB Technologies: Passive Design Techniques» — https://www.energy.gov/cmei/buildings/zeb-technologies-passive-design-techniques",
+      "U.S. Department of Energy — «Consumer Guide to Passive Solar Home Design» (2021) — https://www.energy.gov/sites/default/files/2021-08/ES-Passive%20Solar%20design_081321.pdf",
+      "World Health Organization — «WHO Housing and Health Guidelines» (2018) — https://www.who.int/publications/i/item/9789241550376"
+    ],
+    "limites": [
+      "Esta ficha es educación general sobre principios de arquitectura; no forma arquitectos ni ingenieros y no sustituye la revisión de una persona profesional titulada ni el cumplimiento de la normativa local de construcción.",
+      "La parte de estructura cubre fuerzas y torques de cuerpos rígidos en estática; no trata resistencia de materiales, diseño sísmico, cimentaciones, viento ni cálculo estructural de edificios reales.",
+      "Las recomendaciones de confort y vivienda de la OMS y del Departamento de Energía de Estados Unidos son referencias generales; el clima, la normativa y las condiciones locales modifican lo aplicable.",
+      "No es un curso de historia de la arquitectura ni de dibujo técnico: menciona el contexto y la representación solo como herramientas para leer un espacio.",
+      "No incluye ejemplos detallados de arquitectura mexicana ni de técnicas tradicionales; conviene complementarla con fuentes locales y con la observación directa."
     ]
   },
   {
@@ -1291,6 +1354,70 @@
     ]
   },
   {
+    "id": "economia-escasez-y-costo-de-oportunidad",
+    "slug": "economia-escasez-y-costo-de-oportunidad",
+    "titulo": "Economía: escasez, costo de oportunidad y decisiones",
+    "tipo": "disciplina",
+    "disciplina": "Economía",
+    "tema": "Escasez, elección, mercados e inflación",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Qué estudia la economía, cómo el costo de oportunidad y la restricción presupuestaria explican las elecciones, cómo se relacionan oferta, demanda y equilibrio, y qué significa la inflación para el poder de compra.",
+    "ruta": "academy/economia-escasez-y-costo-de-oportunidad.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/economia-escasez-y-costo-de-oportunidad.md",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "filosofia-argumentos-y-etica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-precio-por-unidad"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "practica-costo-de-oportunidad-y-presupuesto"
+      }
+    ],
+    "prerrequisitos": [
+      "Sumar, restar, multiplicar y calcular porcentajes sencillos",
+      "Interpretar una tabla de datos y un plano cartesiano básico"
+    ],
+    "fundamentos": [
+      "La economía estudia decisiones humanas ante recursos, tiempo y presupuestos limitados",
+      "El costo de oportunidad es el valor de la mejor alternativa a la que se renuncia al elegir",
+      "Una restricción presupuestaria muestra las combinaciones alcanzables de bienes y servicios",
+      "La demanda y la oferta relacionan precio y cantidad; su cruce describe un equilibrio de mercado",
+      "La inflación es un aumento sostenido y generalizado de precios que reduce el poder adquisitivo"
+    ],
+    "fuentes": [
+      "OpenStax — «Principles of Economics 3e» (2022) — «1.1 What Is Economics, and Why Is It Important?» — https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important",
+      "OpenStax — «Principles of Economics 3e» (2022) — «2.1 How Individuals Make Choices Based on Their Budget Constraint» — https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+      "OpenStax — «Principles of Economics 3e» (2022) — «3.1 Demand, Supply, and Equilibrium in Markets for Goods and Services» — https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services",
+      "OpenStax — «Principles of Economics 3e» (2022) — «22.1 Tracking Inflation» — https://openstax.org/books/principles-economics-3e/pages/22-1-tracking-inflation",
+      "Banco de México (Educa) — «Inflación» (consultado 23-12-2026) — https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html",
+      "Banco de México (Educa) — «El destino de mis ingresos» (consultado 23-12-2026) — https://educa.banxico.org.mx/yo-y-el-dinero/que-me-permite-el-dinero/2/el-destino-mis-ingresos.html",
+      "INEGI — «Índice Nacional de Precios al Consumidor (INPC)» (consultado 23-12-2026) — https://www.inegi.org.mx/temas/inpc/",
+      "CONDUSEF — «Haz más con tu dinero — Presupuesto» (consultado 23-12-2026) — https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html"
+    ],
+    "limites": [
+      "Es una introducción de nivel inicial; no cubre macroeconomía intermedia, econometría, política fiscal o monetaria, comercio internacional, finanzas corporativas ni economía del comportamiento.",
+      "Los modelos de oferta y demanda son simplificaciones: suponen condiciones que no siempre se cumplen. No juzgan por sí solos si un resultado es justo ni incorporan siempre externalidades, poder de mercado o instituciones.",
+      "Los ejemplos numéricos de presupuesto e inflación son hipotéticos; no predicen precios reales ni sustituyen asesoría financiera personal.",
+      "Esta ficha no da recomendaciones de inversión, crédito ni planeación fiscal. Para decisiones personales conviene consultar fuentes oficiales vigentes y, si hace falta, a una persona profesional competente.",
+      "Las fuentes combinan un libro abierto de Estados Unidos con materiales del Banco de México, el INEGI y la CONDUSEF. Las cifras concretas de México deben verificarse en la fuente oficial actualizada."
+    ]
+  },
+  {
     "id": "escalas-mayores-y-menores",
     "slug": "escalas-mayores-y-menores",
     "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
@@ -1418,6 +1545,70 @@
       "La compatibilidad de licencias se resume de forma práctica; siempre hay que leer el texto de la licencia y el contexto de uso antes de decidir.",
       "No se cubren en detalle patentes, marcas, secretos comerciales, legislación laboral ni protección de datos de una jurisdicción concreta.",
       "Los ejemplos usan proyectos inventados o el propio proyecto DatherX; las decisiones de licencia de tu proyecto deben adaptarse a tus objetivos y a los derechos de terceros."
+    ]
+  },
+  {
+    "id": "filosofia-argumentos-y-etica",
+    "slug": "filosofia-argumentos-y-etica",
+    "titulo": "Filosofía: argumentos, evidencia y ética",
+    "tipo": "disciplina",
+    "disciplina": "Filosofía",
+    "tema": "Argumentación, falacias y ética normativa",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Qué es un argumento filosófico, cómo se distinguen premisas y conclusión, cuándo un razonamiento es válido o sólido, cómo detectar falacias informales y cómo tres enfoques éticos justifican de manera distinta una decisión.",
+    "ruta": "academy/filosofia-argumentos-y-etica.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/filosofia-argumentos-y-etica.md",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "historia-fuentes-y-metodo"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "etica-licencias-y-profesion"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "economia-escasez-y-costo-de-oportunidad"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "practica-analizar-un-argumento"
+      }
+    ],
+    "prerrequisitos": [
+      "Lectura atenta de párrafos breves",
+      "Disposición a examinar una opinión propia y cambiarla si las razones lo piden"
+    ],
+    "fundamentos": [
+      "Un argumento es un conjunto de razones ofrecidas para apoyar una conclusión",
+      "La validez de una inferencia es distinta de la verdad de sus premisas",
+      "Las falacias informales son fallas en el apoyo que las premisas dan a la conclusión",
+      "El consecuencialismo, la deontología y la ética de la virtud proponen criterios distintos para juzgar acciones",
+      "Evaluar un argumento exige reconstruirlo, verificar premisas y buscar contraejemplos"
+    ],
+    "fuentes": [
+      "OpenStax — «Introduction to Philosophy» (2022) — «1.1 What Is Philosophy?» — https://openstax.org/books/introduction-philosophy/pages/1-1-what-is-philosophy",
+      "OpenStax — «Introduction to Philosophy» (2022) — «5.3 Arguments» — https://openstax.org/books/introduction-philosophy/pages/5-3-arguments",
+      "OpenStax — «Introduction to Philosophy» (2022) — «5.5 Informal Fallacies» — https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies",
+      "Stanford Encyclopedia of Philosophy — Hans Hansen, «Fallacies» (primera publicación 2015; revisión sustantiva 2024) — https://plato.stanford.edu/entries/fallacies/",
+      "Stanford Encyclopedia of Philosophy — David Hitchcock, «Critical Thinking» (2018) — https://plato.stanford.edu/entries/critical-thinking/",
+      "Stanford Encyclopedia of Philosophy — Walter Sinnott-Armstrong, «Consequentialism» (revisión sustantiva 2023) — https://plato.stanford.edu/entries/consequentialism/",
+      "Stanford Encyclopedia of Philosophy — Larry Alexander y Michael Moore, «Deontological Ethics» (revisión sustantiva 2024) — https://plato.stanford.edu/entries/ethics-deontological/",
+      "Stanford Encyclopedia of Philosophy — Rosalind Hursthouse y Glen Pettigrove, «Virtue Ethics» (revisión sustantiva 2026) — https://plato.stanford.edu/entries/ethics-virtue/"
+    ],
+    "limites": [
+      "Esta ficha es una introducción a la argumentación y a la ética normativa; no sustituye un curso de lógica formal ni cubre cálculo proposicional, tablas de verdad, silogística, lógica modal o teoría de la argumentación avanzada.",
+      "Las tres familias éticas son mapas simplificados de tradiciones con muchas variantes internas y desacuerdos; presentarlas no decide cuál es correcta.",
+      "Detectar una falacia no refuta por sí solo la conclusión de un argumento: puede haber otras razones a favor. Las falacias son señales para revisar el apoyo, no etiquetas para ganar discusiones.",
+      "No se abordan aquí la metaética, la filosofía de la mente, la epistemología, la estética ni tradiciones filosóficas no occidentales, salvo menciones generales.",
+      "Esta ficha no da asesoría legal, médica ni ética profesional para casos concretos; para decisiones con consecuencias reales conviene consultar a personas competentes y considerar el contexto."
     ]
   },
   {
@@ -1625,6 +1816,59 @@
       "Las pruebas automáticas y el cálculo de contraste detectan problemas objetivos, pero no reemplazan las pruebas con personas con discapacidad ni la revisión de usabilidad con personas reales.",
       "Los ejemplos usan una página estática local con datos inventados; no se recopilan datos personales ni se publica nada.",
       "WCAG es un estándar técnico; las obligaciones legales varían por país y organización y requieren asesoría especializada cuando apliquen."
+    ]
+  },
+  {
+    "id": "historia-fuentes-y-metodo",
+    "slug": "historia-fuentes-y-metodo",
+    "titulo": "Historia: fuentes, método y pensamiento histórico",
+    "tipo": "disciplina",
+    "disciplina": "Historia",
+    "tema": "Fuentes, método y pensamiento histórico",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Qué es la historia como disciplina, cómo se distinguen las fuentes primarias de las secundarias y cómo se interroga, contextualiza y corrobora un documento para sostener afirmaciones sobre el pasado.",
+    "ruta": "academy/historia-fuentes-y-metodo.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/historia-fuentes-y-metodo.md",
+    "relaciones": [
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "filosofia-argumentos-y-etica"
+      },
+      {
+        "tipo": "fundamenta",
+        "destino": "practica-leer-una-fuente-primaria"
+      }
+    ],
+    "prerrequisitos": [
+      "Lectura atenta de textos breves",
+      "Nociones básicas de siglos y fechas"
+    ],
+    "fundamentos": [
+      "La historia estudia el pasado a través de fuentes que sobreviven, no por memoria directa",
+      "Una fuente primaria se produce en el periodo estudiado; una secundaria lo interpreta después",
+      "Toda fuente se interroga por su origen, autor, intención, audiencia y contexto",
+      "Corroborar varias fuentes mejora una afirmación, pero no elimina la incertidumbre",
+      "Distinguir evidencia de interpretación es parte del trabajo histórico"
+    ],
+    "fuentes": [
+      "National Archives (EE. UU.) — «Document Analysis» (hojas para observar, contextualizar y usar fuentes como evidencia) — https://www.archives.gov/education/lessons/worksheets",
+      "National Archives (EE. UU.) — «Finding Primary Sources for Teachers and Students» — https://www.archives.gov/education/research/primary-sources",
+      "Digital Inquiry Group (antes Stanford History Education Group) — «History Lessons: Reading Like a Historian» (sourcing, contextualización, corroboración y lectura atenta) — https://sheg.stanford.edu/history-lessons",
+      "Digital Public Library of America — «Primary Source Sets» — https://dp.la/primary-source-sets",
+      "OpenStax — «World History, Volume 1, to 1500» (2023) — https://openstax.org/books/world-history-volume-1/pages/1-introduction",
+      "OpenStax — «World History, Volume 2, from 1400» (2022) — https://openstax.org/books/world-history-volume-2/pages/1-introduction"
+    ],
+    "limites": [
+      "Esta ficha es una introducción al método histórico, no un curso de historiografía ni de archivo. No cubre paleografía, diplomática, crítica textual ni técnicas avanzadas de investigación documental.",
+      "No enseña a memorizar fechas ni listas de personajes: se enfoca en cómo se justifica una afirmación sobre el pasado con evidencia.",
+      "Las estrategias didácticas citadas provienen de instituciones educativas de Estados Unidos. Se pueden aplicar a archivos y casos mexicanos, pero conviene contrastarlas con fuentes locales y con la historiografía de cada tema.",
+      "La historia no es una versión única y neutral: toda síntesis selecciona fuentes y perspectivas. Esta ficha no resuelve debates historiográficos concretos ni sustituye la lectura de investigaciones especializadas."
     ]
   },
   {
@@ -3232,6 +3476,102 @@
     ]
   },
   {
+    "id": "practica-analizar-un-argumento",
+    "slug": "practica-analizar-un-argumento",
+    "titulo": "Práctica — reconstruir y evaluar un argumento",
+    "tipo": "practica",
+    "disciplina": "Filosofía",
+    "tema": "Reconstrucción y evaluación de argumentos",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Reconstruir un argumento en premisas y conclusión, distinguir deducción de inducción, revisar la verdad de las premisas, detectar posibles falacias y escribir un veredicto razonado que también considere la versión más fuerte de la posición contraria.",
+    "ruta": "academy/practica-analizar-un-argumento.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-analizar-un-argumento.md",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "filosofia-argumentos-y-etica"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ],
+    "prerrequisitos": [
+      "Identificar una conclusión y al menos una razón que la apoye",
+      "Saber leer una tabla de dos o tres columnas"
+    ],
+    "fundamentos": [
+      "Reconstruir un argumento exige separar premisas de conclusión y explicitar supuestos",
+      "La validez de la inferencia y la verdad de las premisas se evalúan por separado",
+      "Una falacia informal indica que el apoyo dado a la conclusión falla, pero no decide por sí sola sobre la conclusión",
+      "Un buen veredicto señala qué evidencia lo cambiaría"
+    ],
+    "fuentes": [
+      "OpenStax — «Introduction to Philosophy» (2022) — «5.3 Arguments» — https://openstax.org/books/introduction-philosophy/pages/5-3-arguments",
+      "OpenStax — «Introduction to Philosophy» (2022) — «5.5 Informal Fallacies» — https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies",
+      "Stanford Encyclopedia of Philosophy — Hans Hansen, «Fallacies» (revisión sustantiva 2024) — https://plato.stanford.edu/entries/fallacies/",
+      "Stanford Encyclopedia of Philosophy — David Hitchcock, «Critical Thinking» (2018) — https://plato.stanford.edu/entries/critical-thinking/"
+    ],
+    "limites": [
+      "Es un ejercicio de argumentación informal, no una prueba de lógica formal. No se califica con reglas de cálculo proposicional ni de validez deductiva simbólica.",
+      "Los tres argumentos de práctica son ficticios y sirven para entrenar; si usas un texto real, respeta derechos de autor, no ataques a personas identificables y evita datos privados.",
+      "Etiquetar una falacia no refuta la conclusión ni convierte a quien argumenta en una persona deshonesta; puede ser un descuido o una simplificación.",
+      "Los enfoques éticos se usan como lentes iniciales; no sustituyen una formación completa en ética ni la deliberación con personas afectadas en decisiones reales."
+    ]
+  },
+  {
+    "id": "practica-analizar-un-espacio",
+    "slug": "practica-analizar-un-espacio",
+    "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+    "tipo": "practica",
+    "disciplina": "Arquitectura",
+    "tema": "Lectura de espacio, escala, estructura y confort",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Medir una habitación o un espacio de uso público, dibujarlo a escala sencilla, observar luz, estructura y accesibilidad, y equilibrar una regla con monedas para entender los torques en un objeto cotidiano.",
+    "ruta": "academy/practica-analizar-un-espacio.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-analizar-un-espacio.md",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "arquitectura-espacio-escala-y-estructura"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-medir-altura-con-sombra"
+      }
+    ],
+    "prerrequisitos": [
+      "Medir con cinta métrica y convertir centímetros a metros",
+      "Calcular áreas de rectángulos y porcentajes sencillos"
+    ],
+    "fundamentos": [
+      "La planta, el corte y la observación directa aportan información distinta sobre un espacio",
+      "La escala de un dibujo es una razón entre la medida dibujada y la medida real",
+      "El equilibrio de una regla con monedas depende de que los torques a ambos lados del pivote se cancelen",
+      "La luz, la ventilación y la accesibilidad se pueden observar con criterios sencillos"
+    ],
+    "fuentes": [
+      "MIT OpenCourseWare — «4.111 Introduction to Architecture & Environmental Design» (primavera 2014) — https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/",
+      "OpenStax — «College Physics 2e» (2022) — «9.2 The Second Condition for Equilibrium» — https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+      "U.S. Department of Energy — «ZEB Technologies: Passive Design Techniques» — https://www.energy.gov/cmei/buildings/zeb-technologies-passive-design-techniques",
+      "World Health Organization — «WHO Housing and Health Guidelines» (2018) — https://www.who.int/publications/i/item/9789241550376"
+    ],
+    "limites": [
+      "Es un ejercicio escolar de observación, no un dictamen de arquitectura, ingeniería ni seguridad estructural. No modifiques instalaciones ni propongas quitar muros o columnas sin un profesional.",
+      "Mide solo espacios a los que tengas acceso legítimo y con permiso; no entres a zonas privadas, azoteas ni obras. No subas a muebles ni escaleras para alcanzar techos.",
+      "Las mediciones con cinta tienen error y las áreas son aproximadas. Si el espacio es irregular, describe la simplificación usada.",
+      "Las referencias de confort y accesibilidad son criterios generales; la normativa local puede exigir medidas distintas y una evaluación de accesibilidad requiere profesionales."
+    ]
+  },
+  {
     "id": "practica-complejidad",
     "slug": "practica-complejidad",
     "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -3301,6 +3641,57 @@
       "Los tiempos varían según la máquina y la carga; las conclusiones deben apoyarse en los conteos de comparaciones y en la tendencia, no en un único tiempo.",
       "Las listas son de enteros consecutivos ya ordenados; no se prueba ordenar primero ni se comparan otros algoritmos de búsqueda.",
       "Los resultados no son una evaluación oficial ni sustituyen revisión por una persona competente."
+    ]
+  },
+  {
+    "id": "practica-costo-de-oportunidad-y-presupuesto",
+    "slug": "practica-costo-de-oportunidad-y-presupuesto",
+    "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+    "tipo": "practica",
+    "disciplina": "Economía",
+    "tema": "Presupuesto, costo de oportunidad e inflación",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Construir un presupuesto mensual con montos ficticios o redondeados, calcular porcentajes y tasa de ahorro, comparar alternativas por su costo de oportunidad y simular una caída de ingreso o un aumento de precios.",
+    "ruta": "academy/practica-costo-de-oportunidad-y-presupuesto.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-costo-de-oportunidad-y-presupuesto.md",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "economia-escasez-y-costo-de-oportunidad"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "razones-y-fracciones-equivalentes"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "practica-precio-por-unidad"
+      }
+    ],
+    "prerrequisitos": [
+      "Calcular porcentajes y operaciones básicas con decimales",
+      "Elaborar una tabla de ingresos y gastos"
+    ],
+    "fundamentos": [
+      "Un presupuesto registra ingresos y gastos y permite calcular el balance y la tasa de ahorro",
+      "El costo de oportunidad de un gasto es la mejor alternativa que se deja de hacer",
+      "Comparar alternativas al margen ayuda a decidir cuánto destinar a cada categoría",
+      "Una variación porcentual en ingreso o precios cambia las opciones disponibles"
+    ],
+    "fuentes": [
+      "OpenStax — «Principles of Economics 3e» (2022) — «2.1 How Individuals Make Choices Based on Their Budget Constraint» — https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+      "Banco de México (Educa) — «El destino de mis ingresos» (consultado 23-12-2026) — https://educa.banxico.org.mx/yo-y-el-dinero/que-me-permite-el-dinero/2/el-destino-mis-ingresos.html",
+      "CONDUSEF — «Haz más con tu dinero — Presupuesto» (consultado 23-12-2026) — https://webappsos.condusef.gob.mx/EducaTuCartera/presupuesto.html",
+      "Banco de México (Educa) — «Inflación» (consultado 23-12-2026) — https://educa.banxico.org.mx/yo-y-la-economia/oferta-y-demanda/3/inflacion.html",
+      "INEGI — «Índice Nacional de Precios al Consumidor (INPC)» (consultado 23-12-2026) — https://www.inegi.org.mx/temas/inpc/"
+    ],
+    "limites": [
+      "Es un ejercicio educativo, no asesoría financiera, fiscal ni de inversión. No escribas ni compartas datos reales de cuentas, tarjetas, identificadores personales ni contraseñas; usa montos inventados o redondeados.",
+      "Los precios, categorías y porcentajes son ejemplos; varían por ciudad, hogar y época. Si usas precios reales, anota fecha y lugar.",
+      "La simulación de inflación e ingresos es hipotética y no incluye intereses, impuestos, créditos ni rendimientos de inversión.",
+      "Un presupuesto personal involucra decisiones familiares y valores; el cálculo no decide por ti qué gastos son prioritarios ni reemplaza la orientación profesional si hay deudas o emergencias."
     ]
   },
   {
@@ -3513,6 +3904,52 @@
       "Los %DV usan una dieta de referencia general (2,000 calorías). Las necesidades reales varían por edad, actividad y salud.",
       "Las etiquetas cambian por país (por ejemplo NOM-051 en México usa sellos de advertencia distintos). Aquí se usan los conceptos de porción/calorías/%DV; verifica las reglas de tu país en su fuente oficial.",
       "Un producto \"con menos de algo\" puede compensar con más de otra cosa (azúcar por grasa, sodio por sabor). La etiqueta se lee completa."
+    ]
+  },
+  {
+    "id": "practica-leer-una-fuente-primaria",
+    "slug": "practica-leer-una-fuente-primaria",
+    "titulo": "Práctica — leer una fuente primaria con preguntas",
+    "tipo": "practica",
+    "disciplina": "Historia",
+    "tema": "Análisis de fuentes primarias",
+    "nivel": "inicial",
+    "estado": "verificado",
+    "fecha_revision": "2026-12-23",
+    "resumen": "Elegir una fuente primaria digital, describirla sin adelantar conclusiones, contextualizarla, corroborarla con otra fuente y redactar una afirmación histórica breve con evidencia y una duda explícita.",
+    "ruta": "academy/practica-leer-una-fuente-primaria.html",
+    "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-leer-una-fuente-primaria.md",
+    "relaciones": [
+      {
+        "tipo": "aplicacion_de",
+        "destino": "historia-fuentes-y-metodo"
+      },
+      {
+        "tipo": "relacionado_con",
+        "destino": "investigar-y-verificar"
+      }
+    ],
+    "prerrequisitos": [
+      "Leer un texto breve y resumirlo con tus palabras",
+      "Distinguir una observación de una opinión o inferencia"
+    ],
+    "fundamentos": [
+      "Analizar una fuente empieza por describir qué es y qué contiene antes de juzgarla",
+      "El origen, la intención y la audiencia condicionan lo que la fuente permite afirmar",
+      "La corroboración compara fuentes y también revisa su independencia",
+      "Una afirmación histórica debe indicar su evidencia y sus límites"
+    ],
+    "fuentes": [
+      "National Archives (EE. UU.) — «Document Analysis» (cuatro pasos y hojas por tipo de documento) — https://www.archives.gov/education/lessons/worksheets",
+      "National Archives (EE. UU.) — «Finding Primary Sources for Teachers and Students» — https://www.archives.gov/education/research/primary-sources",
+      "Digital Inquiry Group — «History Lessons: Reading Like a Historian» (origen, contextualización, lectura atenta y corroboración) — https://sheg.stanford.edu/history-lessons",
+      "Digital Public Library of America — «Primary Source Sets» (colecciones temáticas con fuentes digitales) — https://dp.la/primary-source-sets"
+    ],
+    "limites": [
+      "Es una práctica de lectura y escritura, no una investigación original ni una publicación académica. No reemplaza la consulta de archivos ni la orientación de una persona especialista.",
+      "Usa copias digitales o reproducciones; no manipules documentos originales sin autorización del archivo. Respeta derechos de autor y privacidad: no publiques datos personales de personas vivas.",
+      "Una sola fuente no basta para afirmar cómo sucedió un proceso general; esta práctica pide justamente señalar qué queda sin resolver.",
+      "El ejemplo guiado usa un documento inventado para modelar el método; no debe citarse como evidencia histórica real."
     ]
   },
   {

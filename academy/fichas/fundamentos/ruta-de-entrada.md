@@ -24,7 +24,7 @@ relaciones:
   - relacionado_con:dos-versiones-mismo-archivo
 fuentes:
   - DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json
-  - DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — vision.html
+  - DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — https://github.com/datherx/datherx/blob/main/academy/vision.md
 limites:
   - Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo.
   - No mide tu nivel ni certifica nada; no hay evaluación automática.
@@ -92,7 +92,7 @@ Esta ruta se escribió cuando Academia tenía trece fichas. Desde el 2026-12-17 
 - **Aprender (`aprender.html`)** calcula rutas con los prerrequisitos declarados; esta ruta de seis pasos puede servir como calentamiento, pero no reemplaza esa guía.
 - **Genealogía (`genealogia.html`)** y **Conexiones (`conexiones.html`)** muestran por qué un artículo se apoya en otro.
 - **Investigar (`investigar.html`)** y **Laboratorios (`laboratorios.html`)** añaden cuadernos locales para preguntas y prácticas.
-- **Visión (`vision.html`)** contiene la especificación maestra vigente de 56 secciones; **Arquitectura (`arquitectura.html`)** dice qué está implementado y qué falta.
+- **Arquitectura (`arquitectura.html`)** dice qué está implementado, cómo se prueba y qué falta.
 
 ## La analogía y su límite
 

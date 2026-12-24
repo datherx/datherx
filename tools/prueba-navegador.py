@@ -672,7 +672,7 @@ def main(argv=None) -> int:
             "academy/index.html", "academy/explorar.html", "academy/wiki.html",
             "academy/conexiones.html", "academy/genealogia.html", "academy/linea-temporal.html",
             "academy/aprender.html", "academy/investigar.html", "academy/laboratorios.html",
-            "academy/mi-aprendizaje.html", "academy/vision.html", "academy/arquitectura.html",
+            "academy/mi-aprendizaje.html", "academy/arquitectura.html",
             "academy/academy-sin-backend.html", "academy/como-usar-academy.html",
             "academy/circulacion-y-corazon.html", "academy/ruta-de-entrada.html", "index.html",
         ]
@@ -782,7 +782,7 @@ def main(argv=None) -> int:
             " href: (c.querySelector('a.disc-enlace')||{}).getAttribute ? c.querySelector('a.disc-enlace').getAttribute('href') : '',"
             " listas: c.querySelectorAll('.disc-lista, details').length }));"
         )
-        runner.exigir(len(tarjetas) == 8, f"portada: se esperaban 8 tarjetas de disciplina, hay {len(tarjetas)}")
+        runner.exigir(len(tarjetas) == 12, f"portada: se esperaban 12 tarjetas de disciplina, hay {len(tarjetas)}")
         runner.exigir(
             all(t["titulo"] and t["desc"] and t["href"] for t in tarjetas),
             "portada: alguna tarjeta no tiene título, definición o enlace",
@@ -793,7 +793,21 @@ def main(argv=None) -> int:
         sesion.url("academy/index.html")
         sesion.click("#disc-informatica a.disc-enlace")
         sesion.esperar("return location.pathname.endsWith('disc-informatica.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 53;")
-        return "portada: 8 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4 y 53 fichas)"
+        nuevas = {
+            "disc-historia.html": "Historia",
+            "disc-filosofia.html": "Filosofía",
+            "disc-arquitectura.html": "Arquitectura",
+            "disc-economia.html": "Economía",
+        }
+        for pagina, disciplina in nuevas.items():
+            sesion.url(f"academy/{pagina}")
+            sesion.esperar(
+                "const h=document.querySelector('.cabecera-seccion h1'); "
+                "return h && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 2;"
+            )
+            titulo = sesion.texto(".cabecera-seccion h1")
+            runner.exigir(titulo == disciplina, f"{pagina}: título {titulo!r} != {disciplina!r}")
+        return "portada: 12 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4, 53 y 2 en cada una de las 4 nuevas)"
 
     prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 

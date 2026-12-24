@@ -22,7 +22,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 |---|---|
 | `distro/` | Perfil de `live-build`: paquetes, hooks, branding, tema de ventanas, fondo, menú de arranque. Ver [`distro/README.md`](distro/README.md). |
 | `brand/` | Isotipo, logotipo, paleta ónix/oro/hueso, fondos y hoja de marca. |
-| `academy/` | Fichas Markdown de DatherX Academia: `fichas/**/*.md`, `vision.md`, `esquema.md` y `plantilla.md`. |
+| `academy/` | Fichas Markdown de DatherX Academia: `fichas/**/*.md`, `esquema.md`, `plantilla.md` y documentación interna (`vision.md`, `arquitectura.md`). |
 | `tools/genera-academy.py` | Generador y validador de Academia (Python estándar, sin Node). Regenera HTML, catálogo, grafo y sitemap; `--check` valida sin escribir. |
 | `tools/valida-web.py` | Valida enlaces internos, anclas, sitemap, canonical, descripciones y JSON-LD del sitio. |
 | `web/` | Sitio público en GitHub Pages (incluye `web/academy/` generado). `./serve.sh` levanta `http://127.0.0.1:8080` localmente. `web/_headers` solo lo aplica Cloudflare Pages; GitHub Pages lo ignora. |
@@ -35,7 +35,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 ## DatherX Academia
 
-Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación maestra de `academy/vision.md` (56 secciones) con el principio **algorithm-first, AI-optional**.
+Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación de diseño interna `academy/vision.md` (56 secciones, no publicada como página) con el principio **algorithm-first, AI-optional**.
 
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
@@ -47,7 +47,7 @@ Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 - **Aprender** (`aprender.html`): rutas calculadas con prerrequisitos declarados.
 - **Investigar** (`investigar.html`) y **Laboratorios** (`laboratorios.html`): método y cuadernos locales; Investigar comparte con la Wiki las investigaciones guardadas y sus estados.
 - **Mi aprendizaje** (`mi-aprendizaje.html`): progreso, investigaciones, laboratorios, notas y borradores de la Wiki, y respaldo JSON.
-- **Visión** (`vision.html`) y **Arquitectura** (`arquitectura.html`): especificación, estado real, pruebas y limitaciones.
+- **Arquitectura** (`arquitectura.html`): estado real, pruebas y limitaciones.
 
 La marca visible del sitio es **DatherX Academia**; las rutas `/academy/`, los slugs de artículos y las claves internas `datherx_academy_*` se conservan para no romper enlaces ni datos guardados.
 

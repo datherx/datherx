@@ -67,12 +67,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://datherx.github.io/datherx/academy/vision.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://datherx.github.io/datherx/academy/arquitectura.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,6 +116,30 @@
   </url>
   <url>
     <loc>https://datherx.github.io/datherx/academy/disc-informatica.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-historia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-filosofia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-arquitectura.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-economia.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -193,6 +211,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/arquitectura-espacio-escala-y-estructura.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/arranque-de-un-sistema.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -259,6 +283,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/economia-escasez-y-costo-de-oportunidad.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/escalas-mayores-y-menores.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -267,6 +297,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/etica-licencias-y-profesion.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/filosofia-argumentos-y-etica.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -285,6 +321,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/hci-y-accesibilidad.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/historia-fuentes-y-metodo.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -433,8 +475,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-analizar-un-argumento.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-analizar-un-espacio.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/practica-complejidad.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-costo-de-oportunidad-y-presupuesto.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -459,6 +519,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/practica-leer-etiqueta-nutricional.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-leer-una-fuente-primaria.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

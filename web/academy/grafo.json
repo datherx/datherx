@@ -227,6 +227,26 @@
       "ruta": "academy/arquitectura-de-computadoras.html"
     },
     {
+      "id": "arquitectura-espacio-escala-y-estructura",
+      "slug": "arquitectura-espacio-escala-y-estructura",
+      "titulo": "Arquitectura: espacio, escala y estructura",
+      "tipo": "disciplina",
+      "disciplina": "Arquitectura",
+      "tema": "Espacio, escala, estructura y confort",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Cómo la arquitectura diseña espacios a distintas escalas, cómo se leen la escala y la proporción de un edificio, qué condiciones físicas mantienen su estructura en equilibrio y cómo el clima, el entorno y las personas orientan las decisiones de diseño.",
+      "conceptos": [
+        "La arquitectura diseña el entorno construido desde el objeto hasta el territorio, no solo edificios aislados",
+        "Los planos, cortes y alzados representan un espacio que también se experimenta al recorrerlo",
+        "La escala relaciona medidas, función y cuerpo humano; la proporción compara partes entre sí",
+        "El equilibrio estático exige que la suma de fuerzas externas y la suma de torques externos sean cero",
+        "El diseño responde al clima, la luz, la accesibilidad, el contexto cultural y las personas"
+      ],
+      "ruta": "academy/arquitectura-espacio-escala-y-estructura.html"
+    },
+    {
       "id": "arranque-de-un-sistema",
       "slug": "arranque-de-un-sistema",
       "titulo": "Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd",
@@ -447,6 +467,26 @@
       "ruta": "academy/documentacion-y-colaboracion.html"
     },
     {
+      "id": "economia-escasez-y-costo-de-oportunidad",
+      "slug": "economia-escasez-y-costo-de-oportunidad",
+      "titulo": "Economía: escasez, costo de oportunidad y decisiones",
+      "tipo": "disciplina",
+      "disciplina": "Economía",
+      "tema": "Escasez, elección, mercados e inflación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la economía, cómo el costo de oportunidad y la restricción presupuestaria explican las elecciones, cómo se relacionan oferta, demanda y equilibrio, y qué significa la inflación para el poder de compra.",
+      "conceptos": [
+        "La economía estudia decisiones humanas ante recursos, tiempo y presupuestos limitados",
+        "El costo de oportunidad es el valor de la mejor alternativa a la que se renuncia al elegir",
+        "Una restricción presupuestaria muestra las combinaciones alcanzables de bienes y servicios",
+        "La demanda y la oferta relacionan precio y cantidad; su cruce describe un equilibrio de mercado",
+        "La inflación es un aumento sostenido y generalizado de precios que reduce el poder adquisitivo"
+      ],
+      "ruta": "academy/economia-escasez-y-costo-de-oportunidad.html"
+    },
+    {
       "id": "escalas-mayores-y-menores",
       "slug": "escalas-mayores-y-menores",
       "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
@@ -486,6 +526,26 @@
         "La divulgación responsable de vulnerabilidades y la transparencia sobre la IA son deberes profesionales"
       ],
       "ruta": "academy/etica-licencias-y-profesion.html"
+    },
+    {
+      "id": "filosofia-argumentos-y-etica",
+      "slug": "filosofia-argumentos-y-etica",
+      "titulo": "Filosofía: argumentos, evidencia y ética",
+      "tipo": "disciplina",
+      "disciplina": "Filosofía",
+      "tema": "Argumentación, falacias y ética normativa",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué es un argumento filosófico, cómo se distinguen premisas y conclusión, cuándo un razonamiento es válido o sólido, cómo detectar falacias informales y cómo tres enfoques éticos justifican de manera distinta una decisión.",
+      "conceptos": [
+        "Un argumento es un conjunto de razones ofrecidas para apoyar una conclusión",
+        "La validez de una inferencia es distinta de la verdad de sus premisas",
+        "Las falacias informales son fallas en el apoyo que las premisas dan a la conclusión",
+        "El consecuencialismo, la deontología y la ética de la virtud proponen criterios distintos para juzgar acciones",
+        "Evaluar un argumento exige reconstruirlo, verificar premisas y buscar contraejemplos"
+      ],
+      "ruta": "academy/filosofia-argumentos-y-etica.html"
     },
     {
       "id": "funciones-y-modularidad",
@@ -548,6 +608,26 @@
         "Las herramientas automáticas detectan una parte de los problemas; la revisión humana sigue haciendo falta"
       ],
       "ruta": "academy/hci-y-accesibilidad.html"
+    },
+    {
+      "id": "historia-fuentes-y-metodo",
+      "slug": "historia-fuentes-y-metodo",
+      "titulo": "Historia: fuentes, método y pensamiento histórico",
+      "tipo": "disciplina",
+      "disciplina": "Historia",
+      "tema": "Fuentes, método y pensamiento histórico",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué es la historia como disciplina, cómo se distinguen las fuentes primarias de las secundarias y cómo se interroga, contextualiza y corrobora un documento para sostener afirmaciones sobre el pasado.",
+      "conceptos": [
+        "La historia estudia el pasado a través de fuentes que sobreviven, no por memoria directa",
+        "Una fuente primaria se produce en el periodo estudiado; una secundaria lo interpreta después",
+        "Toda fuente se interroga por su origen, autor, intención, audiencia y contexto",
+        "Corroborar varias fuentes mejora una afirmación, pero no elimina la incertidumbre",
+        "Distinguir evidencia de interpretación es parte del trabajo histórico"
+      ],
+      "ruta": "academy/historia-fuentes-y-metodo.html"
     },
     {
       "id": "http-y-web-estatica",
@@ -1028,6 +1108,44 @@
       "ruta": "academy/practica-acidez-con-col-morada.html"
     },
     {
+      "id": "practica-analizar-un-argumento",
+      "slug": "practica-analizar-un-argumento",
+      "titulo": "Práctica — reconstruir y evaluar un argumento",
+      "tipo": "practica",
+      "disciplina": "Filosofía",
+      "tema": "Reconstrucción y evaluación de argumentos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Reconstruir un argumento en premisas y conclusión, distinguir deducción de inducción, revisar la verdad de las premisas, detectar posibles falacias y escribir un veredicto razonado que también considere la versión más fuerte de la posición contraria.",
+      "conceptos": [
+        "Reconstruir un argumento exige separar premisas de conclusión y explicitar supuestos",
+        "La validez de la inferencia y la verdad de las premisas se evalúan por separado",
+        "Una falacia informal indica que el apoyo dado a la conclusión falla, pero no decide por sí sola sobre la conclusión",
+        "Un buen veredicto señala qué evidencia lo cambiaría"
+      ],
+      "ruta": "academy/practica-analizar-un-argumento.html"
+    },
+    {
+      "id": "practica-analizar-un-espacio",
+      "slug": "practica-analizar-un-espacio",
+      "titulo": "Práctica — analizar un espacio construido con medidas y recorrido",
+      "tipo": "practica",
+      "disciplina": "Arquitectura",
+      "tema": "Lectura de espacio, escala, estructura y confort",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Medir una habitación o un espacio de uso público, dibujarlo a escala sencilla, observar luz, estructura y accesibilidad, y equilibrar una regla con monedas para entender los torques en un objeto cotidiano.",
+      "conceptos": [
+        "La planta, el corte y la observación directa aportan información distinta sobre un espacio",
+        "La escala de un dibujo es una razón entre la medida dibujada y la medida real",
+        "El equilibrio de una regla con monedas depende de que los torques a ambos lados del pivote se cancelen",
+        "La luz, la ventilación y la accesibilidad se pueden observar con criterios sencillos"
+      ],
+      "ruta": "academy/practica-analizar-un-espacio.html"
+    },
+    {
       "id": "practica-complejidad",
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -1045,6 +1163,25 @@
         "Las tendencias de crecimiento importan más que un tiempo aislado"
       ],
       "ruta": "academy/practica-complejidad.html"
+    },
+    {
+      "id": "practica-costo-de-oportunidad-y-presupuesto",
+      "slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
+      "tipo": "practica",
+      "disciplina": "Economía",
+      "tema": "Presupuesto, costo de oportunidad e inflación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Construir un presupuesto mensual con montos ficticios o redondeados, calcular porcentajes y tasa de ahorro, comparar alternativas por su costo de oportunidad y simular una caída de ingreso o un aumento de precios.",
+      "conceptos": [
+        "Un presupuesto registra ingresos y gastos y permite calcular el balance y la tasa de ahorro",
+        "El costo de oportunidad de un gasto es la mejor alternativa que se deja de hacer",
+        "Comparar alternativas al margen ayuda a decidir cuánto destinar a cada categoría",
+        "Una variación porcentual en ingreso o precios cambia las opciones disponibles"
+      ],
+      "ruta": "academy/practica-costo-de-oportunidad-y-presupuesto.html"
     },
     {
       "id": "practica-densidad-con-agua",
@@ -1121,6 +1258,25 @@
         "Comparar productos solo funciona si se compara la misma base (porción o por 100 g/mL)"
       ],
       "ruta": "academy/practica-leer-etiqueta-nutricional.html"
+    },
+    {
+      "id": "practica-leer-una-fuente-primaria",
+      "slug": "practica-leer-una-fuente-primaria",
+      "titulo": "Práctica — leer una fuente primaria con preguntas",
+      "tipo": "practica",
+      "disciplina": "Historia",
+      "tema": "Análisis de fuentes primarias",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Elegir una fuente primaria digital, describirla sin adelantar conclusiones, contextualizarla, corroborarla con otra fuente y redactar una afirmación histórica breve con evidencia y una duda explícita.",
+      "conceptos": [
+        "Analizar una fuente empieza por describir qué es y qué contiene antes de juzgarla",
+        "El origen, la intención y la audiencia condicionan lo que la fuente permite afirmar",
+        "La corroboración compara fuentes y también revisa su independencia",
+        "Una afirmación histórica debe indicar su evidencia y sus límites"
+      ],
+      "ruta": "academy/practica-leer-una-fuente-primaria.html"
     },
     {
       "id": "practica-medir-altura-con-sombra",
@@ -1690,6 +1846,41 @@
       "destino_slug": "proyecto-nivel-3"
     },
     {
+      "origen": "arquitectura-espacio-escala-y-estructura",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-espacio-escala-y-estructura",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "arquitectura-espacio-escala-y-estructura",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-espacio-escala-y-estructura",
+      "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
+      "origen": "arquitectura-espacio-escala-y-estructura",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-espacio-escala-y-estructura",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "arquitectura-espacio-escala-y-estructura",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "arquitectura-espacio-escala-y-estructura",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "arquitectura-espacio-escala-y-estructura",
+      "destino": "practica-analizar-un-espacio",
+      "tipo": "fundamenta",
+      "origen_slug": "arquitectura-espacio-escala-y-estructura",
+      "destino_slug": "practica-analizar-un-espacio"
+    },
+    {
       "origen": "arranque-de-un-sistema",
       "destino": "sistemas-operativos-procesos",
       "tipo": "prerrequisito",
@@ -2145,6 +2336,41 @@
       "destino_slug": "proyecto-integrador-informatica"
     },
     {
+      "origen": "economia-escasez-y-costo-de-oportunidad",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "economia-escasez-y-costo-de-oportunidad",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "economia-escasez-y-costo-de-oportunidad",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "economia-escasez-y-costo-de-oportunidad",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "economia-escasez-y-costo-de-oportunidad",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "economia-escasez-y-costo-de-oportunidad",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "economia-escasez-y-costo-de-oportunidad",
+      "destino": "practica-precio-por-unidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "economia-escasez-y-costo-de-oportunidad",
+      "destino_slug": "practica-precio-por-unidad"
+    },
+    {
+      "origen": "economia-escasez-y-costo-de-oportunidad",
+      "destino": "practica-costo-de-oportunidad-y-presupuesto",
+      "tipo": "fundamenta",
+      "origen_slug": "economia-escasez-y-costo-de-oportunidad",
+      "destino_slug": "practica-costo-de-oportunidad-y-presupuesto"
+    },
+    {
       "origen": "escalas-mayores-y-menores",
       "destino": "pulso-compas-y-subdivision",
       "tipo": "relacionado_con",
@@ -2220,6 +2446,41 @@
       "tipo": "relacionado_con",
       "origen_slug": "etica-licencias-y-profesion",
       "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "filosofia-argumentos-y-etica",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "filosofia-argumentos-y-etica",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "filosofia-argumentos-y-etica",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "filosofia-argumentos-y-etica",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "filosofia-argumentos-y-etica",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "filosofia-argumentos-y-etica",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "filosofia-argumentos-y-etica",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "filosofia-argumentos-y-etica",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "filosofia-argumentos-y-etica",
+      "destino": "practica-analizar-un-argumento",
+      "tipo": "fundamenta",
+      "origen_slug": "filosofia-argumentos-y-etica",
+      "destino_slug": "practica-analizar-un-argumento"
     },
     {
       "origen": "funciones-y-modularidad",
@@ -2325,6 +2586,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "hci-y-accesibilidad",
       "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "historia-fuentes-y-metodo",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-fuentes-y-metodo",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "historia-fuentes-y-metodo",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-fuentes-y-metodo",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "historia-fuentes-y-metodo",
+      "destino": "practica-leer-una-fuente-primaria",
+      "tipo": "fundamenta",
+      "origen_slug": "historia-fuentes-y-metodo",
+      "destino_slug": "practica-leer-una-fuente-primaria"
     },
     {
       "origen": "http-y-web-estatica",
@@ -3335,6 +3617,41 @@
       "destino_slug": "ruta-de-entrada"
     },
     {
+      "origen": "practica-analizar-un-argumento",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-analizar-un-argumento",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "practica-analizar-un-argumento",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-analizar-un-argumento",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-analizar-un-espacio",
+      "destino": "arquitectura-espacio-escala-y-estructura",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-analizar-un-espacio",
+      "destino_slug": "arquitectura-espacio-escala-y-estructura"
+    },
+    {
+      "origen": "practica-analizar-un-espacio",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-analizar-un-espacio",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-analizar-un-espacio",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-analizar-un-espacio",
+      "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
       "origen": "practica-complejidad",
       "destino": "complejidad-algoritmica",
       "tipo": "prerrequisito",
@@ -3389,6 +3706,27 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-complejidad",
       "destino_slug": "proyecto-nivel-2"
+    },
+    {
+      "origen": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino": "practica-precio-por-unidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-costo-de-oportunidad-y-presupuesto",
+      "destino_slug": "practica-precio-por-unidad"
     },
     {
       "origen": "practica-densidad-con-agua",
@@ -3501,6 +3839,20 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-leer-etiqueta-nutricional",
       "destino_slug": "practica-densidad-con-agua"
+    },
+    {
+      "origen": "practica-leer-una-fuente-primaria",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-leer-una-fuente-primaria",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "practica-leer-una-fuente-primaria",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-leer-una-fuente-primaria",
+      "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "practica-medir-altura-con-sombra",

@@ -1,9 +1,10 @@
 # Esquema de artículos de DatherX Academia
 
-La especificación maestra vigente vive en `academy/vision.md` y se publica como
-`web/academy/vision.html`. La arquitectura real, las pruebas y las limitaciones
-están en `academy/arquitectura.md` (`arquitectura.html`). No edites el HTML
-generado a mano: cambia el Markdown y ejecuta `tools/genera-academy.py`.
+La especificación maestra de diseño vive en `academy/vision.md` como documento
+interno (ya no se publica como página del sitio). La arquitectura real, las
+pruebas y las limitaciones están en `academy/arquitectura.md`
+(`arquitectura.html`). No edites el HTML generado a mano: cambia el Markdown y
+ejecuta `tools/genera-academy.py`.
 
 Cada artículo es un archivo Markdown (`.md`) dentro de `academy/fichas/`.
 Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor sencillo;
@@ -113,7 +114,6 @@ Además de una página por artículo, el generador crea:
 - `investigar.html`: proceso de investigación y cuaderno local.
 - `laboratorios.html`: prácticas y cuaderno de laboratorio.
 - `mi-aprendizaje.html`: progreso, investigaciones, laboratorios y respaldo local.
-- `vision.html`: especificación maestra de 56 secciones.
 - `arquitectura.html`: arquitectura, pruebas, etapas y limitaciones.
 
 Un artículo puede enlazar a cualquiera de estas páginas fijas o a otro artículo
