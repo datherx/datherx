@@ -782,7 +782,7 @@ def main(argv=None) -> int:
             " href: (c.querySelector('a.disc-enlace')||{}).getAttribute ? c.querySelector('a.disc-enlace').getAttribute('href') : '',"
             " listas: c.querySelectorAll('.disc-lista, details').length }));"
         )
-        runner.exigir(len(tarjetas) == 12, f"portada: se esperaban 12 tarjetas de disciplina, hay {len(tarjetas)}")
+        runner.exigir(len(tarjetas) == 15, f"portada: se esperaban 15 tarjetas de disciplina, hay {len(tarjetas)}")
         runner.exigir(
             all(t["titulo"] and t["desc"] and t["href"] for t in tarjetas),
             "portada: alguna tarjeta no tiene título, definición o enlace",
@@ -798,6 +798,9 @@ def main(argv=None) -> int:
             "disc-filosofia.html": "Filosofía",
             "disc-arquitectura.html": "Arquitectura",
             "disc-economia.html": "Economía",
+            "disc-astronomia.html": "Astronomía",
+            "disc-psicologia.html": "Psicología",
+            "disc-lengua-y-literatura.html": "Lengua y Literatura",
         }
         for pagina, disciplina in nuevas.items():
             sesion.url(f"academy/{pagina}")
@@ -807,7 +810,7 @@ def main(argv=None) -> int:
             )
             titulo = sesion.texto(".cabecera-seccion h1")
             runner.exigir(titulo == disciplina, f"{pagina}: título {titulo!r} != {disciplina!r}")
-        return "portada: 12 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4, 53 y 2 en cada una de las 4 nuevas)"
+        return "portada: 15 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4, 53 y 2 en cada una de las 7 nuevas)"
 
     prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 

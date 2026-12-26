@@ -267,6 +267,26 @@
       "ruta": "academy/arranque-de-un-sistema.html"
     },
     {
+      "id": "astronomia-escala-cielo-y-observacion",
+      "slug": "astronomia-escala-cielo-y-observacion",
+      "titulo": "Astronomía: escala, cielo observable y luz",
+      "tipo": "disciplina",
+      "disciplina": "Astronomía",
+      "tema": "Escala cósmica, observación del cielo, órbitas, luz y fases de la Luna",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la astronomía, cómo se representa la enorme escala del universo, cómo se orienta y se lee el cielo a simple vista, por qué los cuerpos siguen órbitas y cómo la luz de los astros informa sobre su temperatura, composición y distancia.",
+      "conceptos": [
+        "La astronomía estudia los objetos fuera de la Tierra y los procesos que los relacionan, con observaciones y modelos revisables",
+        "Las distancias astronómicas se expresan con notación científica y con unidades como la unidad astronómica y el año luz",
+        "El movimiento aparente del cielo y de la Luna se explica por la rotación y la traslación de la Tierra y de la Luna",
+        "La gravedad mantiene los cuerpos en órbita; la masa y la distancia determinan su intensidad",
+        "La luz es el principal mensajero astronómico: su espectro y su tiempo de viaje revelan propiedades y antigüedad de lo que observamos"
+      ],
+      "ruta": "academy/astronomia-escala-cielo-y-observacion.html"
+    },
+    {
       "id": "bases-de-datos-relacionales",
       "slug": "bases-de-datos-relacionales",
       "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
@@ -692,6 +712,26 @@
       "ruta": "academy/inteligencia-artificial-fundamentos.html"
     },
     {
+      "id": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "titulo": "Lengua y Literatura: lenguaje, texto e interpretación",
+      "tipo": "disciplina",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Sistema lingüístico, lectura atenta, análisis literario y argumentación interpretativa",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la lengua como sistema y la literatura como uso artístico del lenguaje, cómo se lee un texto con atención a su contexto, género, voz y recursos, y cómo se construye una interpretación defendible con evidencia textual en lugar de opiniones sueltas.",
+      "conceptos": [
+        "La lengua es un sistema compartido de signos que se organiza en niveles y varía según contexto, región y registro",
+        "Leer críticamente implica reconstruir la situación retórica: propósito, audiencia, contexto y género",
+        "La literatura usa los recursos del lenguaje de manera artística y no se reduce a transmitir un mensaje moral",
+        "El autor, el narrador y los personajes son instancias distintas; lo que dice un personaje no es automáticamente lo que sostiene el texto",
+        "Una interpretación se sostiene con evidencia textual y reconocimiento de lecturas alternas, no con gustos personales"
+      ],
+      "ruta": "academy/lengua-y-literatura-lenguaje-texto-e-interpretacion.html"
+    },
+    {
       "id": "lenguajes-y-compilacion",
       "slug": "lenguajes-y-compilacion",
       "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
@@ -831,6 +871,26 @@
         "Una prueba debe ser determinista, independiente y fallar por la razón correcta"
       ],
       "ruta": "academy/pruebas-de-software.html"
+    },
+    {
+      "id": "psicologia-conducta-pensamiento-y-metodo",
+      "slug": "psicologia-conducta-pensamiento-y-metodo",
+      "titulo": "Psicología: conducta, pensamiento y método científico",
+      "tipo": "disciplina",
+      "disciplina": "Psicología",
+      "tema": "Conducta, cognición, memoria y método de investigación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la psicología, cómo se investiga la conducta y los procesos mentales con métodos y ética, cómo funcionan la atención y la memoria, y por qué la psicología no es lo mismo que la opinión popular ni un diagnóstico improvisado.",
+      "conceptos": [
+        "La psicología estudia científicamente la conducta y los procesos mentales",
+        "Las preguntas psicológicas se traducen en variables observables y se contrastan con datos",
+        "La correlación no demuestra por sí sola una relación causal",
+        "La memoria es un proceso activo de codificar, almacenar y recuperar información, no una grabación exacta",
+        "La investigación con personas exige consentimiento, confidencialidad y evaluación ética"
+      ],
+      "ruta": "academy/psicologia-conducta-pensamiento-y-metodo.html"
     },
     {
       "id": "pulso-compas-y-subdivision",
@@ -1146,6 +1206,25 @@
       "ruta": "academy/practica-analizar-un-espacio.html"
     },
     {
+      "id": "practica-comentar-un-texto-breve",
+      "slug": "practica-comentar-un-texto-breve",
+      "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+      "tipo": "practica",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Lectura atenta, análisis de recursos y comentario con evidencia",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Elegir un texto breve de tu autoría o de dominio público, leerlo dos veces, identificar voz, género, estructura y recursos, y escribir un comentario breve con tesis, citas textuales breves y un límite interpretativo.",
+      "conceptos": [
+        "Leer atentamente implica identificar quién habla, para quién, con qué propósito y en qué género",
+        "Los recursos literarios producen sentido; no son adorno decorativo",
+        "Una interpretación necesita evidencia textual breve y análisis, no solo opinión",
+        "Reconocer una lectura alternativa fortalece la propia tesis"
+      ],
+      "ruta": "academy/practica-comentar-un-texto-breve.html"
+    },
+    {
       "id": "practica-complejidad",
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -1220,6 +1299,25 @@
         "Las pruebas deben cubrir estructura vacía, orden de salida y errores esperados"
       ],
       "ruta": "academy/practica-estructuras.html"
+    },
+    {
+      "id": "practica-fases-de-la-luna-y-orientacion",
+      "slug": "practica-fases-de-la-luna-y-orientacion",
+      "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+      "tipo": "practica",
+      "disciplina": "Astronomía",
+      "tema": "Fases de la Luna, orientación y registro de observaciones",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Registrar durante ocho noches la forma, la posición y la hora de la Luna, orientarse con puntos cardinales y comprobar el ciclo de fases con un calendario o una guía de observación, separando lo observado de lo inferido.",
+      "conceptos": [
+        "La forma visible de la Luna cambia por su posición relativa al Sol y a la Tierra",
+        "Un registro sistemático permite distinguir observación de impresión",
+        "La Luna sale y se pone más tarde cada día y se desplaza entre las estrellas",
+        "Las fases se repiten en un ciclo de unos 29.5 días, aunque el cielo cambie con la estación"
+      ],
+      "ruta": "academy/practica-fases-de-la-luna-y-orientacion.html"
     },
     {
       "id": "practica-germinacion-frijol",
@@ -1315,6 +1413,25 @@
         "Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado"
       ],
       "ruta": "academy/practica-medir-tu-pulso.html"
+    },
+    {
+      "id": "practica-memoria-de-trabajo-y-atencion",
+      "slug": "practica-memoria-de-trabajo-y-atencion",
+      "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+      "tipo": "practica",
+      "disciplina": "Psicología",
+      "tema": "Memoria de trabajo, atención sostenida y registro de datos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Aplicar dos tareas breves —repetir secuencias de dígitos y cancelar una letra en una cuadrícula— a ti o a personas adultas que consientan, registrar los resultados con honestidad y explicar por qué no son una prueba psicológica ni un diagnóstico.",
+      "conceptos": [
+        "La memoria de trabajo mantiene y manipula información con capacidad limitada",
+        "La atención sostenida se puede observar con tareas de búsqueda y cancelación",
+        "Un registro ordenado permite separar lo observado de lo supuesto",
+        "Una tarea casera no es un test estandarizado ni un diagnóstico psicológico"
+      ],
+      "ruta": "academy/practica-memoria-de-trabajo-y-atencion.html"
     },
     {
       "id": "practica-octava-con-regla",
@@ -1935,6 +2052,41 @@
       "tipo": "relacionado_con",
       "origen_slug": "arranque-de-un-sistema",
       "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "astronomia-escala-cielo-y-observacion",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "astronomia-escala-cielo-y-observacion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "astronomia-escala-cielo-y-observacion",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "astronomia-escala-cielo-y-observacion",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "astronomia-escala-cielo-y-observacion",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "astronomia-escala-cielo-y-observacion",
+      "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
+      "origen": "astronomia-escala-cielo-y-observacion",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "astronomia-escala-cielo-y-observacion",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "astronomia-escala-cielo-y-observacion",
+      "destino": "practica-fases-de-la-luna-y-orientacion",
+      "tipo": "fundamenta",
+      "origen_slug": "astronomia-escala-cielo-y-observacion",
+      "destino_slug": "practica-fases-de-la-luna-y-orientacion"
     },
     {
       "origen": "bases-de-datos-relacionales",
@@ -2770,6 +2922,41 @@
       "destino_slug": "proyecto-integrador-informatica"
     },
     {
+      "origen": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino": "psicologia-conducta-pensamiento-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino_slug": "psicologia-conducta-pensamiento-y-metodo"
+    },
+    {
+      "origen": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino": "practica-comentar-un-texto-breve",
+      "tipo": "fundamenta",
+      "origen_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "destino_slug": "practica-comentar-un-texto-breve"
+    },
+    {
       "origen": "lenguajes-y-compilacion",
       "destino": "representacion-de-datos",
       "tipo": "prerrequisito",
@@ -3132,6 +3319,48 @@
       "tipo": "relacionado_con",
       "origen_slug": "pruebas-de-software",
       "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "psicologia-conducta-pensamiento-y-metodo",
+      "destino": "practica-memoria-de-trabajo-y-atencion",
+      "tipo": "fundamenta",
+      "origen_slug": "psicologia-conducta-pensamiento-y-metodo",
+      "destino_slug": "practica-memoria-de-trabajo-y-atencion"
     },
     {
       "origen": "pulso-compas-y-subdivision",
@@ -3652,6 +3881,27 @@
       "destino_slug": "practica-medir-altura-con-sombra"
     },
     {
+      "origen": "practica-comentar-un-texto-breve",
+      "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-comentar-un-texto-breve",
+      "destino_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+    },
+    {
+      "origen": "practica-comentar-un-texto-breve",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-comentar-un-texto-breve",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "practica-comentar-un-texto-breve",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-comentar-un-texto-breve",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
       "origen": "practica-complejidad",
       "destino": "complejidad-algoritmica",
       "tipo": "prerrequisito",
@@ -3799,6 +4049,27 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "practica-fases-de-la-luna-y-orientacion",
+      "destino": "astronomia-escala-cielo-y-observacion",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-fases-de-la-luna-y-orientacion",
+      "destino_slug": "astronomia-escala-cielo-y-observacion"
+    },
+    {
+      "origen": "practica-fases-de-la-luna-y-orientacion",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-fases-de-la-luna-y-orientacion",
+      "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
+      "origen": "practica-fases-de-la-luna-y-orientacion",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-fases-de-la-luna-y-orientacion",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
       "origen": "practica-germinacion-frijol",
       "destino": "laboratorio-aislado-verificacion",
       "tipo": "aplicacion_de",
@@ -3895,6 +4166,34 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-medir-tu-pulso",
       "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "practica-memoria-de-trabajo-y-atencion",
+      "destino": "psicologia-conducta-pensamiento-y-metodo",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-memoria-de-trabajo-y-atencion",
+      "destino_slug": "psicologia-conducta-pensamiento-y-metodo"
+    },
+    {
+      "origen": "practica-memoria-de-trabajo-y-atencion",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-memoria-de-trabajo-y-atencion",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "practica-memoria-de-trabajo-y-atencion",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-memoria-de-trabajo-y-atencion",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "practica-memoria-de-trabajo-y-atencion",
+      "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-memoria-de-trabajo-y-atencion",
+      "destino_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
     },
     {
       "origen": "practica-octava-con-regla",

@@ -4,8 +4,8 @@
 > **Alcance:** auditoría de escritorio de los 53 artículos del piloto local de
 > Informática (34 fichas de disciplina, 9 prácticas, 4 proyectos, 4 casos, 1
 > conexión y 1 mapa) contra el **CS Core** de *Computer Science Curricula 2023
-> (CS2023)*. El resto de DatherX Academia (79 fichas en 12 materias en local;
-> publicación vigente: 71 fichas en 8 materias) no forma parte de esta auditoría.
+> (CS2023)*. El resto de DatherX Academia (85 fichas en 15 materias) no forma
+> parte de esta auditoría.
 > **Naturaleza:** documento de diseño interno; no se renderiza en el sitio y no
 > sustituye una revisión por persona competente ni una prueba con estudiantes.
 > Tampoco es una certificación ni una acreditación.

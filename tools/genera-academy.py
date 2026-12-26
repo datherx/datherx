@@ -156,6 +156,32 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
             '<path d="M15 7h4v4"/>'
         ),
     },
+    "Astronomía": {
+        "orden": 13,
+        "descripcion": "Escala del universo, cielo observable, órbitas, luz y fases de la Luna: cómo se observa y se explica el cosmos con modelos y mediciones.",
+        "icono": _svg(
+            '<circle cx="12" cy="12" r="2"/>'
+            '<ellipse cx="12" cy="12" rx="9" ry="3.5"/>'
+            '<path d="M12 2v3M12 19v3"/>'
+        ),
+    },
+    "Psicología": {
+        "orden": 14,
+        "descripcion": "Conducta, pensamiento, memoria y método científico: cómo se estudia la mente con evidencia, sin diagnósticos ni terapia.",
+        "icono": _svg(
+            '<path d="M9 4a4 4 0 0 0-4 4c0 1.2.5 2.2 1.3 3A4 4 0 0 0 9 18a4 4 0 0 0 3 1.3V3.8A4 4 0 0 0 9 4Z"/>'
+            '<path d="M15 4a4 4 0 0 1 4 4c0 1.2-.5 2.2-1.3 3A4 4 0 0 1 15 18a4 4 0 0 1-3 1.3V3.8A4 4 0 0 1 15 4Z"/>'
+        ),
+    },
+    "Lengua y Literatura": {
+        "orden": 15,
+        "descripcion": "Lenguaje, lectura atenta y análisis literario: cómo se construye el sentido de un texto, del sistema de la lengua a la interpretación.",
+        "icono": _svg(
+            '<path d="M12 6c-2-1.5-4.5-2-7-1v13c2.5-1 5-.5 7 1 2-1.5 4.5-2 7-1V5c-2.5-1-5-.5-7 1Z"/>'
+            '<path d="M12 6v13"/>'
+            '<path d="M8 9h2M14 9h2M8 12h2M14 12h2"/>'
+        ),
+    },
 }
 
 

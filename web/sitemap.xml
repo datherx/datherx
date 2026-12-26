@@ -145,6 +145,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-astronomia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-psicologia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/disc-lengua-y-literatura.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/como-usar-academy.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -219,6 +237,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/arranque-de-un-sistema.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/astronomia-escala-cielo-y-observacion.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -349,6 +373,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/lengua-y-literatura-lenguaje-texto-e-interpretacion.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/lenguajes-y-compilacion.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -387,6 +417,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/pruebas-de-software.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/psicologia-conducta-pensamiento-y-metodo.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -487,6 +523,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-comentar-un-texto-breve.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://datherx.github.io/datherx/academy/practica-complejidad.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -507,6 +549,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/practica-estructuras.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-fases-de-la-luna-y-orientacion.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -537,6 +585,12 @@
   <url>
     <loc>https://datherx.github.io/datherx/academy/practica-medir-tu-pulso.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datherx.github.io/datherx/academy/practica-memoria-de-trabajo-y-atencion.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -306,6 +306,38 @@
       "ruta": "academy/practica-analizar-un-espacio.html"
     },
     {
+      "id": "practica-comentar-un-texto-breve",
+      "slug": "practica-comentar-un-texto-breve",
+      "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Lectura atenta, análisis de recursos y comentario con evidencia",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Elegir un texto breve de tu autoría o de dominio público, leerlo dos veces, identificar voz, género, estructura y recursos, y escribir un comentario breve con tesis, citas textuales breves y un límite interpretativo.",
+      "fundamentos": [
+        "Leer atentamente implica identificar quién habla, para quién, con qué propósito y en qué género",
+        "Los recursos literarios producen sentido; no son adorno decorativo",
+        "Una interpretación necesita evidencia textual breve y análisis, no solo opinión",
+        "Reconocer una lectura alternativa fortalece la propia tesis"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "historia-fuentes-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "filosofia-argumentos-y-etica"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-comentar-un-texto-breve.md",
+      "ruta": "academy/practica-comentar-un-texto-breve.html"
+    },
+    {
       "id": "practica-complejidad",
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -470,6 +502,38 @@
       "ruta": "academy/practica-estructuras.html"
     },
     {
+      "id": "practica-fases-de-la-luna-y-orientacion",
+      "slug": "practica-fases-de-la-luna-y-orientacion",
+      "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+      "disciplina": "Astronomía",
+      "tema": "Fases de la Luna, orientación y registro de observaciones",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Registrar durante ocho noches la forma, la posición y la hora de la Luna, orientarse con puntos cardinales y comprobar el ciclo de fases con un calendario o una guía de observación, separando lo observado de lo inferido.",
+      "fundamentos": [
+        "La forma visible de la Luna cambia por su posición relativa al Sol y a la Tierra",
+        "Un registro sistemático permite distinguir observación de impresión",
+        "La Luna sale y se pone más tarde cada día y se desplaza entre las estrellas",
+        "Las fases se repiten en un ciclo de unos 29.5 días, aunque el cielo cambie con la estación"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "astronomia-escala-cielo-y-observacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-medir-altura-con-sombra"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-fases-de-la-luna-y-orientacion.md",
+      "ruta": "academy/practica-fases-de-la-luna-y-orientacion.html"
+    },
+    {
       "id": "practica-germinacion-frijol",
       "slug": "practica-germinacion-frijol",
       "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
@@ -624,6 +688,42 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-tu-pulso.md",
       "ruta": "academy/practica-medir-tu-pulso.html"
+    },
+    {
+      "id": "practica-memoria-de-trabajo-y-atencion",
+      "slug": "practica-memoria-de-trabajo-y-atencion",
+      "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+      "disciplina": "Psicología",
+      "tema": "Memoria de trabajo, atención sostenida y registro de datos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Aplicar dos tareas breves —repetir secuencias de dígitos y cancelar una letra en una cuadrícula— a ti o a personas adultas que consientan, registrar los resultados con honestidad y explicar por qué no son una prueba psicológica ni un diagnóstico.",
+      "fundamentos": [
+        "La memoria de trabajo mantiene y manipula información con capacidad limitada",
+        "La atención sostenida se puede observar con tareas de búsqueda y cancelación",
+        "Un registro ordenado permite separar lo observado de lo supuesto",
+        "Una tarea casera no es un test estandarizado ni un diagnóstico psicológico"
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "psicologia-conducta-pensamiento-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "etica-licencias-y-profesion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-memoria-de-trabajo-y-atencion.md",
+      "ruta": "academy/practica-memoria-de-trabajo-y-atencion.html"
     },
     {
       "id": "practica-octava-con-regla",

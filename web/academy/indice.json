@@ -349,6 +349,72 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/arranque-de-un-sistema.md"
     },
     {
+      "id": "astronomia-escala-cielo-y-observacion",
+      "slug": "astronomia-escala-cielo-y-observacion",
+      "titulo": "Astronomía: escala, cielo observable y luz",
+      "tipo": "disciplina",
+      "disciplina": "Astronomía",
+      "tema": "Escala cósmica, observación del cielo, órbitas, luz y fases de la Luna",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la astronomía, cómo se representa la enorme escala del universo, cómo se orienta y se lee el cielo a simple vista, por qué los cuerpos siguen órbitas y cómo la luz de los astros informa sobre su temperatura, composición y distancia.",
+      "conceptos": [
+        "La astronomía estudia los objetos fuera de la Tierra y los procesos que los relacionan, con observaciones y modelos revisables",
+        "Las distancias astronómicas se expresan con notación científica y con unidades como la unidad astronómica y el año luz",
+        "El movimiento aparente del cielo y de la Luna se explica por la rotación y la traslación de la Tierra y de la Luna",
+        "La gravedad mantiene los cuerpos en órbita; la masa y la distancia determinan su intensidad",
+        "La luz es el principal mensajero astronómico: su espectro y su tiempo de viaje revelan propiedades y antigüedad de lo que observamos"
+      ],
+      "fuentes": [
+        "OpenStax — «Astronomy 2e» (2022) — «1.1 The Nature of Astronomy» — https://openstax.org/books/astronomy-2e/pages/1-1-the-nature-of-astronomy",
+        "OpenStax — «Astronomy 2e» (2022) — «1.6 A Tour of the Universe» — https://openstax.org/books/astronomy-2e/pages/1-6-a-tour-of-the-universe",
+        "OpenStax — «Astronomy 2e» (2022) — «1.7 The Universe on the Large Scale» — https://openstax.org/books/astronomy-2e/pages/1-7-the-universe-on-the-large-scale",
+        "OpenStax — «Astronomy 2e» (2022) — «2.1 The Sky Above» — https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above",
+        "OpenStax — «Astronomy 2e» (2022) — «3.3 Newton's Universal Law of Gravitation» — https://openstax.org/books/astronomy-2e/pages/3-3-newtons-universal-law-of-gravitation",
+        "OpenStax — «Astronomy 2e» (2022) — «4.1 Earth and Sky» — https://openstax.org/books/astronomy-2e/pages/4-1-earth-and-sky",
+        "OpenStax — «Astronomy 2e» (2022) — «4.2 The Seasons» — https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons",
+        "OpenStax — «Astronomy 2e» (2022) — «4.5 Phases and Motions of the Moon» — https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon",
+        "OpenStax — «Astronomy 2e» (2022) — «5.1 The Behavior of Light» — https://openstax.org/books/astronomy-2e/pages/5-1-the-behavior-of-light",
+        "NASA Science — «Universe» (consultado 23-12-2026) — https://science.nasa.gov/universe/",
+        "NASA Science — «Moon Phases» (consultado 23-12-2026) — https://science.nasa.gov/moon/moon-phases/",
+        "NASA — «Daily Moon Guide» (consultado 23-12-2026) — https://moon.nasa.gov/moon-observation/daily-moon-guide/"
+      ],
+      "limites": [
+        "Esta ficha es educación general de nivel inicial; no forma astrónomos ni sustituye un curso universitario de astronomía, astrofísica o cosmología.",
+        "No enseña a manejar telescopios, cámaras astronómicas, espectrógrafos ni software de observación, y no incluye cálculos de mecánica orbital más allá de las ideas básicas.",
+        "Las cifras de distancias, tamaños y periodos son aproximaciones didácticas; los valores de referencia pueden actualizarse con nuevas mediciones.",
+        "La física de la luz se presenta de forma conceptual: no se desarrollan óptica ondulatoria, relatividad ni formación de imágenes en detalle.",
+        "No enseña a mirar el Sol ni a observar eclipses sin protección certificada. Para observación solar o nocturna con equipo, sigue las indicaciones de instituciones astronómicas y personas capacitadas.",
+        "Las fuentes principales son libros abiertos y materiales de la NASA en inglés; los nombres de constelaciones y fenómenos pueden variar según la tradición local."
+      ],
+      "relaciones": [
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-medir-altura-con-sombra"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "historia-fuentes-y-metodo"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "practica-fases-de-la-luna-y-orientacion"
+        }
+      ],
+      "busqueda": "Astronomía: escala, cielo observable y luz Qué estudia la astronomía, cómo se representa la enorme escala del universo, cómo se orienta y se lee el cielo a simple vista, por qué los cuerpos siguen órbitas y cómo la luz de los astros informa sobre su temperatura, composición y distancia. Escala cósmica, observación del cielo, órbitas, luz y fases de la Luna Astronomía La astronomía estudia los objetos fuera de la Tierra y los procesos que los relacionan, con observaciones y modelos revisables Las distancias astronómicas se expresan con notación científica y con unidades como la unidad astronómica y el año luz El movimiento aparente del cielo y de la Luna se explica por la rotación y la traslación de la Tierra y de la Luna La gravedad mantiene los cuerpos en órbita; la masa y la distancia determinan su intensidad La luz es el principal mensajero astronómico: su espectro y su tiempo de viaje revelan propiedades y antigüedad de lo que observamos Disciplina Inicial Verificado OpenStax — «Astronomy 2e» (2022) — «1.1 The Nature of Astronomy» — https://openstax.org/books/astronomy-2e/pages/1-1-the-nature-of-astronomy OpenStax — «Astronomy 2e» (2022) — «1.6 A Tour of the Universe» — https://openstax.org/books/astronomy-2e/pages/1-6-a-tour-of-the-universe OpenStax — «Astronomy 2e» (2022) — «1.7 The Universe on the Large Scale» — https://openstax.org/books/astronomy-2e/pages/1-7-the-universe-on-the-large-scale OpenStax — «Astronomy 2e» (2022) — «2.1 The Sky Above» — https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above OpenStax — «Astronomy 2e» (2022) — «3.3 Newton's Universal Law of Gravitation» — https://openstax.org/books/astronomy-2e/pages/3-3-newtons-universal-law-of-gravitation OpenStax — «Astronomy 2e» (2022) — «4.1 Earth and Sky» — https://openstax.org/books/astronomy-2e/pages/4-1-earth-and-sky OpenStax — «Astronomy 2e» (2022) — «4.2 The Seasons» — https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons OpenStax — «Astronomy 2e» (2022) — «4.5 Phases and Motions of the Moon» — https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon OpenStax — «Astronomy 2e» (2022) — «5.1 The Behavior of Light» — https://openstax.org/books/astronomy-2e/pages/5-1-the-behavior-of-light NASA Science — «Universe» (consultado 23-12-2026) — https://science.nasa.gov/universe/ NASA Science — «Moon Phases» (consultado 23-12-2026) — https://science.nasa.gov/moon/moon-phases/ NASA — «Daily Moon Guide» (consultado 23-12-2026) — https://moon.nasa.gov/moon-observation/daily-moon-guide/ Esta ficha es educación general de nivel inicial; no forma astrónomos ni sustituye un curso universitario de astronomía, astrofísica o cosmología. No enseña a manejar telescopios, cámaras astronómicas, espectrógrafos ni software de observación, y no incluye cálculos de mecánica orbital más allá de las ideas básicas. Las cifras de distancias, tamaños y periodos son aproximaciones didácticas; los valores de referencia pueden actualizarse con nuevas mediciones. La física de la luz se presenta de forma conceptual: no se desarrollan óptica ondulatoria, relatividad ni formación de imágenes en detalle. No enseña a mirar el Sol ni a observar eclipses sin protección certificada. Para observación solar o nocturna con equipo, sigue las indicaciones de instituciones astronómicas y personas capacitadas. Las fuentes principales son libros abiertos y materiales de la NASA en inglés; los nombres de constelaciones y fenómenos pueden variar según la tradición local. astronomia-escala-cielo-y-observacion",
+      "url": "astronomia-escala-cielo-y-observacion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/astronomia-escala-cielo-y-observacion.md"
+    },
+    {
       "id": "bases-de-datos-relacionales",
       "slug": "bases-de-datos-relacionales",
       "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
@@ -1930,6 +1996,67 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/laboratorio-aislado-verificacion.md"
     },
     {
+      "id": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "titulo": "Lengua y Literatura: lenguaje, texto e interpretación",
+      "tipo": "disciplina",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Sistema lingüístico, lectura atenta, análisis literario y argumentación interpretativa",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la lengua como sistema y la literatura como uso artístico del lenguaje, cómo se lee un texto con atención a su contexto, género, voz y recursos, y cómo se construye una interpretación defendible con evidencia textual en lugar de opiniones sueltas.",
+      "conceptos": [
+        "La lengua es un sistema compartido de signos que se organiza en niveles y varía según contexto, región y registro",
+        "Leer críticamente implica reconstruir la situación retórica: propósito, audiencia, contexto y género",
+        "La literatura usa los recursos del lenguaje de manera artística y no se reduce a transmitir un mensaje moral",
+        "El autor, el narrador y los personajes son instancias distintas; lo que dice un personaje no es automáticamente lo que sostiene el texto",
+        "Una interpretación se sostiene con evidencia textual y reconocimiento de lecturas alternas, no con gustos personales"
+      ],
+      "fuentes": [
+        "OpenStax — «Writing Guide with Handbook» (2021) — «1.1 \"Reading\" to Understand and Respond» — https://openstax.org/books/writing-guide/pages/1-1-reading-to-understand-and-respond",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.1 An Author's Choices: What Text Says and How It Says It» — https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.3 Glance at Genre: Print or Textual Analysis» — https://openstax.org/books/writing-guide/pages/16-3-glance-at-genre-print-or-textual-analysis",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.5 Writing Process: Thinking Critically About Text» — https://openstax.org/books/writing-guide/pages/16-5-writing-process-thinking-critically-about-text",
+        "Real Academia Española y Asociación de Academias de la Lengua Española — «Diccionario de la lengua española» (24.ª ed., 2026; consultado 23-12-2026) — https://dle.rae.es/",
+        "FundéuRAE — «Recomendaciones y dudas del español» (consultado 23-12-2026) — https://www.fundeu.es/",
+        "Centro Virtual Cervantes — «Lengua y literatura» (consultado 23-12-2026) — https://cvc.cervantes.es/",
+        "Biblioteca Virtual Miguel de Cervantes — «Obras y autores» (consultado 23-12-2026) — https://www.cervantesvirtual.com/"
+      ],
+      "limites": [
+        "Esta ficha es una introducción general; no sustituye un curso de gramática histórica, sintaxis, fonética, teoría literaria ni historia de la literatura.",
+        "No enseña a presentar exámenes de nivel de idioma ni certifica dominio del español. Las normas de la RAE son referencias normativas, no una descripción completa de cómo habla toda la gente en todos los países hispanohablantes.",
+        "Las fuentes en inglés (OpenStax) ofrecen un marco de lectura y análisis; los ejemplos de lengua española requieren apoyarse en la RAE, el Centro Virtual Cervantes y las obras literarias.",
+        "No presenta un canon cerrado ni una única lectura correcta de las obras. Una interpretación puede ser buena aunque no sea la única; lo que no la hace buena es carecer de evidencia textual.",
+        "No cubre derechos de autor ni la publicación de obras completas; en las prácticas hay que citar brevemente y respetar las licencias."
+      ],
+      "relaciones": [
+        {
+          "tipo": "relacionado_con",
+          "destino": "historia-fuentes-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "filosofia-argumentos-y-etica"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "psicologia-conducta-pensamiento-y-metodo"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "practica-comentar-un-texto-breve"
+        }
+      ],
+      "busqueda": "Lengua y Literatura: lenguaje, texto e interpretación Qué estudia la lengua como sistema y la literatura como uso artístico del lenguaje, cómo se lee un texto con atención a su contexto, género, voz y recursos, y cómo se construye una interpretación defendible con evidencia textual en lugar de opiniones sueltas. Sistema lingüístico, lectura atenta, análisis literario y argumentación interpretativa Lengua y Literatura La lengua es un sistema compartido de signos que se organiza en niveles y varía según contexto, región y registro Leer críticamente implica reconstruir la situación retórica: propósito, audiencia, contexto y género La literatura usa los recursos del lenguaje de manera artística y no se reduce a transmitir un mensaje moral El autor, el narrador y los personajes son instancias distintas; lo que dice un personaje no es automáticamente lo que sostiene el texto Una interpretación se sostiene con evidencia textual y reconocimiento de lecturas alternas, no con gustos personales Disciplina Inicial Verificado OpenStax — «Writing Guide with Handbook» (2021) — «1.1 \"Reading\" to Understand and Respond» — https://openstax.org/books/writing-guide/pages/1-1-reading-to-understand-and-respond OpenStax — «Writing Guide with Handbook» (2021) — «16.1 An Author's Choices: What Text Says and How It Says It» — https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it OpenStax — «Writing Guide with Handbook» (2021) — «16.3 Glance at Genre: Print or Textual Analysis» — https://openstax.org/books/writing-guide/pages/16-3-glance-at-genre-print-or-textual-analysis OpenStax — «Writing Guide with Handbook» (2021) — «16.5 Writing Process: Thinking Critically About Text» — https://openstax.org/books/writing-guide/pages/16-5-writing-process-thinking-critically-about-text Real Academia Española y Asociación de Academias de la Lengua Española — «Diccionario de la lengua española» (24.ª ed., 2026; consultado 23-12-2026) — https://dle.rae.es/ FundéuRAE — «Recomendaciones y dudas del español» (consultado 23-12-2026) — https://www.fundeu.es/ Centro Virtual Cervantes — «Lengua y literatura» (consultado 23-12-2026) — https://cvc.cervantes.es/ Biblioteca Virtual Miguel de Cervantes — «Obras y autores» (consultado 23-12-2026) — https://www.cervantesvirtual.com/ Esta ficha es una introducción general; no sustituye un curso de gramática histórica, sintaxis, fonética, teoría literaria ni historia de la literatura. No enseña a presentar exámenes de nivel de idioma ni certifica dominio del español. Las normas de la RAE son referencias normativas, no una descripción completa de cómo habla toda la gente en todos los países hispanohablantes. Las fuentes en inglés (OpenStax) ofrecen un marco de lectura y análisis; los ejemplos de lengua española requieren apoyarse en la RAE, el Centro Virtual Cervantes y las obras literarias. No presenta un canon cerrado ni una única lectura correcta de las obras. Una interpretación puede ser buena aunque no sea la única; lo que no la hace buena es carecer de evidencia textual. No cubre derechos de autor ni la publicación de obras completas; en las prácticas hay que citar brevemente y respetar las licencias. lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "url": "lengua-y-literatura-lenguaje-texto-e-interpretacion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/lengua-y-literatura-lenguaje-texto-e-interpretacion.md"
+    },
+    {
       "id": "lenguajes-y-compilacion",
       "slug": "lenguajes-y-compilacion",
       "titulo": "Lenguajes y compilación: intérpretes, tokens, AST y enlace",
@@ -2583,6 +2710,56 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-analizar-un-espacio.md"
     },
     {
+      "id": "practica-comentar-un-texto-breve",
+      "slug": "practica-comentar-un-texto-breve",
+      "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+      "tipo": "practica",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Lectura atenta, análisis de recursos y comentario con evidencia",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Elegir un texto breve de tu autoría o de dominio público, leerlo dos veces, identificar voz, género, estructura y recursos, y escribir un comentario breve con tesis, citas textuales breves y un límite interpretativo.",
+      "conceptos": [
+        "Leer atentamente implica identificar quién habla, para quién, con qué propósito y en qué género",
+        "Los recursos literarios producen sentido; no son adorno decorativo",
+        "Una interpretación necesita evidencia textual breve y análisis, no solo opinión",
+        "Reconocer una lectura alternativa fortalece la propia tesis"
+      ],
+      "fuentes": [
+        "OpenStax — «Writing Guide with Handbook» (2021) — «1.1 \"Reading\" to Understand and Respond» — https://openstax.org/books/writing-guide/pages/1-1-reading-to-understand-and-respond",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.1 An Author's Choices: What Text Says and How It Says It» — https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.3 Glance at Genre: Print or Textual Analysis» — https://openstax.org/books/writing-guide/pages/16-3-glance-at-genre-print-or-textual-analysis",
+        "OpenStax — «Writing Guide with Handbook» (2021) — «16.5 Writing Process: Thinking Critically About Text» — https://openstax.org/books/writing-guide/pages/16-5-writing-process-thinking-critically-about-text",
+        "Real Academia Española y Asociación de Academias de la Lengua Española — «Diccionario de la lengua española» (24.ª ed., 2026; consultado 23-12-2026) — https://dle.rae.es/",
+        "FundéuRAE — «Recomendaciones y dudas del español» (consultado 23-12-2026) — https://www.fundeu.es/"
+      ],
+      "limites": [
+        "Es un ejercicio de lectura y escritura, no una evaluación oficial ni un comentario de nivel universitario. No se califica con rúbricas externas.",
+        "La interpretación no es única. Tu comentario debe ser defendible con evidencia del texto, no «la» respuesta verdadera.",
+        "Usa textos breves de tu autoría, de dominio público o citados muy brevemente con fines educativos; no reproduzcas canciones, poemas ni cuentos con derechos de autor en el ejercicio ni lo publiques.",
+        "No copies la biografía del autor desde internet como si explicara el texto. Los datos biográficos, si los usas, deben venir con fuente y sin convertir la vida del autor en explicación automática de la obra.",
+        "Riesgo bajo. Evita tratar temas personales delicados si no te sientes cómodo; puedes cambiar de texto."
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "historia-fuentes-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "filosofia-argumentos-y-etica"
+        }
+      ],
+      "busqueda": "Práctica — leer y comentar un texto breve con evidencia Elegir un texto breve de tu autoría o de dominio público, leerlo dos veces, identificar voz, género, estructura y recursos, y escribir un comentario breve con tesis, citas textuales breves y un límite interpretativo. Lectura atenta, análisis de recursos y comentario con evidencia Lengua y Literatura Leer atentamente implica identificar quién habla, para quién, con qué propósito y en qué género Los recursos literarios producen sentido; no son adorno decorativo Una interpretación necesita evidencia textual breve y análisis, no solo opinión Reconocer una lectura alternativa fortalece la propia tesis Práctica aislada Inicial Verificado OpenStax — «Writing Guide with Handbook» (2021) — «1.1 \"Reading\" to Understand and Respond» — https://openstax.org/books/writing-guide/pages/1-1-reading-to-understand-and-respond OpenStax — «Writing Guide with Handbook» (2021) — «16.1 An Author's Choices: What Text Says and How It Says It» — https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it OpenStax — «Writing Guide with Handbook» (2021) — «16.3 Glance at Genre: Print or Textual Analysis» — https://openstax.org/books/writing-guide/pages/16-3-glance-at-genre-print-or-textual-analysis OpenStax — «Writing Guide with Handbook» (2021) — «16.5 Writing Process: Thinking Critically About Text» — https://openstax.org/books/writing-guide/pages/16-5-writing-process-thinking-critically-about-text Real Academia Española y Asociación de Academias de la Lengua Española — «Diccionario de la lengua española» (24.ª ed., 2026; consultado 23-12-2026) — https://dle.rae.es/ FundéuRAE — «Recomendaciones y dudas del español» (consultado 23-12-2026) — https://www.fundeu.es/ Es un ejercicio de lectura y escritura, no una evaluación oficial ni un comentario de nivel universitario. No se califica con rúbricas externas. La interpretación no es única. Tu comentario debe ser defendible con evidencia del texto, no «la» respuesta verdadera. Usa textos breves de tu autoría, de dominio público o citados muy brevemente con fines educativos; no reproduzcas canciones, poemas ni cuentos con derechos de autor en el ejercicio ni lo publiques. No copies la biografía del autor desde internet como si explicara el texto. Los datos biográficos, si los usas, deben venir con fuente y sin convertir la vida del autor en explicación automática de la obra. Riesgo bajo. Evita tratar temas personales delicados si no te sientes cómodo; puedes cambiar de texto. practica-comentar-un-texto-breve",
+      "url": "practica-comentar-un-texto-breve.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-comentar-un-texto-breve.md"
+    },
+    {
       "id": "practica-complejidad",
       "slug": "practica-complejidad",
       "titulo": "Práctica — búsqueda lineal y binaria: contar y medir",
@@ -2807,6 +2984,55 @@
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-estructuras.md"
     },
     {
+      "id": "practica-fases-de-la-luna-y-orientacion",
+      "slug": "practica-fases-de-la-luna-y-orientacion",
+      "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+      "tipo": "practica",
+      "disciplina": "Astronomía",
+      "tema": "Fases de la Luna, orientación y registro de observaciones",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Registrar durante ocho noches la forma, la posición y la hora de la Luna, orientarse con puntos cardinales y comprobar el ciclo de fases con un calendario o una guía de observación, separando lo observado de lo inferido.",
+      "conceptos": [
+        "La forma visible de la Luna cambia por su posición relativa al Sol y a la Tierra",
+        "Un registro sistemático permite distinguir observación de impresión",
+        "La Luna sale y se pone más tarde cada día y se desplaza entre las estrellas",
+        "Las fases se repiten en un ciclo de unos 29.5 días, aunque el cielo cambie con la estación"
+      ],
+      "fuentes": [
+        "OpenStax — «Astronomy 2e» (2022) — «2.1 The Sky Above» — https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above",
+        "OpenStax — «Astronomy 2e» (2022) — «4.5 Phases and Motions of the Moon» — https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon",
+        "OpenStax — «Astronomy 2e» (2022) — «1.6 A Tour of the Universe» — https://openstax.org/books/astronomy-2e/pages/1-6-a-tour-of-the-universe",
+        "NASA Science — «Moon Phases» (consultado 23-12-2026) — https://science.nasa.gov/moon/moon-phases/",
+        "NASA — «Daily Moon Guide» (consultado 23-12-2026) — https://moon.nasa.gov/moon-observation/daily-moon-guide/"
+      ],
+      "limites": [
+        "Es una observación escolar de bajo riesgo; no es una medición astronómica profesional ni sirve para predecir eclipses, mareas o eventos locales con precisión.",
+        "No mires directamente al Sol ni lo uses como referencia mirando hacia él. Para orientarte de día usa tu sombra o una brújula; si no puedes, espera a la noche y usa la estrella Polar o un mapa del cielo.",
+        "Si sales de noche, hazlo con permiso, en un lugar seguro y acompañado; no permanezcas en azoteas, calles oscuras o zonas de tránsito. No uses láseres ni apuntes luces hacia personas u ojos.",
+        "La nubosidad, la contaminación luminosa, los edificios y la hora de observación pueden impedir ver la Luna algunos días. Anota los huecos; no los rellenes inventando datos.",
+        "Las fases se ven con orientación distinta en cada hemisferio y latitud. Si cambias de ciudad o país, no compares dibujos sin anotar el lugar."
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "astronomia-escala-cielo-y-observacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-medir-altura-con-sombra"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "razones-y-fracciones-equivalentes"
+        }
+      ],
+      "busqueda": "Práctica — orientarse en el cielo y registrar las fases de la Luna Registrar durante ocho noches la forma, la posición y la hora de la Luna, orientarse con puntos cardinales y comprobar el ciclo de fases con un calendario o una guía de observación, separando lo observado de lo inferido. Fases de la Luna, orientación y registro de observaciones Astronomía La forma visible de la Luna cambia por su posición relativa al Sol y a la Tierra Un registro sistemático permite distinguir observación de impresión La Luna sale y se pone más tarde cada día y se desplaza entre las estrellas Las fases se repiten en un ciclo de unos 29.5 días, aunque el cielo cambie con la estación Práctica aislada Inicial Verificado OpenStax — «Astronomy 2e» (2022) — «2.1 The Sky Above» — https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above OpenStax — «Astronomy 2e» (2022) — «4.5 Phases and Motions of the Moon» — https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon OpenStax — «Astronomy 2e» (2022) — «1.6 A Tour of the Universe» — https://openstax.org/books/astronomy-2e/pages/1-6-a-tour-of-the-universe NASA Science — «Moon Phases» (consultado 23-12-2026) — https://science.nasa.gov/moon/moon-phases/ NASA — «Daily Moon Guide» (consultado 23-12-2026) — https://moon.nasa.gov/moon-observation/daily-moon-guide/ Es una observación escolar de bajo riesgo; no es una medición astronómica profesional ni sirve para predecir eclipses, mareas o eventos locales con precisión. No mires directamente al Sol ni lo uses como referencia mirando hacia él. Para orientarte de día usa tu sombra o una brújula; si no puedes, espera a la noche y usa la estrella Polar o un mapa del cielo. Si sales de noche, hazlo con permiso, en un lugar seguro y acompañado; no permanezcas en azoteas, calles oscuras o zonas de tránsito. No uses láseres ni apuntes luces hacia personas u ojos. La nubosidad, la contaminación luminosa, los edificios y la hora de observación pueden impedir ver la Luna algunos días. Anota los huecos; no los rellenes inventando datos. Las fases se ven con orientación distinta en cada hemisferio y latitud. Si cambias de ciudad o país, no compares dibujos sin anotar el lugar. practica-fases-de-la-luna-y-orientacion",
+      "url": "practica-fases-de-la-luna-y-orientacion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-fases-de-la-luna-y-orientacion.md"
+    },
+    {
       "id": "practica-germinacion-frijol",
       "slug": "practica-germinacion-frijol",
       "titulo": "Práctica — germinar un frijol y probar qué necesita una semilla",
@@ -3028,6 +3254,59 @@
       "busqueda": "Práctica — medir tu pulso en reposo y después de moverte Medir tu pulso en la muñeca, calcular latidos por minuto y comparar reposo vs. actividad para entender qué cambia y qué no puedes concluir con una sola medición. Pulso, frecuencia cardiaca y medición Biología El pulso es la expansión de las arterias por cada latido; se puede medir donde una arteria pasa cerca de la piel La frecuencia se expresa como una tasa: latidos por minuto El pulso en reposo cambia con edad, condición física, emociones y medicamentos Una medición aislada no diagnostica nada; sirve para observar y comparar con cuidado Práctica aislada Inicial Verificado MedlinePlus Medical Encyclopedia (NIH) — «Pulse» (revisado 2025-01-01, Vorvick) — https://medlineplus.gov/ency/article/003399.htm American Heart Association — «Target Heart Rates Chart» (2024) — https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates Esta práctica es observación personal, no diagnóstico médico. Si tienes mareo, dolor en el pecho, desmayo o latidos muy irregulares, pide ayuda a un adulto y busca atención médica. No presiones ambos lados del cuello al mismo tiempo y no aprietes fuerte el cuello: puede causar mareo o desmayo (advertencia de MedlinePlus). La muñeca es la opción más segura para empezar. Los rangos \"normales\" son referencias generales; varían por persona, edad y condición. Un valor fuera de rango no es por sí solo una conclusión. No uses esta práctica para decidir ejercicio intenso si tienes una condición cardiaca; sigue indicaciones de un profesional de salud. practica-medir-tu-pulso",
       "url": "practica-medir-tu-pulso.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-medir-tu-pulso.md"
+    },
+    {
+      "id": "practica-memoria-de-trabajo-y-atencion",
+      "slug": "practica-memoria-de-trabajo-y-atencion",
+      "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+      "tipo": "practica",
+      "disciplina": "Psicología",
+      "tema": "Memoria de trabajo, atención sostenida y registro de datos",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Aplicar dos tareas breves —repetir secuencias de dígitos y cancelar una letra en una cuadrícula— a ti o a personas adultas que consientan, registrar los resultados con honestidad y explicar por qué no son una prueba psicológica ni un diagnóstico.",
+      "conceptos": [
+        "La memoria de trabajo mantiene y manipula información con capacidad limitada",
+        "La atención sostenida se puede observar con tareas de búsqueda y cancelación",
+        "Un registro ordenado permite separar lo observado de lo supuesto",
+        "Una tarea casera no es un test estandarizado ni un diagnóstico psicológico"
+      ],
+      "fuentes": [
+        "OpenStax — «Psychology 2e» (2020) — «8.1 How Memory Functions» — https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+        "OpenStax — «Psychology 2e» (2020) — «8.3 Problems with Memory» — https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory",
+        "Noba Project — «Memory (Encoding, Storage, Retrieval)» (consultado 23-12-2026) — https://nobaproject.com/modules/memory-encoding-storage-retrieval",
+        "Noba Project — «Attention» (consultado 23-12-2026) — https://nobaproject.com/modules/attention",
+        "American Psychological Association — «Ethical Principles of Psychologists and Code of Conduct» (2017) — https://www.apa.org/ethics/code"
+      ],
+      "limites": [
+        "Es un ejercicio educativo, no una prueba psicométrica, evaluación diagnóstica ni tratamiento. No mide inteligencia, capacidad profesional ni trastorno alguno.",
+        "Aplica las tareas solo a ti o a personas adultas que entiendan y acepten participar. Si incluyes a otras personas, pide consentimiento verbal, explica que es un ejercicio y permite retirarse en cualquier momento.",
+        "La tarea de cancelación y las secuencias de dígitos son simplificaciones; sus resultados dependen del sueño, la ansiedad, la motivación, la familiaridad con la tarea y el entorno. No sirven para etiquetar a nadie.",
+        "No uses datos reales sensibles ni publiques nombres, edades, historiales clínicos o cualquier información personal. Usa iniciales inventadas o registra solo el número de participante.",
+        "Riesgo bajo. Si la tarea causa mareo, ansiedad o fatiga, detente. No la apliques a personas menores de edad sin permiso de sus cuidadores ni a personas con condiciones neurológicas o cognitivas sin supervisión profesional."
+      ],
+      "relaciones": [
+        {
+          "tipo": "aplicacion_de",
+          "destino": "psicologia-conducta-pensamiento-y-metodo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "etica-licencias-y-profesion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+        }
+      ],
+      "busqueda": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras Aplicar dos tareas breves —repetir secuencias de dígitos y cancelar una letra en una cuadrícula— a ti o a personas adultas que consientan, registrar los resultados con honestidad y explicar por qué no son una prueba psicológica ni un diagnóstico. Memoria de trabajo, atención sostenida y registro de datos Psicología La memoria de trabajo mantiene y manipula información con capacidad limitada La atención sostenida se puede observar con tareas de búsqueda y cancelación Un registro ordenado permite separar lo observado de lo supuesto Una tarea casera no es un test estandarizado ni un diagnóstico psicológico Práctica aislada Inicial Verificado OpenStax — «Psychology 2e» (2020) — «8.1 How Memory Functions» — https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions OpenStax — «Psychology 2e» (2020) — «8.3 Problems with Memory» — https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory Noba Project — «Memory (Encoding, Storage, Retrieval)» (consultado 23-12-2026) — https://nobaproject.com/modules/memory-encoding-storage-retrieval Noba Project — «Attention» (consultado 23-12-2026) — https://nobaproject.com/modules/attention American Psychological Association — «Ethical Principles of Psychologists and Code of Conduct» (2017) — https://www.apa.org/ethics/code Es un ejercicio educativo, no una prueba psicométrica, evaluación diagnóstica ni tratamiento. No mide inteligencia, capacidad profesional ni trastorno alguno. Aplica las tareas solo a ti o a personas adultas que entiendan y acepten participar. Si incluyes a otras personas, pide consentimiento verbal, explica que es un ejercicio y permite retirarse en cualquier momento. La tarea de cancelación y las secuencias de dígitos son simplificaciones; sus resultados dependen del sueño, la ansiedad, la motivación, la familiaridad con la tarea y el entorno. No sirven para etiquetar a nadie. No uses datos reales sensibles ni publiques nombres, edades, historiales clínicos o cualquier información personal. Usa iniciales inventadas o registra solo el número de participante. Riesgo bajo. Si la tarea causa mareo, ansiedad o fatiga, detente. No la apliques a personas menores de edad sin permiso de sus cuidadores ni a personas con condiciones neurológicas o cognitivas sin supervisión profesional. practica-memoria-de-trabajo-y-atencion",
+      "url": "practica-memoria-de-trabajo-y-atencion.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-memoria-de-trabajo-y-atencion.md"
     },
     {
       "id": "practica-octava-con-regla",
@@ -4110,6 +4389,74 @@
       "busqueda": "Pruebas de software: unitarias, integración, regresión y límites Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar. Pruebas unitarias, integración, regresión, cobertura y propiedades Informática Una prueba compara el resultado observado con el resultado esperado en condiciones controladas Las unitarias aíslan una unidad pequeña; las de integración comprueban piezas reales juntas Las particiones de equivalencia y los valores frontera cubren más con menos casos Las pruebas de regresión impiden que un error ya corregido vuelva La cobertura mide líneas ejecutadas, no comportamientos verificados Una prueba debe ser determinista, independiente y fallar por la razón correcta Disciplina Profundo Verificado ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/ Python Software Foundation — «unittest — Unit testing framework» — https://docs.python.org/es/3/library/unittest.html Python Software Foundation — «doctest — Test interactive Python examples» — https://docs.python.org/es/3/library/doctest.html pytest — «Documentación de pytest» — https://docs.pytest.org/en/stable/ pytest — «About fixtures» — https://docs.pytest.org/en/stable/how-to/fixtures.html Coverage.py — «Coverage.py documentation» — https://coverage.readthedocs.io/en/latest/ Hypothesis — «What is Hypothesis?» — https://hypothesis.readthedocs.io/en/latest/ Martin Fowler — «Test Pyramid» — https://martinfowler.com/bliki/TestPyramid.html Martin Fowler — «Continuous Integration» — https://martinfowler.com/articles/continuousIntegration.html No se cubren herramientas comerciales de pruebas, pruebas de carga a gran escala ni automatización de navegador; se usan ejemplos con biblioteca estándar y se mencionan alternativas. Las pruebas demostrarían presencia de errores en los casos probados, no su ausencia: la ficha insiste en ese límite lógico. Los ejemplos se ejecutan en una VM, contenedor o carpeta temporal con datos inventados; no usan servicios externos ni datos reales. La práctica concreta de pruebas unitarias con cobertura y propiedades está en `practica-pruebas-unitarias`. pruebas-de-software",
       "url": "pruebas-de-software.html",
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/pruebas-de-software.md"
+    },
+    {
+      "id": "psicologia-conducta-pensamiento-y-metodo",
+      "slug": "psicologia-conducta-pensamiento-y-metodo",
+      "titulo": "Psicología: conducta, pensamiento y método científico",
+      "tipo": "disciplina",
+      "disciplina": "Psicología",
+      "tema": "Conducta, cognición, memoria y método de investigación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-23",
+      "resumen": "Qué estudia la psicología, cómo se investiga la conducta y los procesos mentales con métodos y ética, cómo funcionan la atención y la memoria, y por qué la psicología no es lo mismo que la opinión popular ni un diagnóstico improvisado.",
+      "conceptos": [
+        "La psicología estudia científicamente la conducta y los procesos mentales",
+        "Las preguntas psicológicas se traducen en variables observables y se contrastan con datos",
+        "La correlación no demuestra por sí sola una relación causal",
+        "La memoria es un proceso activo de codificar, almacenar y recuperar información, no una grabación exacta",
+        "La investigación con personas exige consentimiento, confidencialidad y evaluación ética"
+      ],
+      "fuentes": [
+        "OpenStax — «Psychology 2e» (2020) — «1.1 What Is Psychology?» — https://openstax.org/books/psychology-2e/pages/1-1-what-is-psychology",
+        "OpenStax — «Psychology 2e» (2020) — «2.1 Why Is Research Important?» — https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important",
+        "OpenStax — «Psychology 2e» (2020) — «2.2 Approaches to Research» — https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
+        "OpenStax — «Psychology 2e» (2020) — «8.1 How Memory Functions» — https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+        "OpenStax — «Psychology 2e» (2020) — «8.3 Problems with Memory» — https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory",
+        "American Psychological Association — «Psychology» (consultado 23-12-2026) — https://www.apa.org/topics/psychology",
+        "American Psychological Association — «Ethical Principles of Psychologists and Code of Conduct» (2017) — https://www.apa.org/ethics/code",
+        "World Health Organization — «Mental health» (consultado 23-12-2026) — https://www.who.int/health-topics/mental-health",
+        "Noba Project — «Memory (Encoding, Storage, Retrieval)» (consultado 23-12-2026) — https://nobaproject.com/modules/memory-encoding-storage-retrieval",
+        "Noba Project — «Attention» (consultado 23-12-2026) — https://nobaproject.com/modules/attention"
+      ],
+      "limites": [
+        "Esta ficha es educación general de nivel inicial, no una evaluación, diagnóstico, tratamiento ni intervención psicológica o psiquiátrica profesional. No sirve para etiquetar a otras personas ni para autodiagnosticarse.",
+        "No sustituye atención clínica, terapia, consejería ni servicios de emergencia. Si hay sufrimiento intenso, riesgo de daño o crisis, acude a servicios de salud mental o profesionales competentes de tu localidad.",
+        "No cubre psicopatología, psicofarmacología, pruebas proyectivas, evaluación psicométrica ni técnicas terapéuticas. Los trastornos mentales se diagnostican con formación profesional y criterios clínicos, no con una lectura breve.",
+        "Presenta resultados generales de la psicología académica; muchas investigaciones provienen de muestras universitarias y de países anglófonos, y la cultura, la edad, el género, la clase y el contexto modifican los hallazgos.",
+        "No convierte una anécdota ni un caso personal en ley. Los estudios tienen muestras, condiciones y límites que hay que leer antes de generalizar.",
+        "Las fuentes principales están en inglés y combinan un libro abierto con materiales de la APA y la OMS; para decisiones de salud mental conviene consultar guías locales y traducidas actualizadas."
+      ],
+      "relaciones": [
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "filosofia-argumentos-y-etica"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "etica-licencias-y-profesion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "economia-escasez-y-costo-de-oportunidad"
+        },
+        {
+          "tipo": "fundamenta",
+          "destino": "practica-memoria-de-trabajo-y-atencion"
+        }
+      ],
+      "busqueda": "Psicología: conducta, pensamiento y método científico Qué estudia la psicología, cómo se investiga la conducta y los procesos mentales con métodos y ética, cómo funcionan la atención y la memoria, y por qué la psicología no es lo mismo que la opinión popular ni un diagnóstico improvisado. Conducta, cognición, memoria y método de investigación Psicología La psicología estudia científicamente la conducta y los procesos mentales Las preguntas psicológicas se traducen en variables observables y se contrastan con datos La correlación no demuestra por sí sola una relación causal La memoria es un proceso activo de codificar, almacenar y recuperar información, no una grabación exacta La investigación con personas exige consentimiento, confidencialidad y evaluación ética Disciplina Inicial Verificado OpenStax — «Psychology 2e» (2020) — «1.1 What Is Psychology?» — https://openstax.org/books/psychology-2e/pages/1-1-what-is-psychology OpenStax — «Psychology 2e» (2020) — «2.1 Why Is Research Important?» — https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important OpenStax — «Psychology 2e» (2020) — «2.2 Approaches to Research» — https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research OpenStax — «Psychology 2e» (2020) — «8.1 How Memory Functions» — https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions OpenStax — «Psychology 2e» (2020) — «8.3 Problems with Memory» — https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory American Psychological Association — «Psychology» (consultado 23-12-2026) — https://www.apa.org/topics/psychology American Psychological Association — «Ethical Principles of Psychologists and Code of Conduct» (2017) — https://www.apa.org/ethics/code World Health Organization — «Mental health» (consultado 23-12-2026) — https://www.who.int/health-topics/mental-health Noba Project — «Memory (Encoding, Storage, Retrieval)» (consultado 23-12-2026) — https://nobaproject.com/modules/memory-encoding-storage-retrieval Noba Project — «Attention» (consultado 23-12-2026) — https://nobaproject.com/modules/attention Esta ficha es educación general de nivel inicial, no una evaluación, diagnóstico, tratamiento ni intervención psicológica o psiquiátrica profesional. No sirve para etiquetar a otras personas ni para autodiagnosticarse. No sustituye atención clínica, terapia, consejería ni servicios de emergencia. Si hay sufrimiento intenso, riesgo de daño o crisis, acude a servicios de salud mental o profesionales competentes de tu localidad. No cubre psicopatología, psicofarmacología, pruebas proyectivas, evaluación psicométrica ni técnicas terapéuticas. Los trastornos mentales se diagnostican con formación profesional y criterios clínicos, no con una lectura breve. Presenta resultados generales de la psicología académica; muchas investigaciones provienen de muestras universitarias y de países anglófonos, y la cultura, la edad, el género, la clase y el contexto modifican los hallazgos. No convierte una anécdota ni un caso personal en ley. Los estudios tienen muestras, condiciones y límites que hay que leer antes de generalizar. Las fuentes principales están en inglés y combinan un libro abierto con materiales de la APA y la OMS; para decisiones de salud mental conviene consultar guías locales y traducidas actualizadas. psicologia-conducta-pensamiento-y-metodo",
+      "url": "psicologia-conducta-pensamiento-y-metodo.html",
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/psicologia-conducta-pensamiento-y-metodo.md"
     },
     {
       "id": "pulso-compas-y-subdivision",

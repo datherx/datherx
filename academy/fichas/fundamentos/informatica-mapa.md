@@ -218,7 +218,7 @@ Se auditaron de escritorio los 85 Knowledge Units del **CS Core** de CS2023 (de 
 | Nivel 3 | 10 fichas de contenido, 3 prácticas y 1 proyecto escrito en primera versión |
 | Nivel 4 | 8 fichas de contenido, 2 prácticas y 1 proyecto integrador escrito en primera versión |
 | Fichas totales de Informática | 53: 34 fichas de disciplina (8 + 8 + 10 + 8), 9 prácticas de nivel, 4 proyectos (3 de nivel y el integrador), 5 casos y conexiones previos y este mapa |
-| Fichas totales del sitio en local | 79 fichas en 12 materias (Informática 53); publicación vigente: 71 fichas en 8 materias |
+| Fichas totales del sitio | 85 fichas en 15 materias (Informática 53) |
 | Bloques del piloto | A, B, C y D escritos, validados y publicados el 23-12-2026; la disciplina sigue «en construcción» |
 | Auditoría CS2023 | 23-12-2026: 85 KUs CS Core evaluados (3 Cubierta, 70 Parcial, 12 Ausente) y 77 KUs fuera del CS Core; no cumple «completa» |
 | Revisión por una persona experta externa | Pendiente |

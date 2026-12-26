@@ -4680,6 +4680,108 @@
         }
       ],
       "directo": true
+    },
+    {
+      "slug": "astronomia-escala-cielo-y-observacion",
+      "titulo": "Astronomía: escala, cielo observable y luz",
+      "disciplina": "Astronomía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "astronomia-escala-cielo-y-observacion",
+          "titulo": "Astronomía: escala, cielo observable y luz",
+          "disciplina": "Astronomía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-fases-de-la-luna-y-orientacion",
+      "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+      "disciplina": "Astronomía",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-fases-de-la-luna-y-orientacion",
+          "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+          "disciplina": "Astronomía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-memoria-de-trabajo-y-atencion",
+      "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+      "disciplina": "Psicología",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-memoria-de-trabajo-y-atencion",
+          "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+          "disciplina": "Psicología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "psicologia-conducta-pensamiento-y-metodo",
+      "titulo": "Psicología: conducta, pensamiento y método científico",
+      "disciplina": "Psicología",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "psicologia-conducta-pensamiento-y-metodo",
+          "titulo": "Psicología: conducta, pensamiento y método científico",
+          "disciplina": "Psicología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "titulo": "Lengua y Literatura: lenguaje, texto e interpretación",
+      "disciplina": "Lengua y Literatura",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+          "titulo": "Lengua y Literatura: lenguaje, texto e interpretación",
+          "disciplina": "Lengua y Literatura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
+    },
+    {
+      "slug": "practica-comentar-un-texto-breve",
+      "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+      "disciplina": "Lengua y Literatura",
+      "nivel": "inicial",
+      "prerrequisitos_directos": [],
+      "pasos": [
+        {
+          "slug": "practica-comentar-un-texto-breve",
+          "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+          "disciplina": "Lengua y Literatura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ],
+      "directo": true
     }
   ],
   "por_disciplina": [
@@ -5415,6 +5517,75 @@
           "slug": "practica-costo-de-oportunidad-y-presupuesto",
           "titulo": "Práctica — presupuesto mensual y costo de oportunidad",
           "disciplina": "Economía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Astronomía",
+      "articulos": [
+        "astronomia-escala-cielo-y-observacion",
+        "practica-fases-de-la-luna-y-orientacion"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "astronomia-escala-cielo-y-observacion",
+          "titulo": "Astronomía: escala, cielo observable y luz",
+          "disciplina": "Astronomía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-fases-de-la-luna-y-orientacion",
+          "titulo": "Práctica — orientarse en el cielo y registrar las fases de la Luna",
+          "disciplina": "Astronomía",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Psicología",
+      "articulos": [
+        "practica-memoria-de-trabajo-y-atencion",
+        "psicologia-conducta-pensamiento-y-metodo"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "practica-memoria-de-trabajo-y-atencion",
+          "titulo": "Práctica — medir tu memoria de trabajo y tu atención con tareas caseras",
+          "disciplina": "Psicología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "psicologia-conducta-pensamiento-y-metodo",
+          "titulo": "Psicología: conducta, pensamiento y método científico",
+          "disciplina": "Psicología",
+          "nivel": "inicial",
+          "estado": "verificado"
+        }
+      ]
+    },
+    {
+      "disciplina": "Lengua y Literatura",
+      "articulos": [
+        "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+        "practica-comentar-un-texto-breve"
+      ],
+      "ruta_sugerida": [
+        {
+          "slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+          "titulo": "Lengua y Literatura: lenguaje, texto e interpretación",
+          "disciplina": "Lengua y Literatura",
+          "nivel": "inicial",
+          "estado": "verificado"
+        },
+        {
+          "slug": "practica-comentar-un-texto-breve",
+          "titulo": "Práctica — leer y comentar un texto breve con evidencia",
+          "disciplina": "Lengua y Literatura",
           "nivel": "inicial",
           "estado": "verificado"
         }
