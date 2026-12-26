@@ -37,6 +37,8 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación de diseño interna `academy/vision.md` (56 secciones, no publicada como página) con el principio **algorithm-first, AI-optional**.
 
+> **Reorganización en curso (D-013, 25-12-2026):** la navegación se reducirá a Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki pasa a Investigar, las relaciones quedan en cada ficha, Línea temporal se sustituye por Cambios y Laboratorios se reserva para DatherX Códice. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R1 (corrección de Aprender) está aplicada en local; R2–R4 están pendientes de ejecución y revisión, sin publicar.
+
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
 - **Explorar** (`explorar.html`): catálogo filtrable e índice de conceptos.

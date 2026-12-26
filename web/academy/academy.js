@@ -2107,9 +2107,12 @@
   if (datosRutasEl && selObjetivo) {
     var datosRutas = {};
     try { datosRutas = JSON.parse(datosRutasEl.textContent || '{}'); } catch (e) { datosRutas = {}; }
-    var estadoRutas = leerJSON(KEY_RUTAS, { conocidos: {}, objetivo: '' });
-    if (!estadoRutas.conocidos || typeof estadoRutas.conocidos !== 'object') estadoRutas.conocidos = {};
-    var btnRuta = document.getElementById('btn-construir-ruta');
+    var rutasGuardadas = leerJSON(KEY_RUTAS, null);
+    var estadoRutas = (rutasGuardadas && typeof rutasGuardadas === 'object' && !Array.isArray(rutasGuardadas))
+      ? rutasGuardadas
+      : { conocidos: {}, objetivo: '' };
+    if (!estadoRutas.conocidos || typeof estadoRutas.conocidos !== 'object' || Array.isArray(estadoRutas.conocidos)) estadoRutas.conocidos = {};
+    if (typeof estadoRutas.objetivo !== 'string') estadoRutas.objetivo = '';
     var resRuta = document.getElementById('resultado-ruta');
     var msgRuta = document.getElementById('estado-ruta');
     var wrapOcultar = document.getElementById('wrap-ocultar-conocidos');
@@ -2135,9 +2138,11 @@
       if (!resRuta) return;
       resRuta.innerHTML = '';
       if (!slug) {
+        estadoRutas.objetivo = '';
+        guardarEstadoRutas();
         resRuta.classList.add('oculto');
         if (wrapOcultar) wrapOcultar.classList.add('oculto');
-        if (msgRuta) msgRuta.textContent = 'Elige un artículo para calcular su ruta.';
+        if (msgRuta) msgRuta.textContent = 'Elige un objetivo para ver su ruta.';
         return;
       }
       var objetivo = null;
@@ -2145,7 +2150,10 @@
         if (o.slug === slug) objetivo = o;
       });
       if (!objetivo) {
+        estadoRutas.objetivo = '';
+        guardarEstadoRutas();
         resRuta.classList.add('oculto');
+        if (wrapOcultar) wrapOcultar.classList.add('oculto');
         if (msgRuta) msgRuta.textContent = 'Ese artículo no está en rutas.json. Regenera el sitio.';
         return;
       }
@@ -2200,7 +2208,6 @@
     }
 
     if (estadoRutas.objetivo) selObjetivo.value = estadoRutas.objetivo;
-    if (btnRuta) btnRuta.addEventListener('click', construirRuta);
     selObjetivo.addEventListener('change', construirRuta);
     if (chkOcultar) chkOcultar.addEventListener('change', aplicarOcultarConocidos);
     if (estadoRutas.objetivo) construirRuta();

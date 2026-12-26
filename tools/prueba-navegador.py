@@ -1275,12 +1275,26 @@ def main(argv=None) -> int:
             "return Array.from(document.getElementById('objetivo-ruta').options).map(o=>o.value).filter(Boolean);"
         )
         runner.exigir(bool(opciones), "el selector de rutas está vacío")
+        runner.exigir(
+            sesion.js("return !!document.getElementById('btn-construir-ruta');") is False,
+            "Aprender conserva un botón redundante para construir la ruta",
+        )
         slug = opciones[-1]
         sesion.set_valor("#objetivo-ruta", slug, eventos=("change",))
         sesion.esperar("return document.querySelectorAll('#resultado-ruta .ruta-paso').length > 0;")
         pasos = sesion.js("return document.querySelectorAll('#resultado-ruta .ruta-paso').length;")
         guardado = sesion.js("const r=JSON.parse(localStorage.getItem('datherx_academy_rutas_v1')||'{}'); return r.objetivo;")
         runner.exigir(guardado == slug, f"objetivo de ruta no persistió: {guardado!r} != {slug!r}")
+        sesion.set_valor("#objetivo-ruta", "", eventos=("change",))
+        sesion.esperar(
+            "const r=JSON.parse(localStorage.getItem('datherx_academy_rutas_v1')||'{}'); return r.objetivo === '' && document.getElementById('resultado-ruta').classList.contains('oculto');"
+        )
+        runner.exigir(
+            sesion.js("const r=JSON.parse(localStorage.getItem('datherx_academy_rutas_v1')||'{}'); return r.objetivo === '';"),
+            "vaciar el objetivo no limpió la ruta guardada",
+        )
+        sesion.set_valor("#objetivo-ruta", slug, eventos=("change",))
+        sesion.esperar("return document.querySelectorAll('#resultado-ruta .ruta-paso').length > 0;")
         sesion.js("document.querySelector('#resultado-ruta .ruta-paso input[type=checkbox]').click();")
         sesion.esperar(
             "const r=JSON.parse(localStorage.getItem('datherx_academy_rutas_v1')||'{}'); return r.conocidos && Object.keys(r.conocidos).length === 1;"
@@ -1290,9 +1304,9 @@ def main(argv=None) -> int:
             "return document.querySelector('#resultado-ruta .ruta-paso input[type=checkbox]') && document.querySelector('#resultado-ruta .ruta-paso input[type=checkbox]').checked;"
         )
         runner.exigir(sesion.valor("#objetivo-ruta") == slug, "la ruta no se restauró al recargar")
-        return f"ruta de {pasos} paso(s) para {slug}, marca de conocido persistente"
+        return f"ruta de {pasos} paso(s) para {slug} sin botón, marca de conocimiento persistente y vaciado del objetivo"
 
-    prueba("Aprender: constructor de rutas y persistencia", t_aprender_ruta)
+    prueba("Aprender: selector de objetivo y persistencia", t_aprender_ruta)
 
     def t_wiki_flujo():
         sesion.limpiar_estado("academy/wiki.html")

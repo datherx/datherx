@@ -2336,7 +2336,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
     <h1>Una ruta calculada con lo que ya está declarado</h1>
     <p>Elige un artículo que quieras comprender y Academia ordena sus prerrequisitos declarados. No adivina lo que sabes ni usa IA: solo recorre relaciones explícitas. La ruta es una guía, no una obligación ni una evaluación.</p>
     <nav class="subnav" aria-label="Secciones de aprender">
-      <a href="#constructor">Construir una ruta</a>
+      <a href="#constructor">Ruta por objetivo</a>
       <a href="#rutas-disciplina">Rutas por disciplina</a>
       <a href="#desde-cero">Empezar desde cero</a>
       <a href="#limites">Límites</a>
@@ -2346,20 +2346,20 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
 
 <section id="constructor">
   <div class="env">
-    <p class="titulo">Constructor de rutas</p>
+    <p class="titulo">Ruta por objetivo</p>
     <h2>¿Qué quieres comprender?</h2>
-    <p class="parrafo">Escoge un objetivo. Verás el orden de lectura sugerido, con enlaces y una casilla para marcar lo que ya conoces. Esa marca se guarda solo en este navegador y no se envía a ningún servidor.</p>
+    <p class="parrafo">Elige un objetivo y la ruta se calcula al instante con sus prerrequisitos declarados. Verás el orden de lectura sugerido, con enlaces y una casilla para marcar lo que ya conoces. La elección y las marcas se guardan solo en este navegador.</p>
 
     <div class="panel-ruta">
       <div class="campo">
         <label for="objetivo-ruta">Objetivo de aprendizaje</label>
-        <select id="objetivo-ruta">
+        <select id="objetivo-ruta" aria-describedby="ayuda-objetivo-ruta">
           <option value="">Elige un artículo…</option>
           {''.join(opciones)}
         </select>
+        <p id="ayuda-objetivo-ruta" class="muted" style="margin:0;font-size:12px;line-height:1.5">La ruta aparece en cuanto eliges un artículo; no hace falta pulsar nada más. Para quitarla, elige «Elige un artículo…».</p>
       </div>
       <div class="acciones">
-        <button id="btn-construir-ruta" class="boton" type="button">Construir ruta</button>
         <label class="ruta-check oculto" id="wrap-ocultar-conocidos">
           <input type="checkbox" id="ocultar-conocidos"> Ocultar lo que ya marqué como conocido
         </label>
@@ -2369,7 +2369,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
     </div>
 
     <noscript>
-      <div class="nota" style="margin-top:18px">El constructor interactivo necesita JavaScript. Abajo tienes las rutas por disciplina ya calculadas y visibles sin JavaScript.</div>
+      <div class="nota" style="margin-top:18px">El selector interactivo necesita JavaScript. Abajo tienes las rutas por disciplina ya calculadas y visibles sin JavaScript.</div>
     </noscript>
   </div>
 </section>
@@ -2389,7 +2389,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
   <div class="env">
     <p class="titulo">Empezar desde cero</p>
     <h2>Artículos sin prerrequisitos declarados</h2>
-    <p class="parrafo">Puedes entrar por cualquiera de estos. No necesitas conocer DatherX ni programar. Si tu objetivo no está aquí, usa el constructor para ver qué conviene leer antes.</p>
+    <p class="parrafo">Puedes entrar por cualquiera de estos. No necesitas conocer DatherX ni programar. Si tu objetivo no está aquí, elige un artículo arriba para ver qué conviene leer antes.</p>
     <div class="tarjeta" style="padding:20px">
       <ul class="lista-relaciones">{raices_html}</ul>
     </div>
