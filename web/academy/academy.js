@@ -227,7 +227,7 @@
     return conteo;
   }
 
-  // En portada: resumen del cuaderno local y exportar/importar.
+  // En portada: resumen del cuaderno local.
   var cuadernoBox = document.getElementById('cuaderno-resumen');
   if (cuadernoBox) {
     cuadernoBox.classList.remove('oculto');
@@ -247,45 +247,96 @@
     }
     pintarResumen();
 
-    var btnExp = document.getElementById('btn-exportar');
-    if (btnExp) {
-      btnExp.addEventListener('click', function () {
-        descargarJSON('datherx-academia-cuaderno.json', leerCuaderno());
+  }
+
+  // En portada: buscador único por texto y disciplina sobre las fichas.
+  var indiceBusquedaEl = document.getElementById('indice-busqueda');
+  var buscadorInput = document.getElementById('buscador-fichas');
+  var buscadorDisc = document.getElementById('buscador-disciplina');
+  var buscadorResultados = document.getElementById('buscador-resultados');
+  var buscadorContador = document.getElementById('buscador-contador');
+  var buscadorVacio = document.getElementById('buscador-vacio');
+  var buscadorAyuda = document.getElementById('buscador-ayuda');
+  if (indiceBusquedaEl && buscadorInput && buscadorResultados) {
+    var indiceBusqueda = [];
+    try {
+      var parsedBusqueda = JSON.parse(indiceBusquedaEl.textContent || '[]');
+      if (Array.isArray(parsedBusqueda)) indiceBusqueda = parsedBusqueda;
+    } catch (e) { indiceBusqueda = []; }
+    var controlesBuscador = document.getElementById('buscador-controles');
+    if (controlesBuscador) controlesBuscador.classList.remove('oculto');
+    var btnLimpiarBuscador = document.getElementById('btn-limpiar-buscador');
+
+    function pintarBuscador() {
+      var q = normalizar(buscadorInput.value.trim());
+      var disc = buscadorDisc ? buscadorDisc.value : '';
+      var activo = !!(q || disc);
+      var visibles = indiceBusqueda.filter(function (a) {
+        if (disc && a.disciplina !== disc) return false;
+        if (!q) return true;
+        return normalizar(a.busqueda || '').indexOf(q) !== -1;
       });
+      if (buscadorContador) {
+        buscadorContador.textContent = activo
+          ? (visibles.length + ' de ' + indiceBusqueda.length + ' fichas')
+          : (indiceBusqueda.length + ' fichas');
+      }
+      if (buscadorAyuda) buscadorAyuda.classList.toggle('oculto', activo);
+      if (buscadorVacio) {
+        buscadorVacio.classList.toggle('oculto', !activo || visibles.length !== 0);
+        buscadorVacio.textContent = activo && visibles.length === 0
+          ? 'No hay fichas que coincidan con esa búsqueda. Prueba con otra palabra o cambia de disciplina.'
+          : '';
+      }
+      buscadorResultados.innerHTML = '';
+      if (!activo) return;
+      visibles.forEach(function (a) {
+        var card = crear('article', 'tarjeta articulo-card');
+        card.dataset.slug = a.slug;
+        card.dataset.disciplina = a.disciplina;
+        card.dataset.tipo = a.tipo;
+        card.dataset.nivel = a.nivel;
+        card.dataset.texto = a.busqueda || '';
+        card.appendChild(crear('div', 'rotulo', a.disciplina + ' · ' + a.tipo));
+        var h3 = crear('h3');
+        var enlace = crear('a', null, a.titulo);
+        asignarHrefSeguro(enlace, a.url, slugSeguro(a.slug) ? a.slug + '.html' : '');
+        h3.appendChild(enlace);
+        card.appendChild(h3);
+        if (a.resumen) card.appendChild(crear('p', null, a.resumen));
+        var insignias = crear('div', 'insignias');
+        insignias.appendChild(crear('span', 'badge oro', a.tipo));
+        insignias.appendChild(crear('span', 'badge', a.nivel));
+        insignias.appendChild(crear('span', 'badge estado-' + (a.estado_clave || ''), a.estado));
+        card.appendChild(insignias);
+        var marca = crear('span', 'marca-local');
+        marca.dataset.slug = a.slug;
+        card.appendChild(marca);
+        var pie = crear('div', 'pie-tarjeta');
+        pie.appendChild(crear('span', null, a.tema || ''));
+        var leer = crear('a', 'enlace', 'Leer →');
+        asignarHrefSeguro(leer, a.url, slugSeguro(a.slug) ? a.slug + '.html' : '');
+        pie.appendChild(leer);
+        card.appendChild(pie);
+        buscadorResultados.appendChild(card);
+      });
+      pintarMarcasLocales(buscadorResultados);
     }
 
-    var inputImp = document.getElementById('input-importar');
-    var btnImp = document.getElementById('btn-importar');
-    if (btnImp && inputImp) {
-      btnImp.addEventListener('click', function () { inputImp.click(); });
-      inputImp.addEventListener('change', function () {
-        var archivo = inputImp.files && inputImp.files[0];
-        if (!archivo) return;
-        if (archivo.size > MAX_RESPALDO_BYTES) {
-          alert('El archivo de cuaderno supera el límite de 2 MiB.');
-          inputImp.value = '';
-          return;
-        }
-        var reader = new FileReader();
-        reader.onerror = function () {
-          alert('No se pudo leer el archivo de cuaderno.');
-          inputImp.value = '';
-        };
-        reader.onload = function () {
-          try {
-            var datos = JSON.parse(String(reader.result || ''));
-            var validado = validarCuadernoBackup(datos);
-            if (!validado.ok) throw new Error(validado.error || 'formato');
-            if (!guardarCuaderno(validado.valor)) throw new Error('no se pudo guardar');
-            pintarResumen();
-          } catch (err) {
-            alert('El archivo no tiene el formato de cuaderno de DatherX Academia.');
-          }
-          inputImp.value = '';
-        };
-        reader.readAsText(archivo);
+    buscadorInput.addEventListener('input', pintarBuscador);
+    if (buscadorDisc) buscadorDisc.addEventListener('change', pintarBuscador);
+    if (btnLimpiarBuscador) {
+      btnLimpiarBuscador.addEventListener('click', function () {
+        buscadorInput.value = '';
+        if (buscadorDisc) buscadorDisc.value = '';
+        pintarBuscador();
+        buscadorInput.focus();
       });
     }
+    instalarAtajoBusqueda(buscadorInput, function () {
+      return !controlesBuscador || !controlesBuscador.classList.contains('oculto');
+    });
+    pintarBuscador();
   }
 
   // En página de disciplina: mostrar progreso local en las tarjetas de ficha.
@@ -334,48 +385,6 @@
     }
   }
 
-  // En conexiones: filtros por tipo y texto de relación (mejora progresiva).
-  var listaTiposRel = document.getElementById('lista-tipos-rel');
-  var filtroTipoRel = document.getElementById('filtro-tipo-rel');
-  var filtroTextoRel = document.getElementById('filtro-texto-rel');
-  var wrapTipoRel = document.getElementById('filtro-tipo-rel-wrap');
-  var sinResultadosRel = document.getElementById('sin-resultados-rel');
-  if (listaTiposRel && filtroTipoRel) {
-    if (wrapTipoRel) wrapTipoRel.classList.remove('oculto');
-    var tarjetasRel = Array.prototype.slice.call(listaTiposRel.querySelectorAll('[data-tipo-rel]'));
-    var conteoTipoRel = document.getElementById('conteo-tipo-rel');
-    function filtrarRel() {
-      var v = filtroTipoRel.value;
-      var q = normalizar(filtroTextoRel ? filtroTextoRel.value.trim() : '');
-      var visibles = 0;
-      tarjetasRel.forEach(function (card) {
-        var okTipo = !v || card.dataset.tipoRel === v;
-        var okTexto = !q || normalizar(card.textContent).indexOf(q) !== -1;
-        var ok = okTipo && okTexto;
-        card.classList.toggle('oculto', !ok);
-        if (ok) visibles++;
-      });
-      if (conteoTipoRel) {
-        conteoTipoRel.textContent = (v || q)
-          ? (visibles + ' de ' + tarjetasRel.length + ' tipos')
-          : (tarjetasRel.length + ' tipos');
-      }
-      if (sinResultadosRel) sinResultadosRel.classList.toggle('oculto', visibles !== 0);
-    }
-    filtroTipoRel.addEventListener('change', filtrarRel);
-    if (filtroTextoRel) filtroTextoRel.addEventListener('input', filtrarRel);
-    Array.prototype.slice.call(document.querySelectorAll('.filtros a[href^="#tipo-"]')).forEach(function (a) {
-      a.addEventListener('click', function () {
-        if (filtroTipoRel.value || (filtroTextoRel && filtroTextoRel.value.trim())) {
-          filtroTipoRel.value = '';
-          if (filtroTextoRel) filtroTextoRel.value = '';
-          filtrarRel();
-        }
-      });
-    });
-    filtrarRel();
-  }
-
   // Índice de ficha: resaltar la sección visible.
   var indiceFicha = document.querySelector('.indice-ficha');
   if (indiceFicha && 'IntersectionObserver' in window) {
@@ -406,11 +415,7 @@
     btn.addEventListener('click', function () { window.print(); });
   });
 
-  // ===== Utilidades para las secciones nuevas =====
-  var KEY_INV = 'datherx_academy_investigaciones_v1';
-  var KEY_LAB = 'datherx_academy_laboratorios_v1';
-  var KEY_RUTAS = 'datherx_academy_rutas_v1';
-
+  // ===== Utilidades locales =====
   function leerJSON(key, porDefecto) {
     try {
       var raw = localStorage.getItem(key);
@@ -659,7 +664,7 @@
   }
   function validarRespaldo(datos) {
     if (!esObjetoPlano(datos)) return { ok: false, error: 'El respaldo debe ser un objeto JSON.' };
-    if (datos.version !== 1) return { ok: false, error: 'Versión de respaldo no compatible (se espera 1).' };
+    if (datos.version !== 1 && datos.version !== 2) return { ok: false, error: 'Versión de respaldo no compatible (se espera 1 o 2).' };
     var conocidas = ['version', 'exportado', 'cuaderno', 'investigaciones', 'laboratorios', 'rutas', 'wikiNotas', 'wikiBorradores'];
     var claves = Object.keys(datos);
     for (var i = 0; i < claves.length; i++) {
@@ -831,161 +836,6 @@
     return avisos;
   }
 
-  // ===== Explorar: filtros locales =====
-  var listaExplorar = document.getElementById('lista-explorar');
-  if (listaExplorar) {
-    var wrapExplorar = document.getElementById('controles-explorar');
-    if (wrapExplorar) wrapExplorar.classList.remove('oculto');
-    var fTextoExp = document.getElementById('filtro-explorar');
-    var fDiscExp = document.getElementById('filtro-disciplina-explorar');
-    var fTipoExp = document.getElementById('filtro-tipo-explorar');
-    var fNivelExp = document.getElementById('filtro-nivel-explorar');
-    var contExp = document.getElementById('contador-explorar');
-    var vacioExp = document.getElementById('sin-resultados-explorar');
-    var btnLimpiarExp = document.getElementById('btn-limpiar-explorar');
-    var tarjetasExp = Array.prototype.slice.call(listaExplorar.querySelectorAll('.articulo-card'));
-    function filtrarExplorar() {
-      var q = normalizar(fTextoExp ? fTextoExp.value.trim() : '');
-      var disc = fDiscExp ? fDiscExp.value : '';
-      var tipo = fTipoExp ? fTipoExp.value : '';
-      var nivel = fNivelExp ? fNivelExp.value : '';
-      var visibles = 0;
-      tarjetasExp.forEach(function (card) {
-        var ok = (!disc || card.dataset.disciplina === disc)
-          && (!tipo || card.dataset.tipo === tipo)
-          && (!nivel || card.dataset.nivel === nivel)
-          && (!q || normalizar(card.dataset.texto || card.textContent).indexOf(q) !== -1);
-        card.classList.toggle('oculto', !ok);
-        if (ok) visibles++;
-      });
-      if (contExp) contExp.textContent = visibles + ' de ' + tarjetasExp.length + ' artículos';
-      if (vacioExp) vacioExp.classList.toggle('oculto', visibles !== 0);
-    }
-    [fTextoExp, fDiscExp, fTipoExp, fNivelExp].forEach(function (c) {
-      if (!c) return;
-      c.addEventListener('input', filtrarExplorar);
-      c.addEventListener('change', filtrarExplorar);
-    });
-    if (btnLimpiarExp) {
-      btnLimpiarExp.addEventListener('click', function () {
-        if (fTextoExp) fTextoExp.value = '';
-        if (fDiscExp) fDiscExp.value = '';
-        if (fTipoExp) fTipoExp.value = '';
-        if (fNivelExp) fNivelExp.value = '';
-        filtrarExplorar();
-        if (fTextoExp) fTextoExp.focus();
-      });
-    }
-    instalarAtajoBusqueda(fTextoExp, function () {
-      return !wrapExplorar || !wrapExplorar.classList.contains('oculto');
-    });
-    pintarMarcasLocales(listaExplorar);
-    filtrarExplorar();
-  }
-
-  // ===== Wiki: filtros, orden y marcas locales de la tabla =====
-  var cuerpoWiki = document.querySelector('.tabla-wiki tbody');
-  var slugsCatalogoWiki = {};
-  if (cuerpoWiki) {
-    var wrapWiki = document.getElementById('controles-wiki');
-    if (wrapWiki) wrapWiki.classList.remove('oculto');
-    var fTextoWiki = document.getElementById('filtro-wiki');
-    var fDiscWiki = document.getElementById('filtro-disciplina-wiki');
-    var fTipoWiki = document.getElementById('filtro-tipo-wiki');
-    var fEstadoWiki = document.getElementById('filtro-estado-wiki');
-    var fNivelWiki = document.getElementById('filtro-nivel-wiki');
-    var fOrdenWiki = document.getElementById('orden-wiki');
-    var btnLimpiarWiki = document.getElementById('btn-limpiar-wiki');
-    var contWiki = document.getElementById('contador-wiki');
-    var vacioWiki = document.getElementById('sin-resultados-wiki');
-    var btnInvestigarFiltro = document.getElementById('btn-investigar-tema-filtro');
-    var filasWiki = Array.prototype.slice.call(cuerpoWiki.querySelectorAll('tr'));
-    filasWiki.forEach(function (tr, i) {
-      tr.dataset.indice = String(i);
-      if (tr.dataset.slug) slugsCatalogoWiki[tr.dataset.slug] = true;
-    });
-
-    function compararFilasWiki(a, b) {
-      var orden = fOrdenWiki ? fOrdenWiki.value : 'catalogo';
-      var res = 0;
-      if (orden === 'titulo') {
-        res = String(a.dataset.titulo || '').localeCompare(String(b.dataset.titulo || ''), 'es', { sensitivity: 'base' });
-      } else if (orden === 'reciente') {
-        res = String(b.dataset.fecha || '').localeCompare(String(a.dataset.fecha || ''));
-      } else if (orden === 'antigua') {
-        res = String(a.dataset.fecha || '').localeCompare(String(b.dataset.fecha || ''));
-      } else if (orden === 'relaciones') {
-        res = Number(b.dataset.relaciones || 0) - Number(a.dataset.relaciones || 0);
-      } else if (orden === 'fuentes') {
-        res = Number(b.dataset.fuentes || 0) - Number(a.dataset.fuentes || 0);
-      }
-      if (res === 0) res = Number(a.dataset.indice || 0) - Number(b.dataset.indice || 0);
-      return res;
-    }
-    function ordenarWiki() {
-      var orden = fOrdenWiki ? fOrdenWiki.value : 'catalogo';
-      var ordenadas = filasWiki.slice();
-      if (orden !== 'catalogo') ordenadas.sort(compararFilasWiki);
-      ordenadas.forEach(function (tr) { cuerpoWiki.appendChild(tr); });
-    }
-    function filtrarWiki() {
-      var q = normalizar(fTextoWiki ? fTextoWiki.value.trim() : '');
-      var disc = fDiscWiki ? fDiscWiki.value : '';
-      var tipo = fTipoWiki ? fTipoWiki.value : '';
-      var estado = fEstadoWiki ? fEstadoWiki.value : '';
-      var nivel = fNivelWiki ? fNivelWiki.value : '';
-      var visibles = 0;
-      filasWiki.forEach(function (tr) {
-        var ok = (!disc || tr.dataset.disciplina === disc)
-          && (!tipo || tr.dataset.tipo === tipo)
-          && (!estado || tr.dataset.estado === estado)
-          && (!nivel || tr.dataset.nivel === nivel)
-          && (!q || normalizar(tr.dataset.texto || tr.textContent).indexOf(q) !== -1);
-        tr.classList.toggle('fila-oculta', !ok);
-        if (ok) visibles++;
-      });
-      if (contWiki) contWiki.textContent = visibles + ' de ' + filasWiki.length + ' artículos';
-      if (vacioWiki) vacioWiki.classList.toggle('oculto', visibles !== 0);
-      if (btnInvestigarFiltro) btnInvestigarFiltro.classList.toggle('oculto', !(visibles === 0 && q));
-    }
-    function aplicarWiki() {
-      ordenarWiki();
-      filtrarWiki();
-    }
-    [fTextoWiki, fDiscWiki, fTipoWiki, fEstadoWiki, fNivelWiki].forEach(function (c) {
-      if (!c) return;
-      c.addEventListener('input', filtrarWiki);
-      c.addEventListener('change', filtrarWiki);
-    });
-    if (fOrdenWiki) fOrdenWiki.addEventListener('change', ordenarWiki);
-    if (btnLimpiarWiki) {
-      btnLimpiarWiki.addEventListener('click', function () {
-        if (fTextoWiki) fTextoWiki.value = '';
-        if (fDiscWiki) fDiscWiki.value = '';
-        if (fTipoWiki) fTipoWiki.value = '';
-        if (fEstadoWiki) fEstadoWiki.value = '';
-        if (fNivelWiki) fNivelWiki.value = '';
-        if (fOrdenWiki) fOrdenWiki.value = 'catalogo';
-        aplicarWiki();
-        if (fTextoWiki) fTextoWiki.focus();
-      });
-    }
-    if (btnInvestigarFiltro) {
-      btnInvestigarFiltro.addEventListener('click', function () {
-        var consulta = fTextoWiki ? fTextoWiki.value.trim() : '';
-        var campo = fDiscWiki ? fDiscWiki.value : '';
-        document.dispatchEvent(new CustomEvent('datherx-academia:buscar-tema', {
-          detail: { pregunta: consulta, campo: campo }
-        }));
-      });
-    }
-    instalarAtajoBusqueda(fTextoWiki, function () {
-      return !wrapWiki || !wrapWiki.classList.contains('oculto');
-    });
-    pintarMarcasLocales(cuerpoWiki);
-    aplicarWiki();
-  }
-
   // ===== Wiki: mesa de trabajo (notas libres, borradores y Markdown) =====
   var mesaWiki = document.getElementById('mesa-wiki');
   if (mesaWiki) {
@@ -1138,6 +988,68 @@
       selImportarInv.disabled = invs.length === 0;
       if (btnImportarInv) btnImportarInv.disabled = invs.length === 0;
     }
+    function pintarInvestigacionesGuardadas() {
+      var listaInv = document.getElementById('lista-investigaciones');
+      var sinInv = document.getElementById('sin-investigaciones');
+      if (!listaInv) return;
+      var invs = leerListaSegura(KEY_INV);
+      listaInv.innerHTML = '';
+      if (sinInv) sinInv.classList.toggle('oculto', invs.length !== 0);
+      invs.slice().reverse().forEach(function (item) {
+        var caja = crear('article', 'item-guardado');
+        caja.appendChild(crear('h4', null, item.pregunta || 'Investigación sin pregunta'));
+        caja.appendChild(crear('div', 'item-meta',
+          (item.campo || 'Sin campo') + ' · ' + (estadosInv[item.estado] || item.estado || 'Descubierto') +
+          (item.origen === 'wiki' ? ' · desde la mesa' : '') +
+          ' · guardada ' + (item.actualizado || item.creado || '')));
+        if (item.motivo) caja.appendChild(crear('p', 'muted', 'Para qué: ' + item.motivo));
+        if (item.conocimientos) caja.appendChild(crear('p', null, 'Lo que ya sé: ' + item.conocimientos));
+        if (item.hipotesis) caja.appendChild(crear('p', null, 'Hipótesis: ' + item.hipotesis));
+        if (item.fundamentos) caja.appendChild(crear('p', null, 'Fundamentos necesarios: ' + item.fundamentos));
+        if (item.fuentes) {
+          caja.appendChild(crear('p', 'muted', 'Fuentes:'));
+          var ul = document.createElement('ul');
+          String(item.fuentes).split(/\r?\n/).forEach(function (linea) {
+            if (linea.trim()) ul.appendChild(crear('li', null, linea.trim()));
+          });
+          caja.appendChild(ul);
+        }
+        if (item.acuerdos) caja.appendChild(crear('p', null, 'Acuerdos entre fuentes: ' + item.acuerdos));
+        if (item.contradicciones) caja.appendChild(crear('p', null, 'Contradicciones o lagunas: ' + item.contradicciones));
+        if (item.explicacion) caja.appendChild(crear('p', null, 'Explicación fundamentada: ' + item.explicacion));
+        if (item.conclusiones) caja.appendChild(crear('p', null, 'Conclusiones: ' + item.conclusiones));
+        if (item.pendientes) caja.appendChild(crear('p', null, 'Preguntas abiertas: ' + item.pendientes));
+        var acciones = crear('div', 'item-acciones');
+        acciones.appendChild(botonChico('Editar en la mesa', function () {
+          editandoInvWiki = item.id;
+          llenarCamposInvWiki(item);
+          if (editorInvWiki) editorInvWiki.classList.remove('oculto');
+          if (metaInvWiki) {
+            metaInvWiki.textContent = 'Editando investigación guardada · estado: ' + (item.estado || 'descubierto') +
+              ' · se guardará solo en este navegador.';
+          }
+          mensajeInvWiki('Editando investigación. Pulsa «Guardar investigación» para actualizarla.', false);
+          actualizarEnlacesFuentes();
+          if (editorInvWiki) desplazarA(editorInvWiki);
+          var campoPreg = document.getElementById('inv-wiki-pregunta');
+          if (campoPreg) campoPreg.focus({ preventScroll: true });
+        }));
+        acciones.appendChild(botonChico('Eliminar', function () {
+          if (!window.confirm('¿Eliminar esta investigación del navegador?')) return;
+          var restantes = leerListaSegura(KEY_INV).filter(function (x) { return x.id !== item.id; });
+          if (!guardarListaSegura(KEY_INV, restantes)) {
+            mensajeInvWiki('No se pudo eliminar la investigación (almacenamiento bloqueado).', true);
+            return;
+          }
+          if (editandoInvWiki === item.id) editandoInvWiki = null;
+          poblarImportarWiki();
+          pintarInvestigacionesGuardadas();
+        }));
+        caja.appendChild(acciones);
+        listaInv.appendChild(caja);
+      });
+    }
+
     if (btnImportarInv && selImportarInv) {
       btnImportarInv.addEventListener('click', function () {
         if (!selImportarInv.value) {
@@ -1185,7 +1097,6 @@
     var btnVaciarBorrador = document.getElementById('btn-vaciar-borrador');
     var btnCopiarBorrador = document.getElementById('btn-copiar-borrador');
     var btnDescargarBorrador = document.getElementById('btn-descargar-borrador');
-    var btnExportarWiki = document.getElementById('btn-exportar-wiki');
     var listaBorradores = document.getElementById('lista-borradores-wiki');
     var sinBorradores = document.getElementById('sin-borradores-wiki');
     var editandoBorradorId = null;
@@ -1610,17 +1521,6 @@
           if (estadoBorrador) estadoBorrador.textContent = 'Archivo ' + slug + '.md descargado.';
         });
       }
-      if (btnExportarWiki) {
-        btnExportarWiki.addEventListener('click', function () {
-          descargarJSON('datherx-academia-wiki.json', {
-            version: 1,
-            exportado: new Date().toISOString(),
-            notas: leerListaSegura(KEY_WIKI_NOTAS),
-            borradores: leerListaSegura(KEY_WIKI_BORRADORES)
-          });
-          if (estadoBorrador) estadoBorrador.textContent = 'Notas y borradores exportados en JSON.';
-        });
-      }
       if (borEstado) borEstado.value = 'propuesta';
       sincronizarTipoBorrador();
       actualizarPreviewWiki();
@@ -1658,6 +1558,13 @@
     } catch (e) { indiceWiki = []; }
     var editandoInvWiki = null;
     var ultimoTema = { pregunta: '', campo: '' };
+    var estadosInv = {
+      descubierto: 'Descubierto',
+      investigado: 'Investigado',
+      contrastado: 'Contrastado',
+      verificado: 'Verificado',
+      publicado: 'Publicado (propuesta)'
+    };
     var CAMPOS_INV_WIKI = {
       pregunta: 'inv-wiki-pregunta',
       campo: 'inv-wiki-campo',
@@ -1737,7 +1644,7 @@
       });
       resultadoTema.appendChild(lista);
       if (resultados.length > 12) {
-        resultadoTema.appendChild(crear('p', 'muted', 'Se muestran 12 de ' + resultados.length + '. Afina la búsqueda o usa los filtros de la tabla de la Wiki.'));
+        resultadoTema.appendChild(crear('p', 'muted', 'Se muestran 12 de ' + resultados.length + '. Afina la búsqueda o cambia de tema.'));
       }
     }
     function actualizarEnlacesFuentes() {
@@ -1860,6 +1767,7 @@
           ' · actualizada ' + ahora + ' · solo en este navegador.';
       }
       poblarImportarWiki();
+      pintarInvestigacionesGuardadas();
       return registro;
     }
     function pegarPortapapelesEn(destinoId) {
@@ -2011,7 +1919,8 @@
     if (btnCerrarInvWiki) {
       btnCerrarInvWiki.addEventListener('click', function () {
         if (editorInvWiki) editorInvWiki.classList.add('oculto');
-        if (estadoTema) estadoTema.textContent = 'Investigación cerrada. Si la guardaste, puedes recuperarla en Investigar o desde «Partir de una investigación».';
+        editandoInvWiki = null;
+        if (estadoTema) estadoTema.textContent = 'Investigación cerrada. Si la guardaste, puedes recuperarla en «Investigaciones guardadas» o desde «Partir de una investigación».';
       });
     }
     if (btnPegarNotasWiki) {
@@ -2099,6 +2008,7 @@
     pintarNotasWiki();
     pintarBorradoresWiki();
     poblarImportarWiki();
+    pintarInvestigacionesGuardadas();
   }
 
   // ===== Aprender: constructor de rutas =====
@@ -2213,186 +2123,7 @@
     if (estadoRutas.objetivo) construirRuta();
   }
 
-  // ===== Investigar: registro local =====
-  var formInv = document.getElementById('form-investigacion');
-  if (formInv) {
-    var listaInv = document.getElementById('lista-investigaciones');
-    var sinInv = document.getElementById('sin-investigaciones');
-    var msgInv = document.getElementById('estado-investigacion');
-    var editandoInv = null;
-    var btnGuardarInv = document.getElementById('btn-guardar-investigacion');
-    var btnCancelarInv = document.getElementById('btn-cancelar-investigacion');
-    var estadosInv = {
-      descubierto: 'Descubierto',
-      investigado: 'Investigado',
-      contrastado: 'Contrastado',
-      verificado: 'Verificado',
-      publicado: 'Publicado (propuesta)'
-    };
-
-    function campoInv(id) { return document.getElementById(id); }
-    function salirEdicionInv() {
-      editandoInv = null;
-      formInv.reset();
-      if (btnCancelarInv) btnCancelarInv.classList.add('oculto');
-      if (btnGuardarInv) btnGuardarInv.textContent = 'Guardar investigación';
-    }
-
-    function pintarInv() {
-      if (!listaInv) return;
-      var items = leerListaSegura(KEY_INV);
-      listaInv.innerHTML = '';
-      if (sinInv) sinInv.classList.toggle('oculto', items.length !== 0);
-      items.slice().reverse().forEach(function (item) {
-        var caja = crear('article', 'item-guardado');
-        caja.appendChild(crear('h4', null, item.pregunta || 'Investigación sin pregunta'));
-        var meta = crear('div', 'item-meta',
-          (item.campo || 'Sin campo') + ' · ' + (estadosInv[item.estado] || item.estado || 'Descubierto') +
-          (item.origen === 'wiki' ? ' · desde Wiki' : '') +
-          ' · guardado ' + (item.actualizado || item.creado || ''));
-        caja.appendChild(meta);
-        if (item.motivo) caja.appendChild(crear('p', 'muted', 'Para qué: ' + item.motivo));
-        if (item.conocimientos) {
-          var p1 = crear('p', null, 'Lo que ya sé: ' + item.conocimientos);
-          caja.appendChild(p1);
-        }
-        if (item.hipotesis) caja.appendChild(crear('p', null, 'Hipótesis: ' + item.hipotesis));
-        if (item.fundamentos) caja.appendChild(crear('p', null, 'Fundamentos necesarios: ' + item.fundamentos));
-        if (item.fuentes) {
-          caja.appendChild(crear('p', 'muted', 'Fuentes:'));
-          var ul = document.createElement('ul');
-          String(item.fuentes).split(/\r?\n/).forEach(function (linea) {
-            if (linea.trim()) ul.appendChild(crear('li', null, linea.trim()));
-          });
-          caja.appendChild(ul);
-        }
-        if (item.acuerdos) caja.appendChild(crear('p', null, 'Acuerdos entre fuentes: ' + item.acuerdos));
-        if (item.contradicciones) caja.appendChild(crear('p', null, 'Contradicciones o lagunas: ' + item.contradicciones));
-        if (item.explicacion) caja.appendChild(crear('p', null, 'Explicación fundamentada: ' + item.explicacion));
-        if (item.conclusiones) caja.appendChild(crear('p', null, 'Conclusiones: ' + item.conclusiones));
-        if (item.pendientes) caja.appendChild(crear('p', null, 'Preguntas abiertas: ' + item.pendientes));
-
-        var acciones = crear('div', 'item-acciones');
-        var btnEditar = crear('button', 'boton secundario chico', 'Editar');
-        btnEditar.type = 'button';
-        btnEditar.addEventListener('click', function () {
-          editandoInv = item.id;
-          campoInv('inv-pregunta').value = item.pregunta || '';
-          campoInv('inv-campo').value = item.campo || '';
-          campoInv('inv-estado').value = item.estado || 'descubierto';
-          campoInv('inv-motivo').value = item.motivo || '';
-          campoInv('inv-conocimientos').value = item.conocimientos || '';
-          campoInv('inv-hipotesis').value = item.hipotesis || '';
-          campoInv('inv-fundamentos').value = item.fundamentos || '';
-          campoInv('inv-fuentes').value = item.fuentes || '';
-          campoInv('inv-acuerdos').value = item.acuerdos || '';
-          campoInv('inv-contradicciones').value = item.contradicciones || '';
-          campoInv('inv-explicacion').value = item.explicacion || '';
-          campoInv('inv-conclusiones').value = item.conclusiones || '';
-          campoInv('inv-pendientes').value = item.pendientes || '';
-          if (btnCancelarInv) btnCancelarInv.classList.remove('oculto');
-          if (btnGuardarInv) btnGuardarInv.textContent = 'Actualizar investigación';
-          if (msgInv) {
-            msgInv.textContent = 'Editando investigación. Usa «Cancelar edición» para registrar una nueva.';
-            msgInv.classList.remove('con-avisos');
-          }
-          desplazarA(formInv);
-        });
-        var btnBorrar = crear('button', 'boton secundario chico', 'Eliminar');
-        btnBorrar.type = 'button';
-        btnBorrar.addEventListener('click', function () {
-          if (!window.confirm('¿Eliminar esta investigación del navegador?')) return;
-          var restantes = leerListaSegura(KEY_INV).filter(function (x) { return x.id !== item.id; });
-          guardarListaSegura(KEY_INV, restantes);
-          if (editandoInv === item.id) salirEdicionInv();
-          pintarInv();
-        });
-        acciones.appendChild(btnEditar);
-        acciones.appendChild(btnBorrar);
-        caja.appendChild(acciones);
-        listaInv.appendChild(caja);
-      });
-    }
-
-    formInv.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var pregunta = campoInv('inv-pregunta').value.trim();
-      if (!pregunta) return;
-      var datos = leerListaSegura(KEY_INV);
-      var ahora = fechaHoy();
-      var previo = null;
-      if (editandoInv) {
-        datos.some(function (x) { if (x.id === editandoInv) { previo = x; return true; } return false; });
-      }
-      var registro = {
-        id: editandoInv || nuevoId(),
-        pregunta: pregunta,
-        campo: campoInv('inv-campo').value,
-        estado: campoInv('inv-estado').value,
-        motivo: campoInv('inv-motivo').value.trim(),
-        conocimientos: campoInv('inv-conocimientos').value.trim(),
-        hipotesis: campoInv('inv-hipotesis').value.trim(),
-        fundamentos: campoInv('inv-fundamentos').value.trim(),
-        fuentes: campoInv('inv-fuentes').value.trim(),
-        acuerdos: campoInv('inv-acuerdos').value.trim(),
-        contradicciones: campoInv('inv-contradicciones').value.trim(),
-        explicacion: campoInv('inv-explicacion').value.trim(),
-        conclusiones: campoInv('inv-conclusiones').value.trim(),
-        pendientes: campoInv('inv-pendientes').value.trim(),
-        origen: previo && previo.origen ? previo.origen : 'investigar',
-        creado: ahora,
-        actualizado: ahora
-      };
-      var avisos = validarInvestigacion(registro);
-      if (avisos.length) {
-        if (msgInv) {
-          msgInv.textContent = 'No se guardó: ' + avisos.join(' · ');
-          msgInv.classList.add('con-avisos');
-        }
-        return;
-      }
-      if (msgInv) msgInv.classList.remove('con-avisos');
-      if (editandoInv) {
-        var encontradaInv = false;
-        datos = datos.map(function (x) {
-          if (x.id !== editandoInv) return x;
-          encontradaInv = true;
-          registro.creado = x.creado || ahora;
-          return registro;
-        });
-        if (!encontradaInv) datos.push(registro);
-        if (msgInv) msgInv.textContent = 'Investigación actualizada en este navegador.';
-      } else {
-        datos.push(registro);
-        if (msgInv) msgInv.textContent = 'Investigación guardada solo en este navegador.';
-      }
-      if (!guardarListaSegura(KEY_INV, datos)) {
-        if (msgInv) {
-          msgInv.textContent = 'No se pudo guardar: almacenamiento lleno o bloqueado.';
-          msgInv.classList.add('con-avisos');
-        }
-        return;
-      }
-      salirEdicionInv();
-      pintarInv();
-    });
-
-    if (btnCancelarInv) {
-      btnCancelarInv.addEventListener('click', function () {
-        salirEdicionInv();
-        if (msgInv) msgInv.textContent = 'Edición de investigación cancelada.';
-      });
-    }
-    var btnExpInv = document.getElementById('btn-exportar-investigaciones');
-    if (btnExpInv) {
-      btnExpInv.addEventListener('click', function () {
-        descargarJSON('datherx-academia-investigaciones.json', leerListaSegura(KEY_INV));
-      });
-    }
-    pintarInv();
-  }
-
-  // ===== Laboratorios: registro local =====
+  // ===== Prácticas: registro local =====
   var formLab = document.getElementById('form-laboratorio');
   if (formLab) {
     var listaLab = document.getElementById('lista-laboratorios');
@@ -2439,13 +2170,13 @@
           campoLab('lab-conclusion').value = item.conclusion || '';
           if (btnCancelarLab) btnCancelarLab.classList.remove('oculto');
           if (btnGuardarLab) btnGuardarLab.textContent = 'Actualizar registro';
-          if (msgLab) msgLab.textContent = 'Editando registro de laboratorio. Usa «Cancelar edición» para registrar uno nuevo.';
+          if (msgLab) msgLab.textContent = 'Editando registro de práctica. Usa «Cancelar edición» para registrar uno nuevo.';
           desplazarA(formLab);
         });
         var btnBorrar = crear('button', 'boton secundario chico', 'Eliminar');
         btnBorrar.type = 'button';
         btnBorrar.addEventListener('click', function () {
-          if (!window.confirm('¿Eliminar este registro de laboratorio?')) return;
+          if (!window.confirm('¿Eliminar este registro de práctica?')) return;
           var restantes = leerListaSegura(KEY_LAB).filter(function (x) { return x.id !== item.id; });
           guardarListaSegura(KEY_LAB, restantes);
           if (editandoLab === item.id) salirEdicionLab();
@@ -2502,13 +2233,7 @@
     if (btnCancelarLab) {
       btnCancelarLab.addEventListener('click', function () {
         salirEdicionLab();
-        if (msgLab) msgLab.textContent = 'Edición de laboratorio cancelada.';
-      });
-    }
-    var btnExpLab = document.getElementById('btn-exportar-laboratorios');
-    if (btnExpLab) {
-      btnExpLab.addEventListener('click', function () {
-        descargarJSON('datherx-academia-laboratorios.json', leerListaSegura(KEY_LAB));
+        if (msgLab) msgLab.textContent = 'Edición de práctica cancelada.';
       });
     }
     pintarLab();
@@ -2657,11 +2382,11 @@
         });
       }
 
-      // Laboratorios
+      // Prácticas
       var listaL = document.getElementById('lista-laboratorios-personal');
       if (listaL) {
         listaL.innerHTML = '';
-        if (!labs.length) listaL.appendChild(crear('p', 'estado-vacio', 'No hay registros de laboratorio guardados.'));
+        if (!labs.length) listaL.appendChild(crear('p', 'estado-vacio', 'No hay registros de práctica guardados.'));
         labs.slice().reverse().forEach(function (item) {
           var caja = crear('article', 'item-guardado');
           caja.appendChild(crear('h4', null, item.titulo || 'Práctica sin título'));
@@ -2673,12 +2398,12 @@
         });
       }
 
-      // Wiki local
+      // Notas y borradores de la mesa
       var listaW = document.getElementById('lista-wiki-personal');
       if (listaW) {
         listaW.innerHTML = '';
         if (!notasWiki.length && !borradoresWiki.length) {
-          listaW.appendChild(crear('p', 'estado-vacio', 'No hay notas ni borradores de la Wiki guardados.'));
+          listaW.appendChild(crear('p', 'estado-vacio', 'No hay notas ni borradores guardados en la mesa.'));
         }
         borradoresWiki.slice().reverse().forEach(function (item) {
           var caja = crear('article', 'item-guardado');
@@ -2705,7 +2430,7 @@
     if (btnExpTodo) {
       btnExpTodo.addEventListener('click', function () {
         descargarJSON('datherx-academy-respaldo.json', {
-          version: 1,
+          version: 2,
           exportado: new Date().toISOString(),
           cuaderno: leerCuaderno(),
           investigaciones: leerListaSegura(KEY_INV),

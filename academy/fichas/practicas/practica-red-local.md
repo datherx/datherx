@@ -247,7 +247,7 @@ Si `pwd` no es `/tmp` o la ruta no coincide exactamente, no borres nada. Comprue
 4. La salida de `ip -brief addr` y `getent hosts localhost`, y el fallo de resolución de un nombre `.invalid`.
 5. Una explicación breve de por qué el servidor escucha en `127.0.0.1` y no en `0.0.0.0` en esta práctica.
 
-Puedes guardar el registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar el registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

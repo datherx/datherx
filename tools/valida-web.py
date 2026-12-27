@@ -287,11 +287,17 @@ def main(argv: list[str] | None = None) -> int:
         if not desc or not desc.group(1).strip():
             errores.append(f"{rel}: falta meta description")
 
+        robots_meta = re.search(r'<meta\b[^>]*name="robots"[^>]*content="([^"]*)"', s, re.I)
+        es_noindex = bool(robots_meta and "noindex" in robots_meta.group(1).lower())
         if p.name != "404.html":
             canon = re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"', s, re.I)
             esperado = url_esperada(p)
             if not canon:
                 errores.append(f"{rel}: falta canonical (esperado {esperado})")
+            elif es_noindex:
+                destino = html_mod.unescape(canon.group(1))
+                if not destino.startswith("https://datherx.github.io/datherx/academy/"):
+                    errores.append(f"{rel}: canonical de stub noindex fuera de Academia: {destino}")
             elif html_mod.unescape(canon.group(1)) != esperado:
                 errores.append(f"{rel}: canonical {canon.group(1)} != {esperado}")
 
@@ -383,14 +389,18 @@ def main(argv: list[str] | None = None) -> int:
                             f"{pregunta.get('name', '?')}"
                         )
 
-    # Sitemap: mismas URLs que las páginas indexables (todo menos 404.html).
+    noindex = {
+        p for p in paginas
+        if re.search(r'<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex', contenidos[p], re.I)
+    }
+    # Sitemap: mismas URLs que las páginas indexables (todo menos 404.html y stubs noindex).
     sitemap_path = WEB / "sitemap.xml"
     if not sitemap_path.exists():
         errores.append("web/sitemap.xml: no existe")
     else:
         sitemap = sitemap_path.read_text(encoding="utf-8")
         locs = {html_mod.unescape(u.strip()) for u in re.findall(r"<loc>(.*?)</loc>", sitemap, re.S)}
-        esperadas = {url_esperada(p) for p in paginas if p.name != "404.html"}
+        esperadas = {url_esperada(p) for p in paginas if p.name != "404.html" and p not in noindex}
         faltan = sorted(esperadas - locs)
         sobran = sorted(locs - esperadas)
         if faltan:

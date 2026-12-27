@@ -288,7 +288,7 @@ Comprueba que `systemctl --user list-unit-files | grep practica-servicio` no dev
 5. La prueba de persistencia tras `systemctl --user restart` y la comprobación de que el puerto queda libre al detenerlo.
 6. La salida de limpieza de la unidad y de la carpeta temporal.
 
-Puedes guardar el registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar el registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

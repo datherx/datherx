@@ -306,7 +306,7 @@ Puedes hacerlo con bucles y `random.Random(42)` (semilla fija para que sea repro
 5. Si hiciste cobertura, la tabla de `coverage report -m`; si no, una nota explicando que es opcional y qué mide.
 6. Un párrafo breve sobre qué caso te costó más pensar y por qué.
 
-Puedes registrar la evidencia en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes registrar la evidencia en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

@@ -10,8 +10,8 @@ Cada artículo es un archivo Markdown (`.md`) dentro de `academy/fichas/`.
 Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor sencillo;
 listas con `- `).
 
-Las fichas existentes se consideran la primera versión de los artículos de la
-wiki. El slug y el `id` son estables: no se cambian para “renombrar” un tema sin
+Las fichas existentes se consideran la primera versión de los artículos.
+El slug y el `id` son estables: no se cambian para “renombrar” un tema sin
 actualizar enlaces y relaciones.
 
 ## Campos obligatorios
@@ -97,24 +97,22 @@ El generador produce estos archivos en `web/academy/`; no se editan a mano:
 | `grafo.json` | Nodos del conocimiento y aristas tipadas con origen/destino. |
 | `rutas.json` | Objetivos con pasos ordenados por prerrequisitos y rutas sugeridas por disciplina. |
 | `experiencias.json` | Casos y prácticas declarados, con proyecto, versión, commit y fuente. |
-| `indice.json` | Índice local de solo lectura para la búsqueda de la Wiki (título, slug, disciplina, tema, resumen, estado, fuentes y relaciones). No sustituye a los artículos ni a sus fuentes. |
+| `indice.json` | Índice local de solo lectura para el buscador de portada y la búsqueda de tema de Investigar (título, slug, disciplina, tema, resumen, estado, fuentes y relaciones). No sustituye a los artículos ni a sus fuentes. |
 | `../sitemap.xml` | URLs públicas del sitio; incluye la portada, Academia y todos los artículos. |
 
 ## Páginas fijas
 
 Además de una página por artículo, el generador crea:
 
-- `index.html`: portada.
-- `explorar.html`: catálogo con filtros e índice de conceptos.
-- `wiki.html`: wiki viva con tabla, disciplinas, estados y procedencia, más mesa de trabajo local y flujo guiado de tema no documentado → investigación → borrador propuesto.
-- `genealogia.html`: raíces, ramas y cruces entre disciplinas.
-- `conexiones.html`: relaciones tipadas y vista por disciplina.
-- `linea-temporal.html`: fechas de revisión e historial en Git.
-- `aprender.html`: constructor de rutas y rutas por disciplina.
-- `investigar.html`: proceso de investigación y cuaderno local.
-- `laboratorios.html`: prácticas y cuaderno de laboratorio.
-- `mi-aprendizaje.html`: progreso, investigaciones, laboratorios y respaldo local.
+- `index.html`: portada con buscador local por texto y disciplina, tarjetas de disciplina, principios breves y tarjeta de Laboratorios · DatherX Códice.
+- `aprender.html`: ruta por objetivo (se calcula al elegir el artículo), rutas por disciplina y raíces.
+- `investigar.html`: proceso de investigación, búsqueda de tema en el índice local, editor único de investigación, notas libres, borradores de artículo y contrato opcional de IA.
+- `practicas.html`: catálogo de prácticas guiadas, cuaderno local de prácticas y reglas de seguridad.
+- `laboratorios.html`: portada de DatherX Códice en construcción (reservada; entra al menú cuando Códice publique).
+- `mi-aprendizaje.html`: mochila local única (progreso, investigaciones, prácticas, rutas, notas y borradores) y respaldo general v2 compatible con v1.
 - `arquitectura.html`: arquitectura, pruebas, etapas y limitaciones.
+- `cambios.html`: hitos curados del sitio con fecha.
+- Stubs `noindex` fuera del sitemap para URLs retiradas: `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html` y `linea-temporal.html`, cada uno con enlace visible a su destino.
 
 Un artículo puede enlazar a cualquiera de estas páginas fijas o a otro artículo
 por su slug; el validador rechaza enlaces internos rotos.

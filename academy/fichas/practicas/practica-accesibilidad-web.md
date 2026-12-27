@@ -669,7 +669,7 @@ Escribe un archivo `auditoria.md` con:
 5. La salida de la revisión manual de teclado, zoom y 320 px, y el resultado de WAVE/axe si lo usaste.
 6. `auditoria.md` con evidencia y límites honestos.
 
-Puedes guardar tu registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar tu registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

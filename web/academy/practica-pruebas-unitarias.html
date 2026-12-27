@@ -47,14 +47,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
-      <a href="laboratorios.html">Laboratorios</a>
+      <a href="practicas.html">Prácticas</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -65,7 +60,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Pruebas unitarias con unittest, casos límite, cobertura y ciclo rojo-verde-refactor</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
       <a class="badge" href="index.html#disc-informatica">Informática</a>
@@ -286,7 +281,7 @@ class TestAgregarEnvio(unittest.TestCase):
 <li>Si hiciste cobertura, la tabla de <code>coverage report -m</code>; si no, una nota explicando que es opcional y qué mide.</li>
 <li>Un párrafo breve sobre qué caso te costó más pensar y por qué.</li>
 </ol>
-<p>Puedes registrar la evidencia en <a href="laboratorios.html" class="enlace">Laboratorios</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<p>Puedes registrar la evidencia en <a href="practicas.html" class="enlace">Prácticas</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
 <h2 id="como-se-evalua">Cómo se evalúa</h2>
 <div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td><code>descuentos.py</code> implementa el contrato con validación estricta de tipos, rangos y booleanos</td><td>20</td></tr><tr><td>Suite con casos normales, límites, errores y redondeo hacia arriba; <code>Ran 8 tests</code> inicial en verde</td><td>20</td></tr><tr><td>Mutación manual: las pruebas detectan el redondeo incorrecto y vuelven a verde al restaurar</td><td>15</td></tr><tr><td>Ciclo TDD documentado (rojo por prueba que falla, verde con 12 pruebas, refactor o revisión)</td><td>20</td></tr><tr><td><code>agregar_envio</code> con umbral, parámetros personalizados y rechazo de negativos</td><td>15</td></tr><tr><td>Pruebas independientes, con nombres descriptivos y sin red, tiempos ni azar sin semilla</td><td>10</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
 <p>La rúbrica es de autoevaluación; se considera lograda con 70 o más puntos y todas las pruebas en verde. Si no puedes marcar un criterio con evidencia, no te des los puntos.</p>
@@ -319,9 +314,8 @@ rm -rf /tmp/practica-pruebas-unitarias
         <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
         <div class="subnav">
           <a href="index.html#disc-informatica">Más artículos de Informática</a>
-          <a href="genealogia.html">Genealogía</a>
-          <a href="conexiones.html">Mapa de conexiones</a>
           <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
           <a href="como-usar-academy.html">Cómo usar Academia</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -351,7 +345,7 @@ rm -rf /tmp/practica-pruebas-unitarias
         <ul><li>Python Software Foundation — «unittest — Unit testing framework» — <a class="enlace" href="https://docs.python.org/es/3/library/unittest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/unittest.html</a></li><li>Python Software Foundation — «doctest — Test interactive Python examples» — <a class="enlace" href="https://docs.python.org/es/3/library/doctest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/doctest.html</a></li><li>pytest — «Documentación de pytest» — <a class="enlace" href="https://docs.pytest.org/en/stable/" rel="noopener noreferrer">https://docs.pytest.org/en/stable/</a></li><li>Coverage.py — «Coverage.py documentation» — <a class="enlace" href="https://coverage.readthedocs.io/en/latest/" rel="noopener noreferrer">https://coverage.readthedocs.io/en/latest/</a></li><li>Hypothesis — «What is Hypothesis?» — <a class="enlace" href="https://hypothesis.readthedocs.io/en/latest/" rel="noopener noreferrer">https://hypothesis.readthedocs.io/en/latest/</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — <a class="enlace" href="https://csed.acm.org/software-engineering/" rel="noopener noreferrer">https://csed.acm.org/software-engineering/</a></li><li>Martin Fowler — «Test Pyramid» — <a class="enlace" href="https://martinfowler.com/bliki/TestPyramid.html" rel="noopener noreferrer">https://martinfowler.com/bliki/TestPyramid.html</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li></ul></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-pruebas-unitarias">
         <h3>Mi cuaderno local</h3>
@@ -381,31 +375,30 @@ rm -rf /tmp/practica-pruebas-unitarias
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -415,8 +408,8 @@ rm -rf /tmp/practica-pruebas-unitarias
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>

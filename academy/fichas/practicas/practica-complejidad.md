@@ -201,7 +201,7 @@ Si `pwd` no es `/tmp` o la ruta no coincide exactamente, no borres nada y revisa
 3. Tu tabla de tiempos con las columnas `n`, algoritmo, comparaciones y tiempo promedio.
 4. Respuestas a las cuatro preguntas del paso 5, con al menos una oración que relacione los resultados con `O(n)` y `O(log n)`.
 
-Puedes guardar el registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar el registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

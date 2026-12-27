@@ -669,12 +669,12 @@ def main(argv=None) -> int:
     # -------------------------------------------------------------- contraste
     def t_contraste():
         páginas = [
-            "academy/index.html", "academy/explorar.html", "academy/wiki.html",
-            "academy/conexiones.html", "academy/genealogia.html", "academy/linea-temporal.html",
-            "academy/aprender.html", "academy/investigar.html", "academy/laboratorios.html",
+            "academy/index.html", "academy/aprender.html", "academy/investigar.html",
+            "academy/practicas.html", "academy/laboratorios.html", "academy/cambios.html",
             "academy/mi-aprendizaje.html", "academy/arquitectura.html",
             "academy/academy-sin-backend.html", "academy/como-usar-academy.html",
             "academy/circulacion-y-corazon.html", "academy/ruta-de-entrada.html", "index.html",
+            "academy/explorar.html", "academy/wiki.html", "academy/linea-temporal.html",
         ]
         fallos = []
         for rel in páginas:
@@ -759,16 +759,21 @@ def main(argv=None) -> int:
 
     def t_atajo_busqueda():
         sesion.window(1280, 900)
-        sesion.url("academy/explorar.html")
+        sesion.url("academy/index.html")
         sesion.js("document.activeElement && document.activeElement.blur();")
         sesion.tecla("/")
         foco = sesion.js("return document.activeElement && document.activeElement.id;")
-        runner.exigir(foco == "filtro-explorar", f"la tecla / no enfocó el filtro: {foco}")
-        sesion.set_valor("#filtro-explorar", "corazón", eventos=("input",))
+        runner.exigir(foco == "buscador-fichas", f"la tecla / no enfocó el buscador: {foco}")
+        sesion.set_valor("#buscador-fichas", "corazón", eventos=("input",))
+        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length > 0;")
         sesion.tecla("\ue00c")
-        valor = sesion.valor("#filtro-explorar")
-        runner.exigir(valor == "", f"Escape no limpió el filtro: {valor!r}")
-        return "tecla / enfoca el filtro y Escape lo limpia"
+        valor = sesion.valor("#buscador-fichas")
+        runner.exigir(valor == "", f"Escape no limpió el buscador: {valor!r}")
+        runner.exigir(
+            sesion.js("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 0;"),
+            "Escape no limpió los resultados del buscador",
+        )
+        return "tecla / enfoca el buscador de portada y Escape limpia texto y resultados"
 
     prueba("Teclado: atajo / y Escape en búsqueda", t_atajo_busqueda)
 
@@ -814,68 +819,174 @@ def main(argv=None) -> int:
 
     prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 
-    def t_filtros_explorar_wiki_conexiones():
-        sesion.limpiar_estado("academy/explorar.html")
-        total = sesion.js("return document.querySelectorAll('#lista-explorar .articulo-card').length;")
-        sesion.set_valor("#filtro-explorar", "corazón", eventos=("input",))
-        info = sesion.js(
-            "const vis=Array.from(document.querySelectorAll('#lista-explorar .articulo-card')).filter(c=>!c.classList.contains('oculto')).length; return {vis, txt: document.getElementById('contador-explorar').textContent};"
+    def t_buscador_portada():
+        sesion.limpiar_estado("academy/index.html")
+        inicial = sesion.js(
+            "return {contador: document.getElementById('buscador-contador').textContent,"
+            " tarjetas: document.querySelectorAll('#buscador-resultados .articulo-card').length,"
+            " ayuda: document.getElementById('buscador-ayuda').classList.contains('oculto'),"
+            " controles: document.getElementById('buscador-controles').classList.contains('oculto')};"
         )
-        runner.exigir(0 < info["vis"] < total and f"{info['vis']} de {total}" in info["txt"], f"filtro texto Explorar: {info}")
-        sesion.click("#btn-limpiar-explorar")
-        runner.exigir(sesion.texto("#contador-explorar") == f"{total} de {total} artículos", "limpiar Explorar no restaura el total")
-        # filtrar por disciplina usando una opción existente
-        disc = sesion.js(
-            "const s=document.getElementById('filtro-disciplina-explorar'); const o=Array.from(s.options).find(o=>o.value); return o ? o.value : '';"
+        runner.exigir(inicial["contador"] == "85 fichas", f"contador inicial inesperado: {inicial}")
+        runner.exigir(inicial["tarjetas"] == 0, "el buscador pinta tarjetas antes de filtrar")
+        runner.exigir(not inicial["ayuda"], "la ayuda del buscador debería verse al inicio")
+        runner.exigir(not inicial["controles"], "los controles del buscador no se mostraron")
+        # Filtro por texto
+        sesion.set_valor("#buscador-fichas", "corazón", eventos=("input",))
+        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length > 0;")
+        texto = sesion.js(
+            "return {n: document.querySelectorAll('#buscador-resultados .articulo-card').length,"
+            " contador: document.getElementById('buscador-contador').textContent,"
+            " ayuda: document.getElementById('buscador-ayuda').classList.contains('oculto'),"
+            " vacio: document.getElementById('buscador-vacio').classList.contains('oculto'),"
+            " primero: (document.querySelector('#buscador-resultados .articulo-card h3 a')||{}).getAttribute ? document.querySelector('#buscador-resultados .articulo-card h3 a').getAttribute('href') : ''};"
         )
-        runner.exigir(bool(disc), "no hay opciones de disciplina en Explorar")
-        sesion.set_valor("#filtro-disciplina-explorar", disc, eventos=("change",))
-        n_disc = sesion.js(
-            "return Array.from(document.querySelectorAll('#lista-explorar .articulo-card')).filter(c=>!c.classList.contains('oculto')).length;"
-        )
-        runner.exigir(0 < n_disc < total, f"filtro de disciplina no redujo tarjetas: {n_disc}/{total}")
-
-        sesion.limpiar_estado("academy/wiki.html")
-        total_w = sesion.js("return document.querySelectorAll('.tabla-wiki tbody tr').length;")
-        sesion.set_valor("#filtro-wiki", "pulso", eventos=("input",))
-        vis_w = sesion.js(
-            "return Array.from(document.querySelectorAll('.tabla-wiki tbody tr')).filter(tr=>!tr.classList.contains('fila-oculta')).length;"
-        )
-        runner.exigir(0 < vis_w < total_w, f"filtro Wiki no filtró: {vis_w}/{total_w}")
-        sesion.set_valor("#orden-wiki", "titulo", eventos=("change",))
-        primero = sesion.js(
-            "const tr=Array.from(document.querySelectorAll('.tabla-wiki tbody tr')).find(tr=>!tr.classList.contains('fila-oculta')); return tr ? tr.dataset.titulo : null;"
-        )
-        runner.exigir(bool(primero), "orden por título dejó la tabla vacía")
-        sesion.click("#btn-limpiar-wiki")
+        runner.exigir(0 < texto["n"] < 85, f"filtro de texto no redujo resultados: {texto}")
+        runner.exigir(f"{texto['n']} de 85 fichas" in texto["contador"], f"contador de texto inesperado: {texto['contador']!r}")
+        runner.exigir(texto["ayuda"] and texto["vacio"], "la ayuda o el estado vacío no se ocultaron al buscar")
+        runner.exigir(texto["primero"].endswith(".html"), f"la tarjeta de resultado no enlaza a una ficha: {texto['primero']!r}")
+        sesion.click("#buscador-resultados .articulo-card h3 a")
+        sesion.esperar("return location.pathname.endsWith('.html') && !location.pathname.endsWith('index.html');")
+        sesion.url("academy/index.html")
+        # Limpiar
+        sesion.click("#btn-limpiar-buscador")
+        runner.exigir(sesion.valor("#buscador-fichas") == "", "limpiar no vació el texto")
+        runner.exigir(sesion.texto("#buscador-contador") == "85 fichas", "limpiar no restauró el contador")
         runner.exigir(
-            sesion.js(
-                f"return Array.from(document.querySelectorAll('.tabla-wiki tbody tr')).filter(tr=>!tr.classList.contains('fila-oculta')).length === {total_w};"
-            ),
-            "limpiar Wiki no restaura todas las filas",
+            sesion.js("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 0;"),
+            "limpiar no vació los resultados",
         )
-
-        sesion.limpiar_estado("academy/conexiones.html")
-        total_c = sesion.js("return document.querySelectorAll('#lista-tipos-rel [data-tipo-rel]').length;")
-        tipo = sesion.js(
-            "const s=document.getElementById('filtro-tipo-rel'); const o=Array.from(s.options).find(o=>o.value); return o ? o.value : '';"
-        )
-        runner.exigir(bool(tipo), "sin opciones de tipo en Conexiones")
-        sesion.set_valor("#filtro-tipo-rel", tipo, eventos=("change",))
-        vis_c = sesion.js(
-            "return Array.from(document.querySelectorAll('#lista-tipos-rel [data-tipo-rel]')).filter(c=>!c.classList.contains('oculto')).length;"
-        )
-        runner.exigir(0 < vis_c < total_c, f"filtro de tipo en Conexiones: {vis_c}/{total_c}")
-        sesion.set_valor("#filtro-texto-rel", "zzzz-sin-resultados", eventos=("input",))
+        # Filtro por disciplina
+        sesion.set_valor("#buscador-disciplina", "Historia", eventos=("change",))
+        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 2;")
         runner.exigir(
-            sesion.js("return !document.getElementById('sin-resultados-rel').classList.contains('oculto');"),
-            "Conexiones no mostró estado vacío",
+            "2 de 85 fichas" in sesion.texto("#buscador-contador"),
+            f"contador por disciplina inesperado: {sesion.texto('#buscador-contador')!r}",
         )
-        return f"Explorar {total}, Wiki {total_w}, Conexiones {total_c} filtran, ordenan y limpian"
+        # Combinación sin resultados
+        sesion.set_valor("#buscador-fichas", "zzzz-sin-resultados", eventos=("input",))
+        sesion.esperar("return !document.getElementById('buscador-vacio').classList.contains('oculto');")
+        runner.exigir(
+            sesion.js("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 0;"),
+            "la búsqueda sin resultados dejó tarjetas",
+        )
+        runner.exigir("No hay fichas" in sesion.texto("#buscador-vacio"), "estado vacío sin mensaje claro")
+        sesion.click("#btn-limpiar-buscador")
+        runner.exigir(sesion.valor("#buscador-disciplina") == "", "limpiar no restauró la disciplina")
+        runner.exigir(sesion.texto("#buscador-contador") == "85 fichas", "limpiar no restauró el total final")
+        return f"buscador de portada: texto ({texto['n']} de 85), disciplina (2), vacío, limpiar y navegación a ficha"
 
-    prueba("Filtros: Explorar, Wiki y Conexiones", t_filtros_explorar_wiki_conexiones)
+    prueba("Buscador de portada: texto, disciplina, vacío y limpiar", t_buscador_portada)
 
-    def t_cuaderno_persistencia_export_import():
+    def t_navegacion_d013():
+        sesion.limpiar_estado("academy/index.html")
+        menu = sesion.js(
+            "return Array.from(document.querySelectorAll('#menu-principal a:not(.etiqueta)')).map(a => ({texto: a.textContent.trim(), href: a.getAttribute('href')}));"
+        )
+        esperado = ["Inicio", "Aprender", "Investigar", "Prácticas", "Mi aprendizaje"]
+        runner.exigir([m["texto"] for m in menu] == esperado, f"menú principal inesperado: {menu}")
+        retiradas = ["explorar.html", "wiki.html", "genealogia.html", "conexiones.html", "linea-temporal.html"]
+        enlaces = sesion.js(
+            "return Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || '');"
+        )
+        malos = [h for h in enlaces if any(h.split('#')[0].endswith(r) for r in retiradas)]
+        runner.exigir(not malos, f"la portada enlaza direcciones retiradas: {malos[:5]}")
+        runner.exigir(
+            sesion.js("return !!document.querySelector('#buscador') && !!document.querySelector('#disciplinas') && /Códice/.test(document.body.textContent);"),
+            "la portada no muestra buscador, disciplinas y tarjeta de Códice",
+        )
+        # Cada página retirada es un aviso noindex con enlace visible y fuera del sitemap.
+        stubs = {
+            "explorar.html": "index.html",
+            "wiki.html": "investigar.html#mesa-investigacion",
+            "genealogia.html": "aprender.html",
+            "conexiones.html": "index.html",
+            "linea-temporal.html": "cambios.html",
+        }
+        sitemap = (Path(__file__).resolve().parent.parent / "web" / "sitemap.xml").read_text(encoding="utf-8")
+        for stub, destino in stubs.items():
+            runner.exigir(stub not in sitemap, f"{stub} sigue en el sitemap")
+            sesion.url(f"academy/{stub}")
+            info = sesion.js(
+                "return {robots: (document.querySelector('meta[name=robots]')||{}).content || '',"
+                " canonical: (document.querySelector('link[rel=canonical]')||{}).href || '',"
+                " enlaces: Array.from(document.querySelectorAll('main a[href]')).map(a => a.getAttribute('href')),"
+                " h1: (document.querySelector('h1')||{}).textContent || ''};"
+            )
+            runner.exigir("noindex" in info["robots"], f"{stub} no es noindex: {info['robots']!r}")
+            runner.exigir(info["canonical"].startswith("https://datherx.github.io/datherx/academy/"), f"{stub} canonical inválido: {info['canonical']!r}")
+            runner.exigir(destino in info["enlaces"], f"{stub} no enlaza a {destino}: {info['enlaces']}")
+            runner.exigir(info["h1"], f"{stub} sin título visible")
+        # wiki.html con hash redirige a la mesa unificada
+        sesion.url("academy/wiki.html#notas")
+        sesion.esperar("return location.pathname.endsWith('investigar.html') && location.hash === '#mesa-investigacion';")
+        # Prácticas tiene su propia página con cuaderno y seguridad
+        sesion.url("academy/practicas.html")
+        runner.exigir(
+            sesion.js("return !!document.querySelector('#form-laboratorio') && !!document.querySelector('#cuaderno-practicas') && !!document.querySelector('#seguridad') && document.querySelectorAll('#practicas .tarjeta').length === 30;"),
+            "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 30 prácticas",
+        )
+        sesion.url("academy/laboratorios.html")
+        runner.exigir(
+            sesion.js("return document.querySelectorAll('#menu-principal a:not(.etiqueta)').length === 5 && /Códice/.test(document.body.textContent);"),
+            "Laboratorios no se presenta como estado de Códice",
+        )
+        return "menú INICIO/APRENDER/INVESTIGAR/PRÁCTICAS/MI APRENDIZAJE, 5 stubs noindex fuera del sitemap, wiki#→mesa y Prácticas con cuaderno"
+
+    prueba("Navegación D-013: menú, stubs noindex y páginas nuevas", t_navegacion_d013)
+
+    def t_movil_320():
+        sesion.window(1280, 900)
+        sesion.url("academy/index.html")
+        paginas = [
+            "index.html", "aprender.html", "investigar.html", "practicas.html",
+            "laboratorios.html", "cambios.html", "mi-aprendizaje.html",
+            "arquitectura.html", "circulacion-y-corazon.html", "disc-informatica.html",
+            "como-usar-academy.html", "explorar.html", "wiki.html", "linea-temporal.html",
+        ]
+        fallos = []
+        for rel in paginas:
+            res = sesion.js_async(
+                """
+                const done = arguments[arguments.length - 1];
+                const url = arguments[0];
+                const previo = document.getElementById('__marco_movil');
+                if (previo) previo.remove();
+                const f = document.createElement('iframe');
+                f.id = '__marco_movil';
+                f.style.cssText = 'width:320px;height:800px;border:0;position:absolute;left:-9999px;top:0';
+                f.src = url;
+                f.onload = function () {
+                  try {
+                    const d = f.contentDocument;
+                    const w = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
+                    const c = f.clientWidth;
+                    const anchos = [];
+                    if (w > c + 1) {
+                      d.querySelectorAll('body *').forEach(function (el) {
+                        const r = el.getBoundingClientRect();
+                        if (r.right > c + 1 && r.width > 0 && anchos.length < 5) {
+                          anchos.push((el.tagName.toLowerCase()) + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).join('.') : '') + ' (' + Math.round(r.right) + ')');
+                        }
+                      });
+                    }
+                    done({w: w, c: c, excede: w > c + 1, anchos: anchos});
+                  } catch (e) { done({error: String(e)}); }
+                };
+                document.body.appendChild(f);
+                """,
+                [base_url + "academy/" + rel],
+            )
+            if res.get("error"):
+                fallos.append(f"{rel}: {res['error']}")
+            elif res["excede"]:
+                fallos.append(f"{rel}: scrollWidth {res['w']} > 320 {res['anchos']}")
+        runner.exigir(not fallos, "desborde horizontal a 320 px: " + " | ".join(fallos[:6]))
+        return f"{len(paginas)} páginas sin desborde horizontal en un marco de 320 px"
+
+    prueba("Móvil 320 px: sin desborde horizontal", t_movil_320)
+
+    def t_cuaderno_persistencia_resumen():
         sesion.limpiar_estado("academy/circulacion-y-corazon.html")
         runner.exigir(
             sesion.js("return !document.getElementById('cuaderno-ficha').classList.contains('oculto');"),
@@ -891,56 +1002,22 @@ def main(argv=None) -> int:
         runner.exigir(sesion.valor("#cuaderno-nota") == "Nota local de prueba", "la nota no persistió al recargar")
 
         sesion.url("academy/index.html")
-        sesion.limpiar_descargas()
-        sesion.click("#btn-exportar")
-        archivo = sesion.esperar_descarga("datherx-academia-cuaderno.json")
-        datos = json.loads(archivo.read_text(encoding="utf-8"))
-        runner.exigir(datos["fichas"]["circulacion-y-corazon"]["nota"] == "Nota local de prueba", "el JSON exportado no contiene la nota")
-
-        # Importación de cuaderno: archivo inválido no pisa el estado; archivo válido sí.
-        malo = tmpdir / "cuaderno-malo.json"
-        malo.write_text('{"version":1,"fichas":null}', encoding="utf-8")
-        sesion.subir_archivo("#input-importar", malo)
-        # alert bloqueante: se sondea el endpoint de alertas, no execute/sync
-        limite = time.monotonic() + 4
-        alerta = None
-        while time.monotonic() < limite:
-            try:
-                alerta = sesion._r("GET", "/alert/text")
-                break
-            except ErrorWebDriver:
-                time.sleep(0.1)
-        runner.exigir(alerta is not None and "formato de cuaderno" in alerta, f"no se avisó del cuaderno inválido: {alerta}")
-        sesion._r("POST", "/alert/accept", {})
+        sesion.esperar("return !document.getElementById('cuaderno-resumen').classList.contains('oculto');")
         runner.exigir(
-            sesion.js(
-                "const c=JSON.parse(localStorage.getItem('datherx_academy_cuaderno_v1')); return c && c.fichas['circulacion-y-corazon'] && c.fichas['circulacion-y-corazon'].nota === 'Nota local de prueba';"
-            ),
-            "un cuaderno inválido modificó el estado local",
+            "1 ficha" in sesion.texto("#cuaderno-conteo"),
+            f"el resumen de portada no cuenta la ficha: {sesion.texto('#cuaderno-conteo')!r}",
         )
-        bueno = tmpdir / "cuaderno-bueno.json"
-        bueno.write_text(
-            json.dumps(
-                {
-                    "version": 1,
-                    "fichas": {
-                        "circulacion-y-corazon": {
-                            "progreso": "verificado",
-                            "nota": "Importada",
-                            "actualizado": "2026-12-18",
-                        }
-                    },
-                }
-            ),
-            encoding="utf-8",
+        runner.exigir(
+            sesion.js("return !!document.querySelector('#cuaderno-resumen a[href=\"mi-aprendizaje.html\"]');"),
+            "el resumen de portada no enlaza a Mi aprendizaje",
         )
-        sesion.subir_archivo("#input-importar", bueno)
-        sesion.esperar(
-            "const c=JSON.parse(localStorage.getItem('datherx_academy_cuaderno_v1')); return c && c.fichas['circulacion-y-corazon'] && c.fichas['circulacion-y-corazon'].nota === 'Importada';"
+        runner.exigir(
+            sesion.js("return !document.getElementById('btn-exportar') && !document.getElementById('btn-importar') && !document.getElementById('input-importar');"),
+            "la portada conserva botones sueltos de exportar/importar",
         )
-        return "cuaderno de ficha persiste; exportación e importación validada"
+        return "cuaderno de ficha persiste; la portada resume el conteo y remite al respaldo único en Mi aprendizaje"
 
-    prueba("Cuaderno: persistencia, exportar e importar (índice)", t_cuaderno_persistencia_export_import)
+    prueba("Cuaderno: persistencia en ficha y resumen en portada", t_cuaderno_persistencia_resumen)
 
     def t_respaldo_completo_rechazos():
         sesion.limpiar_estado("academy/mi-aprendizaje.html")
@@ -953,7 +1030,7 @@ def main(argv=None) -> int:
             ("null.json", b"null", "debe ser un objeto JSON"),
             ("array.json", b"[]", "debe ser un objeto JSON"),
             ("incompleto.json", b'{"version":1}', "vacío o incompleto"),
-            ("version.json", b'{"version":2,"cuaderno":{"version":1,"fichas":{}}}', "Versión de respaldo no compatible"),
+            ("version.json", b'{"version":3,"cuaderno":{"version":1,"fichas":{}}}', "Versión de respaldo no compatible"),
             ("extra.json", b'{"version":1,"extra":true,"cuaderno":{"version":1,"fichas":{}}}', "campo desconocido"),
             ("ficha.json", b'{"version":1,"cuaderno":{"version":1,"fichas":{"slug":{"progreso":"inventado"}}}}', "progreso inválido"),
             ("fecha.json", b'{"version":1,"cuaderno":{"version":1,"fichas":{"slug":{"actualizado":"2026-02-30"}}}}', "fecha inválida"),
@@ -1134,8 +1211,10 @@ def main(argv=None) -> int:
         res = sesion.js(
             """
             const V = window.DatherxAcademia.validarRespaldo;
+            const v2 = Object.assign({}, arguments[0], {version: 2});
             return {
               valido: V(arguments[0]),
+              v2: V(v2),
               prototipo: V(JSON.parse('{"version":1,"cuaderno":{"version":1,"fichas":{"__proto__":{"progreso":"verificado"}}}}')),
               futuro: V({version:1, exportado:'2099-01-01T00:00:00Z', cuaderno:{version:1,fichas:{}}}),
               nulo: V(null)
@@ -1144,8 +1223,9 @@ def main(argv=None) -> int:
             [backup_valido],
         )
         runner.exigir(res["valido"]["ok"] is True, f"respaldo válido rechazado: {res['valido']}")
+        runner.exigir(res["v2"]["ok"] is True, f"respaldo v2 rechazado: {res['v2']}")
         runner.exigir(res["nulo"]["ok"] is False, "null aceptado")
-        return "API validarRespaldo acepta el respaldo válido y rechaza null"
+        return "API validarRespaldo acepta respaldos v1 y v2, y rechaza null"
 
     prueba("Respaldo: API validarRespaldo", t_validador_respaldo_api)
 
@@ -1159,6 +1239,7 @@ def main(argv=None) -> int:
         archivo = sesion.esperar_descarga("datherx-academy-respaldo.json", timeout=8)
         datos = json.loads(archivo.read_text(encoding="utf-8"))
         runner.exigir(len(datos["wikiNotas"][0]["texto"]) == 300000, "la descarga grande llegó incompleta")
+        runner.exigir(datos.get("version") == 2, f"el respaldo exportado no es versión 2: {datos.get('version')!r}")
         return f"descarga de {archivo.stat().st_size} bytes íntegra tras exportación grande"
 
     prueba("Descargas: exportación grande (blob) no se cancela", t_descarga_grande)
@@ -1203,71 +1284,84 @@ def main(argv=None) -> int:
     # --------------------------------------------------------------- formularios
     def t_validacion_investigacion():
         sesion.limpiar_estado("academy/investigar.html")
-        sesion.set_valor("#inv-pregunta", "¿Prueba de fuentes independientes?", eventos=("input",))
-        sesion.set_valor("#inv-estado", "contrastado", eventos=("change",))
-        sesion.set_valor("#inv-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/uno Artículo primero 2026", eventos=("input",))
-        sesion.click("#btn-guardar-investigacion")
-        txt = sesion.texto("#estado-investigacion")
+        # La mesa abre el editor al crear una investigación desde un tema.
+        sesion.set_valor("#tema-pregunta", "fuentes independientes", eventos=("input",))
+        sesion.click("#btn-buscar-tema")
+        sesion.esperar("return !document.getElementById('btn-crear-investigacion-tema').disabled;")
+        sesion.click("#btn-crear-investigacion-tema")
+        sesion.esperar("return !document.getElementById('editor-investigacion-wiki').classList.contains('oculto');")
+        sesion.set_valor("#inv-wiki-pregunta", "¿Prueba de fuentes independientes?", eventos=("input",))
+        sesion.set_valor("#inv-wiki-estado", "contrastado", eventos=("change",))
+        sesion.set_valor("#inv-wiki-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/uno Artículo primero 2026", eventos=("input",))
+        sesion.click("#btn-guardar-inv-wiki")
+        txt = sesion.texto("#estado-inv-wiki")
         runner.exigir("repetidas" in txt or "repetida" in txt.lower(), f"no detectó fuentes repetidas: {txt!r}")
         runner.exigir(sesion.js("return !localStorage.getItem('datherx_academy_investigaciones_v1');"), "guardó investigación inválida por duplicado")
 
-        sesion.set_valor("#inv-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/dos Artículo segundo 2026", eventos=("input",))
-        sesion.set_valor("#inv-conclusiones", "Conclusión provisional", eventos=("input",))
-        sesion.click("#btn-guardar-investigacion")
-        txt = sesion.texto("#estado-investigacion")
+        sesion.set_valor("#inv-wiki-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/dos Artículo segundo 2026", eventos=("input",))
+        sesion.set_valor("#inv-wiki-conclusiones", "Conclusión provisional", eventos=("input",))
+        sesion.click("#btn-guardar-inv-wiki")
+        txt = sesion.texto("#estado-inv-wiki")
         runner.exigir("dominios distintos" in txt, f"no detectó mismo dominio: {txt!r}")
         runner.exigir(sesion.js("return !localStorage.getItem('datherx_academy_investigaciones_v1');"), "guardó investigación con un solo dominio")
 
-        sesion.set_valor("#inv-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/uno Artículo segundo 2026", eventos=("input",))
-        sesion.click("#btn-guardar-investigacion")
-        txt = sesion.texto("#estado-investigacion")
+        sesion.set_valor("#inv-wiki-fuentes", "https://ejemplo.org/uno Artículo primero 2026\nhttps://ejemplo.org/uno Artículo segundo 2026", eventos=("input",))
+        sesion.click("#btn-guardar-inv-wiki")
+        txt = sesion.texto("#estado-inv-wiki")
         runner.exigir("URL repetida" in txt, f"no detectó URL repetida: {txt!r}")
 
-        sesion.set_valor("#inv-fuentes", "https://fuente-a.org/articulo-1 Estudio A 2026\nhttps://fuente-b.org/articulo-2 Estudio B 2026", eventos=("input",))
-        sesion.set_valor("#inv-fundamentos", "Fundamento con ruta /home/ejemplo/secreto", eventos=("input",))
-        sesion.click("#btn-guardar-investigacion")
-        txt = sesion.texto("#estado-investigacion")
+        sesion.set_valor("#inv-wiki-fuentes", "https://fuente-a.org/articulo-1 Estudio A 2026\nhttps://fuente-b.org/articulo-2 Estudio B 2026", eventos=("input",))
+        sesion.set_valor("#inv-wiki-fundamentos", "Fundamento con ruta /home/ejemplo/secreto", eventos=("input",))
+        sesion.click("#btn-guardar-inv-wiki")
+        txt = sesion.texto("#estado-inv-wiki")
         runner.exigir("dato sensible" in txt or "ruta personal" in txt, f"no bloqueó ruta sensible: {txt!r}")
         runner.exigir(sesion.js("return !localStorage.getItem('datherx_academy_investigaciones_v1');"), "guardó investigación con dato sensible")
 
-        sesion.set_valor("#inv-fundamentos", "Fundamento limpio", eventos=("input",))
-        sesion.set_valor("#inv-estado", "verificado", eventos=("change",))
-        sesion.click("#btn-guardar-investigacion")
-        sesion.esperar_texto("#estado-investigacion", "Investigación guardada")
+        sesion.set_valor("#inv-wiki-fundamentos", "Fundamento limpio", eventos=("input",))
+        sesion.set_valor("#inv-wiki-estado", "verificado", eventos=("change",))
+        sesion.click("#btn-guardar-inv-wiki")
+        sesion.esperar_texto("#estado-inv-wiki", "Investigación guardada")
         datos = sesion.js(
-            "const l=JSON.parse(localStorage.getItem('datherx_academy_investigaciones_v1')||'[]'); return {n:l.length, estado:l[0] && l[0].estado, lista:document.getElementById('lista-investigaciones').textContent};"
+            "const l=JSON.parse(localStorage.getItem('datherx_academy_investigaciones_v1')||'[]'); return {n:l.length, estado:l[0] && l[0].estado, lista:document.getElementById('lista-investigaciones').textContent, sin:document.getElementById('sin-investigaciones').classList.contains('oculto')};"
         )
         runner.exigir(datos["n"] == 1 and datos["estado"] == "verificado", f"no guardó investigación válida: {datos}")
         runner.exigir("¿Prueba de fuentes independientes?" in datos["lista"], "la lista no muestra la investigación")
+        runner.exigir(datos["sin"] is True, "el estado vacío sigue visible con una investigación guardada")
 
-        # Editar y actualizar
+        # La investigación persiste y se puede editar desde la lista.
+        sesion.url("academy/investigar.html")
+        sesion.esperar("return document.getElementById('lista-investigaciones').textContent.includes('¿Prueba de fuentes independientes?');")
         sesion.js(
-            "const btn=Array.from(document.querySelectorAll('#lista-investigaciones button')).find(b=>b.textContent.trim()==='Editar'); btn.click(); return true;"
+            "const btn=Array.from(document.querySelectorAll('#lista-investigaciones button')).find(b=>b.textContent.includes('Editar')); if(!btn) throw new Error('sin botón Editar'); btn.click(); return true;"
         )
-        sesion.set_valor("#inv-pregunta", "¿Prueba editada?", eventos=("input",))
-        sesion.click("#btn-guardar-investigacion")
+        sesion.esperar("return !document.getElementById('editor-investigacion-wiki').classList.contains('oculto') && document.getElementById('inv-wiki-pregunta').value.includes('Prueba de fuentes');")
+        sesion.set_valor("#inv-wiki-pregunta", "¿Prueba editada?", eventos=("input",))
+        sesion.click("#btn-guardar-inv-wiki")
         sesion.esperar(
             "const l=JSON.parse(localStorage.getItem('datherx_academy_investigaciones_v1')||'[]'); return l.length===1 && l[0].pregunta==='¿Prueba editada?';"
         )
-        return "rechaza duplicados/URL repetida/mismo dominio/dato sensible; guarda y edita válida"
+        return "mesa: rechaza duplicados/URL repetida/mismo dominio/dato sensible; guarda, lista, persiste y edita válida"
 
-    prueba("Investigar: validación de fuentes, datos sensibles, guardar y editar", t_validacion_investigacion)
+    prueba("Investigar: validación de fuentes, datos sensibles, guardar, listar y editar", t_validacion_investigacion)
 
     def t_laboratorio():
-        sesion.limpiar_estado("academy/laboratorios.html")
+        sesion.limpiar_estado("academy/practicas.html")
         sesion.click("#btn-guardar-laboratorio")
-        runner.exigir(sesion.js("return !localStorage.getItem('datherx_academy_laboratorios_v1');"), "guardó laboratorio sin título")
+        runner.exigir(sesion.js("return !localStorage.getItem('datherx_academy_laboratorios_v1');"), "guardó práctica sin título")
         sesion.set_valor("#lab-titulo", "Práctica de prueba", eventos=("input",))
         sesion.set_valor("#lab-fecha", "2026-12-18", eventos=("input",))
         sesion.set_valor("#lab-disciplina", "Química", eventos=("input",))
         sesion.click("#btn-guardar-laboratorio")
         sesion.esperar_texto("#estado-laboratorio", "Registro guardado")
-        datos = sesion.js("const l=JSON.parse(localStorage.getItem('datherx_academy_laboratorios_v1')||'[]'); return {n:l.length, titulo:l[0]&&l[0].titulo, lista:document.getElementById('lista-laboratorios').textContent};")
-        runner.exigir(datos["n"] == 1 and datos["titulo"] == "Práctica de prueba", f"laboratorio no guardado: {datos}")
-        runner.exigir("Práctica de prueba" in datos["lista"], "la lista no muestra el laboratorio")
-        return "laboratorio: exige título, guarda y lista"
+        datos = sesion.js(
+            "const l=JSON.parse(localStorage.getItem('datherx_academy_laboratorios_v1')||'[]'); return {n:l.length, titulo:l[0]&&l[0].titulo, lista:document.getElementById('lista-laboratorios').textContent, sin:document.getElementById('sin-laboratorios').classList.contains('oculto')};"
+        )
+        runner.exigir(datos["n"] == 1 and datos["titulo"] == "Práctica de prueba", f"práctica no guardada: {datos}")
+        runner.exigir("Práctica de prueba" in datos["lista"], "la lista no muestra la práctica")
+        runner.exigir(datos["sin"] is True, "el estado vacío sigue visible con una práctica guardada")
+        return "prácticas: exige título, guarda y lista en su cuaderno"
 
-    prueba("Laboratorios: formulario local", t_laboratorio)
+    prueba("Prácticas: formulario local en su cuaderno", t_laboratorio)
 
     def t_aprender_ruta():
         sesion.limpiar_estado("academy/aprender.html")
@@ -1309,7 +1403,7 @@ def main(argv=None) -> int:
     prueba("Aprender: selector de objetivo y persistencia", t_aprender_ruta)
 
     def t_wiki_flujo():
-        sesion.limpiar_estado("academy/wiki.html")
+        sesion.limpiar_estado("academy/investigar.html")
         sesion.set_valor("#tema-pregunta", "pulso", eventos=("input",))
         sesion.click("#btn-buscar-tema")
         sesion.esperar("return document.querySelectorAll('#resultado-tema-wiki .item-resultado').length > 0;")
@@ -1339,10 +1433,10 @@ def main(argv=None) -> int:
         runner.exigir(contenido.startswith("---\n") and "titulo:" in contenido, "el .md descargado no tiene frontmatter con título")
         return "tema → búsqueda → investigación local → borrador propuesta → descarga .md"
 
-    prueba("Wiki: flujo tema → investigación → borrador → descarga", t_wiki_flujo)
+    prueba("Investigar: flujo tema → investigación → borrador → descarga .md", t_wiki_flujo)
 
     def t_ia_consentimiento():
-        sesion.limpiar_estado("academy/wiki.html")
+        sesion.limpiar_estado("academy/investigar.html")
         antes = sesion.js(
             "return {boton: document.getElementById('btn-propuesta-ia').classList.contains('oculto'), etiqueta: document.getElementById('etiqueta-consentimiento-ia').classList.contains('oculto')};"
         )
@@ -1460,7 +1554,7 @@ def main(argv=None) -> int:
     # --------------------------------------------------------- movimiento reducido
     def t_movimiento_reducido():
         sesion.window(1280, 900)
-        sesion.limpiar_estado("academy/wiki.html")
+        sesion.limpiar_estado("academy/investigar.html")
         normal = sesion.js(
             "return {reducido: matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: getComputedStyle(document.documentElement).scrollBehavior, boton: getComputedStyle(document.querySelector('.boton') || document.body).transitionDuration};"
         )
@@ -1484,7 +1578,7 @@ def main(argv=None) -> int:
                 dl_dir,
                 prefs={"ui.prefersReducedMotion": 1},
             )
-            reducido.url("academy/wiki.html")
+            reducido.url("academy/investigar.html")
             info = reducido.js(
                 "return {reducido: matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: getComputedStyle(document.documentElement).scrollBehavior, boton: getComputedStyle(document.querySelector('.boton') || document.body).transitionDuration};"
             )
@@ -1520,22 +1614,29 @@ def main(argv=None) -> int:
             nojs.url("academy/circulacion-y-corazon.html")
             fuente = nojs._r("GET", "/source")
             runner.exigir("El corazón y la circulación" in fuente, "sin JS no se sirve el artículo")
-            runner.exigir("id=\"cuaderno-ficha\"" in fuente, "sin JS falta el cuaderno estático")
+            runner.exigir('id="cuaderno-ficha"' in fuente, "sin JS falta el cuaderno estático")
+            nojs.url("academy/investigar.html")
+            fuente = nojs._r("GET", "/source")
+            runner.exigir("De una pregunta a una explicación con fuentes" in fuente, "sin JS no se sirve Investigar")
+            runner.exigir('id="mesa-investigacion"' in fuente and 'id="mesa-wiki" class="oculto"' in fuente, "sin JS la mesa debería estar oculta y el proceso visible")
             nojs.url("academy/wiki.html")
             fuente = nojs._r("GET", "/source")
-            runner.exigir("tabla-wiki" in fuente and "pulso" in fuente, "sin JS la tabla de Wiki no está en el HTML")
-            runner.exigir('id="controles-wiki" class="controles oculto"' in fuente, "sin JS los controles deberían estar ocultos")
+            runner.exigir("Dirección retirada" in fuente and "noindex" in fuente, "sin JS el stub de wiki no avisa la dirección retirada")
+            runner.exigir('href="investigar.html#mesa-investigacion"' in fuente, "el stub de wiki no ofrece enlace visible a Investigar")
+            nojs.click('a[href="investigar.html#mesa-investigacion"]')
+            actual = str(nojs._r("GET", "/url"))
+            runner.exigir("investigar.html#mesa-investigacion" in actual, f"sin JS el enlace del stub no llevó a la mesa: {actual}")
             nojs.url("academy/index.html")
-            nojs.click('a[href="wiki.html"]')
-            actual = nojs._r("GET", "/url")
-            runner.exigir(str(actual).endswith("/academy/wiki.html"), f"sin JS el enlace de navegación no llevó a Wiki: {actual}")
+            nojs.click('#menu-principal a[href="investigar.html"]')
+            actual = str(nojs._r("GET", "/url"))
+            runner.exigir(actual.endswith("/academy/investigar.html"), f"sin JS el enlace del menú no llevó a Investigar: {actual}")
         finally:
             try:
                 nojs.cerrar()
             except Exception:
                 pass
             gecko_nojs.cerrar()
-        return "sin JavaScript: artículo, cuaderno, tabla y navegación básica siguen disponibles"
+        return "sin JavaScript: artículo, cuaderno, Investigar, stub con enlace visible y menú de 5 entradas funcionan"
 
     prueba("Sin JavaScript: lectura y navegación básica", t_sin_javascript)
 

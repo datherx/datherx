@@ -232,7 +232,7 @@ Guarda una salida o captura de cada parte y completa una tabla como esta:
 | Limpieza verificada y evidencia completa | 15 |
 | **Total** | **100** |
 
-Aprueba con 70 o más y con la limpieza confirmada. Puedes registrar tus observaciones en [Laboratorios](laboratorios.html).
+Aprueba con 70 o más y con la limpieza confirmada. Puedes registrar tus observaciones en [Prácticas](practicas.html).
 
 ## Errores frecuentes
 

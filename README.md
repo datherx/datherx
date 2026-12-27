@@ -37,18 +37,17 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación de diseño interna `academy/vision.md` (56 secciones, no publicada como página) con el principio **algorithm-first, AI-optional**.
 
-> **Reorganización en curso (D-013, 25-12-2026):** la navegación se reducirá a Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki pasa a Investigar, las relaciones quedan en cada ficha, Línea temporal se sustituye por Cambios y Laboratorios se reserva para DatherX Códice. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R1 (corrección de Aprender) está aplicada en local; R2–R4 están pendientes de ejecución y revisión, sin publicar.
+> **Reorganización D-013 (25-12-2026, publicada):** la navegación queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki vive ahora en Investigar, las relaciones quedan en cada ficha y en `grafo.json`, Cambios curados sustituye a Línea temporal y Laboratorios se reserva para DatherX Códice. Explorar, Wiki, Genealogía, Conexiones y Línea temporal quedan como stubs `noindex` con enlace visible. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R4 (enlazar Códice) espera a que Códice publique.
 
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
-- **Explorar** (`explorar.html`): catálogo filtrable e índice de conceptos.
-- **Wiki** (`wiki.html`): tabla completa filtrable y ordenable con marcas locales, disciplinas, estados, procedencia, búsqueda en el índice local y flujo guiado **tema no documentado → investigación → borrador propuesto** (validación de estados, fuentes y datos sensibles, pegado desde portapapeles y enlaces de búsqueda externa que solo se abren por clic). Incluye mesa de trabajo para notas libres, importar una investigación guardada y armar un borrador con la estructura de `academy/plantilla.md`, vista previa Markdown, copia/descarga `.md` y exportación JSON. Todo lo local vive solo en el navegador y un apoyo de IA es opcional, intercambiable y nunca verifica por sí mismo.
-- **Genealogía** (`genealogia.html`): raíces, ramas y cruces entre disciplinas.
-- **Conexiones** (`conexiones.html`): relaciones tipadas del grafo.
-- **Línea temporal** (`linea-temporal.html`): fechas de revisión e historial en Git.
-- **Aprender** (`aprender.html`): rutas calculadas con prerrequisitos declarados.
-- **Investigar** (`investigar.html`) y **Laboratorios** (`laboratorios.html`): método y cuadernos locales; Investigar comparte con la Wiki las investigaciones guardadas y sus estados.
-- **Mi aprendizaje** (`mi-aprendizaje.html`): progreso, investigaciones, laboratorios, notas y borradores de la Wiki, y respaldo JSON.
+- **Inicio** (`index.html`): buscador local por texto y disciplina sobre las 85 fichas, 15 tarjetas de disciplina, ciclo de aprendizaje, principios breves y tarjeta de Laboratorios · DatherX Códice.
+- **Aprender** (`aprender.html`): ruta por objetivo calculada al instante con prerrequisitos declarados, rutas por disciplina y raíces.
+- **Investigar** (`investigar.html`): proceso de 10 pasos, búsqueda de tema en el índice local, editor único de investigación (validación de estados, fuentes y datos sensibles), notas libres, borradores de artículo con vista previa Markdown, descarga `.md` y apoyo de IA opcional e intercambiable que nunca verifica por sí mismo.
+- **Prácticas** (`practicas.html`): catálogo de 30 prácticas guiadas de bajo riesgo, cuaderno local de prácticas y reglas de seguridad.
+- **Laboratorios** (`laboratorios.html`): portada de DatherX Códice en construcción; no está en el menú hasta que Códice publique.
+- **Mi aprendizaje** (`mi-aprendizaje.html`): mochila local única (progreso, investigaciones, prácticas, rutas, notas y borradores) y respaldo general v2 compatible con v1.
+- **Cambios curados** (`cambios.html`): hitos del sitio con fecha.
 - **Arquitectura** (`arquitectura.html`): estado real, pruebas y limitaciones.
 
 La marca visible del sitio es **DatherX Academia**; las rutas `/academy/`, los slugs de artículos y las claves internas `datherx_academy_*` se conservan para no romper enlaces ni datos guardados.

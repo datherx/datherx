@@ -333,7 +333,7 @@ Si `pwd` no es `/tmp` o la ruta no coincide exactamente, no borres nada.
 3. Una nota breve que explique por qué la cola usa `deque` y no `lista.pop(0)`.
 4. La predicción escrita a mano del paso 6 y el resultado de tu variante, si la hiciste.
 
-Puedes guardar el registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar el registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

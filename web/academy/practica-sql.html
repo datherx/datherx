@@ -47,14 +47,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
-      <a href="laboratorios.html">Laboratorios</a>
+      <a href="practicas.html">Prácticas</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -65,7 +60,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Consultas, restricciones, transacciones, índices y parametrización en SQLite</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Consultas, restricciones, transacciones, índices y parametrización en SQLite</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
       <a class="badge" href="index.html#disc-informatica">Informática</a>
@@ -297,7 +292,7 @@ rm -rf /tmp/practica-sql
 <li>La salida de <code>python3 consulta.py</code> y una explicación breve de por qué <code>?</code> evita la inyección.</li>
 <li>El SQL de tu reto de <code>multas</code> y su prueba de llave foránea, si lo hiciste.</li>
 </ol>
-<p>Puedes guardar el registro en <a href="laboratorios.html" class="enlace">Laboratorios</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<p>Puedes guardar el registro en <a href="practicas.html" class="enlace">Prácticas</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
 <h2 id="como-se-evalua">Cómo se evalúa</h2>
 <div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td>Esquema creado con las tres tablas y los datos de ejemplo</td><td>15</td></tr><tr><td>Consultas con <code>JOIN</code>, <code>LEFT JOIN</code>, <code>GROUP BY</code> e <code>IS NULL</code> correctas</td><td>25</td></tr><tr><td>Restricciones comprobadas con mensajes de error claros</td><td>15</td></tr><tr><td>Transacción con <code>ROLLBACK</code> y conteos <code>5</code> y <code>4</code></td><td>15</td></tr><tr><td>Índice creado y plan comparado antes y después</td><td>15</td></tr><tr><td>Ejecución desde Python parametrizada y explicación de la inyección</td><td>10</td></tr><tr><td>Evidencia completa y limpieza verificada</td><td>5</td></tr></tbody></table></div>
 <p>La rúbrica es de autoevaluación; no es una calificación oficial. Para continuar, aplica lo aprendido en <a href="practica-servicio-local.html" class="enlace">Práctica — servicio local</a> y en el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, donde SQLite guarda eventos y se protege con validación y transacciones.</p>
@@ -306,9 +301,8 @@ rm -rf /tmp/practica-sql
         <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul>
         <div class="subnav">
           <a href="index.html#disc-informatica">Más artículos de Informática</a>
-          <a href="genealogia.html">Genealogía</a>
-          <a href="conexiones.html">Mapa de conexiones</a>
           <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
           <a href="como-usar-academy.html">Cómo usar Academia</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -338,7 +332,7 @@ rm -rf /tmp/practica-sql
         <ul><li>SQLite — «Command Line Shell For SQLite» — <a class="enlace" href="https://www.sqlite.org/cli.html" rel="noopener noreferrer">https://www.sqlite.org/cli.html</a></li><li>SQLite — «SELECT» — <a class="enlace" href="https://www.sqlite.org/lang_select.html" rel="noopener noreferrer">https://www.sqlite.org/lang_select.html</a></li><li>SQLite — «CREATE TABLE» — <a class="enlace" href="https://www.sqlite.org/lang_createtable.html" rel="noopener noreferrer">https://www.sqlite.org/lang_createtable.html</a></li><li>SQLite — «Transactions» — <a class="enlace" href="https://www.sqlite.org/lang_transaction.html" rel="noopener noreferrer">https://www.sqlite.org/lang_transaction.html</a></li><li>SQLite — «Foreign Key Support» — <a class="enlace" href="https://www.sqlite.org/foreignkeys.html" rel="noopener noreferrer">https://www.sqlite.org/foreignkeys.html</a></li><li>SQLite — «CREATE INDEX» — <a class="enlace" href="https://www.sqlite.org/lang_createindex.html" rel="noopener noreferrer">https://www.sqlite.org/lang_createindex.html</a></li><li>SQLite — «Query Planning» — <a class="enlace" href="https://www.sqlite.org/queryplanner.html" rel="noopener noreferrer">https://www.sqlite.org/queryplanner.html</a></li><li>PostgreSQL — «The SQL Language» (tutorial) — <a class="enlace" href="https://www.postgresql.org/docs/current/tutorial-sql.html" rel="noopener noreferrer">https://www.postgresql.org/docs/current/tutorial-sql.html</a></li><li>Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — <a class="enlace" href="https://docs.python.org/es/3/library/sqlite3.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/sqlite3.html</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-sql">
         <h3>Mi cuaderno local</h3>
@@ -368,31 +362,30 @@ rm -rf /tmp/practica-sql
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -402,8 +395,8 @@ rm -rf /tmp/practica-sql
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>

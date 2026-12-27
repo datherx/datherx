@@ -47,14 +47,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
-      <a href="laboratorios.html">Laboratorios</a>
+      <a href="practicas.html">Prácticas</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -65,7 +60,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Sockets TCP en Python, servidor HTTP estático, puertos y diagnóstico en loopback</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Sockets TCP en Python, servidor HTTP estático, puertos y diagnóstico en loopback</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
       <a class="badge" href="index.html#disc-informatica">Informática</a>
@@ -212,7 +207,7 @@ rm -rf /tmp/practica-red-local
 <li>La salida de <code>ip -brief addr</code> y <code>getent hosts localhost</code>, y el fallo de resolución de un nombre <code>.invalid</code>.</li>
 <li>Una explicación breve de por qué el servidor escucha en <code>127.0.0.1</code> y no en <code>0.0.0.0</code> en esta práctica.</li>
 </ol>
-<p>Puedes guardar el registro en <a href="laboratorios.html" class="enlace">Laboratorios</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<p>Puedes guardar el registro en <a href="practicas.html" class="enlace">Prácticas</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
 <h2 id="como-se-evalua">Cómo se evalúa</h2>
 <div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td><code>eco_tcp.py</code> funciona y devuelve el mensaje en mayúsculas</td><td>25</td></tr><tr><td>Sitio estático servido con <code>--bind 127.0.0.1</code> y códigos <code>200</code>/<code>404</code> comprobados</td><td>25</td></tr><tr><td>Puerto observado con <code>ss</code> y explicación de <code>LISTEN</code></td><td>15</td></tr><tr><td>Interfaz <code>lo</code> y resolución de <code>localhost</code> documentadas</td><td>15</td></tr><tr><td>Explicación de <code>127.0.0.1</code> frente a <code>0.0.0.0</code> y del comportamiento de <code>recv</code></td><td>10</td></tr><tr><td>Evidencia completa y limpieza verificada</td><td>10</td></tr></tbody></table></div>
 <p>La rúbrica es de autoevaluación; no es una calificación oficial. Para dar el siguiente paso, convierte lo aprendido en un servicio con estado en <a href="practica-servicio-local.html" class="enlace">Práctica — servicio local</a> y en el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>.</p>
@@ -221,9 +216,8 @@ rm -rf /tmp/practica-red-local
         <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul>
         <div class="subnav">
           <a href="index.html#disc-informatica">Más artículos de Informática</a>
-          <a href="genealogia.html">Genealogía</a>
-          <a href="conexiones.html">Mapa de conexiones</a>
           <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
           <a href="como-usar-academy.html">Cómo usar Academia</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -253,7 +247,7 @@ rm -rf /tmp/practica-red-local
         <ul><li>Python Software Foundation — «socket — Low-level networking interface» — <a class="enlace" href="https://docs.python.org/es/3/library/socket.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/socket.html</a></li><li>Python Software Foundation — «Socket Programming HOWTO» — <a class="enlace" href="https://docs.python.org/es/3/howto/sockets.html" rel="noopener noreferrer">https://docs.python.org/es/3/howto/sockets.html</a></li><li>Python Software Foundation — «http.server — HTTP servers» — <a class="enlace" href="https://docs.python.org/es/3/library/http.server.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/http.server.html</a></li><li>Python Software Foundation — «ipaddress — IPv4/IPv6 manipulation library» — <a class="enlace" href="https://docs.python.org/es/3/library/ipaddress.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/ipaddress.html</a></li><li>Linux man-pages — ss(8) — <a class="enlace" href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man8/ss.8.html</a></li><li>Linux man-pages — ip(8) — <a class="enlace" href="https://man7.org/linux/man-pages/man8/ip.8.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man8/ip.8.html</a></li><li>IETF — RFC 9110, «HTTP Semantics» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc9110" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9110</a></li><li>ArchWiki — «Network configuration» — <a class="enlace" href="https://wiki.archlinux.org/title/Network_configuration" rel="noopener noreferrer">https://wiki.archlinux.org/title/Network_configuration</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li></ul></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-red-local">
         <h3>Mi cuaderno local</h3>
@@ -283,31 +277,30 @@ rm -rf /tmp/practica-red-local
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -317,8 +310,8 @@ rm -rf /tmp/practica-red-local
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>

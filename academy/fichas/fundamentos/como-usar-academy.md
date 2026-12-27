@@ -6,7 +6,7 @@ disciplina: Metodología de la investigación
 tema: Uso de Academia
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-17
+fecha_revision: 2026-12-25
 resumen: Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
@@ -42,19 +42,17 @@ Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cam
 
 ## Las secciones de Academia
 
-Academia tiene varias formas de recorrer el mismo conocimiento. No son sitios distintos ni bases de datos separadas: todas leen los mismos artículos y relaciones.
+Academia se organiza en cinco entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.
 
-- **Inicio (`index.html`):** portada con disciplinas, ciclo de aprendizaje y estado general.
-- **Explorar (`explorar.html`):** catálogo con filtros por texto, disciplina, tipo y nivel; incluye un índice de temas y fundamentos.
-- **Wiki (`wiki.html`):** índice completo en tabla, agrupado por disciplina, con estados y procedencia.
-- **Genealogía (`genealogia.html`):** raíces, ramas y descendientes según los prerrequisitos declarados.
-- **Conexiones (`conexiones.html`):** relaciones tipadas entre artículos y cruces entre disciplinas.
-- **Línea temporal (`linea-temporal.html`):** fechas de revisión y enlace al historial en Git de cada artículo.
+- **Inicio (`index.html`):** portada con buscador por texto y disciplina, tarjetas por disciplina, ciclo de aprendizaje y estado general.
 - **Aprender (`aprender.html`):** constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.
-- **Investigar (`investigar.html`):** proceso de diez pasos y cuaderno local para registrar preguntas, fuentes y conclusiones.
-- **Laboratorios (`laboratorios.html`):** prácticas de bajo riesgo y cuaderno local de experimentos.
-- **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, laboratorios y respaldo.
+- **Investigar (`investigar.html`):** proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.
+- **Prácticas (`practicas.html`):** prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.
+- **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON.
 - **Arquitectura (`arquitectura.html`):** qué existe de verdad, cómo se prueba y qué limitaciones quedan.
+- **Cambios curados (`cambios.html`):** hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.
+
+Las direcciones antiguas de Explorar, Wiki, Genealogía, Conexiones y Línea temporal se conservan solo como avisos con enlace, porque esas tareas ahora viven en Inicio, Aprender, Investigar y Cambios curados. Los datos públicos del catálogo siguen en `catalogo.json`, `grafo.json`, `rutas.json`, `indice.json` y `experiencias.json`.
 
 ## Cómo leer un artículo
 
@@ -88,11 +86,11 @@ Confundir una propuesta con una función terminada es uno de los errores más f�
 
 ## El cuaderno local es opcional
 
-Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Las secciones Investigar y Laboratorios añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda **solo en tu navegador**, no en un servidor.
+Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda **solo en tu navegador**, no en un servidor.
 
 - No hay cuentas ni inicio de sesión.
 - No se sincroniza entre dispositivos.
-- Puedes exportar un respaldo JSON e importarlo en otro navegador desde `mi-aprendizaje.html`.
+- Puedes exportar un respaldo JSON e importarlo en otro navegador desde `mi-aprendizaje.html#respaldo`.
 - Si borras los datos del sitio, se pierde. Exporta si quieres conservarlo.
 
 Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de JavaScript.
@@ -100,13 +98,12 @@ Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de
 ## Atajos para moverte por Academia
 
 - **Índice en cada artículo:** si tiene varias secciones, al inicio aparece «En este artículo» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.
-- **Seguir explorando:** al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina, la genealogía, el mapa de conexiones y esta guía.
-- **Conexiones del artículo:** el panel lateral muestra tanto las relaciones que el artículo declara como los artículos que enlazan hacia él.
-- **Buscar en Explorar:** el campo de búsqueda filtra por título, tema, fundamento, disciplina, tipo y nivel en tu navegador. En la Wiki hay una tabla filtrable equivalente.
+- **Seguir explorando:** al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina y esta guía.
+- **Relaciones del artículo:** el panel lateral muestra tanto las relaciones que el artículo declara como los artículos que enlazan hacia él.
+- **Buscar en Inicio:** el buscador filtra por texto y disciplina en tu navegador; también puedes usar el atajo `/` para enfocarlo.
 - **Rutas de aprendizaje:** en Aprender eliges un artículo y ves el orden de prerrequisitos. Cada paso se puede marcar como conocido; la marca se guarda localmente.
-- **Investigar y Laboratorios:** puedes guardar investigaciones y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.
-- **Mapa de conexiones:** `conexiones.html` agrupa relaciones por tipo, por disciplina, cadenas de prerrequisitos y línea temporal; los filtros por tipo y texto también funcionan sin conexión.
-- **Mi aprendizaje:** `mi-aprendizaje.html` reúne tu progreso, investigaciones, laboratorios y el respaldo JSON.
+- **Investigar y Prácticas:** puedes guardar investigaciones, notas, borradores y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.
+- **Mi aprendizaje:** `mi-aprendizaje.html` reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON.
 - **Imprimir o guardar PDF:** las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.
 
 ## Una primera sesión de 30 minutos

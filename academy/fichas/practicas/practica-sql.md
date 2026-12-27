@@ -368,7 +368,7 @@ Si `pwd` no es `/tmp` o la ruta no coincide exactamente, no borres nada.
 5. La salida de `python3 consulta.py` y una explicación breve de por qué `?` evita la inyección.
 6. El SQL de tu reto de `multas` y su prueba de llave foránea, si lo hiciste.
 
-Puedes guardar el registro en [Laboratorios](laboratorios.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
+Puedes guardar el registro en [Prácticas](practicas.html) o en [Mi aprendizaje](mi-aprendizaje.html); esos datos quedan solo en tu navegador.
 
 ## Cómo se evalúa
 

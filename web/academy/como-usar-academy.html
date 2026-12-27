@@ -47,14 +47,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
-      <a href="laboratorios.html">Laboratorios</a>
+      <a href="practicas.html">Prácticas</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -65,7 +60,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-metodologia-de-la-investigacion">Metodología de la investigación</a> / Uso de Academia</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-metodologia-de-la-investigacion">Metodología de la investigación</a> / Uso de Academia</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Fundamento</span>
       <a class="badge" href="index.html#disc-metodologia-de-la-investigacion">Metodología de la investigación</a>
@@ -76,7 +71,7 @@
     <p class="entrada">Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.</p>
     <div class="meta-grid">
       <div class="meta-item"><span>Tema</span><strong>Uso de Academia</strong></div>
-      <div class="meta-item"><span>Última revisión</span><strong>2026-12-17</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-25</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
       <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
       <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">academy/fichas/fundamentos/como-usar-academy.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
@@ -97,20 +92,17 @@
 </ul>
 <p>Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cambiarla.</p>
 <h2 id="las-secciones-de-academia">Las secciones de Academia</h2>
-<p>Academia tiene varias formas de recorrer el mismo conocimiento. No son sitios distintos ni bases de datos separadas: todas leen los mismos artículos y relaciones.</p>
+<p>Academia se organiza en cinco entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.</p>
 <ul>
-<li><strong>Inicio (<code>index.html</code>):</strong> portada con disciplinas, ciclo de aprendizaje y estado general.</li>
-<li><strong>Explorar (<code>explorar.html</code>):</strong> catálogo con filtros por texto, disciplina, tipo y nivel; incluye un índice de temas y fundamentos.</li>
-<li><strong>Wiki (<code>wiki.html</code>):</strong> índice completo en tabla, agrupado por disciplina, con estados y procedencia.</li>
-<li><strong>Genealogía (<code>genealogia.html</code>):</strong> raíces, ramas y descendientes según los prerrequisitos declarados.</li>
-<li><strong>Conexiones (<code>conexiones.html</code>):</strong> relaciones tipadas entre artículos y cruces entre disciplinas.</li>
-<li><strong>Línea temporal (<code>linea-temporal.html</code>):</strong> fechas de revisión y enlace al historial en Git de cada artículo.</li>
+<li><strong>Inicio (<code>index.html</code>):</strong> portada con buscador por texto y disciplina, tarjetas por disciplina, ciclo de aprendizaje y estado general.</li>
 <li><strong>Aprender (<code>aprender.html</code>):</strong> constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.</li>
-<li><strong>Investigar (<code>investigar.html</code>):</strong> proceso de diez pasos y cuaderno local para registrar preguntas, fuentes y conclusiones.</li>
-<li><strong>Laboratorios (<code>laboratorios.html</code>):</strong> prácticas de bajo riesgo y cuaderno local de experimentos.</li>
-<li><strong>Mi aprendizaje (<code>mi-aprendizaje.html</code>):</strong> resumen de tu progreso, investigaciones, laboratorios y respaldo.</li>
+<li><strong>Investigar (<code>investigar.html</code>):</strong> proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.</li>
+<li><strong>Prácticas (<code>practicas.html</code>):</strong> prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.</li>
+<li><strong>Mi aprendizaje (<code>mi-aprendizaje.html</code>):</strong> resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON.</li>
 <li><strong>Arquitectura (<code>arquitectura.html</code>):</strong> qué existe de verdad, cómo se prueba y qué limitaciones quedan.</li>
+<li><strong>Cambios curados (<code>cambios.html</code>):</strong> hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.</li>
 </ul>
+<p>Las direcciones antiguas de Explorar, Wiki, Genealogía, Conexiones y Línea temporal se conservan solo como avisos con enlace, porque esas tareas ahora viven en Inicio, Aprender, Investigar y Cambios curados. Los datos públicos del catálogo siguen en <code>catalogo.json</code>, <code>grafo.json</code>, <code>rutas.json</code>, <code>indice.json</code> y <code>experiencias.json</code>.</p>
 <h2 id="como-leer-un-articulo">Cómo leer un artículo</h2>
 <p>Cada ficha muestra cuatro insignias:</p>
 <div class="tabla-env"><table><thead><tr><th>Insignia</th><th>Qué te dice</th></tr></thead><tbody><tr><td><strong>Tipo</strong></td><td>Si es un fundamento, un caso, una disciplina, una conexión o una práctica</td></tr><tr><td><strong>Disciplina</strong></td><td>El área principal desde la que se aborda el tema</td></tr><tr><td><strong>Nivel</strong></td><td>Inicial, intermedio o profundo</td></tr><tr><td><strong>Estado</strong></td><td>Qué tan comprobado está lo que estás leyendo</td></tr></tbody></table></div>
@@ -132,24 +124,23 @@
 </ul>
 <p>Confundir una propuesta con una función terminada es uno de los errores más fáciles de cometer. El estado está a la vista para evitarlo.</p>
 <h2 id="el-cuaderno-local-es-opcional">El cuaderno local es opcional</h2>
-<p>Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Las secciones Investigar y Laboratorios añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda <strong>solo en tu navegador</strong>, no en un servidor.</p>
+<p>Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda <strong>solo en tu navegador</strong>, no en un servidor.</p>
 <ul>
 <li>No hay cuentas ni inicio de sesión.</li>
 <li>No se sincroniza entre dispositivos.</li>
-<li>Puedes exportar un respaldo JSON e importarlo en otro navegador desde <code>mi-aprendizaje.html</code>.</li>
+<li>Puedes exportar un respaldo JSON e importarlo en otro navegador desde <code>mi-aprendizaje.html#respaldo</code>.</li>
 <li>Si borras los datos del sitio, se pierde. Exporta si quieres conservarlo.</li>
 </ul>
 <p>Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de JavaScript.</p>
 <h2 id="atajos-para-moverte-por-academia">Atajos para moverte por Academia</h2>
 <ul>
 <li><strong>Índice en cada artículo:</strong> si tiene varias secciones, al inicio aparece «En este artículo» para saltar a cualquiera. Al hacer scroll, la sección visible se resalta si JavaScript está activo.</li>
-<li><strong>Seguir explorando:</strong> al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina, la genealogía, el mapa de conexiones y esta guía.</li>
-<li><strong>Conexiones del artículo:</strong> el panel lateral muestra tanto las relaciones que el artículo declara como los artículos que enlazan hacia él.</li>
-<li><strong>Buscar en Explorar:</strong> el campo de búsqueda filtra por título, tema, fundamento, disciplina, tipo y nivel en tu navegador. En la Wiki hay una tabla filtrable equivalente.</li>
+<li><strong>Seguir explorando:</strong> al final de cada artículo se reúnen sus relaciones declaradas, el acceso a los demás artículos de su disciplina y esta guía.</li>
+<li><strong>Relaciones del artículo:</strong> el panel lateral muestra tanto las relaciones que el artículo declara como los artículos que enlazan hacia él.</li>
+<li><strong>Buscar en Inicio:</strong> el buscador filtra por texto y disciplina en tu navegador; también puedes usar el atajo <code>/</code> para enfocarlo.</li>
 <li><strong>Rutas de aprendizaje:</strong> en Aprender eliges un artículo y ves el orden de prerrequisitos. Cada paso se puede marcar como conocido; la marca se guarda localmente.</li>
-<li><strong>Investigar y Laboratorios:</strong> puedes guardar investigaciones y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.</li>
-<li><strong>Mapa de conexiones:</strong> <code>conexiones.html</code> agrupa relaciones por tipo, por disciplina, cadenas de prerrequisitos y línea temporal; los filtros por tipo y texto también funcionan sin conexión.</li>
-<li><strong>Mi aprendizaje:</strong> <code>mi-aprendizaje.html</code> reúne tu progreso, investigaciones, laboratorios y el respaldo JSON.</li>
+<li><strong>Investigar y Prácticas:</strong> puedes guardar investigaciones, notas, borradores y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.</li>
+<li><strong>Mi aprendizaje:</strong> <code>mi-aprendizaje.html</code> reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON.</li>
 <li><strong>Imprimir o guardar PDF:</strong> las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.</li>
 </ul>
 <h2 id="una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</h2>
@@ -195,9 +186,8 @@
         <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul>
         <div class="subnav">
           <a href="index.html#disc-metodologia-de-la-investigacion">Más artículos de Metodología de la investigación</a>
-          <a href="genealogia.html">Genealogía</a>
-          <a href="conexiones.html">Mapa de conexiones</a>
           <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
           <a href="como-usar-academy.html">Cómo usar Academia</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -227,7 +217,7 @@
         <ul><li>Especificación fundacional de DatherX Academia (secciones 21 y 22) — <a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">https://github.com/datherx/datherx</a></li><li>Archivo en el repositorio — academy/esquema.md</li><li>Archivo en el repositorio — academy/vision.md</li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="ruta-de-entrada.html">Ruta de entrada: seis fichas en un orden que tiene sentido</a></li></ul></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="como-usar-academy">
         <h3>Mi cuaderno local</h3>
@@ -257,31 +247,30 @@
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -291,8 +280,8 @@
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>

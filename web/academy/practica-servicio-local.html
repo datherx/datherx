@@ -47,14 +47,9 @@
     </button>
     <nav id="menu-principal" aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
-      <a href="laboratorios.html">Laboratorios</a>
+      <a href="practicas.html">Prácticas</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -65,7 +60,7 @@
 
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#disc-informatica">Informática</a> / Servicio HTTP local, estado en archivo, permisos y unidad systemd de usuario</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Servicio HTTP local, estado en archivo, permisos y unidad systemd de usuario</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">Práctica aislada</span>
       <a class="badge" href="index.html#disc-informatica">Informática</a>
@@ -258,7 +253,7 @@ rm -rf /tmp/practica-servicio
 <li>La prueba de persistencia tras <code>systemctl --user restart</code> y la comprobación de que el puerto queda libre al detenerlo.</li>
 <li>La salida de limpieza de la unidad y de la carpeta temporal.</li>
 </ol>
-<p>Puedes guardar el registro en <a href="laboratorios.html" class="enlace">Laboratorios</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<p>Puedes guardar el registro en <a href="practicas.html" class="enlace">Prácticas</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
 <h2 id="como-se-evalua">Cómo se evalúa</h2>
 <div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td><code>servicio.py</code> responde <code>/salud</code>, incrementa <code>/contador</code> y devuelve <code>404</code> en otra ruta</td><td>25</td></tr><tr><td>Persistencia del contador en archivo con permisos <code>700</code>/<code>600</code> y comprobación tras reinicio</td><td>20</td></tr><tr><td>Unidad de usuario válida, habilitada con <code>systemctl --user</code> y con <code>Restart=on-failure</code> y <code>NoNewPrivileges=yes</code></td><td>20</td></tr><tr><td>Verificación con <code>ss</code>, <code>status</code> y <code>journalctl --user</code></td><td>15</td></tr><tr><td>Limpieza completa de unidad, carpeta y puerto</td><td>10</td></tr><tr><td>Explicación de por qué el servicio escucha en <code>127.0.0.1</code> y no como root</td><td>10</td></tr></tbody></table></div>
 <p>La rúbrica es de autoevaluación; no es una calificación oficial. Continúa con el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, donde el servicio crece con SQLite, validación estricta, concurrencia y una bitácora encadenada con hashes.</p>
@@ -267,9 +262,8 @@ rm -rf /tmp/practica-servicio
         <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul>
         <div class="subnav">
           <a href="index.html#disc-informatica">Más artículos de Informática</a>
-          <a href="genealogia.html">Genealogía</a>
-          <a href="conexiones.html">Mapa de conexiones</a>
           <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
           <a href="como-usar-academy.html">Cómo usar Academia</a>
           <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
         </div>
@@ -299,7 +293,7 @@ rm -rf /tmp/practica-servicio
         <ul><li>Python Software Foundation — «http.server — HTTP servers» — <a class="enlace" href="https://docs.python.org/es/3/library/http.server.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/http.server.html</a></li><li>Python Software Foundation — «pathlib — Object-oriented filesystem paths» — <a class="enlace" href="https://docs.python.org/es/3/library/pathlib.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/pathlib.html</a></li><li>systemd — «systemd.service» — <a class="enlace" href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener noreferrer">https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html</a></li><li>systemd — «systemd.exec» — <a class="enlace" href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener noreferrer">https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html</a></li><li>systemd — «systemd.unit» — <a class="enlace" href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener noreferrer">https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html</a></li><li>Linux man-pages — systemctl(1) — <a class="enlace" href="https://man7.org/linux/man-pages/man1/systemctl.1.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man1/systemctl.1.html</a></li><li>Linux man-pages — journalctl(1) — <a class="enlace" href="https://man7.org/linux/man-pages/man1/journalctl.1.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man1/journalctl.1.html</a></li><li>ArchWiki — «systemd/User» — <a class="enlace" href="https://wiki.archlinux.org/title/Systemd/User" rel="noopener noreferrer">https://wiki.archlinux.org/title/Systemd/User</a></li></ul>
       </div>
 
-      <div class="caja-lateral"><h3>Conexiones</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li></ul><p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li></ul></div>
 
       <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-servicio-local">
         <h3>Mi cuaderno local</h3>
@@ -329,31 +323,30 @@ rm -rf /tmp/practica-servicio
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -363,8 +356,8 @@ rm -rf /tmp/practica-servicio
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>

@@ -288,28 +288,26 @@ def contiene_url_peligrosa(texto: str) -> bool:
 # validar enlaces internos escritos en el Markdown y para el sitemap.
 PAGINAS_FIJAS = {
     "index.html",
+    "aprender.html",
+    "investigar.html",
+    "practicas.html",
+    "laboratorios.html",
+    "mi-aprendizaje.html",
+    "arquitectura.html",
+    "cambios.html",
+    # URLs retiradas: se conservan como stubs noindex fuera del sitemap.
     "explorar.html",
     "wiki.html",
     "genealogia.html",
     "conexiones.html",
     "linea-temporal.html",
-    "aprender.html",
-    "investigar.html",
-    "laboratorios.html",
-    "mi-aprendizaje.html",
-    "arquitectura.html",
 }
 
 NAV_PRINCIPAL = [
     ("index.html", "Inicio", "academy"),
-    ("explorar.html", "Explorar", "explorar"),
-    ("wiki.html", "Wiki", "wiki"),
-    ("genealogia.html", "Genealogía", "genealogia"),
-    ("conexiones.html", "Conexiones", "conexiones"),
-    ("linea-temporal.html", "Línea temporal", "temporal"),
     ("aprender.html", "Aprender", "aprender"),
     ("investigar.html", "Investigar", "investigar"),
-    ("laboratorios.html", "Laboratorios", "laboratorios"),
+    ("practicas.html", "Prácticas", "practicas"),
     ("mi-aprendizaje.html", "Mi aprendizaje", "mi-aprendizaje"),
 ]
 
@@ -852,9 +850,13 @@ def envolver_pagina(
     canonical_rel: str,
     cuerpo_html: str,
     activo: str = "",
+    robots: str = "index, follow",
+    canonical_override: str | None = None,
 ) -> str:
-    canonical = f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
-    if canonical_rel == "academy/index.html":
+    canonical = canonical_override or (
+        f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
+    )
+    if canonical_override is None and canonical_rel == "academy/index.html":
         canonical = f"{BASE_PUBLICA}/academy/"
     titulo_attr = html.escape(titulo, quote=True)
     descripcion_attr = html.escape(descripcion, quote=True)
@@ -875,7 +877,7 @@ def envolver_pagina(
 <meta name="description" content="{descripcion_attr}">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="{canonical_attr}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{html.escape(robots, quote=True)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DatherX">
 <meta property="og:locale" content="es_MX">
@@ -930,31 +932,30 @@ def envolver_pagina(
       <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
     </div>
     <div>
-      <h3>Conocimiento</h3>
+      <h2 class="pie-titulo">Conocimiento</h2>
       <ul>
-        <li><a href="explorar.html">Explorar artículos</a></li>
-        <li><a href="wiki.html">Wiki viva</a></li>
-        <li><a href="genealogia.html">Árbol genealógico</a></li>
-        <li><a href="conexiones.html">Mapa de conexiones</a></li>
-        <li><a href="linea-temporal.html">Línea temporal</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
         <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
       </ul>
     </div>
     <div>
-      <h3>Aprender e investigar</h3>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
       <ul>
-        <li><a href="aprender.html">Guía de aprendizaje</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
-        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
       </ul>
     </div>
     <div>
-      <h3>Academia y DatherX</h3>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -964,8 +965,8 @@ def envolver_pagina(
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas obligatorias y sin depender de inteligencia artificial. Algorithm-first, AI-optional. Tu futuro y tu recorrido pertenecen solo a ti.</p>
-      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
   </div>
@@ -986,189 +987,6 @@ def formatear_fuente(texto: str) -> str:
     pref = html.escape(texto[: m.start()].rstrip(" —-"))
     return f'{pref} — <a class="enlace" href="{html.escape(url, quote=True)}" rel="noopener noreferrer">{html.escape(url)}</a>'
 
-
-
-def render_conexiones(fichas: list[dict[str, Any]]) -> str:
-    mapa = {str(f["meta"].get("slug")): f for f in fichas}
-    # agrupar aristas por tipo
-    por_tipo: dict[str, list[dict[str, str]]] = {}
-    for f in fichas:
-        m = f["meta"]
-        origen_slug = str(m["slug"])
-        for rel in normalizar_relaciones(m):
-            tipo = rel["tipo"]
-            destino = rel["destino"]
-            por_tipo.setdefault(tipo, []).append({
-                "origen": origen_slug,
-                "destino": destino,
-                "origen_titulo": str(m["titulo"]),
-                "destino_titulo": str(mapa.get(destino, {}).get("meta", {}).get("titulo", destino)),
-            })
-    for tipo in por_tipo:
-        por_tipo[tipo].sort(key=lambda a: (a["origen_titulo"], a["destino_titulo"]))
-
-    # resumen
-    total_aristas = sum(len(v) for v in por_tipo.values())
-    total_nodos = len(fichas)
-    fecha_max_con = max((str(f["meta"].get("fecha_revision", "")) for f in fichas), default="")
-    tipos_orden = [t for t in TIPOS_RELACION.keys() if t in por_tipo]
-
-    tarjetas_tipo = []
-    toc_tipo = []
-    for tipo in tipos_orden:
-        items = por_tipo[tipo]
-        lis = []
-        for a in items:
-            lis.append(
-                f'<li><a class="enlace" href="{html.escape(a["origen"], quote=True)}.html">{html.escape(a["origen_titulo"])}</a>'
-                f' <span class="rel-flecha" aria-hidden="true">&rarr;</span> '
-                f'<a class="enlace" href="{html.escape(a["destino"], quote=True)}.html">{html.escape(a["destino_titulo"])}</a></li>'
-            )
-        ancla = f"tipo-{html.escape(tipo, quote=True)}"
-        nombre_tipo = html.escape(TIPOS_RELACION.get(tipo, tipo))
-        toc_tipo.append(f'<a class="badge" href="#{ancla}">{nombre_tipo} ({len(items)})</a>')
-        tarjetas_tipo.append(
-            f'<article class="tarjeta" id="{ancla}" data-tipo-rel="{html.escape(tipo, quote=True)}" style="padding:20px">'
-            f'<div class="tarjeta-top"><span class="badge oro">{nombre_tipo}</span>'
-            f'<span class="badge">{len(items)}</span></div>'
-            f'<ul class="lista-relaciones" style="margin-top:12px">{"".join(lis)}</ul>'
-            f'</article>'
-        )
-
-    # por disciplina
-    por_disc: dict[str, list[dict[str, Any]]] = {}
-    for f in fichas:
-        d = str(f["meta"].get("disciplina", ""))
-        por_disc.setdefault(d, []).append(f)
-    bloques_disc = [
-        tarjeta_disciplina(disc, len(por_disc[disc]))
-        for disc in sorted(por_disc.keys(), key=orden_disciplina)
-    ]
-
-    # cadenas de prerrequisitos (declaradas)
-    prereqs = [(a["origen"], a["destino"], a["origen_titulo"], a["destino_titulo"]) for a in por_tipo.get("prerrequisito", [])]
-    prereq_items = []
-    for o, d, ot, dt in prereqs:
-        prereq_items.append(
-            f'<li><a class="enlace" href="{html.escape(d, quote=True)}.html">{html.escape(dt)}</a>'
-            f' <span class="rel-flecha" aria-hidden="true">&rarr;</span> '
-            f'<span class="muted">antes de</span> '
-            f'<a class="enlace" href="{html.escape(o, quote=True)}.html">{html.escape(ot)}</a></li>'
-        )
-    prereq_bloque = ""
-    if prereq_items:
-        prereq_bloque = (
-            '<h2 id="cadenas" style="margin:28px 0 12px">Cadenas de prerrequisitos (declaradas)</h2>'
-            '<div class="tarjeta" style="padding:20px; margin-bottom:28px">'
-            '<p class="muted" style="margin-top:0">Calculado a partir de relaciones de tipo <code>prerrequisito</code>. '
-            'Significa: conviene leer la primera antes de la segunda. Es una guía, no un bloqueo.</p>'
-            '<ul class="lista-relaciones">' + "".join(prereq_items) + '</ul></div>'
-        )
-
-    # línea temporal por fecha de revisión
-    por_fecha = sorted(fichas, key=lambda f: (str(f["meta"].get("fecha_revision", "")), str(f["meta"].get("titulo", ""))), reverse=True)
-    items_fecha = []
-    for f in por_fecha:
-        m = f["meta"]
-        items_fecha.append(
-            f'<li><span class="muted">{html.escape(str(m.get("fecha_revision", "")))}</span> - '
-            f'<a class="enlace" href="{html.escape(str(m["slug"]), quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
-            f' <span class="muted">({html.escape(str(m.get("estado", "")))}, {html.escape(str(m.get("disciplina", "")))})</span></li>'
-        )
-    temporal_bloque = (
-        '<h2 id="linea-temporal" style="margin:28px 0 12px">Línea temporal (por fecha de revisión)</h2>'
-        '<div class="tarjeta" style="padding:20px; margin-bottom:28px">'
-        '<p class="muted" style="margin-top:0">Orden por <code>fecha_revision</code> declarada en cada ficha. '
-        'No es un historial completo de cambios (eso vive en git); es una vista rápida de qué se revisó más recientemente.</p>'
-        '<ul class="lista-relaciones">' + "".join(items_fecha) + '</ul></div>'
-    )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Grafo de conocimiento</div>
-    <h1>Conexiones entre artículos</h1>
-    <p>Vista generada a partir de las relaciones declaradas en cada artículo (<code>grafo.json</code> / <code>catalogo.json</code>).
-    No es un ranking ni una ruta obligatoria: muestra qué artículos se enlazan y con qué tipo de relación.
-    Funciona sin JavaScript. Para la jerarquía de prerrequisitos consulta la <a class="enlace" href="genealogia.html">vista genealógica</a>
-    y para las fechas la <a class="enlace" href="linea-temporal.html">línea temporal</a>.</p>
-    <nav class="subnav" aria-label="Secciones de conexiones">
-      <a href="#por-tipo">Por tipo de relación</a>
-      <a href="#por-disciplina">Por disciplina</a>
-      {'<a href="#cadenas">Prerrequisitos</a>' if prereq_items else ''}
-      <a href="#linea-temporal">Resumen temporal</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="linea-temporal.html">Línea temporal</a>
-    </nav>
-  </div>
-</section>
-
-<section>
-  <div class="env">
-    <div class="cuadricula" style="margin-bottom:22px">
-      <div class="tarjeta">
-        <div class="rotulo">Nodos (artículos)</div>
-        <p class="stat-num">{total_nodos}</p>
-      </div>
-      <div class="tarjeta">
-        <div class="rotulo">Relaciones</div>
-        <p class="stat-num">{total_aristas}</p>
-      </div>
-      <div class="tarjeta">
-        <div class="rotulo">Tipos usados</div>
-        <p class="stat-num">{len(tipos_orden)}</p>
-      </div>
-      <div class="tarjeta">
-        <div class="rotulo">Última revisión</div>
-        <p class="stat-num fecha">{html.escape(fecha_max_con)}</p>
-      </div>
-    </div>
-
-    <div class="nota" style="margin-bottom:22px">
-      <strong>Cómo leerlo.</strong> Cada relación tiene tipo (prerrequisito, fundamenta, analogía, evidencia, etc.).
-      Una flecha <span class="rel-flecha" aria-hidden="true">&rarr;</span> significa "el artículo de origen declara esta relación hacia el artículo destino".
-      Los tipos se validan con <code>python3 tools/genera-academy.py --check</code>.
-    </div>
-
-    {prereq_bloque}
-
-    <h2 id="por-tipo" style="margin:0 0 12px">Por tipo de relación</h2>
-    <div id="filtro-tipo-rel-wrap" class="controles controles-filtro oculto">
-      <label for="filtro-tipo-rel">Filtrar por tipo
-        <select id="filtro-tipo-rel">
-          <option value="">Todos los tipos</option>
-          {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_RELACION.get(t,t))}</option>' for t in tipos_orden)}
-        </select>
-      </label>
-      <label for="filtro-texto-rel" class="controles-busqueda">Buscar en las relaciones
-        <input id="filtro-texto-rel" type="search" autocomplete="off" placeholder="Ej. pulso, evidencia, kernel...">
-      </label>
-      <span id="conteo-tipo-rel" class="contador" aria-live="polite"></span>
-    </div>
-    <div class="filtros" style="margin-bottom:16px">{''.join(toc_tipo)}</div>
-    <div id="lista-tipos-rel" class="cuadricula-2" style="margin-bottom:28px">
-      {''.join(tarjetas_tipo)}
-    </div>
-    <p id="sin-resultados-rel" class="estado-vacio oculto" role="status">No hay relaciones que coincidan con ese filtro.</p>
-
-    <h2 id="por-disciplina" style="margin:28px 0 12px">Por disciplina</h2>
-    <div class="rejilla-disciplinas">
-      {''.join(bloques_disc)}
-    </div>
-
-    {temporal_bloque}
-
-    <p class="muted" style="margin-top:20px">Datos fuente: <a class="enlace" href="grafo.json">grafo.json</a> &middot; <a class="enlace" href="catalogo.json">catalogo.json</a>. Se regeneran con el generador; no se editan a mano.</p>
-  </div>
-</section>
-"""
-    return envolver_pagina(
-        titulo="Conexiones — DatherX Academia",
-        descripcion="Mapa de relaciones entre fichas de DatherX Academia, generado desde el grafo de conocimiento.",
-        canonical_rel="academy/conexiones.html",
-        cuerpo_html=cuerpo,
-        activo="conexiones",
-    )
 
 
 def _badges_meta(meta: dict[str, Any]) -> str:
@@ -1248,10 +1066,10 @@ def render_disciplina(nombre: str, fichas: list[dict[str, Any]]) -> str:
       <span class="badge oro">{len(de_esa)} {'ficha' if len(de_esa) == 1 else 'fichas'}</span>
       <span class="badge">Fuentes y límites declarados en cada ficha</span>
     </div>
-    <nav class="subnav" aria-label="Más formas de explorar">
-      <a href="explorar.html">Catálogo completo</a>
-      <a href="conexiones.html">Conexiones</a>
+    <nav class="subnav" aria-label="Más formas de aprender">
+      <a href="index.html#buscador">Buscar fichas</a>
       <a href="aprender.html">Aprender</a>
+      <a href="practicas.html">Prácticas</a>
     </nav>
   </div>
 </section>
@@ -1292,145 +1110,6 @@ def _opciones_disciplinas(disciplinas: list[str], con_todas: bool = True) -> str
     for d in disciplinas:
         partes.append(f'<option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>')
     return "".join(partes)
-
-
-def render_explorar(fichas: list[dict[str, Any]]) -> str:
-    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
-    tipos_usados = [t for t in TIPOS_VALIDOS if any(str(f["meta"]["tipo"]) == t for f in fichas)]
-    niveles_usados = [n for n in NIVELES_VALIDOS if any(str(f["meta"]["nivel"]) == n for f in fichas)]
-
-    tarjetas: list[str] = []
-    for f in sorted(fichas, key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"]))):
-        m = f["meta"]
-        slug = str(m["slug"])
-        texto = _texto_busqueda(m)
-        tarjetas.append(
-            f'<article class="tarjeta articulo-card" data-slug="{html.escape(slug, quote=True)}"'
-            f' data-disciplina="{html.escape(str(m["disciplina"]), quote=True)}"'
-            f' data-tipo="{html.escape(str(m["tipo"]), quote=True)}"'
-            f' data-nivel="{html.escape(str(m["nivel"]), quote=True)}"'
-            f' data-estado="{html.escape(str(m["estado"]), quote=True)}"'
-            f' data-texto="{html.escape(texto, quote=True)}">'
-            f'<div class="rotulo">{html.escape(str(m["disciplina"]))} · {html.escape(TIPOS_VALIDOS.get(str(m["tipo"]), str(m["tipo"])))}</div>'
-            f'<h3><a href="{html.escape(slug, quote=True)}.html">{html.escape(str(m["titulo"]))}</a></h3>'
-            f'<p>{html.escape(str(m["resumen"]))}</p>'
-            f'<div class="insignias">{_badges_meta(m)}</div>'
-            f'<span class="marca-local" data-slug="{html.escape(slug, quote=True)}"></span>'
-            f'<div class="pie-tarjeta"><span>{html.escape(str(m["tema"]))}</span>'
-            f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">Leer →</a></div>'
-            f'</article>'
-        )
-
-    # Índice de temas y fundamentos declarados, agrupado por letra inicial.
-    conceptos: dict[str, dict[str, Any]] = {}
-    for f in fichas:
-        m = f["meta"]
-        slug = str(m["slug"])
-        candidatos = [str(m.get("tema", ""))] + [str(x) for x in (m.get("fundamentos") or [])]
-        for texto in candidatos:
-            texto = texto.strip()
-            if not texto:
-                continue
-            clave = texto.casefold()
-            entrada = conceptos.setdefault(clave, {"texto": texto, "slugs": set()})
-            entrada["slugs"].add(slug)
-
-    grupos: dict[str, list[tuple[str, list[str]]]] = {}
-    for entrada in conceptos.values():
-        texto = str(entrada["texto"])
-        letra = unicodedata.normalize("NFD", texto[:1]).upper()
-        letra = "".join(c for c in letra if unicodedata.category(c) != "Mn") or "#"
-        if not letra.isalpha():
-            letra = "#"
-        grupos.setdefault(letra, []).append((texto, sorted(entrada["slugs"])))
-    for letra in grupos:
-        grupos[letra].sort(key=lambda x: x[0].casefold())
-
-    bloques_conceptos: list[str] = []
-    for letra in sorted(grupos):
-        items = []
-        for texto, slugs in grupos[letra]:
-            enlaces = ", ".join(
-                f'<a class="enlace" href="{html.escape(s, quote=True)}.html">{html.escape(str(next(f["meta"]["titulo"] for f in fichas if f["meta"]["slug"] == s)))}</a>'
-                for s in slugs
-            )
-            items.append(f'<li><span class="concepto-texto">{html.escape(texto)}</span> <span class="concepto-refs">{enlaces}</span></li>')
-        bloques_conceptos.append(
-            f'<div class="concepto-grupo"><h3>{html.escape(letra)}</h3><ul>{"".join(items)}</ul></div>'
-        )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Explorar</div>
-    <h1>Disciplinas, conceptos y temas</h1>
-    <p>Puedes entrar por una disciplina, por un concepto o por una pregunta. Los filtros funcionan en tu navegador y no envían nada a ningún servidor. Sin JavaScript, la lista completa sigue visible.</p>
-    <nav class="subnav" aria-label="Secciones de explorar">
-      <a href="#articulos">Artículos</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="wiki.html">Wiki</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="aprender.html">Aprender</a>
-    </nav>
-  </div>
-</section>
-
-<section id="articulos">
-  <div class="env">
-    <p class="titulo">Catálogo abierto</p>
-    <h2>Qué puedes explorar hoy</h2>
-    <p class="parrafo">{len(fichas)} artículos en {len(disciplinas)} disciplinas. Cada tarjeta declara tipo, nivel, estado y tema. No hay un orden obligatorio: elige por interés o por lo que necesites resolver.</p>
-
-    <div id="controles-explorar" class="controles oculto">
-      <label class="controles-busqueda">Buscar por título, tema o fundamento
-        <input id="filtro-explorar" type="search" autocomplete="off" placeholder="Ej. corazón, densidad, kernel, evidencia...">
-      </label>
-      <label>Disciplina
-        <select id="filtro-disciplina-explorar">{_opciones_disciplinas(disciplinas)}</select>
-      </label>
-      <label>Tipo
-        <select id="filtro-tipo-explorar">
-          <option value="">Todos los tipos</option>
-          {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_VALIDOS[t])}</option>' for t in tipos_usados)}
-        </select>
-      </label>
-      <label>Nivel
-        <select id="filtro-nivel-explorar">
-          <option value="">Todos los niveles</option>
-          {''.join(f'<option value="{html.escape(n, quote=True)}">{html.escape(NIVELES_VALIDOS[n])}</option>' for n in niveles_usados)}
-        </select>
-      </label>
-      <div id="contador-explorar" class="contador" aria-live="polite">{len(fichas)} artículos</div>
-      <button id="btn-limpiar-explorar" class="boton secundario chico" type="button">Limpiar filtros</button>
-      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para buscar; <kbd>Esc</kbd> limpia el texto.</span>
-    </div>
-
-    <p id="sin-resultados-explorar" class="estado-vacio oculto" role="status">No hay artículos que coincidan con esos filtros. Prueba con otra palabra o límpialos.</p>
-    <div id="lista-explorar" class="rejilla">
-      {''.join(tarjetas)}
-    </div>
-  </div>
-</section>
-
-<section id="conceptos">
-  <div class="env">
-    <p class="titulo">Índice de conceptos</p>
-    <h2>Temas y fundamentos declarados</h2>
-    <p class="parrafo">Este índice se construye con los campos <code>tema</code> y <code>fundamentos</code> de cada artículo. No es una ontología cerrada ni una lista de “conceptos oficiales”: es una forma de encontrar puntos de entrada y ver qué artículos comparten una idea.</p>
-    <div class="indice-conceptos">
-      {''.join(bloques_conceptos)}
-    </div>
-    <p class="muted" style="margin-top:20px">Datos derivados de las fichas Markdown. Se regeneran con <code>tools/genera-academy.py</code>.</p>
-  </div>
-</section>
-"""
-    return envolver_pagina(
-        titulo="Explorar — DatherX Academia",
-        descripcion="Explora artículos, disciplinas, temas y fundamentos de DatherX Academia con filtros locales y sin rastreo.",
-        canonical_rel="academy/explorar.html",
-        cuerpo_html=cuerpo,
-        activo="explorar",
-    )
 
 
 def construir_indice(fichas: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1475,50 +1154,148 @@ def construir_indice(fichas: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def render_wiki(fichas: list[dict[str, Any]]) -> str:
-    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
-    total_relaciones = sum(len(normalizar_relaciones(f["meta"])) for f in fichas)
-    total_fuentes = sum(len(f["meta"].get("fuentes") or []) for f in fichas)
-    fecha_max = max((str(f["meta"].get("fecha_revision", "")) for f in fichas), default="")
-    indice = construir_indice(fichas)
-
-    filas: list[str] = []
-    for f in sorted(
-        fichas,
-        key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"])),
-    ):
-        m = f["meta"]
-        slug = str(m["slug"])
-        rels_count = len(normalizar_relaciones(m))
-        fuentes_count = len(m.get("fuentes") or [])
-        filas.append(
-            f'<tr class="fila-wiki" data-slug="{html.escape(slug, quote=True)}"'
-            f' data-disciplina="{html.escape(str(m["disciplina"]), quote=True)}"'
-            f' data-tipo="{html.escape(str(m["tipo"]), quote=True)}"'
-            f' data-nivel="{html.escape(str(m["nivel"]), quote=True)}"'
-            f' data-estado="{html.escape(str(m["estado"]), quote=True)}"'
-            f' data-fecha="{html.escape(str(m["fecha_revision"]), quote=True)}"'
-            f' data-relaciones="{rels_count}"'
-            f' data-fuentes="{fuentes_count}"'
-            f' data-titulo="{html.escape(str(m["titulo"]), quote=True)}"'
-            f' data-texto="{html.escape(_texto_busqueda(m), quote=True)}">'
-            f'<td data-label="Artículo"><a class="enlace" href="{html.escape(slug, quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
-            f'<span class="wiki-resumen">{html.escape(str(m["resumen"]))}</span>'
-            f'<span class="marca-local" data-slug="{html.escape(slug, quote=True)}"></span></td>'
-            f'<td data-label="Disciplina">{html.escape(str(m["disciplina"]))}</td>'
-            f'<td data-label="Tipo">{html.escape(TIPOS_VALIDOS.get(str(m["tipo"]), str(m["tipo"])))}</td>'
-            f'<td data-label="Nivel">{html.escape(NIVELES_VALIDOS.get(str(m["nivel"]), str(m["nivel"])))}</td>'
-            f'<td data-label="Estado"><span class="badge estado-{html.escape(str(m["estado"]), quote=True)}">{html.escape(ESTADOS_VALIDOS.get(str(m["estado"]), str(m["estado"])))}</span></td>'
-            f'<td data-label="Relaciones">{rels_count} · {fuentes_count} fuentes</td>'
-            f'<td data-label="Revisión">{html.escape(str(m["fecha_revision"]))}</td>'
-            f'</tr>'
+def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
+    disciplinas = sorted({str(o["disciplina"]) for o in rutas["objetivos"]}, key=orden_disciplina)
+    opciones: list[str] = []
+    for disc in disciplinas:
+        objetivos = [o for o in rutas["objetivos"] if o["disciplina"] == disc]
+        opciones.append(
+            f'<optgroup label="{html.escape(disc, quote=True)}">'
+            + "".join(
+                f'<option value="{html.escape(str(o["slug"]), quote=True)}">{html.escape(str(o["titulo"]))}</option>'
+                for o in objetivos
+            )
+            + "</optgroup>"
         )
 
-    bloques_disc = [
-        tarjeta_disciplina(d, sum(1 for f in fichas if f["meta"]["disciplina"] == d))
-        for d in disciplinas
-    ]
+    rutas_disc: list[str] = []
+    for d in rutas["por_disciplina"]:
+        pasos = d["ruta_sugerida"]
+        lis = "".join(
+            f'<li><a class="enlace" href="{html.escape(str(p["slug"]), quote=True)}.html">{html.escape(str(p["titulo"]))}</a> '
+            f'<span class="muted">{html.escape(NIVELES_VALIDOS.get(str(p["nivel"]), str(p["nivel"])))} · {html.escape(ESTADOS_VALIDOS.get(str(p["estado"]), str(p["estado"])))}</span></li>'
+            for p in pasos
+        )
+        rutas_disc.append(
+            f'<details class="ruta-disciplina">'
+            f'<summary>{html.escape(str(d["disciplina"]))} <span class="badge">{len(pasos)} pasos</span></summary>'
+            f'<ol class="ruta-lista">{lis}</ol></details>'
+        )
 
+    raices = [o for o in rutas["objetivos"] if not o["prerrequisitos_directos"]]
+    raices_html = "".join(
+        f'<li><a class="enlace" href="{html.escape(str(o["slug"]), quote=True)}.html">{html.escape(str(o["titulo"]))}</a>'
+        f' <span class="muted">{html.escape(str(o["disciplina"]))}</span></li>'
+        for o in raices
+    )
+
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Aprender</div>
+    <h1>Una ruta calculada con lo que ya está declarado</h1>
+    <p>Elige un artículo que quieras comprender y Academia ordena sus prerrequisitos declarados. No adivina lo que sabes ni usa IA: solo recorre relaciones explícitas. La ruta es una guía, no una obligación ni una evaluación.</p>
+    <nav class="subnav" aria-label="Secciones de aprender">
+      <a href="#constructor">Ruta por objetivo</a>
+      <a href="#rutas-disciplina">Rutas por disciplina</a>
+      <a href="#desde-cero">Empezar desde cero</a>
+      <a href="#limites">Límites</a>
+    </nav>
+  </div>
+</section>
+
+<section id="constructor">
+  <div class="env">
+    <p class="titulo">Ruta por objetivo</p>
+    <h2>¿Qué quieres comprender?</h2>
+    <p class="parrafo">Elige un objetivo y la ruta se calcula al instante con sus prerrequisitos declarados. Verás el orden de lectura sugerido, con enlaces y una casilla para marcar lo que ya conoces. La elección y las marcas se guardan solo en este navegador.</p>
+
+    <div class="panel-ruta">
+      <div class="campo">
+        <label for="objetivo-ruta">Objetivo de aprendizaje</label>
+        <select id="objetivo-ruta" aria-describedby="ayuda-objetivo-ruta">
+          <option value="">Elige un artículo…</option>
+          {''.join(opciones)}
+        </select>
+        <p id="ayuda-objetivo-ruta" class="muted" style="margin:0;font-size:12px;line-height:1.5">La ruta aparece en cuanto eliges un artículo; no hace falta pulsar nada más. Para quitarla, elige «Elige un artículo…».</p>
+      </div>
+      <div class="acciones">
+        <label class="ruta-check oculto" id="wrap-ocultar-conocidos">
+          <input type="checkbox" id="ocultar-conocidos"> Ocultar lo que ya marqué como conocido
+        </label>
+      </div>
+      <p id="estado-ruta" class="estado-guardado" aria-live="polite"></p>
+      <div id="resultado-ruta" class="resultado-ruta oculto"></div>
+    </div>
+
+    <noscript>
+      <div class="nota" style="margin-top:18px">El selector interactivo necesita JavaScript. Abajo tienes las rutas por disciplina ya calculadas y visibles sin JavaScript.</div>
+    </noscript>
+  </div>
+</section>
+
+<section id="rutas-disciplina">
+  <div class="env">
+    <p class="titulo">Rutas por disciplina</p>
+    <h2>Un orden posible para cada área</h2>
+    <p class="parrafo">Cada ruta reúne los artículos de una disciplina y sus prerrequisitos, en orden topológico. Si un artículo aparece en varias rutas, es porque fundamenta más de un tema.</p>
+    <div class="rutas-disciplinas">
+      {''.join(rutas_disc)}
+    </div>
+  </div>
+</section>
+
+<section id="desde-cero">
+  <div class="env">
+    <p class="titulo">Empezar desde cero</p>
+    <h2>Artículos sin prerrequisitos declarados</h2>
+    <p class="parrafo">Puedes entrar por cualquiera de estos. No necesitas conocer DatherX ni programar. Si tu objetivo no está aquí, elige un artículo arriba para ver qué conviene leer antes.</p>
+    <div class="tarjeta" style="padding:20px">
+      <ul class="lista-relaciones">{raices_html}</ul>
+    </div>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="env">
+    <p class="titulo">Límites de esta guía</p>
+    <h2>Ordenar no es evaluar</h2>
+    <div class="nota">
+      La ruta usa solo los prerrequisitos declarados en las fichas: no mide comprensión, no emite certificados ni infiere lo que ya sabes. Los límites generales están en <a class="enlace" href="arquitectura.html">Arquitectura</a>. Para una pregunta abierta, ve a <a class="enlace" href="investigar.html">Investigar</a>; para probar algo, a <a class="enlace" href="practicas.html">Prácticas</a>.
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="datos-rutas">{_json_para_script(rutas)}</script>
+"""
+    return envolver_pagina(
+        titulo="Aprender — DatherX Academia",
+        descripcion="Guía de aprendizaje algorítmica de DatherX Academia: rutas calculadas con prerrequisitos declarados, sin IA y sin evaluación automática.",
+        canonical_rel="academy/aprender.html",
+        cuerpo_html=cuerpo,
+        activo="aprender",
+    )
+
+
+def render_investigar(fichas: list[dict[str, Any]]) -> str:
+    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
+    pasos = [
+        ("1", "Comprender la pregunta", "Reformúlala en una oración. ¿Qué quieres saber exactamente y para qué?"),
+        ("2", "Identificar el campo", "¿A qué disciplina o disciplinas pertenece? ¿Hay varias perspectivas?"),
+        ("3", "Determinar fundamentos", "¿Qué conceptos necesitas antes de entender una respuesta?"),
+        ("4", "Localizar fuentes", "Busca fuentes primarias, instituciones, documentación oficial o literatura revisada."),
+        ("5", "Evaluar autoridad y fecha", "¿Quién lo dice? ¿Cuándo? ¿Tiene método, revisión o evidencia reproducible?"),
+        ("6", "Contrastar explicaciones", "Compara al menos dos fuentes que no dependan de la misma."),
+        ("7", "Identificar acuerdos y contradicciones", "Anota qué se repite, qué choca y qué queda sin resolver."),
+        ("8", "Construir una explicación", "Escribe lo que sostienen las fuentes, separado de tu interpretación."),
+        ("9", "Registrar procedencia", "Guarda autor, título, fecha, URL y fecha de consulta."),
+        ("10", "Proponer o descartar", "Si hay evidencia suficiente, propón una ficha; si no, registra la laguna."),
+    ]
+    pasos_html = "".join(
+        f'<li><strong>{n}. {html.escape(t)}</strong><span>{html.escape(d)}</span></li>'
+        for n, t, d in pasos
+    )
+    indice = construir_indice(fichas)
     opciones_tipo = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_VALIDOS[t])}</option>'
         for t in TIPOS_VALIDOS
@@ -1538,94 +1315,33 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
     cuerpo = f"""
 <section class="cabecera-seccion">
   <div class="env">
-    <div class="rotulo">Wiki viva</div>
-    <h1>El conocimiento compartido, artículo por artículo</h1>
-    <p>La wiki reúne los artículos de Academia y conserva su identificador, procedencia, fuentes, límites, estado e historial. También es un espacio de trabajo: puedes investigar libremente en notas locales y transformar lo aprendido en un borrador con la estructura de un artículo.</p>
-    <nav class="subnav" aria-label="Secciones de la wiki">
-      <a href="#mesa-de-trabajo">Mesa de trabajo</a>
-      <a href="#indice">Índice completo</a>
-      <a href="#por-disciplina">Por disciplina</a>
-      <a href="#estados">Estados</a>
-      <a href="#procedencia">Procedencia e historial</a>
-      <a href="investigar.html">Investigar</a>
-      <a href="explorar.html">Explorar</a>
+    <div class="rotulo">Investigar</div>
+    <h1>De una pregunta a una explicación con fuentes</h1>
+    <p>Academia no finge que investigó ni inventa referencias. Aquí puedes ordenar una investigación real, guardar tus fuentes y distinguir lo que descubriste de lo que verificaste. La búsqueda y la verificación son pasos distintos.</p>
+    <nav class="subnav" aria-label="Secciones de investigar">
+      <a href="#proceso">Proceso</a>
+      <a href="#mesa-investigacion">Mesa de investigación</a>
+      <a href="#investigaciones-guardadas">Investigaciones guardadas</a>
+      <a href="#plantilla">Plantilla</a>
+      <a href="investigar-y-verificar.html">Método</a>
     </nav>
   </div>
 </section>
 
-<section>
+<section id="proceso">
   <div class="env">
-    <div class="cuadricula" style="margin-bottom:24px">
-      <div class="tarjeta"><div class="rotulo">Artículos</div><p class="stat-num">{len(fichas)}</p><p class="muted" style="margin:0">en {len(disciplinas)} disciplinas</p></div>
-      <div class="tarjeta"><div class="rotulo">Relaciones</div><p class="stat-num">{total_relaciones}</p><p class="muted" style="margin:0"><a class="enlace" href="conexiones.html">Ver el grafo</a></p></div>
-      <div class="tarjeta"><div class="rotulo">Fuentes</div><p class="stat-num">{total_fuentes}</p><p class="muted" style="margin:0">citadas en los artículos</p></div>
-      <div class="tarjeta"><div class="rotulo">Última revisión</div><p class="stat-num fecha">{html.escape(fecha_max)}</p><p class="muted" style="margin:0">según <code>fecha_revision</code></p></div>
-    </div>
-
-    <h2 id="indice">Índice completo</h2>
-    <p class="parrafo">Filtra por texto, disciplina, tipo, nivel o estado y ordena la tabla. La tabla se lee completa sin JavaScript; los controles solo ocultan o reordenan filas en tu navegador. Las marcas personales de progreso aparecen si guardaste un cuaderno local.</p>
-
-    <div id="controles-wiki" class="controles oculto">
-      <label class="controles-busqueda">Buscar en la wiki
-        <input id="filtro-wiki" type="search" autocomplete="off" placeholder="Ej. pulso, kernel, germinación, evidencia...">
-      </label>
-      <label>Disciplina
-        <select id="filtro-disciplina-wiki">{_opciones_disciplinas(disciplinas)}</select>
-      </label>
-      <label>Tipo
-        <select id="filtro-tipo-wiki">
-          <option value="">Todos los tipos</option>
-          {''.join(f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_VALIDOS[t])}</option>' for t in TIPOS_VALIDOS if any(str(f["meta"]["tipo"]) == t for f in fichas))}
-        </select>
-      </label>
-      <label>Estado
-        <select id="filtro-estado-wiki">
-          <option value="">Todos los estados</option>
-          {''.join(f'<option value="{html.escape(e, quote=True)}">{html.escape(ESTADOS_VALIDOS[e])}</option>' for e in ESTADOS_VALIDOS if any(str(f["meta"]["estado"]) == e for f in fichas))}
-        </select>
-      </label>
-      <label>Nivel
-        <select id="filtro-nivel-wiki">
-          <option value="">Todos los niveles</option>
-          {''.join(f'<option value="{html.escape(n, quote=True)}">{html.escape(NIVELES_VALIDOS[n])}</option>' for n in NIVELES_VALIDOS if any(str(f["meta"]["nivel"]) == n for f in fichas))}
-        </select>
-      </label>
-      <label>Ordenar
-        <select id="orden-wiki">
-          <option value="catalogo">Catálogo (disciplina y título)</option>
-          <option value="titulo">Título (A–Z)</option>
-          <option value="reciente">Revisión más reciente</option>
-          <option value="antigua">Revisión más antigua</option>
-          <option value="relaciones">Más relaciones</option>
-          <option value="fuentes">Más fuentes</option>
-        </select>
-      </label>
-      <div id="contador-wiki" class="contador" aria-live="polite">{len(fichas)} artículos</div>
-      <button id="btn-limpiar-wiki" class="boton secundario chico" type="button">Limpiar filtros</button>
-      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para buscar; <kbd>Esc</kbd> limpia el texto.</span>
-    </div>
-
-    <p id="sin-resultados-wiki" class="estado-vacio oculto" role="status">No hay artículos que coincidan con esos filtros. Prueba con otra palabra o límpialos. <button id="btn-investigar-tema-filtro" class="boton secundario chico" type="button">Investigar este tema</button></p>
-
-    <div class="tabla-env">
-      <table class="tabla-wiki">
-        <thead>
-          <tr><th>Artículo</th><th>Disciplina</th><th>Tipo</th><th>Nivel</th><th>Estado</th><th>Relaciones</th><th>Revisión</th></tr>
-        </thead>
-        <tbody>
-          {''.join(filas)}
-        </tbody>
-      </table>
-    </div>
-    <p class="muted" style="margin-top:10px">Datos: <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="indice.json">indice.json</a>.</p>
+    <p class="titulo">Proceso</p>
+    <h2>Diez pasos que no se saltan solos</h2>
+    <p class="parrafo">Una búsqueda no equivale a una verificación. Una hipótesis no equivale a un hecho. Una simulación no equivale a una experiencia real. Cuando no haya fuentes suficientes, el resultado correcto es «no lo sé todavía».</p>
+    <ol class="lista-pasos">{pasos_html}</ol>
   </div>
 </section>
 
-<section id="mesa-de-trabajo">
+<section id="mesa-investigacion">
   <div class="env">
-    <p class="titulo">Mesa de trabajo</p>
-    <h2>Investiga libremente y conviértelo en artículo</h2>
-    <p class="parrafo">La wiki no solo guarda artículos publicados: también sirve para pensar. Empieza por un tema que no esté documentado o por una nota libre; ordénalo con fuentes y límites, y conviértelo en un borrador con la estructura de <code>academy/plantilla.md</code>. Lo que no está en la wiki se registra como <strong>investigación local</strong> (descubierto, investigado, contrastado o verificado) y solo se convierte en borrador con estado <code>propuesta</code>. Todo se guarda en tu navegador y nada se publica automáticamente; solo se envía a un proveedor de IA si lo registras, marcas el consentimiento y pulsas el botón.</p>
+    <p class="titulo">Mesa de investigación</p>
+    <h2>Investiga, guarda fuentes y prepara un borrador</h2>
+    <p class="parrafo">Empieza por un tema que no esté documentado o por una pregunta propia; ordénalo con fuentes y límites, y conviértelo en un borrador con la estructura de <code>academy/plantilla.md</code>. Lo que no está en el catálogo se registra como <strong>investigación local</strong> (descubierto, investigado, contrastado o verificado) y solo se convierte en borrador con estado <code>propuesta</code>. Todo se guarda en tu navegador y nada se publica automáticamente; solo se envía a un proveedor de IA si lo registras, marcas el consentimiento y pulsas el botón.</p>
 
     <div class="pasos-wiki">
       <div class="paso-wiki">
@@ -1651,13 +1367,13 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
     </div>
 
     <div class="nota" style="margin-bottom:22px">
-      <strong>Sin JavaScript.</strong> El índice, las disciplinas, los estados y la procedencia siguen disponibles. La mesa de trabajo necesita JavaScript porque guarda investigaciones, notas y borradores en <code>localStorage</code>; no hay cuentas ni servidor.
+      <strong>Sin JavaScript.</strong> El proceso, la plantilla y el método se leen completos. La mesa necesita JavaScript porque guarda investigaciones, notas y borradores en <code>localStorage</code>; no hay cuentas ni servidor.
     </div>
 
     <div id="mesa-wiki" class="oculto">
       <div class="panel-mesa panel-tema" id="panel-tema-wiki">
         <h3>Investigar un tema</h3>
-        <p class="ayuda-mesa">Primero se busca en el <a class="enlace" href="indice.json">índice local</a> generado en compilación. Si el tema no está documentado, se inicia una investigación local con los pasos de <a class="enlace" href="investigar.html">Investigar</a>; al final puedes convertirla en un borrador con estado <code>propuesta</code>. No busca en internet ni inventa fuentes: las fuentes las aportas y contrastas tú.</p>
+        <p class="ayuda-mesa">Primero se busca en el <a class="enlace" href="indice.json">índice local</a> generado en compilación. Si el tema no está documentado, se inicia una investigación local con los pasos de arriba; al final puedes convertirla en un borrador con estado <code>propuesta</code>. No busca en internet ni inventa fuentes: las fuentes las aportas y contrastas tú.</p>
         <form id="form-tema-wiki" class="formulario formulario-compacto" autocomplete="off">
           <div class="form-fila">
             <div class="campo">
@@ -1670,7 +1386,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
             </div>
           </div>
           <div class="acciones">
-            <button id="btn-buscar-tema" class="boton chico" type="submit">Buscar en la wiki</button>
+            <button id="btn-buscar-tema" class="boton chico" type="submit">Buscar en el catálogo</button>
             <button id="btn-crear-investigacion-tema" class="boton secundario chico" type="button" disabled>Crear investigación local</button>
           </div>
           <p id="estado-tema-wiki" class="estado-guardado" aria-live="polite"></p>
@@ -1807,7 +1523,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
 
           <div class="panel-mesa">
             <h3>Partir de una investigación</h3>
-            <p class="ayuda-mesa">Si registraste una investigación en <a class="enlace" href="investigar.html">Investigar</a>, puedes cargarla como borrador con su pregunta, fuentes y conclusiones.</p>
+            <p class="ayuda-mesa">Si registraste una investigación en la mesa, puedes cargarla como borrador con su pregunta, fuentes y conclusiones.</p>
             <div class="campo">
               <label for="importar-investigacion">Investigación guardada</label>
               <select id="importar-investigacion">
@@ -1816,7 +1532,7 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
             </div>
             <div class="acciones">
               <button id="btn-importar-investigacion" class="boton secundario chico" type="button" disabled>Cargar en el borrador</button>
-              <a class="boton secundario chico" href="investigar.html">Ir a Investigar</a>
+              <a class="boton secundario chico" href="#investigaciones-guardadas">Ver investigaciones guardadas</a>
             </div>
             <p id="estado-importar-wiki" class="estado-guardado" aria-live="polite"></p>
           </div>
@@ -1932,14 +1648,13 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
 
           <div class="panel-mesa">
             <h3>Vista previa y salida</h3>
-            <p class="ayuda-mesa">Así se vería el archivo <code>.md</code> para la wiki. Revísalo antes de proponerlo en el repositorio.</p>
+            <p class="ayuda-mesa">Así se vería el archivo <code>.md</code> para la wiki de artículos. Revísalo antes de proponerlo en el repositorio.</p>
             <label class="etiqueta-campo" for="preview-borrador">Markdown generado</label>
             <textarea id="preview-borrador" class="preview-markdown" rows="15" readonly aria-live="polite"></textarea>
             <p id="avisos-borrador" class="estado-guardado" role="status" aria-live="polite"></p>
             <div class="acciones">
               <button id="btn-copiar-borrador" class="boton secundario chico" type="button">Copiar Markdown</button>
               <button id="btn-descargar-borrador" class="boton secundario chico" type="button">Descargar .md</button>
-              <button id="btn-exportar-wiki" class="boton secundario chico" type="button">Exportar notas y borradores (JSON)</button>
             </div>
             <p class="estado-guardado">Para publicar: copia el archivo en <code>academy/fichas/&lt;carpeta&gt;/</code>, ejecuta <code>python3 tools/genera-academy.py --check</code> y propón el cambio por Git. Nada de esto se envía ni se publica desde esta página.</p>
           </div>
@@ -1956,619 +1671,11 @@ def render_wiki(fichas: list[dict[str, Any]]) -> str:
   </div>
 </section>
 
-<section id="por-disciplina">
+<section id="investigaciones-guardadas">
   <div class="env">
-    <p class="titulo">Por disciplina</p>
-    <h2>El mismo conocimiento, agrupado para explorar</h2>
-    <div class="rejilla-disciplinas">
-      {''.join(bloques_disc)}
-    </div>
-  </div>
-</section>
-
-<section id="estados">
-  <div class="env">
-    <p class="titulo">Estados y confianza</p>
-    <h2>No todo lo que está escrito está verificado</h2>
-    <div class="dos">
-      <div class="bloque">
-        <div class="rotulo">Qué significa cada estado</div>
-        <ul>
-          <li><strong>Verificado:</strong> contrastado con fuentes externas o con una comprobación reproducible.</li>
-          <li><strong>Experiencia registrada:</strong> ocurrió en el desarrollo de DatherX, con contexto y evidencia.</li>
-          <li><strong>Simulación:</strong> escenario construido para practicar; no es un resultado real.</li>
-          <li><strong>Propuesta:</strong> idea todavía no implementada ni comprobada.</li>
-        </ul>
-      </div>
-      <div class="bloque oro">
-        <div class="rotulo">Regla de lectura</div>
-        <p>Un estado no es una medalla: es una advertencia sobre cuánto puedes confiar en lo que lees. Si una afirmación no tiene fuente, trátala como pregunta pendiente. Si una simulación se presenta como experiencia, es un error.</p>
-        <p style="margin:14px 0 0"><a class="enlace" href="investigar-y-verificar.html">Cómo investigar y verificar →</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="procedencia">
-  <div class="env">
-    <p class="titulo">Procedencia e historial</p>
-    <h2>De dónde sale cada artículo y cómo cambia</h2>
-    <p class="parrafo">Cada artículo declara su archivo fuente, su fecha de revisión, sus fuentes y sus límites. El historial completo vive en Git: puedes ver quién cambió qué, cuándo y con qué justificación. La wiki no sustituye al repositorio; lo hace legible.</p>
-    <div class="dos">
-      <div class="bloque">
-        <h3>Qué conserva un artículo</h3>
-        <ul>
-          <li>Identificador estable y slug.</li>
-          <li>Título, resumen, disciplina, tema y nivel.</li>
-          <li>Prerrequisitos, fundamentos, fuentes y límites.</li>
-          <li>Relaciones tipadas con otros artículos.</li>
-          <li>Estado de verificación y fecha de revisión.</li>
-          <li>Enlace al archivo fuente y a su historial de cambios.</li>
-        </ul>
-      </div>
-      <div class="bloque">
-        <h3>Cómo se mantiene</h3>
-        <ul>
-          <li>El Markdown es la fuente; el HTML se genera y no se edita a mano.</li>
-          <li><code>tools/genera-academy.py --check</code> valida metadatos, enlaces, ciclos y seguridad.</li>
-          <li>Los datos derivados (<code>catalogo.json</code>, <code>grafo.json</code>, <code>rutas.json</code>, <code>experiencias.json</code>) se reconstruyen desde las fichas.</li>
-          <li>Los cambios se publican por Git y quedan auditables.</li>
-        </ul>
-        <p style="margin:14px 0 0"><a class="enlace" href="arquitectura.html">Arquitectura y limitaciones →</a></p>
-      </div>
-    </div>
-    <div class="nota" style="margin-top:20px">
-      <strong>De la nota al artículo publicado.</strong> La mesa de trabajo de arriba genera un borrador compatible con la plantilla. Para publicarlo, revisa <a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/plantilla.md" rel="noopener noreferrer">academy/plantilla.md</a> y <a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/esquema.md" rel="noopener noreferrer">academy/esquema.md</a>, valida con el generador y propón el cambio en el repositorio; esta página no publica ni envía tus borradores locales.
-    </div>
-  </div>
-</section>
-"""
-    return envolver_pagina(
-        titulo="Wiki — DatherX Academia",
-        descripcion="Wiki viva de DatherX Academia: artículos con procedencia, fuentes, límites, estado e historial, mesa de trabajo local para investigar y generar borradores de artículo.",
-        canonical_rel="academy/wiki.html",
-        cuerpo_html=cuerpo,
-        activo="wiki",
-    )
-
-def render_genealogia(fichas: list[dict[str, Any]]) -> str:
-    mapa_meta = {str(f["meta"]["slug"]): f["meta"] for f in fichas}
-    requiere = calcular_requiere(mapa_meta)
-    dependientes: dict[str, list[str]] = {}
-    for slug, deps in requiere.items():
-        for dep in deps:
-            dependientes.setdefault(dep, []).append(slug)
-
-    disciplinas = sorted({str(m["disciplina"]) for m in mapa_meta.values()}, key=orden_disciplina)
-    raices = [s for s in mapa_meta if not requiere.get(s)]
-    total_aristas = sum(len(v) for v in requiere.values())
-    cruces: list[tuple[str, str]] = []
-    for slug, deps in requiere.items():
-        for dep in deps:
-            if str(mapa_meta[dep]["disciplina"]) != str(mapa_meta[slug]["disciplina"]):
-                cruces.append((dep, slug))
-
-    def nombre(slug: str) -> str:
-        return str(mapa_meta.get(slug, {}).get("titulo", slug))
-
-    def enlace(slug: str) -> str:
-        return (
-            f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">'
-            f'{html.escape(nombre(slug))}</a>'
-        )
-
-    def nodo(slug: str, disciplina: str, camino: tuple[str, ...]) -> str:
-        m = mapa_meta[slug]
-        reqs = sorted(requiere.get(slug, set()))
-        reqs_html = ""
-        if reqs:
-            reqs_html = (
-                '<span class="arbol-req">requiere antes: '
-                + ", ".join(enlace(r) for r in reqs)
-                + "</span>"
-            )
-        hijos = [
-            s for s in dependientes.get(slug, [])
-            if s in mapa_meta
-            and str(mapa_meta[s]["disciplina"]) == disciplina
-            and s not in camino
-        ]
-        hijos.sort(key=lambda s: (str(mapa_meta[s]["nivel"]), nombre(s)))
-        hijos_html = ""
-        if hijos:
-            hijos_html = "<ul>" + "".join(nodo(h, disciplina, camino + (slug,)) for h in hijos) + "</ul>"
-        nivel = NIVELES_VALIDOS.get(str(m["nivel"]), str(m["nivel"]))
-        estado = ESTADOS_VALIDOS.get(str(m["estado"]), str(m["estado"]))
-        return (
-            f'<li><span class="arbol-nodo">{enlace(slug)} '
-            f'<span class="muted">{html.escape(nivel)} · {html.escape(estado)}</span></span>'
-            f'{reqs_html}{hijos_html}</li>'
-        )
-
-    bloques: list[str] = []
-    for disc in disciplinas:
-        slugs_disc = [s for s, m in mapa_meta.items() if str(m["disciplina"]) == disc]
-        roots = [
-            s for s in slugs_disc
-            if not any(dep in mapa_meta and str(mapa_meta[dep]["disciplina"]) == disc for dep in requiere.get(s, set()))
-        ]
-        if not roots:
-            roots = slugs_disc
-        roots.sort(key=lambda s: (str(mapa_meta[s]["nivel"]), nombre(s)))
-        arbol = "<ul class=\"arbol\">" + "".join(nodo(r, disc, ()) for r in roots) + "</ul>"
-        n_raices = len([s for s in slugs_disc if not requiere.get(s)])
-        bloques.append(
-            f'<div class="bloque-arbol">'
-            f'<div class="arbol-cabeza"><h3>{html.escape(disc)}</h3>'
-            f'<span class="badge">{len(slugs_disc)} artículos · {n_raices} raíces</span></div>'
-            f'{arbol}</div>'
-        )
-
-    cruces_html = ""
-    if cruces:
-        items = []
-        for dep, slug in sorted(cruces, key=lambda x: (nombre(x[0]), nombre(x[1]))):
-            items.append(
-                f'<li>{enlace(dep)} <span class="muted">({html.escape(str(mapa_meta[dep]["disciplina"]))})</span>'
-                f' <span class="rel-flecha" aria-hidden="true">&rarr;</span> antes de '
-                f'{enlace(slug)} <span class="muted">({html.escape(str(mapa_meta[slug]["disciplina"]))})</span></li>'
-            )
-        cruces_html = (
-            '<h2 id="cruces" style="margin:30px 0 12px">Cruces entre disciplinas</h2>'
-            '<div class="tarjeta" style="padding:20px">'
-            '<p class="muted" style="margin-top:0">Prerrequisitos declarados entre artículos de disciplinas distintas. '
-            'No significan que una disciplina “nazca” de la otra: solo que un artículo pide leer antes otro.</p>'
-            f'<ul class="lista-relaciones">{"".join(items)}</ul></div>'
-        )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Genealogía</div>
-    <h1>Raíces, ramas y descendientes del conocimiento</h1>
-    <p>Esta vista recorre los prerrequisitos declarados en los artículos. No inventa un origen histórico ni una jerarquía única: muestra de qué depende cada explicación y qué otras explicaciones se apoyan en ella. Un artículo puede aparecer bajo más de un fundamento si declara varios prerrequisitos.</p>
-    <nav class="subnav" aria-label="Secciones de genealogía">
-      <a href="#raices">Raíces</a>
-      <a href="#ramas">Ramas por disciplina</a>
-      <a href="#cruces">Cruces entre disciplinas</a>
-      <a href="conexiones.html">Conexiones</a>
-      <a href="linea-temporal.html">Línea temporal</a>
-    </nav>
-  </div>
-</section>
-
-<section>
-  <div class="env">
-    <div class="cuadricula" style="margin-bottom:24px">
-      <div class="tarjeta"><div class="rotulo">Artículos</div><p class="stat-num">{len(fichas)}</p></div>
-      <div class="tarjeta"><div class="rotulo">Raíces sin prerrequisitos</div><p class="stat-num">{len(raices)}</p></div>
-      <div class="tarjeta"><div class="rotulo">Prerrequisitos declarados</div><p class="stat-num">{total_aristas}</p></div>
-      <div class="tarjeta"><div class="rotulo">Cruces entre disciplinas</div><p class="stat-num">{len(cruces)}</p></div>
-    </div>
-
-    <div class="nota" style="margin-bottom:24px">
-      <strong>Cómo leerlo.</strong> Una flecha significa «se declara como prerrequisito»: conviene leer lo que está a la izquierda antes de lo que está a la derecha.
-      Es una guía de orden, no un bloqueo ni una evaluación. Los ciclos se detectan y se rechazan al generar el sitio.
-    </div>
-
-    <h2 id="raices" style="margin:0 0 12px">Raíces: se puede empezar aquí</h2>
-    <p class="parrafo">Artículos que no declaran ningún prerrequisito. No significa que sean fáciles ni que lo cubran todo: significa que su lectura no exige otro artículo de Academia.</p>
-    <div class="rejilla">
-      {''.join(f'<article class="tarjeta"><div class="rotulo">{html.escape(str(mapa_meta[s]["disciplina"]))}</div><h3><a href="{html.escape(s, quote=True)}.html">{html.escape(nombre(s))}</a></h3><p>{html.escape(str(mapa_meta[s]["resumen"]))}</p><div class="pie-tarjeta"><span>{html.escape(NIVELES_VALIDOS.get(str(mapa_meta[s]["nivel"]), str(mapa_meta[s]["nivel"])))}</span><a class="enlace" href="{html.escape(s, quote=True)}.html">Empezar →</a></div></article>' for s in sorted(raices, key=lambda x: (orden_disciplina(str(mapa_meta[x]["disciplina"])), nombre(x))))}
-    </div>
-  </div>
-</section>
-
-<section id="ramas">
-  <div class="env">
-    <p class="titulo">Ramas por disciplina</p>
-    <h2>Qué se apoya en qué</h2>
-    <p class="parrafo">Cada árbol parte de las raíces de una disciplina y baja por los artículos que las declaran como prerrequisito. Los enlaces «requiere antes» muestran dependencias que pueden venir de otra disciplina.</p>
-    <div class="arboles">
-      {''.join(bloques)}
-    </div>
-    {cruces_html}
-  </div>
-</section>
-"""
-    return envolver_pagina(
-        titulo="Genealogía — DatherX Academia",
-        descripcion="Árbol genealógico del conocimiento de DatherX Academia: raíces, ramas, descendientes y cruces entre disciplinas basados en prerrequisitos declarados.",
-        canonical_rel="academy/genealogia.html",
-        cuerpo_html=cuerpo,
-        activo="genealogia",
-    )
-
-
-def render_linea_temporal(fichas: list[dict[str, Any]]) -> str:
-    meses = {
-        "01": "enero", "02": "febrero", "03": "marzo", "04": "abril",
-        "05": "mayo", "06": "junio", "07": "julio", "08": "agosto",
-        "09": "septiembre", "10": "octubre", "11": "noviembre", "12": "diciembre",
-    }
-    por_anio: dict[str, dict[str, list[dict[str, Any]]]] = {}
-    for f in fichas:
-        m = f["meta"]
-        fecha = str(m.get("fecha_revision", ""))
-        anio = fecha[:4] if len(fecha) >= 4 else "sin fecha"
-        mes = fecha[5:7] if len(fecha) >= 7 else "00"
-        por_anio.setdefault(anio, {}).setdefault(mes, []).append(f)
-
-    bloques: list[str] = []
-    for anio in sorted(por_anio, reverse=True):
-        meses_html: list[str] = []
-        for mes in sorted(por_anio[anio], reverse=True):
-            fs = sorted(por_anio[anio][mes], key=lambda x: (str(x["meta"].get("fecha_revision", "")), str(x["meta"]["titulo"])), reverse=True)
-            items = []
-            for f in fs:
-                m = f["meta"]
-                slug = str(m["slug"])
-                ruta_rel = f["archivo"].relative_to(RAIZ).as_posix()
-                items.append(
-                    f'<li class="lt-item">'
-                    f'<div class="lt-fecha">{html.escape(str(m.get("fecha_revision", ""))[8:10] or "—")}</div>'
-                    f'<div class="lt-cuerpo">'
-                    f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">{html.escape(str(m["titulo"]))}</a>'
-                    f'<div class="lt-meta">{html.escape(str(m["disciplina"]))} · {html.escape(TIPOS_VALIDOS.get(str(m["tipo"]), str(m["tipo"])))} · '
-                    f'<span class="badge estado-{html.escape(str(m["estado"]), quote=True)}">{html.escape(ESTADOS_VALIDOS.get(str(m["estado"]), str(m["estado"])))}</span></div>'
-                    f'<div class="lt-meta"><a class="enlace" href="https://github.com/datherx/datherx/commits/main/{html.escape(ruta_rel, quote=True)}" rel="noopener noreferrer">Historial en Git</a></div>'
-                    f'</div></li>'
-                )
-            nombre_mes = meses.get(mes, "sin mes")
-            meses_html.append(
-                f'<div class="lt-mes"><h3>{html.escape(nombre_mes.capitalize())}</h3><ul class="lt-lista">{"".join(items)}</ul></div>'
-            )
-        bloques.append(
-            f'<div class="lt-anio"><h2>{html.escape(anio)}</h2>{"".join(meses_html)}</div>'
-        )
-
-    por_estado: dict[str, int] = {}
-    for f in fichas:
-        e = str(f["meta"]["estado"])
-        por_estado[e] = por_estado.get(e, 0) + 1
-    chips = " ".join(
-        f'<span class="badge estado-{html.escape(k, quote=True)}">{html.escape(ESTADOS_VALIDOS.get(k, k))}: {v}</span>'
-        for k, v in sorted(por_estado.items())
-    )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Línea temporal</div>
-    <h1>Cómo cambia el conocimiento</h1>
-    <p>Esta línea muestra la fecha de revisión declarada por cada artículo, no todo el historial. El detalle de cada cambio vive en Git. Sirve para ver qué se revisó recientemente y qué puede estar desactualizado.</p>
-    <nav class="subnav" aria-label="Secciones de la línea temporal">
-      <a href="#linea">Recorrido por fecha</a>
-      <a href="#como-leer">Cómo leer las fechas</a>
-      <a href="genealogia.html">Genealogía</a>
-      <a href="conexiones.html">Conexiones</a>
-    </nav>
-  </div>
-</section>
-
-<section id="linea">
-  <div class="env">
-    <div class="insignias" style="margin-bottom:24px">
-      <span class="badge oro">{len(fichas)} artículos</span>
-      {chips}
-    </div>
-    <div class="linea-tiempo">
-      {''.join(bloques)}
-    </div>
-  </div>
-</section>
-
-<section id="como-leer">
-  <div class="env">
-    <p class="titulo">Cómo leer las fechas</p>
-    <h2>Una fecha de revisión no es una garantía de actualidad</h2>
-    <div class="dos">
-      <div class="bloque">
-        <h3>Qué significa</h3>
-        <ul>
-          <li><code>fecha_revision</code> indica cuándo se revisó el artículo por última vez.</li>
-          <li>Un artículo puede ser antiguo y seguir siendo correcto; otro puede ser reciente y contener un error.</li>
-          <li>La fecha no sustituye la lectura de fuentes, límites y estado de verificación.</li>
-          <li>El historial de Git muestra los cambios reales, no solo la última fecha declarada.</li>
-        </ul>
-      </div>
-      <div class="bloque oro">
-        <h3>Qué no significa</h3>
-        <ul>
-          <li>No es una certificación de calidad.</li>
-          <li>No indica que el tema esté “terminado”.</li>
-          <li>No ordena qué debes aprender primero: para eso está la <a class="enlace" href="genealogia.html">genealogía</a>.</li>
-          <li>No reemplaza una investigación cuando necesitas información actual.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-"""
-    return envolver_pagina(
-        titulo="Línea temporal — DatherX Academia",
-        descripcion="Evolución y fechas de revisión de los artículos de DatherX Academia, con enlace al historial de Git de cada artículo.",
-        canonical_rel="academy/linea-temporal.html",
-        cuerpo_html=cuerpo,
-        activo="temporal",
-    )
-
-
-def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
-    disciplinas = sorted({str(o["disciplina"]) for o in rutas["objetivos"]}, key=orden_disciplina)
-    opciones: list[str] = []
-    for disc in disciplinas:
-        objetivos = [o for o in rutas["objetivos"] if o["disciplina"] == disc]
-        opciones.append(
-            f'<optgroup label="{html.escape(disc, quote=True)}">'
-            + "".join(
-                f'<option value="{html.escape(str(o["slug"]), quote=True)}">{html.escape(str(o["titulo"]))}</option>'
-                for o in objetivos
-            )
-            + "</optgroup>"
-        )
-
-    rutas_disc: list[str] = []
-    for d in rutas["por_disciplina"]:
-        pasos = d["ruta_sugerida"]
-        lis = "".join(
-            f'<li><a class="enlace" href="{html.escape(str(p["slug"]), quote=True)}.html">{html.escape(str(p["titulo"]))}</a> '
-            f'<span class="muted">{html.escape(NIVELES_VALIDOS.get(str(p["nivel"]), str(p["nivel"])))} · {html.escape(ESTADOS_VALIDOS.get(str(p["estado"]), str(p["estado"])))}</span></li>'
-            for p in pasos
-        )
-        rutas_disc.append(
-            f'<details class="ruta-disciplina">'
-            f'<summary>{html.escape(str(d["disciplina"]))} <span class="badge">{len(pasos)} pasos</span></summary>'
-            f'<ol class="ruta-lista">{lis}</ol></details>'
-        )
-
-    raices = [o for o in rutas["objetivos"] if not o["prerrequisitos_directos"]]
-    raices_html = "".join(
-        f'<li><a class="enlace" href="{html.escape(str(o["slug"]), quote=True)}.html">{html.escape(str(o["titulo"]))}</a>'
-        f' <span class="muted">{html.escape(str(o["disciplina"]))}</span></li>'
-        for o in raices
-    )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Aprender</div>
-    <h1>Una ruta calculada con lo que ya está declarado</h1>
-    <p>Elige un artículo que quieras comprender y Academia ordena sus prerrequisitos declarados. No adivina lo que sabes ni usa IA: solo recorre relaciones explícitas. La ruta es una guía, no una obligación ni una evaluación.</p>
-    <nav class="subnav" aria-label="Secciones de aprender">
-      <a href="#constructor">Ruta por objetivo</a>
-      <a href="#rutas-disciplina">Rutas por disciplina</a>
-      <a href="#desde-cero">Empezar desde cero</a>
-      <a href="#limites">Límites</a>
-    </nav>
-  </div>
-</section>
-
-<section id="constructor">
-  <div class="env">
-    <p class="titulo">Ruta por objetivo</p>
-    <h2>¿Qué quieres comprender?</h2>
-    <p class="parrafo">Elige un objetivo y la ruta se calcula al instante con sus prerrequisitos declarados. Verás el orden de lectura sugerido, con enlaces y una casilla para marcar lo que ya conoces. La elección y las marcas se guardan solo en este navegador.</p>
-
-    <div class="panel-ruta">
-      <div class="campo">
-        <label for="objetivo-ruta">Objetivo de aprendizaje</label>
-        <select id="objetivo-ruta" aria-describedby="ayuda-objetivo-ruta">
-          <option value="">Elige un artículo…</option>
-          {''.join(opciones)}
-        </select>
-        <p id="ayuda-objetivo-ruta" class="muted" style="margin:0;font-size:12px;line-height:1.5">La ruta aparece en cuanto eliges un artículo; no hace falta pulsar nada más. Para quitarla, elige «Elige un artículo…».</p>
-      </div>
-      <div class="acciones">
-        <label class="ruta-check oculto" id="wrap-ocultar-conocidos">
-          <input type="checkbox" id="ocultar-conocidos"> Ocultar lo que ya marqué como conocido
-        </label>
-      </div>
-      <p id="estado-ruta" class="estado-guardado" aria-live="polite"></p>
-      <div id="resultado-ruta" class="resultado-ruta oculto"></div>
-    </div>
-
-    <noscript>
-      <div class="nota" style="margin-top:18px">El selector interactivo necesita JavaScript. Abajo tienes las rutas por disciplina ya calculadas y visibles sin JavaScript.</div>
-    </noscript>
-  </div>
-</section>
-
-<section id="rutas-disciplina">
-  <div class="env">
-    <p class="titulo">Rutas por disciplina</p>
-    <h2>Un orden posible para cada área</h2>
-    <p class="parrafo">Cada ruta reúne los artículos de una disciplina y sus prerrequisitos, en orden topológico. Si un artículo aparece en varias rutas, es porque fundamenta más de un tema.</p>
-    <div class="rutas-disciplinas">
-      {''.join(rutas_disc)}
-    </div>
-  </div>
-</section>
-
-<section id="desde-cero">
-  <div class="env">
-    <p class="titulo">Empezar desde cero</p>
-    <h2>Artículos sin prerrequisitos declarados</h2>
-    <p class="parrafo">Puedes entrar por cualquiera de estos. No necesitas conocer DatherX ni programar. Si tu objetivo no está aquí, elige un artículo arriba para ver qué conviene leer antes.</p>
-    <div class="tarjeta" style="padding:20px">
-      <ul class="lista-relaciones">{raices_html}</ul>
-    </div>
-  </div>
-</section>
-
-<section id="limites">
-  <div class="env">
-    <p class="titulo">Límites de esta guía</p>
-    <h2>Ordenar no es evaluar</h2>
-    <div class="dos">
-      <div class="bloque">
-        <h3>Lo que sí hace</h3>
-        <ul>
-          <li>Detecta prerrequisitos declarados entre artículos.</li>
-          <li>Construye un orden de lectura reproducible.</li>
-          <li>Señala qué artículos son raíces y cuáles dependen de otros.</li>
-          <li>Guarda tus marcas de «ya lo sé» solo en tu navegador.</li>
-        </ul>
-      </div>
-      <div class="bloque oro">
-        <h3>Lo que no hace</h3>
-        <ul>
-          <li>No mide tu comprensión ni emite certificados.</li>
-          <li>No infiere conocimientos previos: solo usa lo que declara el grafo.</li>
-          <li>No decide por ti qué aprender ni qué futuro construir.</li>
-          <li>No sustituye una investigación, una práctica ni una fuente externa.</li>
-        </ul>
-        <p style="margin:14px 0 0"><a class="enlace" href="investigar.html">Investigar una pregunta →</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script type="application/json" id="datos-rutas">{_json_para_script(rutas)}</script>
-"""
-    return envolver_pagina(
-        titulo="Aprender — DatherX Academia",
-        descripcion="Guía de aprendizaje algorítmica de DatherX Academia: rutas calculadas con prerrequisitos declarados, sin IA y sin evaluación automática.",
-        canonical_rel="academy/aprender.html",
-        cuerpo_html=cuerpo,
-        activo="aprender",
-    )
-
-
-def render_investigar(fichas: list[dict[str, Any]]) -> str:
-    disciplinas = sorted({str(f["meta"]["disciplina"]) for f in fichas}, key=orden_disciplina)
-    pasos = [
-        ("1", "Comprender la pregunta", "Reformúlala en una oración. ¿Qué quieres saber exactamente y para qué?"),
-        ("2", "Identificar el campo", "¿A qué disciplina o disciplinas pertenece? ¿Hay varias perspectivas?"),
-        ("3", "Determinar fundamentos", "¿Qué conceptos necesitas antes de entender una respuesta?"),
-        ("4", "Localizar fuentes", "Busca fuentes primarias, instituciones, documentación oficial o literatura revisada."),
-        ("5", "Evaluar autoridad y fecha", "¿Quién lo dice? ¿Cuándo? ¿Tiene método, revisión o evidencia reproducible?"),
-        ("6", "Contrastar explicaciones", "Compara al menos dos fuentes que no dependan de la misma."),
-        ("7", "Identificar acuerdos y contradicciones", "Anota qué se repite, qué choca y qué queda sin resolver."),
-        ("8", "Construir una explicación", "Escribe lo que sostienen las fuentes, separado de tu interpretación."),
-        ("9", "Registrar procedencia", "Guarda autor, título, fecha, URL y fecha de consulta."),
-        ("10", "Proponer o descartar", "Si hay evidencia suficiente, propón una ficha; si no, registra la laguna."),
-    ]
-    pasos_html = "".join(
-        f'<li><strong>{n}. {html.escape(t)}</strong><span>{html.escape(d)}</span></li>'
-        for n, t, d in pasos
-    )
-    opciones_estado = "".join(
-        f'<option value="{html.escape(k, quote=True)}">{html.escape(v)}</option>'
-        for k, v in [
-            ("descubierto", "Descubierto: encontré una pista"),
-            ("investigado", "Investigado: reuní fuentes"),
-            ("contrastado", "Contrastado: comparé fuentes"),
-            ("verificado", "Verificado: comprobé con evidencia"),
-            ("publicado", "Publicado: propuse una ficha"),
-        ]
-    )
-
-    cuerpo = f"""
-<section class="cabecera-seccion">
-  <div class="env">
-    <div class="rotulo">Investigar</div>
-    <h1>De una pregunta a una explicación con fuentes</h1>
-    <p>Academia no finge que investigó ni inventa referencias. Aquí puedes ordenar una investigación real, guardar tus fuentes y distinguir lo que descubriste de lo que verificaste. La búsqueda y la verificación son pasos distintos.</p>
-    <nav class="subnav" aria-label="Secciones de investigar">
-      <a href="#proceso">Proceso</a>
-      <a href="#cuaderno-investigacion">Cuaderno de investigación</a>
-      <a href="#plantilla">Plantilla</a>
-      <a href="investigar-y-verificar.html">Método</a>
-    </nav>
-  </div>
-</section>
-
-<section id="proceso">
-  <div class="env">
-    <p class="titulo">Proceso</p>
-    <h2>Diez pasos que no se saltan solos</h2>
-    <p class="parrafo">Una búsqueda no equivale a una verificación. Una hipótesis no equivale a un hecho. Una simulación no equivale a una experiencia real. Cuando no haya fuentes suficientes, el resultado correcto es «no lo sé todavía».</p>
-    <div class="nota" style="margin-bottom:20px">
-      <strong>Sin conexión y sin IA obligatoria.</strong> Esta página no hace peticiones a internet ni consulta proveedores externos. Tú aportas las fuentes; Academia te ayuda a ordenarlas y a no confundir estados.
-    </div>
-    <ol class="lista-pasos">{pasos_html}</ol>
-  </div>
-</section>
-
-<section id="cuaderno-investigacion">
-  <div class="env">
-    <p class="titulo">Cuaderno local</p>
-    <h2>Registra una investigación</h2>
-    <p class="parrafo">Se guarda solo en este navegador. No hay cuentas ni sincronización. Puedes exportar el respaldo en JSON y borrar lo que ya no necesites.</p>
-
-    <form id="form-investigacion" class="formulario" autocomplete="off">
-      <div class="campo">
-        <label for="inv-pregunta">Pregunta de investigación *</label>
-        <textarea id="inv-pregunta" rows="3" required placeholder="¿Qué quieres comprender? Escríbelo como una pregunta concreta."></textarea>
-      </div>
-      <div class="form-fila">
-        <div class="campo">
-          <label for="inv-campo">Campo o disciplina</label>
-          <select id="inv-campo">
-            <option value="">Elige una disciplina…</option>
-            {''.join(f'<option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>' for d in disciplinas)}
-            <option value="Otra">Otra / interdisciplinaria</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="inv-estado">Estado de la investigación</label>
-          <select id="inv-estado">{opciones_estado}</select>
-        </div>
-      </div>
-      <div class="campo">
-        <label for="inv-motivo">Para qué quiero entenderlo (opcional)</label>
-        <input id="inv-motivo" type="text" placeholder="Tu objetivo o contexto">
-      </div>
-      <div class="campo">
-        <label for="inv-conocimientos">Lo que ya sé o creo saber</label>
-        <textarea id="inv-conocimientos" rows="2" placeholder="Separa lo que sabes de lo que supones."></textarea>
-      </div>
-      <div class="campo">
-        <label for="inv-hipotesis">Hipótesis o idea inicial</label>
-        <textarea id="inv-hipotesis" rows="2" placeholder="¿Qué esperas encontrar? ¿Qué te haría cambiarla?"></textarea>
-      </div>
-      <div class="campo">
-        <label for="inv-fundamentos">Fundamentos necesarios (uno por línea)</label>
-        <textarea id="inv-fundamentos" rows="2" placeholder="Conceptos que hacen falta antes de responder"></textarea>
-      </div>
-      <div class="campo">
-        <label for="inv-fuentes">Fuentes consultadas (una por línea)</label>
-        <textarea id="inv-fuentes" rows="4" placeholder="Autor o institución. Título. Fecha. URL. Fecha de consulta."></textarea>
-      </div>
-      <div class="form-fila">
-        <div class="campo">
-          <label for="inv-acuerdos">Acuerdos entre fuentes</label>
-          <textarea id="inv-acuerdos" rows="2" placeholder="Qué se repite o coincide"></textarea>
-        </div>
-        <div class="campo">
-          <label for="inv-contradicciones">Contradicciones o lagunas</label>
-          <textarea id="inv-contradicciones" rows="2" placeholder="Qué choca, qué falta o queda sin resolver"></textarea>
-        </div>
-      </div>
-      <div class="form-fila">
-        <div class="campo">
-          <label for="inv-explicacion">Explicación fundamentada</label>
-          <textarea id="inv-explicacion" rows="3" placeholder="Lo que sostienen las fuentes, separado de tu interpretación"></textarea>
-        </div>
-        <div class="campo">
-          <label for="inv-conclusiones">Conclusiones provisionales</label>
-          <textarea id="inv-conclusiones" rows="3" placeholder="Qué sostienen las fuentes, qué interpretas tú y qué sigue sin resolverse."></textarea>
-        </div>
-      </div>
-      <div class="campo">
-        <label for="inv-pendientes">Preguntas abiertas</label>
-        <textarea id="inv-pendientes" rows="2" placeholder="Lo que todavía no puedes responder con evidencia."></textarea>
-      </div>
-      <div class="acciones">
-        <button id="btn-guardar-investigacion" class="boton" type="submit">Guardar investigación</button>
-        <button id="btn-exportar-investigaciones" class="boton secundario" type="button">Exportar JSON</button>
-        <button id="btn-cancelar-investigacion" class="boton secundario oculto" type="button">Cancelar edición</button>
-      </div>
-      <p id="estado-investigacion" class="estado-guardado" aria-live="polite"></p>
-    </form>
-
-    <h3 style="margin-top:30px">Investigaciones guardadas</h3>
+    <p class="titulo">Registro local</p>
+    <h2>Investigaciones guardadas</h2>
+    <p class="parrafo">Aquí aparecen las investigaciones que guardaste en esta mesa, con su estado y sus fuentes. Viven solo en este navegador; para conservarlas o moverlas, usa el respaldo general en <a class="enlace" href="mi-aprendizaje.html#respaldo">Mi aprendizaje</a>.</p>
     <p id="sin-investigaciones" class="estado-vacio">Todavía no hay investigaciones guardadas en este navegador.</p>
     <div id="lista-investigaciones" class="lista-investigaciones"></div>
   </div>
@@ -2608,14 +1715,14 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
 """
     return envolver_pagina(
         titulo="Investigar — DatherX Academia",
-        descripcion="Cuaderno de investigación de DatherX Academia: proceso de diez pasos, fuentes, estados y registro local sin cuentas ni rastreo.",
+        descripcion="Mesa de investigación de DatherX Academia: proceso de diez pasos, editor local de investigaciones con fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.",
         canonical_rel="academy/investigar.html",
         cuerpo_html=cuerpo,
         activo="investigar",
     )
 
 
-def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
+def render_practicas(fichas: list[dict[str, Any]]) -> str:
     practicas = sorted(
         (f for f in fichas if str(f["meta"]["tipo"]) == "practica"),
         key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"])),
@@ -2635,12 +1742,12 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
     cuerpo = f"""
 <section class="cabecera-seccion">
   <div class="env">
-    <div class="rotulo">Laboratorios</div>
+    <div class="rotulo">Prácticas</div>
     <h1>Experimentar sin tocar lo que no debes</h1>
-    <p>Un laboratorio es un espacio acotado para probar una idea, medir, equivocarse y registrar qué pasó. Aquí no se ejecuta código arbitrario ni se modifican sistemas reales: las prácticas son de bajo riesgo y las que implican equipo se hacen en un entorno aislado.</p>
-    <nav class="subnav" aria-label="Secciones de laboratorios">
+    <p>Una práctica es un espacio acotado para probar una idea, medir, equivocarse y registrar qué pasó. Aquí no se ejecuta código arbitrario ni se modifican sistemas reales: las prácticas son de bajo riesgo y las que implican equipo se hacen en un entorno aislado.</p>
+    <nav class="subnav" aria-label="Secciones de prácticas">
       <a href="#practicas">Prácticas disponibles</a>
-      <a href="#cuaderno-laboratorio">Cuaderno de laboratorio</a>
+      <a href="#cuaderno-practicas">Cuaderno de prácticas</a>
       <a href="#seguridad">Seguridad</a>
       <a href="laboratorio-aislado-verificacion.html">Práctica de aislamiento</a>
     </nav>
@@ -2650,19 +1757,23 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 <section id="practicas">
   <div class="env">
     <p class="titulo">Prácticas disponibles</p>
-    <h2>Laboratorios de bajo riesgo</h2>
-    <p class="parrafo">{len(practicas)} prácticas con materiales cotidianos o con un entorno aislado. Cada una declara sus límites y su estado. No sustituyen un laboratorio profesional ni una práctica supervisada.</p>
+    <h2>Prácticas de bajo riesgo</h2>
+    <p class="parrafo">{len(practicas)} prácticas con materiales cotidianos o con un entorno aislado. Cada una declara sus límites y su estado. No sustituyen un laboratorio profesional ni una práctica supervisada. Los laboratorios interactivos de <a class="enlace" href="laboratorios.html">DatherX Códice</a> están en construcción.</p>
     <div class="rejilla">
       {tarjetas}
     </div>
   </div>
 </section>
 
-<section id="cuaderno-laboratorio">
+<section id="cuaderno-practicas">
   <div class="env">
     <p class="titulo">Cuaderno local</p>
     <h2>Registra lo que hiciste y lo que observaste</h2>
-    <p class="parrafo">Se guarda solo en este navegador. Una práctica sin registro se pierde; un registro sin fecha y condiciones no se puede comparar. Incluye lo que salió mal.</p>
+    <p class="parrafo">Se guarda solo en este navegador. Una práctica sin registro se pierde; un registro sin fecha y condiciones no se puede comparar. Incluye lo que salió mal. El respaldo general (exportar, importar o borrar) está en <a class="enlace" href="mi-aprendizaje.html#respaldo">Mi aprendizaje</a>.</p>
+
+    <div class="nota" style="margin-bottom:22px">
+      <strong>Sin JavaScript.</strong> El catálogo de prácticas y las reglas de seguridad se leen completos. El cuaderno necesita JavaScript porque guarda registros en <code>localStorage</code>; no hay cuentas ni servidor.
+    </div>
 
     <form id="form-laboratorio" class="formulario" autocomplete="off">
       <div class="campo">
@@ -2704,14 +1815,13 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
       </div>
       <div class="acciones">
         <button id="btn-guardar-laboratorio" class="boton" type="submit">Guardar registro</button>
-        <button id="btn-exportar-laboratorios" class="boton secundario" type="button">Exportar JSON</button>
         <button id="btn-cancelar-laboratorio" class="boton secundario oculto" type="button">Cancelar edición</button>
       </div>
       <p id="estado-laboratorio" class="estado-guardado" aria-live="polite"></p>
     </form>
 
-    <h3 style="margin-top:30px">Registros guardados</h3>
-    <p id="sin-laboratorios" class="estado-vacio">Todavía no hay registros de laboratorio en este navegador.</p>
+    <h3 style="margin-top:30px">Registros de práctica guardados</h3>
+    <p id="sin-laboratorios" class="estado-vacio">Todavía no hay registros de práctica en este navegador.</p>
     <div id="lista-laboratorios" class="lista-investigaciones"></div>
   </div>
 </section>
@@ -2747,11 +1857,190 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 </section>
 """
     return envolver_pagina(
-        titulo="Laboratorios — DatherX Academia",
-        descripcion="Laboratorios y prácticas de bajo riesgo de DatherX Academia, con cuaderno local, reglas de seguridad y aislamiento.",
+        titulo="Prácticas — DatherX Academia",
+        descripcion="Prácticas guiadas de bajo riesgo de DatherX Academia, con cuaderno local, reglas de seguridad y aislamiento.",
+        canonical_rel="academy/practicas.html",
+        cuerpo_html=cuerpo,
+        activo="practicas",
+    )
+
+
+def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
+    total_practicas = sum(1 for f in fichas if str(f["meta"]["tipo"]) == "practica")
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Laboratorios</div>
+    <h1>DatherX Códice está en construcción</h1>
+    <p>Laboratorios queda reservado para <strong>DatherX Códice</strong>, el espacio de práctica interactiva y sin conexión de Academia: ejercicios por disciplina con progreso guardado solo en tu navegador. El proyecto está en etapa de planeación y todavía no tiene actividades publicadas.</p>
+    <nav class="subnav" aria-label="Secciones de laboratorios">
+      <a href="#que-sera">Qué será</a>
+      <a href="#mientras-tanto">Mientras tanto</a>
+      <a href="practicas.html">Prácticas</a>
+    </nav>
+  </div>
+</section>
+
+<section id="que-sera">
+  <div class="env">
+    <p class="titulo">Qué será</p>
+    <h2>Práctica guiada, sin backend</h2>
+    <div class="dos">
+      <div class="bloque">
+        <h3>En planeación</h3>
+        <ul>
+          <li>Ejercicios por disciplina con un motor de ejercicios en el navegador.</li>
+          <li>Primer módulo previsto: <strong>Códice · Informática</strong>, con retos de código y concepto.</li>
+          <li>Guardado local y exportación JSON, sin cuentas ni servidores.</li>
+          <li>Estética ónix, oro y hueso con Space Grotesk e Inter (SIL OFL 1.1).</li>
+        </ul>
+      </div>
+      <div class="bloque oro">
+        <h3>Estado real</h3>
+        <ul>
+          <li>Sin código publicado ni fecha de lanzamiento.</li>
+          <li>«Laboratorios» no está en el menú principal hasta que Códice publique.</li>
+          <li>No sustituye las prácticas actuales ni la evaluación formal.</li>
+          <li>Su progreso tendrá una clave local propia, separada del cuaderno de Academia.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mientras-tanto">
+  <div class="env">
+    <p class="titulo">Mientras tanto</p>
+    <h2>Las prácticas guiadas ya están disponibles</h2>
+    <p class="parrafo">Hay {total_practicas} prácticas de bajo riesgo con materiales cotidianos o un entorno aislado, cuaderno local y reglas de seguridad. Úsalas desde <a class="enlace" href="practicas.html">Prácticas</a>.</p>
+    <div class="acciones">
+      <a class="boton" href="practicas.html">Ir a Prácticas</a>
+      <a class="boton secundario" href="cambios.html">Ver cambios curados</a>
+    </div>
+  </div>
+</section>
+"""
+    return envolver_pagina(
+        titulo="Laboratorios — DatherX Códice en construcción — DatherX Academia",
+        descripcion="Laboratorios reservado para DatherX Códice, el espacio de práctica interactiva sin conexión de DatherX Academia, todavía en construcción.",
         canonical_rel="academy/laboratorios.html",
         cuerpo_html=cuerpo,
         activo="laboratorios",
+    )
+
+
+def render_cambios(fichas: list[dict[str, Any]]) -> str:
+    hitos = [
+        (
+            "2026-12-25",
+            "Reorganización D-013 y buscador en portada",
+            "El menú principal queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje. Explorar, Wiki, Genealogía, Conexiones y Línea temporal se retiran del sitio y sus direcciones quedan como avisos con enlace. La mesa de investigación se unifica en Investigar, Laboratorios se reserva para DatherX Códice y el respaldo general pasa a versión 2 en Mi aprendizaje, aceptando también respaldos v1.",
+        ),
+        (
+            "2026-12-25",
+            "Tres materias nuevas: Astronomía, Psicología y Lengua y Literatura",
+            "Academia llega a 85 fichas en 15 materias. Cada materia nueva suma una ficha de disciplina y una práctica guiada con fuentes declaradas.",
+        ),
+        (
+            "2026-12-23",
+            "Cuatro materias nuevas y piloto de Informática publicado",
+            "Se añaden Historia, Filosofía, Arquitectura y Economía (79 fichas en 12 materias). Se publican los bloques A–D del piloto de Informática (53 fichas), la auditoría de escritorio CS2023 y la portada por disciplinas. La página Visión se retira del sitio y queda como documento interno.",
+        ),
+        (
+            "2026-12-20",
+            "Identidad ónix y oro, y enlaces al ecosistema",
+            "Academia adopta la paleta ónix y oro, fuentes locales Space Grotesk e Inter y enlaces al Portal DatherX, DatherX OS y MONARCA. El sitio se mantiene estático y sin dependencias externas en tiempo de ejecución.",
+        ),
+        (
+            "2026-12-17",
+            "Materias escolares reales y mesa de trabajo local",
+            "Las disciplinas pasan a ocho materias escolares reales (Metodología, Matemáticas, Física, Química, Biología, Ciencias de la Salud, Música e Informática). Se publica el flujo guiado de tema a investigación y borrador propuesto.",
+        ),
+        (
+            "2026-12-16",
+            "Academy sin conexión en la ISO de DatherX OS 0.4.0",
+            "La ISO «Obsidiana» incluye Academy para leer sin red. Se añaden las fichas de escalas mayores y menores y la práctica de velocidad de disolución.",
+        ),
+        (
+            "2026-12-15",
+            "Validación de enlaces, metadatos y lectura",
+            "Se suman metadatos sociales, validación de enlaces internos, estilo de impresión/PDF, índice en cada ficha y búsqueda dentro de las disciplinas.",
+        ),
+        (
+            "2026-12-14",
+            "Modelo de grafo y prácticas cotidianas",
+            "Las fichas estrenan identificadores estables y relaciones tipadas; se añaden prácticas guiadas de matemáticas, física, biología y salud.",
+        ),
+        (
+            "2026-12-13",
+            "Primera especificación de Academia",
+            "Se define la visión de conocimiento abierto y verificable, las fichas con fuentes y límites, el generador estático y la ausencia de backend, cuentas y rastreo.",
+        ),
+    ]
+    items_html = "".join(
+        f'<li class="lt-item">'
+        f'<div class="lt-fecha">{html.escape(fecha)}</div>'
+        f'<div class="lt-cuerpo"><h2>{html.escape(titulo)}</h2><p>{html.escape(texto)}</p></div>'
+        f'</li>'
+        for fecha, titulo, texto in hitos
+    )
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Cambios curados</div>
+    <h1>Hitos del sitio, no de cada artículo</h1>
+    <p>Esta página reúne los cambios importantes de DatherX Academia con su fecha. La fecha de revisión de cada ficha sigue en sus metadatos y el detalle de cada cambio vive en el historial de Git.</p>
+    <nav class="subnav" aria-label="Secciones de cambios">
+      <a href="#hitos">Hitos</a>
+      <a href="#como-leer">Cómo leer esta lista</a>
+      <a href="arquitectura.html">Arquitectura</a>
+    </nav>
+  </div>
+</section>
+
+<section id="hitos">
+  <div class="env">
+    <p class="titulo">Hitos</p>
+    <h2>Lo que cambió en el sitio</h2>
+    <p class="parrafo">Solo se listan hitos verificables del repositorio. No es un diario de cada edición ni una certificación de calidad.</p>
+    <ol class="linea-tiempo">
+      {items_html}
+    </ol>
+    <p class="muted" style="margin-top:20px">Historial completo: <a class="enlace" href="https://github.com/datherx/datherx/commits/main" rel="noopener noreferrer">commits de datherx/datherx</a>.</p>
+  </div>
+</section>
+
+<section id="como-leer">
+  <div class="env">
+    <p class="titulo">Cómo leer esta lista</p>
+    <h2>Hitos curados, no fechas automáticas</h2>
+    <div class="dos">
+      <div class="bloque">
+        <h3>Qué incluye</h3>
+        <ul>
+          <li>Materias, fichas o secciones nuevas relevantes.</li>
+          <li>Cambios de navegación, privacidad o formato.</li>
+          <li>Hitos de publicación del ecosistema que afectan a Academia.</li>
+        </ul>
+      </div>
+      <div class="bloque oro">
+        <h3>Qué no incluye</h3>
+        <ul>
+          <li>Cada corrección menor de texto.</li>
+          <li>El detalle por artículo: está en cada ficha y en Git.</li>
+          <li>Una garantía de que el contenido esté actualizado hoy.</li>
+        </ul>
+        <p style="margin:14px 0 0"><a class="enlace" href="investigar-y-verificar.html">Cómo investigar y verificar →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return envolver_pagina(
+        titulo="Cambios curados — DatherX Academia",
+        descripcion="Hitos curados de DatherX Academia: materias, reorganización del sitio, publicación y decisiones con fecha verificable.",
+        canonical_rel="academy/cambios.html",
+        cuerpo_html=cuerpo,
     )
 
 
@@ -2772,13 +2061,13 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <div class="rotulo">Mi aprendizaje</div>
     <h1>Tu recorrido, guardado solo en tu navegador</h1>
-    <p>Aquí se reúnen las marcas de progreso, las investigaciones, los registros de laboratorio y la mesa de trabajo de la Wiki que hayas guardado. No hay cuentas, no hay servidores y no se sincroniza entre dispositivos. Si quieres conservarlo, exporta el respaldo.</p>
+    <p>Aquí se reúnen las marcas de progreso, las investigaciones, los registros de práctica, las rutas, las notas y los borradores guardados en este dispositivo. No hay cuentas, no hay servidores y no se sincroniza entre dispositivos. Si quieres conservarlo, exporta el respaldo.</p>
     <nav class="subnav" aria-label="Secciones de mi aprendizaje">
       <a href="#resumen">Resumen</a>
       <a href="#progreso">Progreso por disciplina</a>
       <a href="#investigaciones">Investigaciones</a>
-      <a href="#laboratorios">Laboratorios</a>
-      <a href="#wiki-local">Wiki local</a>
+      <a href="#practicas">Prácticas</a>
+      <a href="#investigar-local">Investigación local</a>
       <a href="#respaldo">Respaldo</a>
     </nav>
   </div>
@@ -2791,11 +2080,11 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
     <div id="resumen-personal" class="cuadricula">
       <div class="tarjeta"><div class="rotulo">Artículos con progreso</div><p class="stat-num" id="stat-articulos">0</p></div>
       <div class="tarjeta"><div class="rotulo">Investigaciones</div><p class="stat-num" id="stat-investigaciones">0</p></div>
-      <div class="tarjeta"><div class="rotulo">Laboratorios</div><p class="stat-num" id="stat-laboratorios">0</p></div>
+      <div class="tarjeta"><div class="rotulo">Prácticas</div><p class="stat-num" id="stat-laboratorios">0</p></div>
       <div class="tarjeta"><div class="rotulo">Rutas guardadas</div><p class="stat-num" id="stat-rutas">0</p></div>
-      <div class="tarjeta"><div class="rotulo">Notas y borradores wiki</div><p class="stat-num" id="stat-wiki">0</p></div>
+      <div class="tarjeta"><div class="rotulo">Notas y borradores</div><p class="stat-num" id="stat-wiki">0</p></div>
     </div>
-    <p id="resumen-vacio" class="estado-vacio" style="margin-top:20px">Todavía no hay datos guardados en este navegador. Abre un artículo y usa «Mi cuaderno local», registra una investigación o un laboratorio, o trabaja en la <a class="enlace" href="wiki.html#mesa-de-trabajo">mesa de trabajo de la Wiki</a>.</p>
+    <p id="resumen-vacio" class="estado-vacio" style="margin-top:20px">Todavía no hay datos guardados en este navegador. Abre un artículo y usa «Mi cuaderno local», registra una investigación o una práctica, o trabaja en la <a class="enlace" href="investigar.html#mesa-investigacion">mesa de investigación</a>.</p>
     <div class="nota" style="margin-top:20px">
       <strong>Sin JavaScript no hay panel.</strong> El contenido de Academia se lee igual, pero este resumen y los cuadernos necesitan JavaScript porque viven en <code>localStorage</code>. No se envía nada a internet.
     </div>
@@ -2820,21 +2109,22 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
   </div>
 </section>
 
-<section id="laboratorios">
+<section id="practicas">
   <div class="env">
-    <p class="titulo">Laboratorios</p>
+    <p class="titulo">Prácticas</p>
     <h2>Prácticas que registraste</h2>
     <div id="lista-laboratorios-personal" class="lista-investigaciones"></div>
+    <p style="margin-top:18px"><a class="boton secundario chico" href="practicas.html#cuaderno-practicas">Abrir cuaderno de prácticas</a></p>
   </div>
 </section>
 
-<section id="wiki-local">
+<section id="investigar-local">
   <div class="env">
-    <p class="titulo">Wiki local</p>
+    <p class="titulo">Investigación local</p>
     <h2>Notas y borradores de artículo</h2>
-    <p class="parrafo">Lo que guardaste en la mesa de trabajo de la Wiki. Son notas y borradores locales: no se publican ni se envían a ningún servidor.</p>
+    <p class="parrafo">Lo que guardaste en la mesa de investigación. Son notas y borradores locales: no se publican ni se envían a ningún servidor.</p>
     <div id="lista-wiki-personal" class="lista-investigaciones"></div>
-    <p style="margin-top:18px"><a class="boton secundario chico" href="wiki.html#mesa-de-trabajo">Abrir mesa de trabajo de la Wiki</a></p>
+    <p style="margin-top:18px"><a class="boton secundario chico" href="investigar.html#mesa-investigacion">Abrir mesa de investigación</a></p>
   </div>
 </section>
 
@@ -2842,7 +2132,7 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Respaldo</p>
     <h2>Exportar, importar o borrar</h2>
-    <p class="parrafo">El respaldo incluye cuaderno de artículos, investigaciones, laboratorios, rutas y la mesa de trabajo de la Wiki (notas libres y borradores). Es un JSON legible. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas.</p>
+    <p class="parrafo">El respaldo es un JSON legible <strong>versión 2</strong> que incluye cuaderno de artículos, investigaciones, registros de práctica, rutas, notas libres y borradores de artículo. También acepta respaldos versión 1. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas. Es el único punto de respaldo general de Academia.</p>
     <div class="acciones">
       <button id="btn-exportar-todo" class="boton" type="button">Exportar todo (JSON)</button>
       <button id="btn-importar-todo" class="boton secundario" type="button">Importar respaldo</button>
@@ -2860,7 +2150,7 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
 """
     return envolver_pagina(
         titulo="Mi aprendizaje — DatherX Academia",
-        descripcion="Panel local de DatherX Academia: progreso, investigaciones, laboratorios, wiki local y respaldo en JSON, sin cuentas ni sincronización.",
+        descripcion="Panel local de DatherX Academia: progreso, investigaciones, prácticas, notas y borradores, con respaldo único en JSON, sin cuentas ni sincronización.",
         canonical_rel="academy/mi-aprendizaje.html",
         cuerpo_html=cuerpo,
         activo="mi-aprendizaje",
@@ -2942,8 +2232,9 @@ def render_arquitectura() -> str:
       <div class="caja-lateral">
         <h3>Volver a la práctica</h3>
         <ul>
-          <li><a class="enlace" href="wiki.html">Wiki viva</a></li>
+          <li><a class="enlace" href="investigar.html#mesa-investigacion">Mesa de investigación</a></li>
           <li><a class="enlace" href="aprender.html">Guía de aprendizaje</a></li>
+          <li><a class="enlace" href="cambios.html">Cambios curados</a></li>
           <li><a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio en GitHub</a></li>
         </ul>
       </div>
@@ -3105,9 +2396,9 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
                 partes_c.append('<p class="caja-sub">Enlazan a este artículo</p>')
             partes_c.append(f'<ul class="lista-relaciones">{"".join(items_e)}</ul>')
         conexiones_html = (
-            '<div class="caja-lateral"><h3>Conexiones</h3>'
+            '<div class="caja-lateral"><h3>Relaciones del artículo</h3>'
             + "".join(partes_c)
-            + '<p class="caja-pie"><a class="enlace" href="conexiones.html">Ver el mapa de conexiones →</a></p></div>'
+            + "</div>"
         )
 
     secciones_ficha = encabezados_h2(ficha["cuerpo"])
@@ -3146,9 +2437,8 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
         + (f'        <ul>{"".join(siguientes_items)}</ul>\n' if siguientes_items else "")
         + '        <div class="subnav">\n'
         + f'          <a href="index.html#{disc_anchor}">Más artículos de {disciplina_esc}</a>\n'
-        + '          <a href="genealogia.html">Genealogía</a>\n'
-        + '          <a href="conexiones.html">Mapa de conexiones</a>\n'
         + '          <a href="aprender.html">Guía de aprendizaje</a>\n'
+        + '          <a href="practicas.html">Prácticas</a>\n'
         + '          <a href="como-usar-academy.html">Cómo usar Academia</a>\n'
         + '          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>\n'
         + '        </div>\n'
@@ -3159,7 +2449,7 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
     cuerpo = f"""
 <div class="cabecera-ficha">
   <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / <a href="wiki.html">Wiki</a> / <a href="index.html#{disc_anchor}">{disciplina_esc}</a> / {html.escape(str(meta['tema']))}</div>
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#{disc_anchor}">{disciplina_esc}</a> / {html.escape(str(meta['tema']))}</div>
     <div class="insignias" style="margin-bottom:14px">
       <span class="badge oro">{html.escape(TIPOS_VALIDOS[tipo])}</span>
       <a class="badge" href="index.html#{disc_anchor}">{disciplina_esc}</a>
@@ -3307,7 +2597,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     enlaces_inicio: list[str] = []
     if ruta:
         enlaces_inicio.append(
-            f'<a class="enlace" href="{html.escape(ruta, quote=True)}.html">Ruta sugerida (opcional, 6 fichas) →</a>'
+            f'<a class="enlace" href="{html.escape(ruta, quote=True)}.html">Ruta sugerida (opcional) →</a>'
         )
     if guia:
         enlaces_inicio.append(
@@ -3321,8 +2611,8 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         else ""
     )
     # conteos de transparencia
-    por_estado = {}
-    por_tipo = {}
+    por_estado: dict[str, int] = {}
+    por_tipo: dict[str, int] = {}
     for f in fichas:
         e = str(f["meta"]["estado"])
         t = str(f["meta"]["tipo"])
@@ -3332,25 +2622,21 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         f'<span class="badge estado-{html.escape(k)}">{html.escape(ESTADOS_VALIDOS[k])}: {v}</span>'
         for k, v in sorted(por_estado.items())
     )
-    chips_tipo = " ".join(
-        f'<span class="badge">{html.escape(TIPOS_VALIDOS[k])}: {v}</span>'
-        for k, v in sorted(por_tipo.items())
-    )
 
     # rutas sugeridas (opcionales) desde prerequisitos
     mapa = {str(f["meta"]["slug"]): f for f in fichas}
-    prereqs = []
+    prereqs: list[tuple[str, str]] = []
     for f in fichas:
         for rel in normalizar_relaciones(f["meta"]):
             if rel["tipo"] == "prerrequisito":
-                o = str(f["meta"]["slug"]); d = rel["destino"]
+                o = str(f["meta"]["slug"])
+                d = rel["destino"]
                 prereqs.append((d, o))  # destino antes de origen
-    # construir cadenas simples desde nodos que son destino pero no origen como prereq
     destinos = {d for d, _ in prereqs}
     origenes = {o for _, o in prereqs}
     inicios = sorted(d for d in destinos if d not in origenes)
     rutas_html = []
-    vistos = set()
+    vistos: set[tuple[str, ...]] = set()
     for ini in inicios:
         cadena = [ini]
         actual = ini
@@ -3368,10 +2654,10 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
                 continue
             vistos.add(key)
             eslabones = []
-            for i, slug in enumerate(cadena):
+            for slug in cadena:
                 titulo = html.escape(str(mapa.get(slug, {}).get("meta", {}).get("titulo", slug)))
                 eslabones.append(f'<a class="enlace" href="{html.escape(slug, quote=True)}.html">{titulo}</a>')
-            rutas_html.append("<li>" + ' <span class=\"rel-flecha\" aria-hidden=\"true\">&rarr;</span> '.join(eslabones) + "</li>")
+            rutas_html.append("<li>" + ' <span class="rel-flecha" aria-hidden="true">&rarr;</span> '.join(eslabones) + "</li>")
     bloque_rutas = ""
     if rutas_html:
         bloque_rutas = f"""
@@ -3394,7 +2680,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       <div class="tarjeta">
         <div class="rotulo">Relaciones declaradas</div>
         <p class="stat-num">{total_relaciones}</p>
-        <p class="muted" style="margin:0"><a class="enlace" href="conexiones.html">Ver mapa de conexiones</a></p>
+        <p class="muted" style="margin:0">en el <a class="enlace" href="grafo.json">grafo público</a></p>
       </div>
       <div class="tarjeta">
         <div class="rotulo">Fuentes y evidencia</div>
@@ -3413,6 +2699,34 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         for d in disciplinas
     ]
 
+    indice_portada = [
+        {
+            "slug": str(f["meta"]["slug"]),
+            "titulo": str(f["meta"]["titulo"]),
+            "disciplina": str(f["meta"]["disciplina"]),
+            "tema": str(f["meta"].get("tema", "")),
+            "tipo": TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
+            "nivel": NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
+            "estado": ESTADOS_VALIDOS.get(str(f["meta"]["estado"]), str(f["meta"]["estado"])),
+            "estado_clave": str(f["meta"]["estado"]),
+            "resumen": str(f["meta"]["resumen"]),
+            "busqueda": " ".join([
+                _texto_busqueda(f["meta"]),
+                TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
+                NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
+                str(f["meta"]["slug"]),
+            ]),
+            "url": f"{f['meta']['slug']}.html",
+        }
+        for f in sorted(
+            fichas,
+            key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"])),
+        )
+    ]
+    opciones_buscador = '<option value="">Todas las disciplinas</option>' + "".join(
+        f'<option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>' for d in disciplinas
+    )
+
     cuerpo = f"""
 <div class="hero">
   <div class="env">
@@ -3425,8 +2739,8 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
       Sin cuentas, sin rastreo y sin depender de inteligencia artificial.
     </p>
     <div class="acciones">
-      <a class="boton" href="#disciplinas">Explorar por disciplina</a>
-      <a class="boton secundario" href="conexiones.html">Ver mapa de conexiones</a>
+      <a class="boton" href="#buscador">Buscar una ficha</a>
+      <a class="boton secundario" href="#disciplinas">Explorar por disciplina</a>
     </div>
 {enlace_guia}
     <div class="insignias" style="margin-top:18px">
@@ -3437,11 +2751,35 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
   </div>
 </div>
 
+<section id="buscador">
+  <div class="env">
+    <p class="titulo">Buscar</p>
+    <h2>Encuentra una ficha por tema o disciplina.</h2>
+    <p class="parrafo">Un solo buscador sobre las {len(fichas)} fichas. Filtra por texto y disciplina; los resultados se calculan en tu navegador y no salen de esta página. Sin JavaScript, entra por las <a class="enlace" href="#disciplinas">disciplinas</a>.</p>
+    <div id="buscador-controles" class="controles oculto">
+      <label class="controles-busqueda">Buscar por título, tema, resumen o fundamento
+        <input id="buscador-fichas" type="search" autocomplete="off" placeholder="Ej. corazón, densidad, kernel, evidencia...">
+      </label>
+      <label>Disciplina
+        <select id="buscador-disciplina">{opciones_buscador}</select>
+      </label>
+      <div id="buscador-contador" class="contador" aria-live="polite">{len(fichas)} fichas</div>
+      <button id="btn-limpiar-buscador" class="boton secundario chico" type="button">Limpiar</button>
+      <span class="controles-ayuda">Atajo: pulsa <kbd>/</kbd> para buscar; <kbd>Esc</kbd> limpia el texto.</span>
+    </div>
+    <p id="buscador-vacio" class="estado-vacio oculto" role="status">No hay fichas que coincidan con esa búsqueda. Prueba con otra palabra o cambia de disciplina.</p>
+    <div id="buscador-resultados" class="rejilla" aria-live="polite"></div>
+    <p id="buscador-ayuda" class="muted">Escribe una palabra o elige una disciplina para ver resultados.</p>
+    <noscript><p class="nota">El buscador necesita JavaScript. Las disciplinas de abajo listan todas las fichas y cada una se lee completa sin JavaScript.</p></noscript>
+    <script type="application/json" id="indice-busqueda">{_json_para_script(indice_portada)}</script>
+  </div>
+</section>
+
 <section id="disciplinas">
   <div class="env">
     <p class="titulo">Disciplinas</p>
     <h2>Elige por dónde entrar.</h2>
-    <p class="parrafo">{len(fichas)} fichas en {len(disciplinas)} disciplinas. Cada tarjeta presenta un área y su definición; al abrirla verás todas sus fichas con su tipo, nivel, estado, fuentes y límites. No necesitas saber programación ni conocer DatherX para empezar por cualquiera. ¿Buscas algo concreto? <a class="enlace" href="explorar.html">Usa el catálogo con filtros</a>.</p>
+    <p class="parrafo">{len(fichas)} fichas en {len(disciplinas)} disciplinas. Cada tarjeta presenta un área y su definición; al abrirla verás todas sus fichas con su tipo, nivel, estado, fuentes y límites. No necesitas saber programación ni conocer DatherX para empezar por cualquiera.</p>
 
     <div class="rejilla-disciplinas">
 {chr(10).join(bloques_disc)}
@@ -3449,14 +2787,14 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     {stats_html}
     {bloque_rutas}
 
-    <div id="cuaderno-resumen" class="bloque oculto" style="margin-top:26px">
+    <div class="nota" style="margin-top:22px">
+      <strong>Laboratorios · DatherX Códice (en construcción).</strong> El espacio de práctica interactiva y sin conexión está en planeación. Mientras tanto, las prácticas guiadas están en <a class="enlace" href="practicas.html">Prácticas</a> y el estado de Códice en <a class="enlace" href="laboratorios.html">Laboratorios</a>.
+    </div>
+
+    <div id="cuaderno-resumen" class="nota oculto" style="margin-top:22px">
       <div class="rotulo">Tu cuaderno local</div>
-      <p id="cuaderno-conteo" style="margin:0 0 14px"></p>
-      <div class="acciones">
-        <button id="btn-exportar" class="boton secundario chico" type="button">Exportar progreso (JSON)</button>
-        <button id="btn-importar" class="boton secundario chico" type="button">Importar respaldo</button>
-        <input id="input-importar" type="file" accept="application/json,.json" class="oculto">
-      </div>
+      <p id="cuaderno-conteo" style="margin:0 0 8px"></p>
+      <a class="enlace" href="mi-aprendizaje.html">Abrir Mi aprendizaje y el respaldo →</a>
     </div>
   </div>
 </section>
@@ -3508,21 +2846,20 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     <div class="dos">
       <div class="bloque oro">
         <div class="rotulo">Autonomía</div>
-        <h3>No tienes que construir DatherX ni seguir un único camino.</h3>
+        <h3>No hay un único camino.</h3>
         <ul>
-          <li>Puedes empezar por biología, física, música, metodología o sistemas.</li>
-          <li>Las conexiones entre disciplinas muestran tanto semejanzas como <strong>dónde dejan de aplicar</strong>.</li>
-          <li>Cada ficha indica su estado real: <em>Verificado</em>, <em>Experiencia</em>, <em>Simulación</em> o <em>Propuesta</em>.</li>
+          <li>Puedes empezar por cualquier disciplina o ficha y cambiar de rumbo cuando quieras.</li>
+          <li>Las relaciones muestran semejanzas y también <strong>dónde dejan de aplicar</strong>.</li>
+          <li>Cada ficha declara su estado real: <em>Verificado</em>, <em>Experiencia</em>, <em>Simulación</em> o <em>Propuesta</em>.</li>
         </ul>
       </div>
       <div class="bloque">
-        <div class="rotulo">Independencia y transparencia</div>
+        <div class="rotulo">Transparencia</div>
         <h3>Útil sin IA, sin cuentas y sin rastreo.</h3>
         <ul>
-          <li>Todo el contenido se lee directo en HTML estático, sin JavaScript obligatorio.</li>
-          <li>Las prácticas están aisladas de los sistemas reales de producción.</li>
-          <li>Tu cuaderno personal (si activas JS) se guarda solo en tu dispositivo y puedes exportarlo en JSON.</li>
-          <li>El mapa del conocimiento es público: <a class="enlace" href="conexiones.html">conexiones</a> · <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a>.</li>
+          <li>Todo el contenido se lee en HTML estático, sin JavaScript obligatorio.</li>
+          <li>Los límites, la privacidad y la ausencia de backend se explican una sola vez en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</li>
+          <li>Los datos del conocimiento son públicos: <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="indice.json">indice.json</a>.</li>
         </ul>
       </div>
     </div>
@@ -3536,6 +2873,96 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         cuerpo_html=cuerpo,
         activo="academy",
     )
+
+
+STUBS_RETIRADOS = {
+    "explorar.html": {
+        "destino": "index.html",
+        "titulo": "Explorar se retiró",
+        "texto": "El catálogo completo ahora vive en Inicio, con un buscador único por texto y disciplina y el listado por disciplinas.",
+        "enlace": "index.html",
+        "enlace_texto": "Ir a Inicio",
+        "extra": ("index.html#buscador", "Buscar fichas"),
+        "canonical": None,
+    },
+    "wiki.html": {
+        "destino": "index.html",
+        "titulo": "Wiki se retiró",
+        "texto": "La mesa de trabajo de la Wiki ahora forma parte de Investigar: ahí están el editor de investigaciones, las notas libres, los borradores de artículo y la descarga en Markdown.",
+        "enlace": "investigar.html#mesa-investigacion",
+        "enlace_texto": "Ir a la mesa de investigación",
+        "extra": ("index.html", "Ir a Inicio"),
+        "canonical": None,
+    },
+    "genealogia.html": {
+        "destino": "aprender.html",
+        "titulo": "Genealogía se retiró",
+        "texto": "Las relaciones entre fichas siguen declaradas en el grafo público y las rutas sugeridas se calculan en Aprender. Esta vista ya no forma parte del sitio.",
+        "enlace": "aprender.html",
+        "enlace_texto": "Ir a Aprender",
+        "extra": ("index.html#buscador", "Buscar fichas"),
+        "canonical": None,
+    },
+    "conexiones.html": {
+        "destino": "index.html",
+        "titulo": "Conexiones se retiró",
+        "texto": "Las relaciones entre fichas siguen visibles en cada artículo y en el grafo público; el catálogo se consulta desde el buscador de Inicio.",
+        "enlace": "index.html",
+        "enlace_texto": "Ir a Inicio",
+        "extra": ("grafo.json", "Ver grafo.json"),
+        "canonical": None,
+    },
+    "linea-temporal.html": {
+        "destino": "cambios.html",
+        "titulo": "Línea temporal se retiró",
+        "texto": "Los hitos del sitio ahora se cuentan a mano en Cambios curados, sin fechas automáticas ni listado por artículo.",
+        "enlace": "cambios.html",
+        "enlace_texto": "Ir a Cambios curados",
+        "extra": ("index.html", "Ir a Inicio"),
+        "canonical": None,
+    },
+}
+
+
+def render_estub(nombre: str, datos: dict[str, Any]) -> str:
+    destino = str(datos["destino"])
+    canonical = f"{BASE_PUBLICA}/academy/" + ("" if destino == "index.html" else destino)
+    extra_html = ""
+    if datos.get("extra"):
+        href_extra, texto_extra = datos["extra"]
+        extra_html = f' <a class="enlace" href="{html.escape(href_extra, quote=True)}">{html.escape(texto_extra)}</a>'
+    titulo_esc = html.escape(str(datos["titulo"]))
+    cuerpo = f"""
+<section class="cabecera-seccion">
+  <div class="env">
+    <div class="rotulo">Dirección retirada</div>
+    <h1>{titulo_esc}</h1>
+    <p>{html.escape(str(datos["texto"]))}</p>
+    <div class="acciones">
+      <a class="boton" href="{html.escape(str(datos["enlace"]), quote=True)}">{html.escape(str(datos["enlace_texto"]))}</a>
+      {extra_html}
+    </div>
+    <p class="muted" style="margin-top:18px">Esta dirección ya no forma parte del menú de DatherX Academia. Se conserva solo para avisar a quien llegue desde un enlace antiguo.</p>
+  </div>
+</section>
+"""
+    pagina = envolver_pagina(
+        titulo=f"{datos['titulo']} — DatherX Academia",
+        descripcion=f"Aviso de dirección retirada: {datos['texto']}",
+        canonical_rel=f"academy/{nombre}",
+        cuerpo_html=cuerpo,
+        activo="",
+        robots="noindex, follow",
+        canonical_override=canonical,
+    )
+    if nombre == "wiki.html":
+        # Anclas antiguas de la Wiki: si el navegador trae hash, llevar a la mesa unificada.
+        pagina = pagina.replace(
+            "</body>",
+            "<script>if(location.hash)location.replace('investigar.html#mesa-investigacion');</script>\n</body>",
+            1,
+        )
+    return pagina
 
 
 def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] | None = None) -> str:
@@ -3556,14 +2983,11 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] 
 
     urls_existentes.append((f"{BASE_PUBLICA}/academy/", fecha_def, "weekly", "0.9"))
     fijas = [
-        ("explorar.html", "weekly", "0.9"),
-        ("wiki.html", "weekly", "0.9"),
-        ("genealogia.html", "monthly", "0.7"),
-        ("conexiones.html", "weekly", "0.7"),
-        ("linea-temporal.html", "monthly", "0.7"),
         ("aprender.html", "monthly", "0.8"),
         ("investigar.html", "monthly", "0.7"),
-        ("laboratorios.html", "monthly", "0.7"),
+        ("practicas.html", "monthly", "0.8"),
+        ("cambios.html", "monthly", "0.6"),
+        ("laboratorios.html", "monthly", "0.5"),
         ("mi-aprendizaje.html", "monthly", "0.6"),
         ("arquitectura.html", "monthly", "0.7"),
     ]
@@ -3700,14 +3124,14 @@ def main() -> int:
     esperados[SALIDA_DIR / "index.html"] = render_portada(fichas)
     for disc in disciplinas:
         esperados[SALIDA_DIR / pagina_disciplina(disc)] = render_disciplina(disc, fichas)
-    esperados[SALIDA_DIR / "explorar.html"] = render_explorar(fichas)
-    esperados[SALIDA_DIR / "wiki.html"] = render_wiki(fichas)
-    esperados[SALIDA_DIR / "genealogia.html"] = render_genealogia(fichas)
-    esperados[SALIDA_DIR / "conexiones.html"] = render_conexiones(fichas)
-    esperados[SALIDA_DIR / "linea-temporal.html"] = render_linea_temporal(fichas)
+    # URLs retiradas: stubs noindex con enlace visible (fuera del sitemap).
+    for nombre, datos in STUBS_RETIRADOS.items():
+        esperados[SALIDA_DIR / nombre] = render_estub(nombre, datos)
     esperados[SALIDA_DIR / "aprender.html"] = render_aprender(fichas, rutas)
     esperados[SALIDA_DIR / "investigar.html"] = render_investigar(fichas)
+    esperados[SALIDA_DIR / "practicas.html"] = render_practicas(fichas)
     esperados[SALIDA_DIR / "laboratorios.html"] = render_laboratorios(fichas)
+    esperados[SALIDA_DIR / "cambios.html"] = render_cambios(fichas)
     esperados[SALIDA_DIR / "mi-aprendizaje.html"] = render_mi_aprendizaje(fichas)
     esperados[SALIDA_DIR / "arquitectura.html"] = render_arquitectura()
     for f in fichas:

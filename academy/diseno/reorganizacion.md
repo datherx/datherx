@@ -1,8 +1,8 @@
 # Reorganización de DatherX Academia — auditoría de duplicados y plan
 
 > **Fecha:** 2026-12-25 · **Estado:** decisión D-013 registrada en
-> [`academy/arquitectura.md`](../arquitectura.md); **R1 aplicada en local, sin
-> publicar** y fases R2–R4 pendientes de ejecución y revisión del usuario.
+> [`academy/arquitectura.md`](../arquitectura.md); **R1, R2 y R3 aplicadas y
+> publicadas el 2026-12-25**; R4 espera a que DatherX Códice publique.
 > **Documento interno:** no se renderiza en el sitio.
 
 ## 1. Resumen
@@ -15,10 +15,10 @@ practicar, investigar y guardar el avance**, dejando los límites y la
 privacidad explicados una sola vez en Arquitectura.
 
 La propuesta se ejecuta por fases para no romper enlaces ni perder datos
-locales. **R1** (esta entrega) corrige Aprender y deja la auditoría y el plan;
-R2 y R3 ejecutan la reducción; R4 conecta Laboratorios con **DatherX Códice**
-cuando Códice esté publicado. Nada se publica sin autorización del usuario y no
-se toca DatherX OS, `os/`, `distro/` ni el staging de la ISO.
+locales. **R1** corrigió Aprender y dejó la auditoría y el plan; **R2 y R3**
+ejecutaron la reducción y se publicaron el 2026-12-25 con autorización del
+usuario; **R4** conectará Laboratorios con **DatherX Códice** cuando Códice esté
+publicado. No se tocó DatherX OS, `os/`, `distro/` ni el staging de la ISO.
 
 ## 2. Evidencia medida (2026-12-25)
 
@@ -147,11 +147,11 @@ Los stubs no entran en `sitemap.xml`; `practicas.html`, `cambios.html` y
 
 | Fase | Qué se hace | Gate de salida |
 |---|---|---|
-| **R1 · Auditoría y Aprender** (25-12, local, sin publicar) | Se escribe esta auditoría; D-013 en `arquitectura.md`; Aprender sin botón, selector instantáneo y vaciado que limpia el objetivo; prueba de navegador actualizada | `genera-academy.py --check`, `valida-web.py`, `node --check`, `tidy` 0 errores, prueba de navegador en verde; sin push |
-| **R2 · Catálogo, Investigar, Prácticas y respaldo** | Buscador único en portada; retirar Explorar y Wiki como páginas; mover mesa de trabajo a Investigar con un solo formulario; renombrar Laboratorios a Prácticas; nueva portada de Laboratorios (Códice); respaldo único v2 con lectura de v1; limpiar `academy.js` y CSS; actualizar fichas y pruebas | Validaciones + navegador (flujo de investigación unificado, respaldo v1/v2, móvil 320 px, contraste AA, sin peticiones externas); revisión de que no se pierden datos locales |
-| **R3 · Retirar vistas de curador y crear Cambios** | Eliminar Genealogía, Conexiones y Línea temporal; crear `cambios.html` con hitos reales; actualizar migas, panel lateral de fichas, pie, `como-usar-academy`, `ruta-de-entrada`, sitemap y stubs de redirección | Validaciones + enlaces internos + navegador; revisar redirecciones y sitemap; 0 errores de consola; revisión visual |
-| **R4 · Laboratorios = Códice** | Solo cuando Códice F2 esté publicado: enlazar `laboratorios.html` a Códice, añadir «Laboratorios» al menú, enlazar desde prácticas relacionadas y valorar `codice` en el respaldo | Gate propio de Códice + Academia enlazada; sin acoplar el código de Códice al de Academia |
-| **Publicación** | Revisión del usuario, commit y push a `main`; verificación en vivo por SHA-256 | **Autorización expresa**; workflows Pages/academy-check en verde; staging de ISO sin tocar |
+| **R1 · Auditoría y Aprender** (25-12, hecho y publicado) | Se escribe esta auditoría; D-013 en `arquitectura.md`; Aprender sin botón, selector instantáneo y vaciado que limpia el objetivo; prueba de navegador actualizada | `genera-academy.py --check`, `valida-web.py`, `node --check`, `tidy` 0 errores, prueba de navegador en verde; sin push |
+| **R2 · Catálogo, Investigar, Prácticas y respaldo** (25-12, hecho y publicado) | Buscador único en portada; retirar Explorar y Wiki como páginas; mover mesa de trabajo a Investigar con un solo formulario; renombrar Laboratorios a Prácticas; nueva portada de Laboratorios (Códice); respaldo único v2 con lectura de v1; limpiar `academy.js` y CSS; actualizar fichas y pruebas | Validaciones + navegador (flujo de investigación unificado, respaldo v1/v2, móvil 320 px, contraste AA, sin peticiones externas); revisión de que no se pierden datos locales |
+| **R3 · Retirar vistas de curador y crear Cambios** (25-12, hecho y publicado) | Eliminar Genealogía, Conexiones y Línea temporal; crear `cambios.html` con hitos reales; actualizar migas, panel lateral de fichas, pie, `como-usar-academy`, `ruta-de-entrada`, sitemap y stubs de redirección | Validaciones + enlaces internos + navegador; revisar redirecciones y sitemap; 0 errores de consola; revisión visual |
+| **R4 · Laboratorios = Códice** (pendiente, bloqueada por Códice) | Solo cuando Códice F2 esté publicado: enlazar `laboratorios.html` a Códice, añadir «Laboratorios» al menú, enlazar desde prácticas relacionadas y valorar `codice` en el respaldo | Gate propio de Códice + Academia enlazada; sin acoplar el código de Códice al de Academia |
+| **Publicación** (25-12, hecha) | Revisión del usuario, commit y push a `main`; verificación en vivo por SHA-256 | **Autorización expresa**; workflows Pages/academy-check en verde; staging de ISO sin tocar |
 
 ## 8. Archivos y pruebas que se tocan en R2–R3
 
@@ -173,22 +173,30 @@ Los stubs no entran en `sitemap.xml`; `practicas.html`, `cambios.html` y
 
 ## 9. Decisiones abiertas para revisar
 
-1. ¿Se aceptan stubs de redirección para las URLs retiradas o se prefiere 404
-   limpio? **Recomendación:** stubs `noindex` con enlace visible.
-2. ¿Prácticas queda como página propia (`practicas.html`) o se integra solo en
-   cada disciplina? **Recomendación:** página propia con el cuaderno de
-   prácticas y las reglas de seguridad, porque añade algo que las disciplinas
-   no tienen.
-3. ¿«Laboratorios» aparece en el menú como «próximamente» antes de Códice o se
-   añade solo al publicarlo? **Recomendación:** solo al publicarlo; mientras
-   tanto va como tarjeta en portada y `laboratorios.html` existe como estado.
-4. ¿El respaldo general se queda solo en Mi aprendizaje? **Recomendación:** sí;
-   las páginas conservan solo lo específico (descargar un borrador `.md`).
-5. ¿El buscador de portada filtra solo por texto o también por disciplina, tipo
-   y nivel? **Recomendación:** texto + disciplina; el resto ya se recorre por
-   disciplina.
+Aprobadas por el usuario el 2026-12-25 («lo que recomiendes, de todos modos yo
+reviso cuando ya está publicado») y aplicadas en R2/R3:
+
+1. Stubs `noindex` con enlace visible para las URLs retiradas. **Aplicado.**
+2. Prácticas como página propia (`practicas.html`) con cuaderno y seguridad.
+   **Aplicado.**
+3. «Laboratorios» fuera del menú hasta que Códice publique; tarjeta en portada
+   y `laboratorios.html` como estado. **Aplicado.**
+4. Respaldo general único en Mi aprendizaje; las páginas conservan solo lo
+   específico (descargar un borrador `.md`). **Aplicado.**
+5. Buscador de portada por texto y disciplina. **Aplicado.**
 
 ## 10. Registro
 
-- **2026-12-25:** auditoría inicial, decisión D-013 y corrección de Aprender
-  (R1) en local, sin push ni publicación.
+- **2026-12-25 (R1):** auditoría inicial, decisión D-013 y corrección de
+  Aprender (sin botón, selector instantáneo, vaciado que limpia el objetivo) en
+  local; commit `fce0d7c`.
+- **2026-12-25 (R2 y R3, publicadas):** menú de cinco entradas; buscador único
+  por texto y disciplina en portada; Investigar con un solo editor de
+  investigación y la mesa de notas/borradores; Prácticas con catálogo de 30
+  prácticas, cuaderno y seguridad; Laboratorios como estado de Códice;
+  `cambios.html` como Cambios curados; respaldo v2 único en Mi aprendizaje
+  (lee v1); stubs `noindex` fuera del sitemap; limpieza de `academy.js` y
+  `academy.css`; fichas y documentación actualizadas. Validado con
+  `genera-academy.py --check` (85 fichas), `valida-web.py` (115 páginas, 6947
+  enlaces), `node --check`, `tidy -qe` (0 errores) y `prueba-navegador.py`
+  24/24, incluida la revisión de 320 px sin desbordes. Commit y push a `main`; verificado en vivo.

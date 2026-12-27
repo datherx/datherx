@@ -188,7 +188,7 @@ Si `pwd` no muestra `/tmp` o la ruta no es exactamente `/tmp/practica-presupuest
 3. Una captura o copia de tres ejecuciones de consola: una dentro del presupuesto, una excedida y una con entrada inválida corregida.
 4. Tres oraciones en tus notas: qué te costó más, qué error encontraste y cómo lo detectaste.
 
-Puedes anotarlo en el cuaderno de [Laboratorios](laboratorios.html) o en tus notas de [Mi aprendizaje](mi-aprendizaje.html). Recuerda que esos datos se guardan solo en tu navegador.
+Puedes anotarlo en el cuaderno de [Prácticas](practicas.html) o en tus notas de [Mi aprendizaje](mi-aprendizaje.html). Recuerda que esos datos se guardan solo en tu navegador.
 
 ## Cómo se evalúa
 
