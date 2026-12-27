@@ -1932,7 +1932,7 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
         (
-            "2026-12-25",
+            "2026-12-26",
             "Reorganización D-013 y buscador en portada",
             "El menú principal queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje. Explorar, Wiki, Genealogía, Conexiones y Línea temporal se retiran del sitio y sus direcciones quedan como avisos con enlace. La mesa de investigación se unifica en Investigar, Laboratorios se reserva para DatherX Códice y el respaldo general pasa a versión 2 en Mi aprendizaje, aceptando también respaldos v1.",
         ),

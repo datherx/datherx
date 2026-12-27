@@ -37,7 +37,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación de diseño interna `academy/vision.md` (56 secciones, no publicada como página) con el principio **algorithm-first, AI-optional**.
 
-> **Reorganización D-013 (25-12-2026, publicada):** la navegación queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki vive ahora en Investigar, las relaciones quedan en cada ficha y en `grafo.json`, Cambios curados sustituye a Línea temporal y Laboratorios se reserva para DatherX Códice. Explorar, Wiki, Genealogía, Conexiones y Línea temporal quedan como stubs `noindex` con enlace visible. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R4 (enlazar Códice) espera a que Códice publique.
+> **Reorganización D-013 (publicada el 26-12-2026):** la navegación queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki vive ahora en Investigar, las relaciones quedan en cada ficha y en `grafo.json`, Cambios curados sustituye a Línea temporal y Laboratorios se reserva para DatherX Códice. Explorar, Wiki, Genealogía, Conexiones y Línea temporal quedan como stubs `noindex` con enlace visible. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R4 (enlazar Códice) espera a que Códice publique.
 
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
