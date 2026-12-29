@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Secuencia, decisión, iteración y costo
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.
 prerrequisitos:
   - Operaciones aritméticas básicas con números enteros y decimales
@@ -181,3 +181,5 @@ Compara cada par de elementos. Con `n` elementos, el número de comparaciones en
 - ¿Cómo comprobarías que un algoritmo funciona para *todos* los casos y no solo para los que probaste?
 
 Continúa con [Tu primer programa en Python](primer-programa-python.html) para convertir estas ideas en código ejecutable.
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 3 y 4 de Algoritmos y pseudocódigo (Informática, Nivel 1).

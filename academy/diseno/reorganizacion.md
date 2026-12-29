@@ -1,8 +1,8 @@
 # Reorganización de DatherX Academia — auditoría de duplicados y plan
 
-> **Fecha:** 2026-12-25 (R1) y 2026-12-26 (R2 y R3) · **Estado:** decisión D-013
-> registrada en [`academy/arquitectura.md`](../arquitectura.md); **R1, R2 y R3
-> aplicadas y publicadas el 2026-12-26**; R4 espera a que DatherX Códice publique.
+> **Fecha:** 2026-12-25 (R1), 2026-12-26 (R2 y R3) y 2026-12-28 (R4) · **Estado:** decisión D-013
+> registrada en [`academy/arquitectura.md`](../arquitectura.md); **R1–R4 aplicadas y publicadas**
+> (R1–R3 el 2026-12-26; R4 el 2026-12-28, tras publicarse DatherX Códice el 2026-12-27).
 > **Documento interno:** no se renderiza en el sitio.
 
 ## 1. Resumen
@@ -17,8 +17,10 @@ privacidad explicados una sola vez en Arquitectura.
 La propuesta se ejecuta por fases para no romper enlaces ni perder datos
 locales. **R1** corrigió Aprender y dejó la auditoría y el plan; **R2 y R3**
 ejecutaron la reducción y se publicaron el 2026-12-26 con autorización del
-usuario; **R4** conectará Laboratorios con **DatherX Códice** cuando Códice esté
-publicado. No se tocó DatherX OS, `os/`, `distro/` ni el staging de la ISO.
+usuario; **R4** conectó Laboratorios con **DatherX Códice** ya publicado: 16
+ejercicios interactivos de Informática Nivel 1, sexta entrada del menú, enlaces
+desde las fichas y prácticas del Nivel 1 y una sección opcional `codice` en el
+respaldo general. No se tocó DatherX OS, `os/`, `distro/` ni el staging de la ISO.
 
 ## 2. Evidencia medida (2026-12-25)
 
@@ -99,7 +101,7 @@ respaldo**.
 
 ## 5. Navegación objetivo
 
-**Menú principal (5 entradas + etiqueta OS):**
+**Menú principal (5 entradas + etiqueta OS; desde R4 son 6):**
 
 1. **Inicio** — disciplinas y buscador único (85 fichas, búsqueda local).
 2. **Aprender** — ruta por objetivo (instantánea), rutas por disciplina y raíces.
@@ -109,13 +111,14 @@ respaldo**.
    seguridad.
 5. **Mi aprendizaje** — mochila local y respaldo único.
 
-Cuando Códice F2 esté publicado se añade **Laboratorios** como sexta entrada
-(enlaza a Códice) y la tarjeta de portada deja de decir «en construcción».
+**R4 (aplicado el 2026-12-28):** con Códice F2 publicado se añadió
+**Laboratorios** como sexta entrada (su portada enlaza a Códice) y la tarjeta de
+portada dejó de decir «en construcción».
 
-**Pie:** enlaces a Inicio, Aprender, Investigar, Prácticas, Mi aprendizaje,
-Cómo usar Academia, Ruta sugerida, Arquitectura, **Cambios**, Portal DatherX,
-MONARCA, DatherX OS, GitHub, Issues y licencia. Sin enlaces a las secciones
-retiradas.
+**Pie:** enlaces a Inicio, Aprender, Investigar, Prácticas, Laboratorios, Mi
+aprendizaje, Cómo usar Academia, Ruta sugerida, Arquitectura, **Cambios**,
+DatherX Códice, Portal DatherX, MONARCA, DatherX OS, GitHub, Issues y licencia.
+Sin enlaces a las secciones retiradas.
 
 **Portada:** hero, buscador, 15 disciplinas, ciclo, principios breves y tarjeta
 de Laboratorios/Códice.
@@ -150,7 +153,7 @@ Los stubs no entran en `sitemap.xml`; `practicas.html`, `cambios.html` y
 | **R1 · Auditoría y Aprender** (25-12, commit local; publicado el 26-12) | Se escribe esta auditoría; D-013 en `arquitectura.md`; Aprender sin botón, selector instantáneo y vaciado que limpia el objetivo; prueba de navegador actualizada | `genera-academy.py --check`, `valida-web.py`, `node --check`, `tidy` 0 errores, prueba de navegador en verde; sin push |
 | **R2 · Catálogo, Investigar, Prácticas y respaldo** (25-12/26-12, hecho y publicado) | Buscador único en portada; retirar Explorar y Wiki como páginas; mover mesa de trabajo a Investigar con un solo formulario; renombrar Laboratorios a Prácticas; nueva portada de Laboratorios (Códice); respaldo único v2 con lectura de v1; limpiar `academy.js` y CSS; actualizar fichas y pruebas | Validaciones + navegador (flujo de investigación unificado, respaldo v1/v2, móvil 320 px, contraste AA, sin peticiones externas); revisión de que no se pierden datos locales |
 | **R3 · Retirar vistas de curador y crear Cambios** (25-12/26-12, hecho y publicado) | Eliminar Genealogía, Conexiones y Línea temporal; crear `cambios.html` con hitos reales; actualizar migas, panel lateral de fichas, pie, `como-usar-academy`, `ruta-de-entrada`, sitemap y stubs de redirección | Validaciones + enlaces internos + navegador; revisar redirecciones y sitemap; 0 errores de consola; revisión visual |
-| **R4 · Laboratorios = Códice** (pendiente, bloqueada por Códice) | Solo cuando Códice F2 esté publicado: enlazar `laboratorios.html` a Códice, añadir «Laboratorios» al menú, enlazar desde prácticas relacionadas y valorar `codice` en el respaldo | Gate propio de Códice + Academia enlazada; sin acoplar el código de Códice al de Academia |
+| **R4 · Laboratorios = Códice** (28-12, hecha y publicada) | Con Códice F2 publicado: enlazar `laboratorios.html` a Códice, añadir «Laboratorios» como sexta entrada del menú, enlazar desde las fichas y prácticas del Nivel 1 y añadir `codice` opcional al respaldo v2 (clave `datherx_codice_v1`, validación estructural, rollback y borrado con «Borrar todo») | Gate propio de Códice + Academia enlazada; sin acoplar el código de Códice al de Academia; sin tocar OS 0.5 ni staging de ISO |
 | **Publicación** (26-12, hecha) | Revisión del usuario, commit y push a `main`; verificación en vivo por SHA-256 | **Autorización expresa**; workflows Pages/academy-check en verde; staging de ISO sin tocar |
 
 ## 8. Archivos y pruebas que se tocan en R2–R3
@@ -180,7 +183,8 @@ reviso cuando ya está publicado») y aplicadas en R2/R3:
 2. Prácticas como página propia (`practicas.html`) con cuaderno y seguridad.
    **Aplicado.**
 3. «Laboratorios» fuera del menú hasta que Códice publique; tarjeta en portada
-   y `laboratorios.html` como estado. **Aplicado.**
+   y `laboratorios.html` como estado. **Aplicado en R2; en R4 (28-12) pasó a
+   sexta entrada del menú y la portada de Laboratorios enlaza a Códice.**
 4. Respaldo general único en Mi aprendizaje; las páginas conservan solo lo
    específico (descargar un borrador `.md`). **Aplicado.**
 5. Buscador de portada por texto y disciplina. **Aplicado.**
@@ -200,3 +204,19 @@ reviso cuando ya está publicado») y aplicadas en R2/R3:
   `genera-academy.py --check` (85 fichas), `valida-web.py` (115 páginas, 6947
   enlaces), `node --check`, `tidy -qe` (0 errores) y `prueba-navegador.py`
   24/24, incluida la revisión de 320 px sin desbordes. Commit y push a `main`; verificado en vivo.
+- **2026-12-28 (R4, publicada):** tras publicarse DatherX Códice el 27-12
+  (`https://datherx.github.io/codice/`, 16 ejercicios de Informática Nivel 1),
+  Laboratorios entra al menú como sexta entrada; `laboratorios.html` se
+  reescribe como portada de Códice publicado con CTA, cómo funciona, alcance y
+  avance local; la portada, Prácticas y Cambios curados dejan de presentar
+  Códice como «en construcción» (Informática sigue declarada en construcción);
+  las seis fichas del Nivel 1, `practica-primer-programa`, `proyecto-nivel-1` e
+  `informatica-mapa` enlazan a Códice; `como-usar-academy`, `ruta-de-entrada` y
+  `esquema.md` pasan a seis entradas. El respaldo general v2 incluye `codice`
+  si `datherx_codice_v1` existe y pasa la validación estructural (esquema,
+  versión, preferencias, ejercicios, ids, ≤100 KB), lo restaura con rollback de
+  siete claves y «Borrar todo» también lo elimina; Academia no carga código de
+  Códice. Validado con `genera-academy.py --check` (85 fichas),
+  `valida-web.py`, `node --check`, `tidy -qe` (0 errores) y
+  `prueba-navegador.py` 25/25 (~24 s). Commit y push a `main`; verificado en
+  vivo.

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Condicionales, ciclos, validación de entrada y casos límite
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Cómo hacer que un programa decida entre caminos y repita instrucciones sin caer en ciclos infinitos, entradas inválidas o divisiones entre cero.
 prerrequisitos:
   - Haber escrito un programa corto en Python con variables, input e if simple
@@ -185,3 +185,5 @@ Escribir una tabla con entradas y salidas esperadas antes de programar te ayuda 
 - ¿Cómo comprobarías automáticamente que tu programa se comporta bien con entradas inválidas?
 
 Continúa con [Funciones y modularidad](funciones-y-modularidad.html) para organizar el código en piezas reutilizables.
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 8, 9 y 10 de Control de flujo (Informática, Nivel 1).

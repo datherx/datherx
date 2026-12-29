@@ -104,12 +104,12 @@ El generador produce estos archivos en `web/academy/`; no se editan a mano:
 
 Además de una página por artículo, el generador crea:
 
-- `index.html`: portada con buscador local por texto y disciplina, tarjetas de disciplina, principios breves y tarjeta de Laboratorios · DatherX Códice.
+- `index.html`: portada con buscador local por texto y disciplina, tarjetas de disciplina, principios breves y tarjeta de Laboratorios · DatherX Códice (ya publicado).
 - `aprender.html`: ruta por objetivo (se calcula al elegir el artículo), rutas por disciplina y raíces.
 - `investigar.html`: proceso de investigación, búsqueda de tema en el índice local, editor único de investigación, notas libres, borradores de artículo y contrato opcional de IA.
 - `practicas.html`: catálogo de prácticas guiadas, cuaderno local de prácticas y reglas de seguridad.
-- `laboratorios.html`: portada de DatherX Códice en construcción (reservada; entra al menú cuando Códice publique).
-- `mi-aprendizaje.html`: mochila local única (progreso, investigaciones, prácticas, rutas, notas y borradores) y respaldo general v2 compatible con v1.
+- `laboratorios.html`: portada de DatherX Códice ya publicado, con enlace a <https://datherx.github.io/codice/> y explicación de su alcance; sexta entrada del menú principal desde el 2026-12-27.
+- `mi-aprendizaje.html`: mochila local única (progreso, investigaciones, prácticas, rutas, notas, borradores y, si existe, avance de Códice en `datherx_codice_v1`) y respaldo general v2 compatible con v1.
 - `arquitectura.html`: arquitectura, pruebas, etapas y limitaciones.
 - `cambios.html`: hitos curados del sitio con fecha.
 - Stubs `noindex` fuera del sitemap para URLs retiradas: `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html` y `linea-temporal.html`, cada uno con enlace visible a su destino.

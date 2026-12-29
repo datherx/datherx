@@ -56,7 +56,7 @@
       "tema": "Secuencia, decisión, iteración y costo",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.",
       "conceptos": [
         "Un algoritmo es una secuencia finita y ordenada de pasos que resuelve una clase de problemas",
@@ -603,7 +603,7 @@
       "tema": "Listas, tuplas, diccionarios, conjuntos y recorridos",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.",
       "conceptos": [
         "Las colecciones agrupan varios valores en una sola variable",
@@ -650,7 +650,7 @@
       "tema": "Uso de Academia",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-25",
+      "fecha_revision": "2026-12-28",
       "resumen": "Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.",
       "conceptos": [
         "Empezar por un interés real, no por un orden impuesto",
@@ -917,7 +917,7 @@
       "tema": "Condicionales, ciclos, validación de entrada y casos límite",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Cómo hacer que un programa decida entre caminos y repita instrucciones sin caer en ciclos infinitos, entradas inválidas o divisiones entre cero.",
       "conceptos": [
         "Las condiciones eligen qué bloque se ejecuta y se evalúan en orden",
@@ -1415,7 +1415,7 @@
       "tema": "Funciones, parámetros, retorno, ámbito y módulos",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Cómo nombrar y encapsular partes de un programa con funciones, distinguir print de return, entender el ámbito de las variables y separar código en módulos.",
       "conceptos": [
         "Una función encapsula una tarea con nombre, entradas y resultado",
@@ -1734,7 +1734,7 @@
       "tema": "Mapa y ruta de la disciplina",
       "nivel": "inicial",
       "estado": "propuesta",
-      "fecha_revision": "2026-12-23",
+      "fecha_revision": "2026-12-28",
       "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
@@ -3408,7 +3408,7 @@
       "tema": "Programa en Python con funciones, listas, validación y pruebas",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Práctica guiada para escribir una calculadora de presupuesto en Python que rechaza montos inválidos, calcula totales y pasa pruebas automáticas dentro de un entorno aislado.",
       "conceptos": [
         "Separar cálculo de entrada/salida hace que el programa se pueda probar",
@@ -3872,7 +3872,7 @@
       "tema": "Variables, tipos, entrada/salida y lectura de errores",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.",
       "conceptos": [
         "Un programa es una secuencia de instrucciones que la computadora ejecuta en orden",
@@ -4067,7 +4067,7 @@
       "tema": "Proyecto integrador: programa en Python, pruebas, README e historial Git",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.",
       "conceptos": [
         "Un proyecto completo une requisitos, código legible, pruebas, documentación y control de versiones",
@@ -4736,7 +4736,7 @@
       "tema": "Bits, bytes, binario, texto y punto flotante",
       "nivel": "inicial",
       "estado": "verificado",
-      "fecha_revision": "2026-12-22",
+      "fecha_revision": "2026-12-28",
       "resumen": "Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.",
       "conceptos": [
         "Toda la información en una computadora se reduce a bits, cada uno con valor 0 o 1",
@@ -4789,7 +4789,7 @@
       "tema": "Recorrido inicial sugerido",
       "nivel": "inicial",
       "estado": "propuesta",
-      "fecha_revision": "2026-12-25",
+      "fecha_revision": "2026-12-28",
       "resumen": "Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.",
       "conceptos": [
         "Un orden ayuda a no perderse, pero no define qué debes aprender",

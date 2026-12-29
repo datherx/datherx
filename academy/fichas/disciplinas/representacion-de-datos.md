@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Bits, bytes, binario, texto y punto flotante
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.
 prerrequisitos:
   - Saber sumar, restar, multiplicar y dividir números enteros y decimales
@@ -155,3 +155,5 @@ Para dinero conviene trabajar con **centavos como enteros** (por ejemplo, `1990`
 - ¿Qué tipo de archivo se puede comprimir sin pérdida y cuál no? Busca un ejemplo y explica por qué.
 
 Para seguir con el Nivel 1, continúa por [Algoritmos y pseudocódigo](algoritmos-y-pseudocodigo.html).
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 1 y 2 de Representación de datos (Informática, Nivel 1).

@@ -37,7 +37,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 Academia es un sistema estático de conocimiento, aprendizaje e investigación publicado en <https://datherx.github.io/datherx/academy/>. No tiene backend, cuentas ni rastreo; se lee sin JavaScript y los cuadernos personales son opcionales (viven en `localStorage`). Sigue la especificación de diseño interna `academy/vision.md` (56 secciones, no publicada como página) con el principio **algorithm-first, AI-optional**.
 
-> **Reorganización D-013 (publicada el 26-12-2026):** la navegación queda en Inicio, Aprender, Investigar, Prácticas y Mi aprendizaje; la mesa de Wiki vive ahora en Investigar, las relaciones quedan en cada ficha y en `grafo.json`, Cambios curados sustituye a Línea temporal y Laboratorios se reserva para DatherX Códice. Explorar, Wiki, Genealogía, Conexiones y Línea temporal quedan como stubs `noindex` con enlace visible. La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md). R4 (enlazar Códice) espera a que Códice publique.
+> **Reorganización D-013 (R2–R3 publicadas el 26-12-2026; R4 el 28-12-2026):** la navegación queda en Inicio, Aprender, Investigar, Prácticas, Laboratorios y Mi aprendizaje; la mesa de Wiki vive ahora en Investigar, las relaciones quedan en cada ficha y en `grafo.json`, Cambios curados sustituye a Línea temporal y Laboratorios enlaza a **DatherX Códice** ya publicado (`https://datherx.github.io/codice/`, 16 ejercicios de Informática Nivel 1). Explorar, Wiki, Genealogía, Conexiones y Línea temporal quedan como stubs `noindex` con enlace visible. El respaldo general v2 incluye, si existe, el avance de Códice (`datherx_codice_v1`). La auditoría, el mapa de URLs y las fases están en [`academy/diseno/reorganizacion.md`](academy/diseno/reorganizacion.md).
 
 Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 
@@ -45,8 +45,8 @@ Los artículos fuente están en `academy/fichas/**/*.md`. El sitio incluye:
 - **Aprender** (`aprender.html`): ruta por objetivo calculada al instante con prerrequisitos declarados, rutas por disciplina y raíces.
 - **Investigar** (`investigar.html`): proceso de 10 pasos, búsqueda de tema en el índice local, editor único de investigación (validación de estados, fuentes y datos sensibles), notas libres, borradores de artículo con vista previa Markdown, descarga `.md` y apoyo de IA opcional e intercambiable que nunca verifica por sí mismo.
 - **Prácticas** (`practicas.html`): catálogo de 30 prácticas guiadas de bajo riesgo, cuaderno local de prácticas y reglas de seguridad.
-- **Laboratorios** (`laboratorios.html`): portada de DatherX Códice en construcción; no está en el menú hasta que Códice publique.
-- **Mi aprendizaje** (`mi-aprendizaje.html`): mochila local única (progreso, investigaciones, prácticas, rutas, notas y borradores) y respaldo general v2 compatible con v1.
+- **Laboratorios** (`laboratorios.html`): portada de **DatherX Códice** ya publicado, sexta entrada del menú; enlaza a <https://datherx.github.io/codice/> y explica los 16 ejercicios de Informática Nivel 1, el sandbox y la clave local `datherx_codice_v1`.
+- **Mi aprendizaje** (`mi-aprendizaje.html`): mochila local única (progreso, investigaciones, prácticas, rutas, notas, borradores y, si existe, avance de Códice) y respaldo general v2 compatible con v1.
 - **Cambios curados** (`cambios.html`): hitos del sitio con fecha.
 - **Arquitectura** (`arquitectura.html`): estado real, pruebas y limitaciones.
 

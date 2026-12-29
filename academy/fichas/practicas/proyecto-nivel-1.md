@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Proyecto integrador: programa en Python, pruebas, README e historial Git
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.
 prerrequisitos:
   - Haber leído Funciones y modularidad, Colecciones básicas, Terminal y archivos y Control de versiones
@@ -277,4 +277,4 @@ Solo si la ruta es exactamente esa y ya guardaste tus evidencias, puedes elimina
 - ¿Cómo manejarías un archivo enorme sin cargarlo completo en memoria?
 - ¿Qué otra prueba de línea de comandos agregarías y por qué?
 
-Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para saber qué sigue en el Nivel 2 y en los niveles posteriores.
+Al terminar, actualiza tu avance en [Mi aprendizaje](mi-aprendizaje.html) y revisa el mapa de [Informática](informatica-mapa.html) para saber qué sigue en el Nivel 2 y en los niveles posteriores. Si quieres calentar antes con ejercicios cortos, abre [DatherX Códice](https://datherx.github.io/codice/).

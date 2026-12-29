@@ -50,6 +50,7 @@
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
       <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
       <a href="mi-aprendizaje.html">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -71,7 +72,7 @@
     <p class="entrada">Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.</p>
     <div class="meta-grid">
       <div class="meta-item"><span>Tema</span><strong>Uso de Academia</strong></div>
-      <div class="meta-item"><span>Última revisión</span><strong>2026-12-25</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-28</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
       <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
       <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">academy/fichas/fundamentos/como-usar-academy.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
@@ -92,13 +93,14 @@
 </ul>
 <p>Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cambiarla.</p>
 <h2 id="las-secciones-de-academia">Las secciones de Academia</h2>
-<p>Academia se organiza en cinco entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.</p>
+<p>Academia se organiza en seis entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.</p>
 <ul>
 <li><strong>Inicio (<code>index.html</code>):</strong> portada con buscador por texto y disciplina, tarjetas por disciplina, ciclo de aprendizaje y estado general.</li>
 <li><strong>Aprender (<code>aprender.html</code>):</strong> constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.</li>
 <li><strong>Investigar (<code>investigar.html</code>):</strong> proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.</li>
 <li><strong>Prácticas (<code>practicas.html</code>):</strong> prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.</li>
-<li><strong>Mi aprendizaje (<code>mi-aprendizaje.html</code>):</strong> resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON.</li>
+<li><strong>Laboratorios (<code>laboratorios.html</code>):</strong> portada de <strong>DatherX Códice</strong>, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, en &lt;https://datherx.github.io/codice/&gt;.</li>
+<li><strong>Mi aprendizaje (<code>mi-aprendizaje.html</code>):</strong> resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON, que incluye también el avance de Códice si existe.</li>
 <li><strong>Arquitectura (<code>arquitectura.html</code>):</strong> qué existe de verdad, cómo se prueba y qué limitaciones quedan.</li>
 <li><strong>Cambios curados (<code>cambios.html</code>):</strong> hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.</li>
 </ul>
@@ -124,7 +126,7 @@
 </ul>
 <p>Confundir una propuesta con una función terminada es uno de los errores más fáciles de cometer. El estado está a la vista para evitarlo.</p>
 <h2 id="el-cuaderno-local-es-opcional">El cuaderno local es opcional</h2>
-<p>Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda <strong>solo en tu navegador</strong>, no en un servidor.</p>
+<p>Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, Aprender guarda qué artículos ya marcas como conocidos y DatherX Códice guarda su avance en una clave aparte (<code>datherx_codice_v1</code>), con exportación e importación propias dentro de su app. Todo se guarda <strong>solo en tu navegador</strong>, no en un servidor.</p>
 <ul>
 <li>No hay cuentas ni inicio de sesión.</li>
 <li>No se sincroniza entre dispositivos.</li>
@@ -140,7 +142,8 @@
 <li><strong>Buscar en Inicio:</strong> el buscador filtra por texto y disciplina en tu navegador; también puedes usar el atajo <code>/</code> para enfocarlo.</li>
 <li><strong>Rutas de aprendizaje:</strong> en Aprender eliges un artículo y ves el orden de prerrequisitos. Cada paso se puede marcar como conocido; la marca se guarda localmente.</li>
 <li><strong>Investigar y Prácticas:</strong> puedes guardar investigaciones, notas, borradores y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.</li>
-<li><strong>Mi aprendizaje:</strong> <code>mi-aprendizaje.html</code> reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON.</li>
+<li><strong>Laboratorios (DatherX Códice):</strong> sus 16 ejercicios de Informática Nivel 1 se abren en una app publicada aparte que conserva su propio avance local y su propia exportación JSON. Desde Academia puedes ver cómo funciona en <code>laboratorios.html</code>.</li>
+<li><strong>Mi aprendizaje:</strong> <code>mi-aprendizaje.html</code> reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON; el respaldo incluye, si existe, el avance de Códice.</li>
 <li><strong>Imprimir o guardar PDF:</strong> las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.</li>
 </ul>
 <h2 id="una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</h2>
@@ -261,6 +264,7 @@
         <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
         <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
@@ -270,7 +274,7 @@
       <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
-        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>

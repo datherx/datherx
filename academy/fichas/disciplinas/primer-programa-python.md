@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Variables, tipos, entrada/salida y lectura de errores
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.
 prerrequisitos:
   - Haber leído Algoritmos y pseudocódigo
@@ -185,3 +185,5 @@ No borres el error completo: lo necesitas para encontrar la línea. Cambia una c
 - ¿Qué ventaja tiene un f-string frente a unir cadenas con `+`?
 
 Continúa con [Control de flujo](control-de-flujo.html) para que tu programa tome decisiones y repita pasos.
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 5, 6 y 7 de Tu primer programa en Python (Informática, Nivel 1).

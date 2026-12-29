@@ -308,6 +308,7 @@ NAV_PRINCIPAL = [
     ("aprender.html", "Aprender", "aprender"),
     ("investigar.html", "Investigar", "investigar"),
     ("practicas.html", "Prácticas", "practicas"),
+    ("laboratorios.html", "Laboratorios", "laboratorios"),
     ("mi-aprendizaje.html", "Mi aprendizaje", "mi-aprendizaje"),
 ]
 
@@ -946,6 +947,7 @@ def envolver_pagina(
         <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
         <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
@@ -955,7 +957,7 @@ def envolver_pagina(
       <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
-        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
@@ -1758,7 +1760,7 @@ def render_practicas(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Prácticas disponibles</p>
     <h2>Prácticas de bajo riesgo</h2>
-    <p class="parrafo">{len(practicas)} prácticas con materiales cotidianos o con un entorno aislado. Cada una declara sus límites y su estado. No sustituyen un laboratorio profesional ni una práctica supervisada. Los laboratorios interactivos de <a class="enlace" href="laboratorios.html">DatherX Códice</a> están en construcción.</p>
+    <p class="parrafo">{len(practicas)} prácticas con materiales cotidianos o con un entorno aislado. Cada una declara sus límites y su estado. No sustituyen un laboratorio profesional ni una práctica supervisada. Los ejercicios interactivos de <a class="enlace" href="https://datherx.github.io/codice/">DatherX Códice</a> ya están publicados: 16 retos de Informática Nivel 1 que se ejecutan en el navegador. Puedes ver <a class="enlace" href="laboratorios.html">cómo funciona Códice</a>.</p>
     <div class="rejilla">
       {tarjetas}
     </div>
@@ -1871,58 +1873,122 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 <section class="cabecera-seccion">
   <div class="env">
     <div class="rotulo">Laboratorios</div>
-    <h1>DatherX Códice está en construcción</h1>
-    <p>Laboratorios queda reservado para <strong>DatherX Códice</strong>, el espacio de práctica interactiva y sin conexión de Academia: ejercicios por disciplina con progreso guardado solo en tu navegador. El proyecto está en etapa de planeación y todavía no tiene actividades publicadas.</p>
+    <h1>DatherX Códice: práctica interactiva, sin conexión</h1>
+    <p><strong>DatherX Códice ya está publicado.</strong> Es el laboratorio de práctica de DatherX Academia: ejercicios por disciplina que se ejecutan en tu navegador, con el avance guardado solo en este dispositivo. El primer módulo es <strong>Códice · Informática · Nivel 1</strong>, con 16 ejercicios conectados a las fichas de nivel inicial.</p>
+    <div class="acciones">
+      <a class="boton" href="https://datherx.github.io/codice/">Abrir DatherX Códice →</a>
+      <a class="boton secundario" href="#como-funciona">Cómo funciona</a>
+      <a class="boton secundario" href="practicas.html">Prácticas guiadas</a>
+    </div>
     <nav class="subnav" aria-label="Secciones de laboratorios">
-      <a href="#que-sera">Qué será</a>
-      <a href="#mientras-tanto">Mientras tanto</a>
-      <a href="practicas.html">Prácticas</a>
+      <a href="#que-incluye">Qué incluye</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#progreso">Tu avance</a>
+      <a href="#alcance">Estado y alcance</a>
     </nav>
   </div>
 </section>
 
-<section id="que-sera">
+<section id="que-incluye">
   <div class="env">
-    <p class="titulo">Qué será</p>
-    <h2>Práctica guiada, sin backend</h2>
+    <p class="titulo">Qué incluye</p>
+    <h2>16 ejercicios de Informática Nivel 1</h2>
     <div class="dos">
       <div class="bloque">
-        <h3>En planeación</h3>
+        <h3>Seis fichas, 16 ejercicios</h3>
         <ul>
-          <li>Ejercicios por disciplina con un motor de ejercicios en el navegador.</li>
-          <li>Primer módulo previsto: <strong>Códice · Informática</strong>, con retos de código y concepto.</li>
-          <li>Guardado local y exportación JSON, sin cuentas ni servidores.</li>
-          <li>Estética ónix, oro y hueso con Space Grotesk e Inter (SIL OFL 1.1).</li>
+          <li><strong>4 ejercicios de concepto y lectura de código:</strong> representación de datos, algoritmos y pseudocódigo.</li>
+          <li><strong>12 ejercicios de código Python:</strong> primer programa, control de flujo, funciones y colecciones básicas.</li>
+          <li>Pistas de una en una, comprobación automática y editor con números de línea y <code>Ctrl+Enter</code>.</li>
+          <li>Enlaces a las fichas de Academia de las que sale cada ejercicio.</li>
         </ul>
       </div>
       <div class="bloque oro">
-        <h3>Estado real</h3>
+        <h3>Qué no es</h3>
         <ul>
-          <li>Sin código publicado ni fecha de lanzamiento.</li>
-          <li>«Laboratorios» no está en el menú principal hasta que Códice publique.</li>
-          <li>No sustituye las prácticas actuales ni la evaluación formal.</li>
-          <li>Su progreso tendrá una clave local propia, separada del cuaderno de Academia.</li>
+          <li>No es un examen ni una certificación: las pruebas son de autoestudio.</li>
+          <li>No cubre todavía los niveles 2 a 4 ni otras disciplinas de Academia.</li>
+          <li>No sustituye las prácticas guiadas ni la revisión de una persona competente.</li>
+          <li>No pide cuentas, correo ni datos personales.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="mientras-tanto">
+<section id="como-funciona">
   <div class="env">
-    <p class="titulo">Mientras tanto</p>
-    <h2>Las prácticas guiadas ya están disponibles</h2>
-    <p class="parrafo">Hay {total_practicas} prácticas de bajo riesgo con materiales cotidianos o un entorno aislado, cuaderno local y reglas de seguridad. Úsalas desde <a class="enlace" href="practicas.html">Prácticas</a>.</p>
+    <p class="titulo">Cómo funciona</p>
+    <h2>Todo corre en tu navegador</h2>
+    <p class="parrafo">Códice es una aplicación estática: no tiene backend, cuentas ni anuncios, y no carga recursos de red en tiempo de ejecución. El código que escribes se ejecuta con Brython 3.15.1 dentro de un <code>iframe</code> aislado (<code>sandbox="allow-scripts"</code>) y un Web Worker, con una política CSP que bloquea conexiones y un límite de 5 segundos por intento. Sin acceso al DOM de la página, al almacenamiento ni a internet.</p>
+    <div class="dos">
+      <div class="bloque">
+        <h3>Ejecución aislada</h3>
+        <ul>
+          <li>Brython 3.15.1 vendorizado con su licencia BSD-3-Clause.</li>
+          <li>El sandbox solo permite scripts; el iframe no comparte origen con la app.</li>
+          <li>Si un ejercicio entra en un bucle infinito, se corta a los 5 segundos.</li>
+          <li>Se sirve por HTTPS desde GitHub Pages; abrirlo con <code>file://</code> no basta para el sandbox.</li>
+        </ul>
+      </div>
+      <div class="bloque oro">
+        <h3>Mismo ecosistema, sin rastreo</h3>
+        <ul>
+          <li>Paleta ónix, oro y hueso con Space Grotesk e Inter locales (SIL OFL 1.1).</li>
+          <li>Teclado, contraste AA medido, foco visible y diseño adaptable a 320 px.</li>
+          <li>Sin cookies, sin analítica y sin peticiones externas en ejecución.</li>
+          <li>Software libre con licencia GPL-3.0-or-later; repositorio público en GitHub.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="progreso">
+  <div class="env">
+    <p class="titulo">Tu avance</p>
+    <h2>Guardado solo en este navegador</h2>
+    <p class="parrafo">Códice guarda tu progreso en la clave local <code>datherx_codice_v1</code>, separada del cuaderno de Academia. Dentro de la propia app puedes exportar e importar un JSON validado (hasta 100 KB). No hay sincronización entre dispositivos ni servidores.</p>
+    <div class="nota">
+      <strong>Respaldos.</strong> El respaldo general de Academia en <a class="enlace" href="mi-aprendizaje.html#respaldo">Mi aprendizaje</a> incluye, si existe, una copia del avance de Códice (<code>datherx_codice_v1</code>) y lo restaura al importarlo. «Borrar todo» en Mi aprendizaje también elimina ese avance local.
+    </div>
     <div class="acciones">
-      <a class="boton" href="practicas.html">Ir a Prácticas</a>
-      <a class="boton secundario" href="cambios.html">Ver cambios curados</a>
+      <a class="boton" href="https://datherx.github.io/codice/">Practicar ahora en Códice →</a>
+      <a class="boton secundario" href="mi-aprendizaje.html#respaldo">Abrir el respaldo de Academia</a>
+    </div>
+  </div>
+</section>
+
+<section id="alcance">
+  <div class="env">
+    <p class="titulo">Estado y alcance</p>
+    <h2>Publicado el 27 de diciembre de 2026</h2>
+    <div class="dos">
+      <div class="bloque">
+        <h3>Estado F2</h3>
+        <ul>
+          <li>Publicado en <a class="enlace" href="https://datherx.github.io/codice/">datherx.github.io/codice/</a> con repositorio público <a class="enlace" href="https://github.com/datherx/codice" rel="noopener noreferrer">datherx/codice</a>.</li>
+          <li>CI en GitHub Actions: 31 pruebas estáticas en Node, 16 pruebas en Firefox real y contraste WCAG AA.</li>
+          <li>16 ejercicios, exportar/importar y guardado local probados en navegador.</li>
+          <li>La disciplina Informática de Academia sigue declarada en construcción en su <a class="enlace" href="informatica-mapa.html">mapa</a>.</li>
+        </ul>
+      </div>
+      <div class="bloque oro">
+        <h3>Siguientes pasos y límites</h3>
+        <ul>
+          <li>Los niveles 2 a 4 y otras disciplinas necesitan sus propios ejercicios y revisión.</li>
+          <li>Las pruebas automáticas de Códice son de autoestudio, no antifraude.</li>
+          <li>Hay {total_practicas} prácticas guiadas de bajo riesgo en <a class="enlace" href="practicas.html">Prácticas</a>; Códice no las reemplaza.</li>
+          <li>El historial público de cambios está en <a class="enlace" href="cambios.html">Cambios curados</a>.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 """
     return envolver_pagina(
-        titulo="Laboratorios — DatherX Códice en construcción — DatherX Academia",
-        descripcion="Laboratorios reservado para DatherX Códice, el espacio de práctica interactiva sin conexión de DatherX Academia, todavía en construcción.",
+        titulo="Laboratorios — DatherX Códice — DatherX Academia",
+        descripcion="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.",
         canonical_rel="academy/laboratorios.html",
         cuerpo_html=cuerpo,
         activo="laboratorios",
@@ -1931,6 +1997,11 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 
 def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
+        (
+            "2026-12-27",
+            "Laboratorios = DatherX Códice publicado",
+            "DatherX Códice se publica en https://datherx.github.io/codice/ con 16 ejercicios interactivos de Informática Nivel 1. Laboratorios entra al menú como sexta entrada, la portada deja de decir «en construcción», las prácticas relacionadas enlazan a Códice y el respaldo general incluye, si existe, el avance de Códice (clave datherx_codice_v1). Informática sigue declarada en construcción en su mapa.",
+        ),
         (
             "2026-12-26",
             "Reorganización D-013 y buscador en portada",
@@ -2132,7 +2203,7 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
   <div class="env">
     <p class="titulo">Respaldo</p>
     <h2>Exportar, importar o borrar</h2>
-    <p class="parrafo">El respaldo es un JSON legible <strong>versión 2</strong> que incluye cuaderno de artículos, investigaciones, registros de práctica, rutas, notas libres y borradores de artículo. También acepta respaldos versión 1. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas. Es el único punto de respaldo general de Academia.</p>
+    <p class="parrafo">El respaldo es un JSON legible <strong>versión 2</strong> que incluye cuaderno de artículos, investigaciones, registros de práctica, rutas, notas libres, borradores de artículo y, si existe, el avance de DatherX Códice (<code>datherx_codice_v1</code>). También acepta respaldos versión 1. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas. Es el único punto de respaldo general de Academia.</p>
     <div class="acciones">
       <button id="btn-exportar-todo" class="boton" type="button">Exportar todo (JSON)</button>
       <button id="btn-importar-todo" class="boton secundario" type="button">Importar respaldo</button>
@@ -2141,7 +2212,7 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
     </div>
     <p id="estado-respaldo" class="estado-guardado" aria-live="polite"></p>
     <div class="nota" style="margin-top:18px">
-      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code>, <code>datherx_academy_rutas_v1</code>, <code>datherx_academia_wiki_notas_v1</code> y <code>datherx_academia_wiki_borradores_v1</code>. Si borras los datos del sitio, se pierden. Exporta antes de limpiar el navegador.
+      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code>, <code>datherx_academy_rutas_v1</code>, <code>datherx_academia_wiki_notas_v1</code> y <code>datherx_academia_wiki_borradores_v1</code>. El avance de <a class="enlace" href="https://datherx.github.io/codice/">DatherX Códice</a> vive aparte, en <code>datherx_codice_v1</code>: el respaldo lo incluye y lo restaura, y «Borrar todo» también lo elimina. Códice conserva además su propia exportación e importación JSON dentro de la app. Si borras los datos del sitio, todo se pierde: exporta antes de limpiar el navegador.
     </div>
   </div>
 </section>
@@ -2788,7 +2859,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     {bloque_rutas}
 
     <div class="nota" style="margin-top:22px">
-      <strong>Laboratorios · DatherX Códice (en construcción).</strong> El espacio de práctica interactiva y sin conexión está en planeación. Mientras tanto, las prácticas guiadas están en <a class="enlace" href="practicas.html">Prácticas</a> y el estado de Códice en <a class="enlace" href="laboratorios.html">Laboratorios</a>.
+      <strong>Laboratorios · DatherX Códice ya está publicado.</strong> 16 ejercicios interactivos de Informática Nivel 1 para practicar en el navegador, sin conexión ni cuentas. <a class="enlace" href="https://datherx.github.io/codice/">Abrir Códice →</a> · <a class="enlace" href="laboratorios.html">Qué incluye</a> · <a class="enlace" href="practicas.html">Prácticas guiadas</a>
     </div>
 
     <div id="cuaderno-resumen" class="nota oculto" style="margin-top:22px">

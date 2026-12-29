@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Listas, tuplas, diccionarios, conjuntos y recorridos
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.
 prerrequisitos:
   - Saber escribir funciones y ciclos for y while
@@ -211,3 +211,5 @@ print(promedio([]))                    # None
 - ¿Cómo contarías las palabras de un texto usando un diccionario? Inténtalo; lo necesitarás en el proyecto de Nivel 1.
 
 Continúa con [Terminal y archivos](terminal-y-archivos.html) o practica con [la práctica del primer programa](practica-primer-programa.html).
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 14, 15 y 16 de Colecciones básicas (Informática, Nivel 1).

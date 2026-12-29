@@ -14,6 +14,7 @@
   var KEY_RUTAS = 'datherx_academy_rutas_v1';
   var KEY_WIKI_NOTAS = 'datherx_academia_wiki_notas_v1';
   var KEY_WIKI_BORRADORES = 'datherx_academia_wiki_borradores_v1';
+  var KEY_CODICE = 'datherx_codice_v1';
   var TIPOS_RELACION_WIKI = [
     'prerrequisito', 'parte_de', 'deriva_de', 'fundamenta', 'evidencia_de',
     'aplicacion_de', 'analogia_con', 'contradice', 'relacionado_con',
@@ -545,6 +546,9 @@
   var MAX_RESPALDO_BYTES = 2 * 1024 * 1024;
   var MAX_LISTA_RESPALDO = 500;
   var MAX_TEXTO_RESPALDO = 60000;
+  var MAX_CODICE_BYTES = 100 * 1024;
+  var MAX_CODICE_RESPUESTA = 20000;
+  var MAX_CODICE_ENTRADAS = 200;
   var PROGRESOS_VALIDOS = ['', 'consultado', 'explicado', 'ejercitado', 'verificado'];
   var ESTADOS_INV_VALIDOS = ['descubierto', 'investigado', 'contrastado', 'verificado', 'publicado', 'propuesta'];
   var CAMPOS_LISTA_RESPALDO = {
@@ -662,10 +666,77 @@
     }
     return { ok: true, valor: salida };
   }
+  // El estado de DatherX Códice vive en su propia clave y su propio código.
+  // Aquí solo se valida el contrato público v1 de su JSON para copiarlo tal
+  // cual en el respaldo general; Códice sigue siendo quien lo interpreta.
+  function validarCodiceBackup(datos) {
+    if (!esObjetoPlano(datos)) return { ok: false, error: 'codice: se esperaba un objeto' };
+    var claves = Object.keys(datos);
+    for (var i = 0; i < claves.length; i++) {
+      if (['esquema', 'version', 'preferencias', 'ejercicios'].indexOf(claves[i]) === -1) {
+        return { ok: false, error: 'codice: campo desconocido ' + claves[i] };
+      }
+    }
+    if (datos.esquema !== 'datherx_codice_v1') return { ok: false, error: 'codice: esquema no compatible' };
+    if (datos.version !== 1) return { ok: false, error: 'codice: versión no compatible' };
+    if (!esObjetoPlano(datos.preferencias)) return { ok: false, error: 'codice: preferencias inválidas' };
+    var prefClaves = Object.keys(datos.preferencias);
+    if (prefClaves.length !== 1 || prefClaves[0] !== 'reducirMovimiento' || typeof datos.preferencias.reducirMovimiento !== 'boolean') {
+      return { ok: false, error: 'codice: preferencias inválidas' };
+    }
+    if (!esObjetoPlano(datos.ejercicios)) return { ok: false, error: 'codice: ejercicios inválidos' };
+    var ids = Object.keys(datos.ejercicios);
+    if (ids.length > MAX_CODICE_ENTRADAS) return { ok: false, error: 'codice: demasiados ejercicios' };
+    var ejercicios = {};
+    for (var j = 0; j < ids.length; j++) {
+      var id = ids[j];
+      if (!slugSeguro(id)) return { ok: false, error: 'codice: id de ejercicio inválido' };
+      var entrada = datos.ejercicios[id];
+      if (!esObjetoPlano(entrada)) return { ok: false, error: 'codice: ejercicio inválido' };
+      var campos = Object.keys(entrada);
+      if (campos.length !== 3 || campos.indexOf('estado') === -1 || campos.indexOf('respuesta') === -1 || campos.indexOf('pistas') === -1) {
+        return { ok: false, error: 'codice: campos de ejercicio inválidos' };
+      }
+      if (entrada.estado !== 'en_progreso' && entrada.estado !== 'resuelto') {
+        return { ok: false, error: 'codice: estado de ejercicio inválido' };
+      }
+      if (typeof entrada.respuesta !== 'string' || entrada.respuesta.length > MAX_CODICE_RESPUESTA) {
+        return { ok: false, error: 'codice: respuesta inválida' };
+      }
+      if (typeof entrada.pistas !== 'number' || !isFinite(entrada.pistas) ||
+          Math.floor(entrada.pistas) !== entrada.pistas || entrada.pistas < 0 || entrada.pistas > 100) {
+        return { ok: false, error: 'codice: pistas inválidas' };
+      }
+      ejercicios[id] = { estado: entrada.estado, respuesta: entrada.respuesta, pistas: entrada.pistas };
+    }
+    var limpio = {
+      esquema: 'datherx_codice_v1',
+      version: 1,
+      preferencias: { reducirMovimiento: datos.preferencias.reducirMovimiento },
+      ejercicios: ejercicios
+    };
+    var texto;
+    try { texto = JSON.stringify(limpio); } catch (e) { return { ok: false, error: 'codice: no se pudo serializar' }; }
+    if (typeof Blob === 'function') {
+      if (new Blob([texto]).size > MAX_CODICE_BYTES) return { ok: false, error: 'codice: supera el tamaño máximo de 100 KB' };
+    } else if (texto.length > MAX_CODICE_BYTES) {
+      return { ok: false, error: 'codice: supera el tamaño máximo de 100 KB' };
+    }
+    return { ok: true, valor: limpio };
+  }
+  function leerCodiceParaRespaldo() {
+    var crudo = null;
+    try { crudo = localStorage.getItem(KEY_CODICE); } catch (e) { return null; }
+    if (!crudo) return null;
+    var datos;
+    try { datos = JSON.parse(crudo); } catch (e2) { return null; }
+    var r = validarCodiceBackup(datos);
+    return r.ok ? r.valor : null;
+  }
   function validarRespaldo(datos) {
     if (!esObjetoPlano(datos)) return { ok: false, error: 'El respaldo debe ser un objeto JSON.' };
     if (datos.version !== 1 && datos.version !== 2) return { ok: false, error: 'Versión de respaldo no compatible (se espera 1 o 2).' };
-    var conocidas = ['version', 'exportado', 'cuaderno', 'investigaciones', 'laboratorios', 'rutas', 'wikiNotas', 'wikiBorradores'];
+    var conocidas = ['version', 'exportado', 'cuaderno', 'investigaciones', 'laboratorios', 'rutas', 'wikiNotas', 'wikiBorradores', 'codice'];
     var claves = Object.keys(datos);
     for (var i = 0; i < claves.length; i++) {
       if (conocidas.indexOf(claves[i]) === -1) return { ok: false, error: 'El respaldo contiene un campo desconocido: ' + claves[i] };
@@ -693,6 +764,11 @@
       if (!rr.ok) return rr;
       valor.rutas = rr.valor; secciones++;
     }
+    if (Object.prototype.hasOwnProperty.call(datos, 'codice')) {
+      var rd = validarCodiceBackup(datos.codice);
+      if (!rd.ok) return rd;
+      valor.codice = rd.valor; secciones++;
+    }
     if (!secciones) return { ok: false, error: 'El respaldo está vacío o incompleto.' };
     return { ok: true, valor: valor };
   }
@@ -705,7 +781,8 @@
       laboratorios: KEY_LAB,
       rutas: KEY_RUTAS,
       wikiNotas: KEY_WIKI_NOTAS,
-      wikiBorradores: KEY_WIKI_BORRADORES
+      wikiBorradores: KEY_WIKI_BORRADORES,
+      codice: KEY_CODICE
     };
     var plan = [];
     Object.keys(mapa).forEach(function (seccion) {
@@ -713,7 +790,7 @@
         plan.push([mapa[seccion], JSON.stringify(validacion.valor[seccion])]);
       }
     });
-    var clavesEstado = [STORAGE_KEY, KEY_INV, KEY_LAB, KEY_RUTAS, KEY_WIKI_NOTAS, KEY_WIKI_BORRADORES];
+    var clavesEstado = [STORAGE_KEY, KEY_INV, KEY_LAB, KEY_RUTAS, KEY_WIKI_NOTAS, KEY_WIKI_BORRADORES, KEY_CODICE];
     var antes = {};
     try {
       clavesEstado.forEach(function (k) { antes[k] = localStorage.getItem(k); });
@@ -728,7 +805,7 @@
       return { ok: true };
     } catch (err) {
       var rollbackOk = true;
-      // Primero liberar las seis claves; si no, restaurar una clave grande
+      // Primero liberar las siete claves; si no, restaurar una clave grande
       // podría fallar por cuota mientras las claves nuevas siguen ocupando espacio.
       clavesEstado.forEach(function (k) {
         try { localStorage.removeItem(k); } catch (e2) { rollbackOk = false; }
@@ -2429,7 +2506,7 @@
     var btnExpTodo = document.getElementById('btn-exportar-todo');
     if (btnExpTodo) {
       btnExpTodo.addEventListener('click', function () {
-        descargarJSON('datherx-academy-respaldo.json', {
+        var respaldo = {
           version: 2,
           exportado: new Date().toISOString(),
           cuaderno: leerCuaderno(),
@@ -2438,7 +2515,10 @@
           rutas: leerJSON(KEY_RUTAS, { conocidos: {}, objetivo: '' }),
           wikiNotas: leerListaSegura(KEY_WIKI_NOTAS),
           wikiBorradores: leerListaSegura(KEY_WIKI_BORRADORES)
-        });
+        };
+        var codice = leerCodiceParaRespaldo();
+        if (codice) respaldo.codice = codice;
+        descargarJSON('datherx-academy-respaldo.json', respaldo);
         var st = document.getElementById('estado-respaldo');
         if (st) st.textContent = 'Respaldo exportado.';
       });
@@ -2489,7 +2569,7 @@
     var btnBorrarTodo = document.getElementById('btn-borrar-todo');
     if (btnBorrarTodo) {
       btnBorrarTodo.addEventListener('click', function () {
-        if (!window.confirm('¿Borrar todo el estado local de Academia en este navegador? No se puede deshacer sin respaldo.')) return;
+        if (!window.confirm('¿Borrar todo el estado local de Academia y de DatherX Códice en este navegador? No se puede deshacer sin respaldo.')) return;
         try {
           localStorage.removeItem(STORAGE_KEY);
           localStorage.removeItem(KEY_INV);
@@ -2497,6 +2577,7 @@
           localStorage.removeItem(KEY_RUTAS);
           localStorage.removeItem(KEY_WIKI_NOTAS);
           localStorage.removeItem(KEY_WIKI_BORRADORES);
+          localStorage.removeItem(KEY_CODICE);
         } catch (e) {}
         pintarResumen();
         var st = document.getElementById('estado-respaldo');

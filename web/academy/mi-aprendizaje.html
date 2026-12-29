@@ -50,6 +50,7 @@
       <a href="aprender.html">Aprender</a>
       <a href="investigar.html">Investigar</a>
       <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
       <a href="mi-aprendizaje.html" class="activo" aria-current="page">Mi aprendizaje</a>
       <a class="etiqueta" href="../index.html">DatherX OS</a>
     </nav>
@@ -133,7 +134,7 @@
   <div class="env">
     <p class="titulo">Respaldo</p>
     <h2>Exportar, importar o borrar</h2>
-    <p class="parrafo">El respaldo es un JSON legible <strong>versión 2</strong> que incluye cuaderno de artículos, investigaciones, registros de práctica, rutas, notas libres y borradores de artículo. También acepta respaldos versión 1. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas. Es el único punto de respaldo general de Academia.</p>
+    <p class="parrafo">El respaldo es un JSON legible <strong>versión 2</strong> que incluye cuaderno de artículos, investigaciones, registros de práctica, rutas, notas libres, borradores de artículo y, si existe, el avance de DatherX Códice (<code>datherx_codice_v1</code>). También acepta respaldos versión 1. Guárdalo en un lugar seguro: contiene tus notas, no tus contraseñas. Es el único punto de respaldo general de Academia.</p>
     <div class="acciones">
       <button id="btn-exportar-todo" class="boton" type="button">Exportar todo (JSON)</button>
       <button id="btn-importar-todo" class="boton secundario" type="button">Importar respaldo</button>
@@ -142,7 +143,7 @@
     </div>
     <p id="estado-respaldo" class="estado-guardado" aria-live="polite"></p>
     <div class="nota" style="margin-top:18px">
-      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code>, <code>datherx_academy_rutas_v1</code>, <code>datherx_academia_wiki_notas_v1</code> y <code>datherx_academia_wiki_borradores_v1</code>. Si borras los datos del sitio, se pierden. Exporta antes de limpiar el navegador.
+      <strong>Qué se guarda y dónde.</strong> Claves de <code>localStorage</code>: <code>datherx_academy_cuaderno_v1</code>, <code>datherx_academy_investigaciones_v1</code>, <code>datherx_academy_laboratorios_v1</code>, <code>datherx_academy_rutas_v1</code>, <code>datherx_academia_wiki_notas_v1</code> y <code>datherx_academia_wiki_borradores_v1</code>. El avance de <a class="enlace" href="https://datherx.github.io/codice/">DatherX Códice</a> vive aparte, en <code>datherx_codice_v1</code>: el respaldo lo incluye y lo restaura, y «Borrar todo» también lo elimina. Códice conserva además su propia exportación e importación JSON dentro de la app. Si borras los datos del sitio, todo se pierde: exporta antes de limpiar el navegador.
     </div>
   </div>
 </section>
@@ -172,6 +173,7 @@
         <li><a href="aprender.html">Aprender</a></li>
         <li><a href="investigar.html">Investigar</a></li>
         <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
         <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
         <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
         <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
@@ -181,7 +183,7 @@
       <h2 class="pie-titulo">Academia y DatherX</h2>
       <ul>
         <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
-        <li><a href="laboratorios.html">Laboratorios · Códice</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
         <li><a href="../index.html">DatherX OS</a></li>
         <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
         <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>

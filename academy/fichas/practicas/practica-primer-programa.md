@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Programa en Python con funciones, listas, validación y pruebas
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Práctica guiada para escribir una calculadora de presupuesto en Python que rechaza montos inválidos, calcula totales y pasa pruebas automáticas dentro de un entorno aislado.
 prerrequisitos:
   - Haber leído Primer programa en Python y Control de flujo
@@ -220,3 +220,5 @@ Aprueba con 70 o más y con las pruebas automáticas en verde. Esta rúbrica es 
 - Si tuvieras que guardar los gastos en un archivo, ¿qué parte del programa cambiaría y cuál se quedaría igual?
 
 Cuando domines esta práctica, el [Proyecto de Nivel 1](proyecto-nivel-1.html) te pide construir una herramienta completa con pruebas, README e historial en Git.
+
+¿Quieres practicar antes con ejercicios cortos? En [DatherX Códice](https://datherx.github.io/codice/) hay 16 ejercicios interactivos de las seis primeras fichas de Informática Nivel 1; también puedes ver cómo funciona en [Laboratorios](laboratorios.html).

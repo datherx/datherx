@@ -6,7 +6,7 @@ disciplina: Metodología de la investigación
 tema: Uso de Academia
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-25
+fecha_revision: 2026-12-28
 resumen: Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
@@ -42,13 +42,14 @@ Ninguna de esas entradas es «la correcta». Si una ruta no te sirve, puedes cam
 
 ## Las secciones de Academia
 
-Academia se organiza en cinco entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.
+Academia se organiza en seis entradas principales y varias páginas de apoyo. Todas leen los mismos artículos y relaciones.
 
 - **Inicio (`index.html`):** portada con buscador por texto y disciplina, tarjetas por disciplina, ciclo de aprendizaje y estado general.
 - **Aprender (`aprender.html`):** constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.
 - **Investigar (`investigar.html`):** proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.
 - **Prácticas (`practicas.html`):** prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.
-- **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON.
+- **Laboratorios (`laboratorios.html`):** portada de **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, en <https://datherx.github.io/codice/>.
+- **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON, que incluye también el avance de Códice si existe.
 - **Arquitectura (`arquitectura.html`):** qué existe de verdad, cómo se prueba y qué limitaciones quedan.
 - **Cambios curados (`cambios.html`):** hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.
 
@@ -86,7 +87,7 @@ Confundir una propuesta con una función terminada es uno de los errores más f�
 
 ## El cuaderno local es opcional
 
-Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, y Aprender guarda qué artículos ya marcas como conocidos. Todo se guarda **solo en tu navegador**, no en un servidor.
+Si activas JavaScript, cada artículo muestra un cuaderno para anotar tu estado de aprendizaje y tus preguntas. Investigar y Prácticas añaden cuadernos propios, Aprender guarda qué artículos ya marcas como conocidos y DatherX Códice guarda su avance en una clave aparte (`datherx_codice_v1`), con exportación e importación propias dentro de su app. Todo se guarda **solo en tu navegador**, no en un servidor.
 
 - No hay cuentas ni inicio de sesión.
 - No se sincroniza entre dispositivos.
@@ -103,7 +104,8 @@ Si prefieres no usarlo, el contenido se lee igual. Nada del contenido depende de
 - **Buscar en Inicio:** el buscador filtra por texto y disciplina en tu navegador; también puedes usar el atajo `/` para enfocarlo.
 - **Rutas de aprendizaje:** en Aprender eliges un artículo y ves el orden de prerrequisitos. Cada paso se puede marcar como conocido; la marca se guarda localmente.
 - **Investigar y Prácticas:** puedes guardar investigaciones, notas, borradores y registros de prácticas con sus fuentes, condiciones y conclusiones. No se envían a internet.
-- **Mi aprendizaje:** `mi-aprendizaje.html` reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON.
+- **Laboratorios (DatherX Códice):** sus 16 ejercicios de Informática Nivel 1 se abren en una app publicada aparte que conserva su propio avance local y su propia exportación JSON. Desde Academia puedes ver cómo funciona en `laboratorios.html`.
+- **Mi aprendizaje:** `mi-aprendizaje.html` reúne tu progreso, investigaciones, prácticas, rutas, notas y borradores, y es el único punto para exportar o importar el respaldo JSON; el respaldo incluye, si existe, el avance de Códice.
 - **Imprimir o guardar PDF:** las páginas tienen un estilo de impresión claro y legible. Usa el botón «Imprimir o guardar PDF» (si JavaScript está activo) o la función de impresión de tu navegador.
 
 ## Una primera sesión de 30 minutos

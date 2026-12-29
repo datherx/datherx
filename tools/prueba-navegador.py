@@ -42,6 +42,7 @@ CLAVES_RESPALDO = [
     "datherx_academy_rutas_v1",
     "datherx_academia_wiki_notas_v1",
     "datherx_academia_wiki_borradores_v1",
+    "datherx_codice_v1",
 ]
 
 
@@ -883,7 +884,7 @@ def main(argv=None) -> int:
         menu = sesion.js(
             "return Array.from(document.querySelectorAll('#menu-principal a:not(.etiqueta)')).map(a => ({texto: a.textContent.trim(), href: a.getAttribute('href')}));"
         )
-        esperado = ["Inicio", "Aprender", "Investigar", "Prácticas", "Mi aprendizaje"]
+        esperado = ["Inicio", "Aprender", "Investigar", "Prácticas", "Laboratorios", "Mi aprendizaje"]
         runner.exigir([m["texto"] for m in menu] == esperado, f"menú principal inesperado: {menu}")
         retiradas = ["explorar.html", "wiki.html", "genealogia.html", "conexiones.html", "linea-temporal.html"]
         enlaces = sesion.js(
@@ -927,11 +928,19 @@ def main(argv=None) -> int:
             "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 30 prácticas",
         )
         sesion.url("academy/laboratorios.html")
-        runner.exigir(
-            sesion.js("return document.querySelectorAll('#menu-principal a:not(.etiqueta)').length === 5 && /Códice/.test(document.body.textContent);"),
-            "Laboratorios no se presenta como estado de Códice",
+        lab = sesion.js(
+            "return {menu: document.querySelectorAll('#menu-principal a:not(.etiqueta)').length,"
+            " actual: (document.querySelector('#menu-principal a[aria-current]')||{}).textContent || '',"
+            " h1: (document.querySelector('h1')||{}).textContent || '',"
+            " enlaces: Array.from(document.querySelectorAll('main a[href]')).map(a => a.getAttribute('href')),"
+            " texto: document.body.textContent};"
         )
-        return "menú INICIO/APRENDER/INVESTIGAR/PRÁCTICAS/MI APRENDIZAJE, 5 stubs noindex fuera del sitemap, wiki#→mesa y Prácticas con cuaderno"
+        runner.exigir(lab["menu"] == 6, f"Laboratorios no muestra las 6 entradas del menú: {lab['menu']}")
+        runner.exigir(lab["actual"].strip() == "Laboratorios", f"Laboratorios no marca su entrada activa: {lab['actual']!r}")
+        runner.exigir("en construcción" not in lab["h1"].lower(), f"el título de Laboratorios sigue en construcción: {lab['h1']!r}")
+        runner.exigir("https://datherx.github.io/codice/" in lab["enlaces"], "Laboratorios no enlaza a DatherX Códice publicado")
+        runner.exigir("16 ejercicios" in lab["texto"] and "datherx_codice_v1" in lab["texto"], "Laboratorios no describe los 16 ejercicios y la clave local de Códice")
+        return "menú INICIO/APRENDER/INVESTIGAR/PRÁCTICAS/LABORATORIOS/MI APRENDIZAJE, 5 stubs noindex fuera del sitemap, wiki#→mesa, Prácticas con cuaderno y Laboratorios enlazando a Códice"
 
     prueba("Navegación D-013: menú, stubs noindex y páginas nuevas", t_navegacion_d013)
 
@@ -1035,6 +1044,15 @@ def main(argv=None) -> int:
             ("ficha.json", b'{"version":1,"cuaderno":{"version":1,"fichas":{"slug":{"progreso":"inventado"}}}}', "progreso inválido"),
             ("fecha.json", b'{"version":1,"cuaderno":{"version":1,"fichas":{"slug":{"actualizado":"2026-02-30"}}}}', "fecha inválida"),
             ("grande.json", b'{"version":1,"cuaderno":{"version":1,"fichas":{}}}' + b" " * MAX_RESPALDO, "supera el límite de 2 MiB"),
+            ("codice-extra.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{},"extra":1}}', "codice: campo desconocido"),
+            ("codice-esquema.json", b'{"version":2,"codice":{"esquema":"otro","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{}}}', "codice: esquema no compatible"),
+            ("codice-version.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":2,"preferencias":{"reducirMovimiento":false},"ejercicios":{}}}', "codice: versión no compatible"),
+            ("codice-pref.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":"no"},"ejercicios":{}}}', "codice: preferencias inválidas"),
+            ("codice-estado.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{"inf-n1-001":{"estado":"inventado","respuesta":"x","pistas":0}}}}', "codice: estado de ejercicio inválido"),
+            ("codice-pistas.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{"inf-n1-001":{"estado":"resuelto","respuesta":"x","pistas":-1}}}}', "codice: pistas inválidas"),
+            ("codice-id.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{"Inf-N1":{"estado":"resuelto","respuesta":"x","pistas":0}}}}', "codice: id de ejercicio inválido"),
+            ("codice-proto.json", b'{"version":2,"codice":{"esquema":"datherx_codice_v1","version":1,"preferencias":{"reducirMovimiento":false},"ejercicios":{"__proto__":{"estado":"resuelto","respuesta":"x","pistas":0}}}}', "codice: ejercicios inválidos"),
+            ("codice-grande.json", json.dumps({"version": 2, "codice": {"esquema": "datherx_codice_v1", "version": 1, "preferencias": {"reducirMovimiento": False}, "ejercicios": {"inf-n1-%03d" % i: {"estado": "resuelto", "respuesta": "x" * 1000, "pistas": 0} for i in range(200)}}}).encode("utf-8"), "codice: supera el tamaño máximo de 100 KB"),
         ]
         for nombre, contenido, esperado in casos:
             f = tmpdir / nombre
@@ -1097,6 +1115,15 @@ def main(argv=None) -> int:
                 "actualizado": "2026-12-18",
             }
         ],
+        "codice": {
+            "esquema": "datherx_codice_v1",
+            "version": 1,
+            "preferencias": {"reducirMovimiento": False},
+            "ejercicios": {
+                "inf-n1-001": {"estado": "resuelto", "respuesta": "42", "pistas": 1},
+                "inf-n1-006": {"estado": "en_progreso", "respuesta": "print('hola')\n", "pistas": 0},
+            },
+        },
     }
 
     def t_respaldo_valido():
@@ -1119,6 +1146,7 @@ def main(argv=None) -> int:
               rutas: JSON.parse(g('datherx_academy_rutas_v1') || '{}'),
               notas: JSON.parse(g('datherx_academia_wiki_notas_v1') || '[]'),
               borradores: JSON.parse(g('datherx_academia_wiki_borradores_v1') || '[]'),
+              codice: JSON.parse(g('datherx_codice_v1') || 'null'),
               textoLabs: (document.querySelector('#lista-laboratorios-personal') || {}).textContent || '',
               textoWiki: (document.querySelector('#lista-wiki-personal') || {}).textContent || ''
             };
@@ -1131,9 +1159,16 @@ def main(argv=None) -> int:
         runner.exigir(datos["notas"] and datos["notas"][0]["titulo"] == "Nota importada", "notas no importadas")
         runner.exigir(datos["borradores"] and datos["borradores"][0]["slug"] == "borrador-importado", "borradores no importados")
         runner.exigir("Lab importado" in datos["textoLabs"] and "Nota importada" in datos["textoWiki"], "el panel no refrescó las listas")
-        return "respaldo completo válido importado en las seis secciones y reflejado en el panel"
+        cod = datos["codice"] or {}
+        runner.exigir(
+            cod.get("esquema") == "datherx_codice_v1"
+            and cod.get("ejercicios", {}).get("inf-n1-001", {}).get("estado") == "resuelto"
+            and cod.get("ejercicios", {}).get("inf-n1-006", {}).get("pistas") == 0,
+            f"el avance de Códice no se importó en datherx_codice_v1: {cod!r}",
+        )
+        return "respaldo completo válido importado en las siete secciones (incluido Códice) y reflejado en el panel"
 
-    prueba("Respaldo: importación válida de las seis secciones", t_respaldo_valido)
+    prueba("Respaldo: importación válida de las siete secciones", t_respaldo_valido)
 
     def t_respaldo_rollback():
         sesion.limpiar_estado("academy/mi-aprendizaje.html")
@@ -1144,6 +1179,7 @@ def main(argv=None) -> int:
             CLAVES_RESPALDO[3]: json.dumps({"conocidos": {}, "objetivo": ""}),
             CLAVES_RESPALDO[4]: json.dumps([{"id": "n-prev", "titulo": "Nota previa"}]),
             CLAVES_RESPALDO[5]: json.dumps([{"id": "b-prev", "titulo": "Borrador previo"}]),
+            CLAVES_RESPALDO[6]: json.dumps({"esquema": "datherx_codice_v1", "version": 1, "preferencias": {"reducirMovimiento": True}, "ejercicios": {}}),
         }
         sesion.js(
             "for (const [k,v] of Object.entries(arguments[0])) localStorage.setItem(k, v); return true;",
@@ -1202,7 +1238,7 @@ def main(argv=None) -> int:
         # restaurar estado limpio
         sesion.js("localStorage.clear();")
         sesion.url("academy/mi-aprendizaje.html")
-        return "fallo a mitad de escritura restaura las 6 claves; fallo también en rollback se informa (rollbackOk=false)"
+        return "fallo a mitad de escritura restaura las 7 claves; fallo también en rollback se informa (rollbackOk=false)"
 
     prueba("Respaldo: rollback ante fallo y rollback interrumpido", t_respaldo_rollback)
 
@@ -1228,6 +1264,41 @@ def main(argv=None) -> int:
         return "API validarRespaldo acepta respaldos v1 y v2, y rechaza null"
 
     prueba("Respaldo: API validarRespaldo", t_validador_respaldo_api)
+
+    def t_respaldo_exporta_codice():
+        sesion.limpiar_estado("academy/mi-aprendizaje.html")
+        sesion.limpiar_descargas()
+        sesion.js(
+            "localStorage.setItem('datherx_codice_v1', JSON.stringify({esquema:'datherx_codice_v1',version:1,preferencias:{reducirMovimiento:false},ejercicios:{'inf-n1-002':{estado:'en_progreso',respuesta:'abc',pistas:1}}})); return true;"
+        )
+        sesion.click("#btn-exportar-todo")
+        archivo = sesion.esperar_descarga("datherx-academy-respaldo.json", timeout=8)
+        datos = json.loads(archivo.read_text(encoding="utf-8"))
+        runner.exigir(datos.get("version") == 2, f"el respaldo exportado no es versión 2: {datos.get('version')!r}")
+        runner.exigir(
+            datos.get("codice", {}).get("ejercicios", {}).get("inf-n1-002", {}).get("respuesta") == "abc",
+            f"el respaldo no incluyó el avance válido de Códice: {datos.get('codice')!r}",
+        )
+        # Estado inválido de Códice: se omite la sección y el resto se exporta igual.
+        sesion.limpiar_descargas()
+        sesion.js("localStorage.setItem('datherx_codice_v1', '{roto'); return true;")
+        sesion.click("#btn-exportar-todo")
+        archivo2 = sesion.esperar_descarga("datherx-academy-respaldo.json", timeout=8)
+        datos2 = json.loads(archivo2.read_text(encoding="utf-8"))
+        runner.exigir("codice" not in datos2, "se exportó un estado inválido de Códice")
+        runner.exigir("cuaderno" in datos2, "sin Códice válido no se exportó el resto del respaldo")
+        # Estado con campos extra: también se omite.
+        sesion.limpiar_descargas()
+        sesion.js(
+            "localStorage.setItem('datherx_codice_v1', JSON.stringify({esquema:'datherx_codice_v1',version:1,preferencias:{reducirMovimiento:false},ejercicios:{},extra:1})); return true;"
+        )
+        sesion.click("#btn-exportar-todo")
+        archivo3 = sesion.esperar_descarga("datherx-academy-respaldo.json", timeout=8)
+        datos3 = json.loads(archivo3.read_text(encoding="utf-8"))
+        runner.exigir("codice" not in datos3, "se exportó un estado de Códice con campos extra")
+        return "el respaldo v2 incluye Códice válido y omite estados inválidos sin romper la exportación"
+
+    prueba("Respaldo: exportación incluye Códice válido y omite inválido", t_respaldo_exporta_codice)
 
     def t_descarga_grande():
         sesion.limpiar_estado("academy/mi-aprendizaje.html")
@@ -1627,16 +1698,27 @@ def main(argv=None) -> int:
             actual = str(nojs._r("GET", "/url"))
             runner.exigir("investigar.html#mesa-investigacion" in actual, f"sin JS el enlace del stub no llevó a la mesa: {actual}")
             nojs.url("academy/index.html")
+            fuente = nojs._r("GET", "/source")
+            runner.exigir(
+                fuente.count('<a href="laboratorios.html"') >= 1 and "Laboratorios" in fuente,
+                "sin JS el menú no incluye Laboratorios",
+            )
             nojs.click('#menu-principal a[href="investigar.html"]')
             actual = str(nojs._r("GET", "/url"))
             runner.exigir(actual.endswith("/academy/investigar.html"), f"sin JS el enlace del menú no llevó a Investigar: {actual}")
+            nojs.url("academy/laboratorios.html")
+            fuente = nojs._r("GET", "/source")
+            runner.exigir(
+                'href="https://datherx.github.io/codice/"' in fuente,
+                "sin JS Laboratorios no enlaza a DatherX Códice",
+            )
         finally:
             try:
                 nojs.cerrar()
             except Exception:
                 pass
             gecko_nojs.cerrar()
-        return "sin JavaScript: artículo, cuaderno, Investigar, stub con enlace visible y menú de 5 entradas funcionan"
+        return "sin JavaScript: artículo, cuaderno, Investigar, stub con enlace visible, Laboratorios con Códice y menú de 6 entradas funcionan"
 
     prueba("Sin JavaScript: lectura y navegación básica", t_sin_javascript)
 

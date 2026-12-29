@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Funciones, parámetros, retorno, ámbito y módulos
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-28
 resumen: Cómo nombrar y encapsular partes de un programa con funciones, distinguir print de return, entender el ámbito de las variables y separar código en módulos.
 prerrequisitos:
   - Haber escrito programas con variables, condicionales y ciclos
@@ -190,3 +190,5 @@ También puedes usar `import utilidades` y llamar `utilidades.precio_con_iva(100
 - ¿Cómo probarías una función que pide datos por `input()`? (Pista: sepárala de la que calcula.)
 
 Continúa con [Colecciones básicas](colecciones-basicas.html) para guardar y recorrer varios datos en una sola variable. También puedes practicar con [la práctica del primer programa](practica-primer-programa.html).
+
+¿Quieres practicar este tema? En [DatherX Códice](https://datherx.github.io/codice/) puedes resolver los ejercicios 11, 12 y 13 de Funciones y modularidad (Informática, Nivel 1).

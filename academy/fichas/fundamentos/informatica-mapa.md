@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Mapa y ruta de la disciplina
 nivel: inicial
 estado: propuesta
-fecha_revision: 2026-12-23
+fecha_revision: 2026-12-28
 resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.
 prerrequisitos:
   - Ninguno para leer el mapa
@@ -95,6 +95,8 @@ Las prácticas y el proyecto integrador cierran el nivel:
 - [Práctica — primer programa](practica-primer-programa.html): calculadora de presupuesto con validación y pruebas.
 - [Práctica — sesión segura en la terminal](practica-terminal-segura.html): archivos, permisos, redirección y tuberías en un entorno aislado.
 - [Proyecto de Nivel 1](proyecto-nivel-1.html): contador de texto por línea de comandos con pruebas, README y historial en Git.
+
+Las seis primeras fichas están conectadas con **DatherX Códice**: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador y guardan su avance solo en este dispositivo. Ábrelos en <https://datherx.github.io/codice/> o consulta cómo funcionan en [Laboratorios](laboratorios.html).
 
 Cada ficha declara sus prerrequisitos y sus límites. El orden es una sugerencia: si ya dominas un tema, puedes demostrarlo con la práctica o el proyecto y seguir adelante.
 
