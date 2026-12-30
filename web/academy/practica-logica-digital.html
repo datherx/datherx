@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — tablas de verdad, compuertas y un sumador binario — DatherX Academia</title>
+<meta name="description" content="Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/practica-logica-digital.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/practica-logica-digital.html">
+<meta property="og:title" content="Práctica — tablas de verdad, compuertas y un sumador binario — DatherX Academia">
+<meta property="og:description" content="Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — tablas de verdad, compuertas y un sumador binario — DatherX Academia">
+<meta name="twitter:description" content="Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Lógica booleana, compuertas lógicas, equivalencias y sumador completo</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — tablas de verdad, compuertas y un sumador binario</h1>
+    <p class="entrada">Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Lógica booleana, compuertas lógicas, equivalencias y sumador completo</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-29</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-logica-digital.md" rel="noopener noreferrer">academy/fichas/practicas/practica-logica-digital.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-logica-digital.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-practicar">Qué vas a practicar</a></li><li><a href="#materiales-y-seguridad">Materiales y seguridad</a></li><li><a href="#paso-1-compuertas-basicas">Paso 1: compuertas básicas</a></li><li><a href="#paso-2-equivalencias">Paso 2: equivalencias</a></li><li><a href="#paso-3-medio-sumador-y-sumador-completo">Paso 3: medio sumador y sumador completo</a></li><li><a href="#paso-4-opcional-dibuja-el-circuito">Paso 4 (opcional): dibuja el circuito</a></li><li><a href="#como-registrar-la-practica">Cómo registrar la práctica</a></li><li><a href="#errores-comunes">Errores comunes</a></li><li><a href="#lo-que-esta-practica-no-cubre">Lo que esta práctica no cubre</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-vas-a-practicar">Qué vas a practicar</h2>
+<p>Vas a pasar de las compuertas AND, OR, NOT y XOR a un <strong>sumador completo</strong>: el bloque que suma dos bits y un acarreo de entrada. Es una de las primeras piezas de la unidad aritmético-lógica de un procesador. Todo se comprueba con tablas de verdad y un pequeño programa en Python.</p>
+<h2 id="materiales-y-seguridad">Materiales y seguridad</h2>
+<p>Necesitas papel o un editor de texto y Python 3. Trabaja en una carpeta temporal o en tu cuaderno. No se conecta nada a la corriente eléctrica ni se modifica el sistema. Riesgo: bajo.</p>
+<h2 id="paso-1-compuertas-basicas">Paso 1: compuertas básicas</h2>
+<p>Completa las tablas para A y B∈{0,1}:</p>
+<div class="tabla-env"><table><thead><tr><th>A</th><th>B</th><th>AND (A·B)</th><th>OR (A+B)</th><th>XOR (A⊕B)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td></td><td></td><td></td></tr><tr><td>0</td><td>1</td><td></td><td></td><td></td></tr><tr><td>1</td><td>0</td><td></td><td></td><td></td></tr><tr><td>1</td><td>1</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Reglas: AND vale 1 solo si ambas son 1; OR vale 1 si al menos una es 1; XOR vale 1 si son distintas; NOT invierte. Comprueba tus resultados con:</p>
+<pre><code class="language-python">for a in (0, 1):
+    for b in (0, 1):
+        print(a, b, &quot;AND&quot;, a &amp; b, &quot;OR&quot;, a | b, &quot;XOR&quot;, a ^ b)</code></pre>
+<h2 id="paso-2-equivalencias">Paso 2: equivalencias</h2>
+<p>Comprueba con una tabla que NOT(A AND B) es equivalente a (NOT A) OR (NOT B) —ley de De Morgan— y que XOR es equivalente a (A OR B) AND NOT(A AND B). No basta con decir «sí»: escribe las filas y compáralas.</p>
+<pre><code class="language-python">for a in (0, 1):
+    for b in (0, 1):
+        izq = int(not (a and b))
+        der = int((not a) or (not b))
+        xor1 = a ^ b
+        xor2 = int((a or b) and not (a and b))
+        assert izq == der and xor1 == xor2
+print(&quot;Equivalencias verificadas para las 4 combinaciones&quot;)</code></pre>
+<h2 id="paso-3-medio-sumador-y-sumador-completo">Paso 3: medio sumador y sumador completo</h2>
+<p>Un <strong>medio sumador</strong> toma A y B y produce suma (XOR) y acarreo (AND). Un <strong>sumador completo</strong> añade un acarreo de entrada Cin y produce suma y acarreo de salida Cout. Reglas: la suma es A XOR B XOR Cin; Cout vale 1 si al menos dos de las tres entradas son 1. Impleméntalo:</p>
+<pre><code class="language-python">def sumador_completo(a, b, cin):
+    suma = a ^ b ^ cin
+    cout = int((a and b) or (a and cin) or (b and cin))
+    return suma, cout
+
+print(&quot;a b cin | suma cout&quot;)
+for a in (0, 1):
+    for b in (0, 1):
+        for cin in (0, 1):
+            s, c = sumador_completo(a, b, cin)
+            print(f&quot;{a} {b}  {cin}  |  {s}    {c}&quot;)</code></pre>
+<p>Verifica que la columna suma coincide con (a + b + cin) mod 2 y que Cout es 1 cuando la suma total es 2 o 3. Prueba encadenar dos sumadores completos para sumar números de dos bits (el acarreo de salida del primero entra al segundo) y comprueba contra la suma en binario.</p>
+<h2 id="paso-4-opcional-dibuja-el-circuito">Paso 4 (opcional): dibuja el circuito</h2>
+<p>Con las compuertas aprendidas, dibuja el circuito del sumador completo: dos XOR, dos AND y una OR. Si tienes un simulador de circuitos lógicos, arma el circuito y cambia las entradas; si no, el diagrama y la tabla bastan.</p>
+<h2 id="como-registrar-la-practica">Cómo registrar la práctica</h2>
+<p>Anota las tablas de verdad, el resultado de las equivalencias, la salida del sumador completo y una comprobación con un ejemplo de suma de dos bits (por ejemplo, 10₂ + 11₂ = 101₂) usando dos sumadores encadenados.</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<ul>
+<li>Confundir OR con XOR: con 1 y 1, OR da 1 y XOR da 0.</li>
+<li>Pensar que una suma de bits es una operación aritmética normal: suma 1 y 1 da 0 con acarreo 1.</li>
+<li>Olvidar el acarreo de entrada al encadenar sumadores.</li>
+<li>Creer que la simulación en Python demuestra que un circuito físico funcionará: solo verifica la lógica.</li>
+</ul>
+<h2 id="lo-que-esta-practica-no-cubre">Lo que esta práctica no cubre</h2>
+<ul>
+<li>No cubre minimización de funciones ni diseño de circuitos con muchos bits.</li>
+<li>No aborda circuitos secuenciales, relojes ni memoria (flip-flops).</li>
+<li>No enseña electrónica digital ni medición de señales.</li>
+<li>No reemplaza la práctica de laboratorio de arquitectura de computadoras.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué XOR aparece tanto en sumadores y en cifrado?</li>
+<li>¿Cuántos sumadores completos necesitas para sumar números de 4 bits?</li>
+<li>¿Qué ventaja tiene simplificar una expresión lógica antes de construir el circuito?</li>
+<li>¿Cómo se representan los números negativos y cómo afecta eso a la suma?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Práctica de bajo riesgo: se hace con papel y Python; opcionalmente un simulador en línea, sin conexión a hardware.</li><li>No cubre álgebra de Boole avanzada, minimización con Karnaugh ni diseño de circuitos secuenciales.</li><li>No enseña a construir circuitos físicos ni a usar un osciloscopio.</li><li>La simulación verifica la tabla de verdad, no el comportamiento eléctrico de un chip.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Representación de datos</li><li>Saber sumar números binarios de un bit</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Las compuertas lógicas calculan funciones booleanas sobre bits</li><li>Una tabla de verdad enumera todas las combinaciones de entrada y su salida</li><li>Las equivalencias lógicas permiten simplificar circuitos</li><li>Un sumador completo combina dos bits más un acarreo de entrada</li><li>La misma lógica se puede comprobar a mano y con Python</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT OpenCourseWare — «6.004 Computation Structures» — <a class="enlace" href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/</a></li><li>Matthews, Newhall y Webb — «Dive into Systems» — <a class="enlace" href="https://diveintosystems.org/book/" rel="noopener noreferrer">https://diveintosystems.org/book/</a></li><li>Nand2Tetris — «Building a Modern Computer from First Principles» — <a class="enlace" href="https://www.nand2tetris.org/" rel="noopener noreferrer">https://www.nand2tetris.org/</a></li><li>Python Software Foundation — «Expresiones booleanas» — <a class="enlace" href="https://docs.python.org/es/3/library/stdtypes.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/stdtypes.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-logica-digital">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

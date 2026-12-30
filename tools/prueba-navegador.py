@@ -795,10 +795,10 @@ def main(argv=None) -> int:
         )
         runner.exigir(all(t["listas"] == 0 for t in tarjetas), "portada: una tarjeta de disciplina aún lista fichas")
         sesion.click(".rejilla-disciplinas .disc-card a.disc-enlace")
-        sesion.esperar("return location.pathname.endsWith('disc-metodologia-de-la-investigacion.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 4;")
+        sesion.esperar("return location.pathname.endsWith('disc-metodologia-de-la-investigacion.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 5;")
         sesion.url("academy/index.html")
         sesion.click("#disc-informatica a.disc-enlace")
-        sesion.esperar("return location.pathname.endsWith('disc-informatica.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 53;")
+        sesion.esperar("return location.pathname.endsWith('disc-informatica.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 66;")
         nuevas = {
             "disc-historia.html": "Historia",
             "disc-filosofia.html": "Filosofía",
@@ -812,11 +812,11 @@ def main(argv=None) -> int:
             sesion.url(f"academy/{pagina}")
             sesion.esperar(
                 "const h=document.querySelector('.cabecera-seccion h1'); "
-                "return h && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 2;"
+                "return h && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 3;"
             )
             titulo = sesion.texto(".cabecera-seccion h1")
             runner.exigir(titulo == disciplina, f"{pagina}: título {titulo!r} != {disciplina!r}")
-        return "portada: 15 tarjetas con disciplina+definición y enlaces a páginas de disciplina (4, 53 y 2 en cada una de las 7 nuevas)"
+        return "portada: 15 tarjetas con disciplina+definición y enlaces a páginas de disciplina (5, 66 y 3 en cada una de las 7 nuevas)"
 
     prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 
@@ -828,7 +828,7 @@ def main(argv=None) -> int:
             " ayuda: document.getElementById('buscador-ayuda').classList.contains('oculto'),"
             " controles: document.getElementById('buscador-controles').classList.contains('oculto')};"
         )
-        runner.exigir(inicial["contador"] == "85 fichas", f"contador inicial inesperado: {inicial}")
+        runner.exigir(inicial["contador"] == "115 fichas", f"contador inicial inesperado: {inicial}")
         runner.exigir(inicial["tarjetas"] == 0, "el buscador pinta tarjetas antes de filtrar")
         runner.exigir(not inicial["ayuda"], "la ayuda del buscador debería verse al inicio")
         runner.exigir(not inicial["controles"], "los controles del buscador no se mostraron")
@@ -842,8 +842,8 @@ def main(argv=None) -> int:
             " vacio: document.getElementById('buscador-vacio').classList.contains('oculto'),"
             " primero: (document.querySelector('#buscador-resultados .articulo-card h3 a')||{}).getAttribute ? document.querySelector('#buscador-resultados .articulo-card h3 a').getAttribute('href') : ''};"
         )
-        runner.exigir(0 < texto["n"] < 85, f"filtro de texto no redujo resultados: {texto}")
-        runner.exigir(f"{texto['n']} de 85 fichas" in texto["contador"], f"contador de texto inesperado: {texto['contador']!r}")
+        runner.exigir(0 < texto["n"] < 115, f"filtro de texto no redujo resultados: {texto}")
+        runner.exigir(f"{texto['n']} de 115 fichas" in texto["contador"], f"contador de texto inesperado: {texto['contador']!r}")
         runner.exigir(texto["ayuda"] and texto["vacio"], "la ayuda o el estado vacío no se ocultaron al buscar")
         runner.exigir(texto["primero"].endswith(".html"), f"la tarjeta de resultado no enlaza a una ficha: {texto['primero']!r}")
         sesion.click("#buscador-resultados .articulo-card h3 a")
@@ -852,16 +852,16 @@ def main(argv=None) -> int:
         # Limpiar
         sesion.click("#btn-limpiar-buscador")
         runner.exigir(sesion.valor("#buscador-fichas") == "", "limpiar no vació el texto")
-        runner.exigir(sesion.texto("#buscador-contador") == "85 fichas", "limpiar no restauró el contador")
+        runner.exigir(sesion.texto("#buscador-contador") == "115 fichas", "limpiar no restauró el contador")
         runner.exigir(
             sesion.js("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 0;"),
             "limpiar no vació los resultados",
         )
         # Filtro por disciplina
         sesion.set_valor("#buscador-disciplina", "Historia", eventos=("change",))
-        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 2;")
+        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 3;")
         runner.exigir(
-            "2 de 85 fichas" in sesion.texto("#buscador-contador"),
+            "3 de 115 fichas" in sesion.texto("#buscador-contador"),
             f"contador por disciplina inesperado: {sesion.texto('#buscador-contador')!r}",
         )
         # Combinación sin resultados
@@ -874,8 +874,8 @@ def main(argv=None) -> int:
         runner.exigir("No hay fichas" in sesion.texto("#buscador-vacio"), "estado vacío sin mensaje claro")
         sesion.click("#btn-limpiar-buscador")
         runner.exigir(sesion.valor("#buscador-disciplina") == "", "limpiar no restauró la disciplina")
-        runner.exigir(sesion.texto("#buscador-contador") == "85 fichas", "limpiar no restauró el total final")
-        return f"buscador de portada: texto ({texto['n']} de 85), disciplina (2), vacío, limpiar y navegación a ficha"
+        runner.exigir(sesion.texto("#buscador-contador") == "115 fichas", "limpiar no restauró el total final")
+        return f"buscador de portada: texto ({texto['n']} de 115), disciplina (3), vacío, limpiar y navegación a ficha"
 
     prueba("Buscador de portada: texto, disciplina, vacío y limpiar", t_buscador_portada)
 
@@ -924,8 +924,8 @@ def main(argv=None) -> int:
         # Prácticas tiene su propia página con cuaderno y seguridad
         sesion.url("academy/practicas.html")
         runner.exigir(
-            sesion.js("return !!document.querySelector('#form-laboratorio') && !!document.querySelector('#cuaderno-practicas') && !!document.querySelector('#seguridad') && document.querySelectorAll('#practicas .tarjeta').length === 30;"),
-            "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 30 prácticas",
+            sesion.js("return !!document.querySelector('#form-laboratorio') && !!document.querySelector('#cuaderno-practicas') && !!document.querySelector('#seguridad') && document.querySelectorAll('#practicas .tarjeta').length === 36;"),
+            "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 36 prácticas",
         )
         sesion.url("academy/laboratorios.html")
         lab = sesion.js(

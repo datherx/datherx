@@ -65,7 +65,7 @@ ICONO_DISCIPLINA_DEFECTO = _svg('<circle cx="12" cy="12" r="7"/>')
 DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     "Metodología de la investigación": {
         "orden": 1,
-        "descripcion": "Investigar, comprobar y aprender: cómo usar Academia, verificar fuentes y distinguir evidencia de suposición.",
+        "descripcion": "Investigar, comprobar y aprender: cómo usar Academia, verificar fuentes, distinguir evidencia de suposición y diseñar métodos cuantitativos y cualitativos.",
         "icono": _svg(
             '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/>'
             '<path d="m8.5 11 2 2 3.5-4"/>'
@@ -73,19 +73,19 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Matemáticas": {
         "orden": 2,
-        "descripcion": "Razones, proporciones y mediciones para comparar y resolver problemas cotidianos.",
+        "descripcion": "Razones, proporciones, probabilidad, estadística y álgebra lineal para comparar, modelar y decidir con datos.",
         "icono": _svg('<path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/>'),
     },
     "Física": {
         "orden": 3,
-        "descripcion": "Ondas, sonido y densidad explicados con medidas y experimentos caseros.",
+        "descripcion": "Ondas, sonido, densidad, movimiento, fuerzas y energía explicados con medidas y experimentos.",
         "icono": _svg(
             '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>'
         ),
     },
     "Química": {
         "orden": 4,
-        "descripcion": "Acidez, disoluciones y mezclas que se pueden observar y medir.",
+        "descripcion": "Acidez, disoluciones, mezclas, átomos, enlaces y reacciones que se pueden observar y medir.",
         "icono": _svg(
             '<path d="M9 3h6"/><path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/>'
             '<path d="M7.5 15h9"/>'
@@ -93,7 +93,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Biología": {
         "orden": 5,
-        "descripcion": "Germinación, pulso y fenómenos cotidianos que se pueden comprobar en casa.",
+        "descripcion": "Germinación, pulso, célula y herencia: fenómenos de la vida que se pueden comprobar y explicar.",
         "icono": _svg(
             '<path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/>'
             '<path d="M12 11c0-2.8 2.2-5 5-5 0 2.8-2.2 5-5 5Z"/>'
@@ -101,21 +101,21 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Ciencias de la Salud": {
         "orden": 6,
-        "descripcion": "Circulación y lectura crítica de la información nutricional; no sustituye la atención profesional.",
+        "descripcion": "Circulación, nutrición, salud pública y prevención; no sustituye la atención profesional.",
         "icono": _svg(
             '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/>'
         ),
     },
     "Música": {
         "orden": 7,
-        "descripcion": "Pulso, compás, escalas y proporciones en el sonido.",
+        "descripcion": "Pulso, compás, escalas, proporciones y ritmo con percusión corporal.",
         "icono": _svg(
             '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'
         ),
     },
     "Informática": {
         "orden": 8,
-        "descripcion": "Programación, estructuras de datos, sistemas, redes, bases de datos, ingeniería de software y ética: piloto alineado con CS2023 y aún en construcción.",
+        "descripcion": "Programación, algoritmos, sistemas, redes, datos, seguridad, ingeniería de software, ética e historia: piloto alineado con CS2023 y aún en construcción.",
         "icono": _svg(
             '<rect x="7" y="7" width="10" height="10" rx="2"/>'
             '<path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>'
@@ -124,7 +124,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Historia": {
         "orden": 9,
-        "descripcion": "Fuentes primarias, método y pensamiento histórico: cómo se interroga, contextualiza y corrobora un documento para reconstruir el pasado.",
+        "descripcion": "Fuentes primarias, método y pensamiento histórico: cómo se interroga, contextualiza y corrobora un documento, y la historia de México del siglo XX.",
         "icono": _svg(
             '<path d="M12 6c-2-1.5-4.5-2-7-1v13c2.5-1 5-.5 7 1 2-1.5 4.5-2 7-1V5c-2.5-1-5-.5-7 1Z"/>'
             '<path d="M12 6v13"/>'
@@ -132,7 +132,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Filosofía": {
         "orden": 10,
-        "descripcion": "Argumentos, falacias y ética: cómo evaluar razones y cómo justifican sus decisiones las principales tradiciones morales.",
+        "descripcion": "Argumentos, falacias, ética y teorías de la justicia: cómo evaluar razones y justificar decisiones morales.",
         "icono": _svg(
             '<path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/>'
             '<path d="M4 7l-2.5 5a2.5 2.5 0 0 0 5 0L4 7Z"/>'
@@ -141,7 +141,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Arquitectura": {
         "orden": 11,
-        "descripcion": "Espacio, escala, estructura y confort: cómo se lee y se diseña el entorno construido, del objeto al territorio.",
+        "descripcion": "Espacio, escala, estructura, confort y sostenibilidad: cómo se lee y diseña el entorno construido, del objeto al territorio.",
         "icono": _svg(
             '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/>'
             '<path d="M9 21v-6a3 3 0 0 1 6 0v6"/>'
@@ -149,7 +149,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Economía": {
         "orden": 12,
-        "descripcion": "Escasez, costo de oportunidad, mercados e inflación: cómo se toman decisiones con recursos y presupuestos limitados.",
+        "descripcion": "Escasez, costo de oportunidad, oferta, demanda, mercados e inflación: cómo se toman decisiones con recursos y presupuestos limitados.",
         "icono": _svg(
             '<path d="M4 4v16h16"/>'
             '<path d="m7 15 4-4 3 3 5-7"/>'
@@ -158,7 +158,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Astronomía": {
         "orden": 13,
-        "descripcion": "Escala del universo, cielo observable, órbitas, luz y fases de la Luna: cómo se observa y se explica el cosmos con modelos y mediciones.",
+        "descripcion": "Escala del universo, cielo observable, sistema solar y ciclo de vida estelar: cómo se observa y explica el cosmos con modelos y mediciones.",
         "icono": _svg(
             '<circle cx="12" cy="12" r="2"/>'
             '<ellipse cx="12" cy="12" rx="9" ry="3.5"/>'
@@ -167,7 +167,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Psicología": {
         "orden": 14,
-        "descripcion": "Conducta, pensamiento, memoria y método científico: cómo se estudia la mente con evidencia, sin diagnósticos ni terapia.",
+        "descripcion": "Conducta, pensamiento, memoria, aprendizaje y emoción: cómo se estudia la mente con evidencia, sin diagnósticos ni terapia.",
         "icono": _svg(
             '<path d="M9 4a4 4 0 0 0-4 4c0 1.2.5 2.2 1.3 3A4 4 0 0 0 9 18a4 4 0 0 0 3 1.3V3.8A4 4 0 0 0 9 4Z"/>'
             '<path d="M15 4a4 4 0 0 1 4 4c0 1.2-.5 2.2-1.3 3A4 4 0 0 1 15 18a4 4 0 0 1-3 1.3V3.8A4 4 0 0 1 15 4Z"/>'
@@ -175,7 +175,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Lengua y Literatura": {
         "orden": 15,
-        "descripcion": "Lenguaje, lectura atenta y análisis literario: cómo se construye el sentido de un texto, del sistema de la lengua a la interpretación.",
+        "descripcion": "Lenguaje, lectura atenta, géneros literarios y análisis del texto: cómo se construye el sentido de una obra, del sistema de la lengua a la interpretación.",
         "icono": _svg(
             '<path d="M12 6c-2-1.5-4.5-2-7-1v13c2.5-1 5-.5 7 1 2-1.5 4.5-2 7-1V5c-2.5-1-5-.5-7 1Z"/>'
             '<path d="M12 6v13"/>'
@@ -1997,6 +1997,11 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 
 def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
+        (
+            "2026-12-29",
+            "Segunda pasada de contenido: 115 fichas en 15 materias",
+            "Se añaden 30 fichas verificadas (9 de Informática, 3 de Matemáticas, 12 de disciplina y 6 prácticas) y el sitio llega a 115 fichas y 36 prácticas. La auditoría CS2023 de escritorio pasa a 17 KUs cubiertos, 68 parciales y 0 ausentes; Informática sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
+        ),
         (
             "2026-12-27",
             "Laboratorios = DatherX Códice publicado",

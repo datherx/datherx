@@ -306,6 +306,47 @@
       "ruta": "academy/practica-analizar-un-espacio.html"
     },
     {
+      "id": "practica-automatizacion-shell",
+      "slug": "practica-automatizacion-shell",
+      "titulo": "Práctica — automatizar tareas y procesar texto con shell",
+      "disciplina": "Informática",
+      "tema": "Scripts de shell, variables, condiciones, bucles, tuberías y códigos de salida",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Escribir y ejecutar un script de shell en una carpeta temporal que ordena una lista de notas, cuenta palabras repetidas y genera un reporte, comprobando cada paso y los códigos de salida.",
+      "fundamentos": [
+        "Un script de shell es un archivo con comandos que se ejecutan en orden",
+        "Las variables y la sustitución de comandos permiten reutilizar valores",
+        "Las condiciones y los bucles automatizan decisiones y repeticiones",
+        "Las tuberías encadenan programas que hacen una cosa bien",
+        "Un código de salida distinto de cero indica error y se puede comprobar"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "terminal-y-archivos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-terminal-segura"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "control-de-versiones"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "compilacion-despliegue-y-ci"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-automatizacion-shell.md",
+      "ruta": "academy/practica-automatizacion-shell.html"
+    },
+    {
       "id": "practica-comentar-un-texto-breve",
       "slug": "practica-comentar-un-texto-breve",
       "titulo": "Práctica — leer y comentar un texto breve con evidencia",
@@ -420,6 +461,51 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-costo-de-oportunidad-y-presupuesto.md",
       "ruta": "academy/practica-costo-de-oportunidad-y-presupuesto.html"
+    },
+    {
+      "id": "practica-criptografia-modular",
+      "slug": "practica-criptografia-modular",
+      "titulo": "Práctica — aritmética modular, Diffie-Hellman y RSA de juguete",
+      "disciplina": "Informática",
+      "tema": "Aritmética modular, inversos, intercambio Diffie-Hellman, RSA con números pequeños, hash y generadores seguros",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Con Python de biblioteca estándar, calcular potencias modulares e inversos, simular un intercambio Diffie-Hellman y un cifrado RSA con números pequeños, y comprobar por qué estos juguetes no sirven para proteger información real.",
+      "fundamentos": [
+        "La aritmética modular trabaja con restos de divisiones y permite calcular potencias enormes de forma eficiente",
+        "El inverso modular existe cuando dos números son coprimos y se calcula con el algoritmo extendido de Euclides",
+        "Diffie-Hellman permite a dos partes construir un secreto compartido por un canal público usando exponenciación modular",
+        "RSA se basa en la dificultad de factorizar números grandes; con claves pequeñas es trivial romperlo",
+        "El hash verifica integridad, pero no cifra; los secretos reales usan generadores criptográficos y bibliotecas revisadas"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "seguridad-en-sistemas"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "delitos-informaticos-y-marco-legal"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "algebra-lineal-para-computacion"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "representacion-de-datos"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-criptografia-modular.md",
+      "ruta": "academy/practica-criptografia-modular.html"
     },
     {
       "id": "practica-densidad-con-agua",
@@ -626,6 +712,43 @@
       "ruta": "academy/practica-leer-una-fuente-primaria.html"
     },
     {
+      "id": "practica-logica-digital",
+      "slug": "practica-logica-digital",
+      "titulo": "Práctica — tablas de verdad, compuertas y un sumador binario",
+      "disciplina": "Informática",
+      "tema": "Lógica booleana, compuertas lógicas, equivalencias y sumador completo",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.",
+      "fundamentos": [
+        "Las compuertas lógicas calculan funciones booleanas sobre bits",
+        "Una tabla de verdad enumera todas las combinaciones de entrada y su salida",
+        "Las equivalencias lógicas permiten simplificar circuitos",
+        "Un sumador completo combina dos bits más un acarreo de entrada",
+        "La misma lógica se puede comprobar a mano y con Python"
+      ],
+      "relaciones": [
+        {
+          "tipo": "relacionado_con",
+          "destino": "representacion-de-datos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "arquitectura-de-computadoras"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "modelos-formales-de-computo"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-logica-digital.md",
+      "ruta": "academy/practica-logica-digital.html"
+    },
+    {
       "id": "practica-medir-altura-con-sombra",
       "slug": "practica-medir-altura-con-sombra",
       "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
@@ -758,6 +881,51 @@
       "ruta": "academy/practica-octava-con-regla.html"
     },
     {
+      "id": "practica-paralelismo-con-hilos",
+      "slug": "practica-paralelismo-con-hilos",
+      "titulo": "Práctica — condiciones de carrera, candados e hilos en Python",
+      "disciplina": "Informática",
+      "tema": "Condiciones de carrera, candados, productor-consumidor, ThreadPoolExecutor, ProcessPoolExecutor y GIL",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "resumen": "Reproducir una pérdida de actualización entre dos hilos, corregirla con un candado, coordinar un productor y un consumidor con una cola, comparar tareas de espera y tareas de CPU con hilos y procesos, y entender qué papel juega el GIL.",
+      "fundamentos": [
+        "Una condición de carrera aparece cuando dos hilos acceden a datos compartidos sin sincronización",
+        "Un candado serializa secciones críticas, pero debe usarse con cuidado para no bloquearse",
+        "Una cola sincronizada permite comunicar hilos productores y consumidores sin condiciones de carrera",
+        "Los hilos convienen para esperas de E/S; los procesos permiten usar varios núcleos en cómputo intensivo",
+        "El GIL de CPython limita la ejecución simultánea de bytecode Python en muchos hilos"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "concurrencia-y-paralelismo"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "concurrencia-y-paralelismo"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "programacion-paralela"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "sistemas-operativos-procesos"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        },
+        {
+          "tipo": "parte_de",
+          "destino": "informatica-mapa"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-paralelismo-con-hilos.md",
+      "ruta": "academy/practica-paralelismo-con-hilos.html"
+    },
+    {
       "id": "practica-precio-por-unidad",
       "slug": "practica-precio-por-unidad",
       "titulo": "Práctica — comparar precio por unidad en el súper",
@@ -845,6 +1013,51 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-primer-programa.md",
       "ruta": "academy/practica-primer-programa.html"
+    },
+    {
+      "id": "practica-probabilidad-y-estadistica",
+      "slug": "practica-probabilidad-y-estadistica",
+      "titulo": "Práctica — simular azar y resumir datos con Python",
+      "disciplina": "Matemáticas",
+      "tema": "Simulación de dados y monedas, frecuencias, media, dispersión e intervalos de confianza",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Con un script de Python de biblioteca estándar, simular miles de lanzamientos de monedas y dados, comparar frecuencias con la probabilidad teórica, resumir los datos y observar cómo cambia la variabilidad al crecer la muestra.",
+      "fundamentos": [
+        "La frecuencia observada se acerca a la probabilidad teórica al crecer la muestra",
+        "La media y la desviación estándar resumen centro y dispersión",
+        "Las muestras pequeñas varían más que las grandes",
+        "Un intervalo de confianza por simulación muestra la incertidumbre de una estimación",
+        "Fijar una semilla permite repetir exactamente el experimento"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "probabilidad"
+        },
+        {
+          "tipo": "prerrequisito",
+          "destino": "estadistica-descriptiva-e-inferencial"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "probabilidad"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "estadistica-descriptiva-e-inferencial"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-complejidad"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-probabilidad-y-estadistica.md",
+      "ruta": "academy/practica-probabilidad-y-estadistica.html"
     },
     {
       "id": "practica-pruebas-unitarias",
@@ -952,6 +1165,47 @@
       ],
       "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-red-local.md",
       "ruta": "academy/practica-red-local.html"
+    },
+    {
+      "id": "practica-ritmo-con-percusion-corporal",
+      "slug": "practica-ritmo-con-percusion-corporal",
+      "titulo": "Práctica — pulso, subdivisión y polirritmia con percusión corporal",
+      "disciplina": "Música",
+      "tema": "Pulso, subdivisión binaria y ternaria, compases simples y compuestos, polirritmia 3:2, dictado rítmico y composición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "resumen": "Sin instrumentos ni equipo especial, usar palmadas, muslos, pisadas y pecho para sentir el pulso, distinguir 4/4 de 6/8, mantener una polirritmia 3:2, transcribir un ritmo escuchado y crear una breve pieza de percusión corporal en capas.",
+      "fundamentos": [
+        "El pulso es la referencia regular sobre la que se organiza el ritmo; el acento y la subdivisión crean el compás",
+        "En un compás simple cada pulso se divide en dos; en uno compuesto se divide en tres",
+        "El 4/4 agrupa cuatro pulsos binarios; el 6/8 agrupa dos pulsos ternarios de corchea cada uno en la práctica",
+        "La polirritmia 3:2 superpone tres pulsos regulares contra dos en el mismo lapso",
+        "Dictar y transcribir ritmos entrena la escucha; componer con capas desarrolla coordinación y forma"
+      ],
+      "relaciones": [
+        {
+          "tipo": "prerrequisito",
+          "destino": "pulso-compas-y-subdivision"
+        },
+        {
+          "tipo": "aplicacion_de",
+          "destino": "pulso-compas-y-subdivision"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "escalas-mayores-y-menores"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "practica-octava-con-regla"
+        },
+        {
+          "tipo": "relacionado_con",
+          "destino": "investigar-y-verificar"
+        }
+      ],
+      "fuente": "https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-ritmo-con-percusion-corporal.md",
+      "ruta": "academy/practica-ritmo-con-percusion-corporal.html"
     },
     {
       "id": "practica-servicio-local",

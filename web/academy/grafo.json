@@ -44,8 +44,8 @@
       "tema": "Mapa y ruta de la disciplina",
       "nivel": "inicial",
       "estado": "propuesta",
-      "fecha_revision": "2026-12-28",
-      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1, 2, 3 y 4 tienen primera versión escrita y una auditoría CS2023 de escritorio (3 de 85 KUs CS Core cubiertas, 70 parciales y 12 ausentes); la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 a 4 tienen primera versión escrita, una segunda pasada suma 9 fichas de disciplina y 4 prácticas, y una auditoría CS2023 de escritorio reporta 17 de 85 KUs CS Core cubiertos, 68 parciales y 0 ausentes; la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
       "conceptos": [
         "Informática se organiza en cuatro niveles con prácticas y proyectos evaluables",
         "El alcance se compara con las áreas de conocimiento de CS2023, con orientación a sistemas y software",
@@ -167,6 +167,26 @@
       "ruta": "academy/recurso-compartido-arranque.html"
     },
     {
+      "id": "algebra-lineal-para-computacion",
+      "slug": "algebra-lineal-para-computacion",
+      "titulo": "Álgebra lineal para computación: vectores, matrices y transformaciones",
+      "tipo": "disciplina",
+      "disciplina": "Matemáticas",
+      "tema": "Vectores, matrices, sistemas Ax=b, transformaciones lineales, valores propios y aplicaciones",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué son los vectores y matrices, cómo se resuelven sistemas de ecuaciones lineales, qué significa interpretar Ax=b geométricamente y cómo el álgebra lineal sostiene gráficos, búsqueda, aprendizaje automático y procesamiento de datos.",
+      "conceptos": [
+        "Un vector es una lista ordenada de números con operaciones de suma y escala",
+        "Una matriz representa una transformación lineal y un sistema de ecuaciones",
+        "Resolver Ax=b es encontrar los vectores que la transformación lleva a b",
+        "La independencia, el rango y el determinante describen la información de una matriz",
+        "Valores propios, SVD y productos matriciales aparecen en gráficos y aprendizaje automático"
+      ],
+      "ruta": "academy/algebra-lineal-para-computacion.html"
+    },
+    {
       "id": "algoritmos-y-pseudocodigo",
       "slug": "algoritmos-y-pseudocodigo",
       "titulo": "Algoritmos y pseudocódigo: resolver el problema antes de programar",
@@ -185,6 +205,26 @@
         "Contar operaciones permite comparar soluciones sin todavía usar notación formal"
       ],
       "ruta": "academy/algoritmos-y-pseudocodigo.html"
+    },
+    {
+      "id": "aprendizaje-memoria-y-emocion",
+      "slug": "aprendizaje-memoria-y-emocion",
+      "titulo": "Aprendizaje, memoria y emoción: cómo cambiamos con la experiencia",
+      "tipo": "disciplina",
+      "disciplina": "Psicología",
+      "tema": "Condicionamiento, aprendizaje observacional, sistemas de memoria, emoción y regulación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo aprendemos por asociación, consecuencias y observación, cómo la memoria codifica, almacena y recupera información, y cómo las emociones influyen en lo que recordamos y decidimos, con estrategias de estudio basadas en evidencia.",
+      "conceptos": [
+        "El aprendizaje es un cambio relativamente duradero en la conducta o los procesos mentales producido por la experiencia",
+        "El condicionamiento clásico asocia estímulos; el operante asocia conductas con consecuencias",
+        "La memoria no es una grabación: codifica, almacena y reconstruye la información",
+        "La emoción involucra respuestas fisiológicas, cognitivas y conductuales y modula la atención y la memoria",
+        "Estrategias como la práctica distribuida, el recuerdo activo y la autorregulación mejoran el aprendizaje duradero"
+      ],
+      "ruta": "academy/aprendizaje-memoria-y-emocion.html"
     },
     {
       "id": "arboles-y-grafos",
@@ -287,6 +327,26 @@
       "ruta": "academy/astronomia-escala-cielo-y-observacion.html"
     },
     {
+      "id": "atomos-enlaces-y-reacciones",
+      "slug": "atomos-enlaces-y-reacciones",
+      "titulo": "Átomos, enlaces y reacciones: cómo se transforma la materia",
+      "tipo": "disciplina",
+      "disciplina": "Química",
+      "tema": "Estructura atómica, tabla periódica, enlaces químicos, reacciones, conservación de la masa y mol",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué compone a los átomos, cómo se organizan los elementos, por qué se enlazan, cómo se escriben y balancean reacciones químicas y qué significa medir en moles y calcular con relaciones estequiométricas.",
+      "conceptos": [
+        "Los átomos tienen núcleo con protones y neutrones y electrones alrededor",
+        "La tabla periódica ordena elementos por número atómico y agrupa propiedades semejantes",
+        "Los enlaces iónico, covalente y metálico explican propiedades distintas de los materiales",
+        "En una reacción química se conserva la masa y los átomos se reorganizan",
+        "El mol permite contar partículas y relacionar masas y cantidades en una ecuación química"
+      ],
+      "ruta": "academy/atomos-enlaces-y-reacciones.html"
+    },
+    {
       "id": "bases-de-datos-relacionales",
       "slug": "bases-de-datos-relacionales",
       "titulo": "Bases de datos relacionales: modelado, SQL, transacciones e índices",
@@ -325,6 +385,26 @@
         "La función sorted de Python usa Timsort, un ordenamiento estable y O(n log n)"
       ],
       "ruta": "academy/busqueda-y-ordenamiento.html"
+    },
+    {
+      "id": "celula-y-herencia",
+      "slug": "celula-y-herencia",
+      "titulo": "Célula y herencia: cómo la vida se organiza y se transmite",
+      "tipo": "disciplina",
+      "disciplina": "Biología",
+      "tema": "Teoría celular, estructuras, membrana, división celular, ADN, genes y herencia",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué es una célula, cómo se diferencian las células procariotas y eucariotas, cómo la membrana regula el paso de sustancias, cómo divide el ADN y cómo los genes se transmiten y expresan en los seres vivos.",
+      "conceptos": [
+        "La célula es la unidad estructural y funcional de la vida",
+        "Las células eucariotas tienen núcleo y organelos; las procariotas no",
+        "La membrana plasmática regula el intercambio de sustancias con el entorno",
+        "El ADN se replica y se reparte en la mitosis y la meiosis",
+        "Los genes son segmentos de ADN que se expresan en rasgos y pueden heredarse"
+      ],
+      "ruta": "academy/celula-y-herencia.html"
     },
     {
       "id": "circulacion-y-corazon",
@@ -406,6 +486,26 @@
       "ruta": "academy/complejidad-algoritmica.html"
     },
     {
+      "id": "computacion-sostenible",
+      "slug": "computacion-sostenible",
+      "titulo": "Computación sostenible: energía, residuos y ciclo de vida",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Impactos ambientales y sociales de la computación, eficiencia energética y e-waste",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué huella tienen los dispositivos, las redes y los centros de datos, cómo se mide la eficiencia energética, qué pasa con los residuos electrónicos y qué decisiones de diseño y consumo pueden reducir el impacto sin caer en el lavado verde.",
+      "conceptos": [
+        "Todo dispositivo tiene un ciclo de vida con impactos en cada etapa",
+        "La mayor parte del consumo ocurre en la fabricación, el uso y el final de vida, no solo al enchufar",
+        "Medir y reducir consumo es distinto de compensar emisiones",
+        "Los residuos electrónicos son un problema ambiental y de salud pública",
+        "El software también influye en la energía que consume el hardware"
+      ],
+      "ruta": "academy/computacion-sostenible.html"
+    },
+    {
       "id": "concurrencia-y-paralelismo",
       "slug": "concurrencia-y-paralelismo",
       "titulo": "Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos",
@@ -466,6 +566,46 @@
       "ruta": "academy/control-de-versiones.html"
     },
     {
+      "id": "datos-y-ciclo-de-vida",
+      "slug": "datos-y-ciclo-de-vida",
+      "titulo": "El dato y su ciclo de vida: de la captura a la eliminación",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Dato, información, ciclo de vida, calidad, custodia y privacidad",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué es un dato, en qué se diferencia de la información y del conocimiento, cómo se organiza su ciclo de vida desde la captura hasta la eliminación, y por qué la calidad, la procedencia, la custodia y la privacidad se deciden en cada etapa.",
+      "conceptos": [
+        "Un dato es un registro; la información es un dato con contexto y el conocimiento permite decidir",
+        "Los datos pueden ser estructurados, semiestructurados o no estructurados",
+        "El ciclo de vida del dato guía desde la captura hasta la eliminación",
+        "La calidad y los metadatos determinan si un dato sirve para tomar decisiones",
+        "Seguridad y privacidad no son lo mismo: una protege el sistema y la otra a las personas"
+      ],
+      "ruta": "academy/datos-y-ciclo-de-vida.html"
+    },
+    {
+      "id": "delitos-informaticos-y-marco-legal",
+      "slug": "delitos-informaticos-y-marco-legal",
+      "titulo": "Delitos informáticos, políticas y marco legal",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Fraude, malware, ingeniería social, infraestructura crítica y marco legal",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué conductas se consideran delitos informáticos, cómo operan el malware, el fraude y la ingeniería social, qué dice a grandes rasgos el marco legal mexicano e internacional, y cómo responder y protegerte sin confundir la ética con la ley.",
+      "conceptos": [
+        "Un delito informático usa sistemas o redes como medio, objeto o escenario",
+        "El eslabón más débil suele ser la persona, no la máquina",
+        "La evidencia digital es volátil y debe preservarse con procedimiento",
+        "La ley cambia por país y por fecha; no es asesoría legal individual",
+        "El hacking ético y la divulgación responsable trabajan con autorización y límites"
+      ],
+      "ruta": "academy/delitos-informaticos-y-marco-legal.html"
+    },
+    {
       "id": "documentacion-y-colaboracion",
       "slug": "documentacion-y-colaboracion",
       "titulo": "Documentación y colaboración: README, commits, revisión de código y equipo",
@@ -507,6 +647,26 @@
       "ruta": "academy/economia-escasez-y-costo-de-oportunidad.html"
     },
     {
+      "id": "entrada-salida-y-buses",
+      "slug": "entrada-salida-y-buses",
+      "titulo": "Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "E/S programada, interrupciones, DMA, buses y almacenamiento externo",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo un procesador intercambia datos con teclados, discos, tarjetas de red y pantallas, qué son los buses, por qué las interrupciones y el DMA liberan al procesador, y cómo se organizan los dispositivos de almacenamiento.",
+      "conceptos": [
+        "La E/S conecta el procesador y la memoria con dispositivos externos",
+        "El sondeo desperdicia ciclos; las interrupciones avisan cuando hay trabajo útil",
+        "El DMA mueve bloques de datos sin que la CPU esté pendiente de cada byte",
+        "Un bus es un conjunto de líneas con protocolo, anchura y frecuencia que determinan su rendimiento",
+        "El almacenamiento externo es mucho más lento que la memoria y se organiza por bloques"
+      ],
+      "ruta": "academy/entrada-salida-y-buses.html"
+    },
+    {
       "id": "escalas-mayores-y-menores",
       "slug": "escalas-mayores-y-menores",
       "titulo": "Escalas mayores y menores: dos patrones sobre la misma octava",
@@ -525,6 +685,46 @@
         "Las tonalidades relativas comparten armadura; las paralelas comparten tónica"
       ],
       "ruta": "academy/escalas-mayores-y-menores.html"
+    },
+    {
+      "id": "estadistica-descriptiva-e-inferencial",
+      "slug": "estadistica-descriptiva-e-inferencial",
+      "titulo": "Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre",
+      "tipo": "disciplina",
+      "disciplina": "Matemáticas",
+      "tema": "Población, muestra, medidas de resumen, estimación, intervalos de confianza y pruebas de hipótesis",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo resumir un conjunto de datos sin engañar, cómo se distingue una población de una muestra, qué significa estimar con intervalos de confianza y cómo interpretar una prueba de hipótesis sin caer en errores comunes.",
+      "conceptos": [
+        "La estadística descriptiva resume datos; la inferencial generaliza con incertidumbre",
+        "Una muestra sesgada no se arregla con más datos",
+        "Media, mediana y desviación estándar describen centro y dispersión",
+        "Un intervalo de confianza expresa una gama plausible de valores del parámetro",
+        "El p-valor no es la probabilidad de que la hipótesis sea cierta"
+      ],
+      "ruta": "academy/estadistica-descriptiva-e-inferencial.html"
+    },
+    {
+      "id": "etica-aplicada-y-teorias-de-la-justicia",
+      "slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "titulo": "Ética aplicada y teorías de la justicia: cómo decidir en casos difíciles",
+      "tipo": "disciplina",
+      "disciplina": "Filosofía",
+      "tema": "Ética aplicada, utilitarismo, deontología, contrato social, Rawls, enfoque de capacidades, ética del cuidado y método de análisis de dilemas",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo las teorías normativas —utilitarismo, deontología, contrato social, justicia como equidad, enfoque de capacidades y ética del cuidado— iluminan dilemas reales de tecnología, salud, ambiente y convivencia, y cómo analizar un caso con un método riguroso que no se reduzca a opiniones.",
+      "conceptos": [
+        "La ética aplicada no consiste en aplicar recetas, sino en examinar razones y consecuencias en casos concretos",
+        "Las teorías de la justicia ofrecen criterios para evaluar cómo se distribuyen beneficios, cargas y libertades",
+        "El utilitarismo juzga acciones por sus consecuencias; la deontología por deberes y derechos",
+        "La justicia como equidad de Rawls y el enfoque de capacidades de Sen y Nussbaum atienden desigualdades estructurales",
+        "La ética del cuidado y las críticas decoloniales amplían la mirada hacia relaciones, vulnerabilidad y contextos de opresión"
+      ],
+      "ruta": "academy/etica-aplicada-y-teorias-de-la-justicia.html"
     },
     {
       "id": "etica-licencias-y-profesion",
@@ -546,6 +746,26 @@
         "La divulgación responsable de vulnerabilidades y la transparencia sobre la IA son deberes profesionales"
       ],
       "ruta": "academy/etica-licencias-y-profesion.html"
+    },
+    {
+      "id": "fiabilidad-y-tolerancia-a-fallos",
+      "slug": "fiabilidad-y-tolerancia-a-fallos",
+      "titulo": "Fiabilidad y tolerancia a fallos: cuando algo va a fallar",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Fallos, disponibilidad, redundancia, detección de errores, RAID, replicación y respaldos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué diferencia hay entre fallo, error y defecto, cómo se miden la fiabilidad y la disponibilidad, qué técnicas de redundancia y detección de errores existen, y por qué RAID, réplica y respaldo no son lo mismo.",
+      "conceptos": [
+        "Un sistema fiable sigue funcionando o falla de forma predecible",
+        "La disponibilidad se mide con el tiempo operativo y depende del MTBF y del MTTR",
+        "La redundancia y la detección de errores reducen el impacto de fallos individuales",
+        "RAID no sustituye a los respaldos, y las réplicas no sustituyen a las copias de seguridad",
+        "Toda recuperación debe probarse; un respaldo no probado es una suposición"
+      ],
+      "ruta": "academy/fiabilidad-y-tolerancia-a-fallos.html"
     },
     {
       "id": "filosofia-argumentos-y-etica",
@@ -588,6 +808,26 @@
       "ruta": "academy/funciones-y-modularidad.html"
     },
     {
+      "id": "generos-literarios-y-analisis-del-texto",
+      "slug": "generos-literarios-y-analisis-del-texto",
+      "titulo": "Géneros literarios y análisis del texto: narrar, cantar, representar y argumentar",
+      "tipo": "disciplina",
+      "disciplina": "Lengua y Literatura",
+      "tema": "Géneros narrativo, lírico, dramático y ensayístico; voz, estructura, recursos y método de análisis",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se clasifican los géneros literarios y sus subgéneros, qué elementos formales se analizan en una narración, un poema, una obra dramática y un ensayo, y cómo construir una interpretación defendible con evidencia textual sin caer en el resumen ni en la opinión suelta.",
+      "conceptos": [
+        "Los géneros literarios son convenciones históricas que orientan la lectura y se mezclan entre sí",
+        "El género narrativo organiza voces, acciones, tiempo y espacio a través de un narrador",
+        "El género lírico construye una voz poética con recursos rítmicos, sonoros y figuras literarias",
+        "El género dramático se define por la acción y el diálogo destinados a la representación",
+        "El ensayo argumenta y explora ideas desde una voz personal con recursos literarios"
+      ],
+      "ruta": "academy/generos-literarios-y-analisis-del-texto.html"
+    },
+    {
       "id": "graficos-e-interaccion",
       "slug": "graficos-e-interaccion",
       "titulo": "Gráficos e interacción: raster, vector, canvas, animación y rendimiento",
@@ -628,6 +868,46 @@
         "Las herramientas automáticas detectan una parte de los problemas; la revisión humana sigue haciendo falta"
       ],
       "ruta": "academy/hci-y-accesibilidad.html"
+    },
+    {
+      "id": "historia-de-la-computacion",
+      "slug": "historia-de-la-computacion",
+      "titulo": "Historia de la computación: máquinas, programas y personas",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "De los dispositivos de cálculo a la computadora personal, Internet y la IA",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Un recorrido por los hitos y las personas que formaron la computación moderna, con contexto social y latinoamericano, para entender por qué las computadoras actuales son como son y qué decisiones del pasado seguimos heredando.",
+      "conceptos": [
+        "La computación es una historia de ideas, instituciones y personas, no solo de aparatos",
+        "Cada etapa reorganizó quién podía calcular, programar y acceder a la información",
+        "La arquitectura, los sistemas operativos y los lenguajes actuales heredan decisiones históricas",
+        "Mujeres y grupos excluidos hicieron contribuciones centrales que a menudo se omiten",
+        "América Latina y México participaron con instituciones, equipos y desarrollos propios"
+      ],
+      "ruta": "academy/historia-de-la-computacion.html"
+    },
+    {
+      "id": "historia-de-mexico-siglo-xx",
+      "slug": "historia-de-mexico-siglo-xx",
+      "titulo": "Historia de México en el siglo XX: revolución, Estado y transformaciones",
+      "tipo": "disciplina",
+      "disciplina": "Historia",
+      "tema": "Del Porfiriato tardío a la Revolución, el Estado posrevolucionario, el PRI, los movimientos sociales y la transición democrática",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Un recorrido por los principales procesos de México en el siglo XX —Porfiriato, Revolución, Constitución de 1917, reconstrucción posrevolucionaria, Cárdenas, el PRI, el milagro económico, 1968, las crisis y reformas de los ochenta y noventa, el TLCAN y la alternancia del 2000— con énfasis en fuentes, debates y consecuencias sociales.",
+      "conceptos": [
+        "El siglo XX mexicano se organiza en procesos con rupturas y continuidades, no en una lista de fechas aisladas",
+        "La Revolución Mexicana transformó el Estado, la tierra, el trabajo y la relación con la Iglesia y el capital extranjero",
+        "El Estado posrevolucionario construyó instituciones y un proyecto nacional que el PRI dominó durante gran parte del siglo",
+        "El modelo económico pasó del crecimiento con estabilidad al intervencionismo, luego a las crisis y reformas de mercado",
+        "Los movimientos sociales y la democratización ampliaron derechos y pusieron límites al poder presidencial"
+      ],
+      "ruta": "academy/historia-de-mexico-siglo-xx.html"
     },
     {
       "id": "historia-fuentes-y-metodo",
@@ -772,6 +1052,26 @@
       "ruta": "academy/listas-pilas-y-colas.html"
     },
     {
+      "id": "materiales-estructuras-y-sostenibilidad",
+      "slug": "materiales-estructuras-y-sostenibilidad",
+      "titulo": "Materiales, estructuras y sostenibilidad: construir sin agotar",
+      "tipo": "disciplina",
+      "disciplina": "Arquitectura",
+      "tema": "Materiales de construcción y propiedades, sistemas estructurales, cargas, ciclo de vida, diseño pasivo y sostenibilidad",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué materiales usa la construcción —piedra, tierra, madera, bambú, concreto, acero, vidrio y polímeros—, cómo sus propiedades y su organización estructural resisten cargas, y cómo evaluar su impacto ambiental desde la extracción hasta el fin de vida útil.",
+      "conceptos": [
+        "Toda construcción combina materiales con propiedades distintas que deben trabajar en conjunto",
+        "Los sistemas estructurales transmiten cargas desde su origen hasta el suelo",
+        "La resistencia, rigidez, durabilidad y comportamiento ante el fuego y sismos definen la seguridad",
+        "La sostenibilidad exige mirar el ciclo de vida completo: extracción, fabricación, uso y residuos",
+        "Diseñar con el clima, reutilizar y conservar lo existente suele reducir más impacto que solo cambiar de material"
+      ],
+      "ruta": "academy/materiales-estructuras-y-sostenibilidad.html"
+    },
+    {
       "id": "memoria-virtual-y-sistemas-de-archivos",
       "slug": "memoria-virtual-y-sistemas-de-archivos",
       "titulo": "Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje",
@@ -812,6 +1112,86 @@
       "ruta": "academy/memoria-y-punteros-en-c.html"
     },
     {
+      "id": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "titulo": "Métodos de investigación cuantitativos y cualitativos: cómo se construye y se juzga la evidencia",
+      "tipo": "disciplina",
+      "disciplina": "Metodología de la investigación",
+      "tema": "Diseño de investigación, enfoques cuantitativo, cualitativo y mixto, calidad de la evidencia y ética",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué es un diseño de investigación, en qué se diferencian los enfoques cuantitativo, cualitativo y mixto, cómo se formulan preguntas y se eligen métodos, con qué criterios se juzga la calidad de un estudio y por qué la ética acompaña todo el proceso.",
+      "conceptos": [
+        "Un diseño de investigación conecta una pregunta con evidencia posible y con un plan para obtenerla",
+        "El enfoque cuantitativo trabaja sobre todo con variables medibles y análisis estadístico",
+        "El enfoque cualitativo estudia significados, procesos y contextos con métodos flexibles e interpretativos",
+        "Los métodos mixtos combinan ambos cuando la pregunta exige medir y comprender a la vez",
+        "La calidad se juzga con criterios distintos según el enfoque, y la ética protege a las personas y a la confianza en la ciencia"
+      ],
+      "ruta": "academy/metodos-de-investigacion-cuantitativos-y-cualitativos.html"
+    },
+    {
+      "id": "modelos-formales-de-computo",
+      "slug": "modelos-formales-de-computo",
+      "titulo": "Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Autómatas, lenguajes formales, gramáticas, máquinas de Turing y decidibilidad",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.",
+      "conceptos": [
+        "Un modelo de cómputo es una definición precisa de qué pasos puede dar una máquina",
+        "Los autómatas finitos reconocen lenguajes regulares descritos por expresiones regulares",
+        "Las gramáticas generan lenguajes y se clasifican en la jerarquía de Chomsky",
+        "La máquina de Turing captura la noción intuitiva de procedimiento efectivo",
+        "Hay problemas indecidibles: no existe un algoritmo que siempre termine con la respuesta correcta"
+      ],
+      "ruta": "academy/modelos-formales-de-computo.html"
+    },
+    {
+      "id": "movimiento-fuerzas-y-energia",
+      "slug": "movimiento-fuerzas-y-energia",
+      "titulo": "Movimiento, fuerzas y energía: describir y explicar por qué se mueven las cosas",
+      "tipo": "disciplina",
+      "disciplina": "Física",
+      "tema": "Cinemática, leyes de Newton, trabajo, energía y conservación",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se describe el movimiento con posición, velocidad y aceleración, cómo las fuerzas explican los cambios de movimiento según las leyes de Newton, y cómo el trabajo y la energía permiten analizar problemas sin seguir cada instante.",
+      "conceptos": [
+        "El movimiento se describe con posición, velocidad y aceleración respecto a un sistema de referencia",
+        "Las fuerzas no son la causa del movimiento, sino de los cambios de movimiento",
+        "Las tres leyes de Newton relacionan fuerzas, masa y aceleración",
+        "El trabajo transfiere energía; la energía mecánica se conserva si solo actúan fuerzas conservativas",
+        "El momentum lineal se conserva en sistemas sin fuerza externa neta"
+      ],
+      "ruta": "academy/movimiento-fuerzas-y-energia.html"
+    },
+    {
+      "id": "oferta-demanda-y-mercados",
+      "slug": "oferta-demanda-y-mercados",
+      "titulo": "Oferta, demanda y mercados: precios, elasticidad y fallas",
+      "tipo": "disciplina",
+      "disciplina": "Economía",
+      "tema": "Oferta y demanda, equilibrio, elasticidad, excedentes, controles de precios, estructuras de mercado y fallas de mercado",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se forman los precios en un mercado competitivo, qué diferencia un cambio en la cantidad demandada de un desplazamiento de la demanda, cómo se mide la sensibilidad con elasticidad y por qué impuestos, controles de precios, monopolios y externalidades alejan los resultados del ideal competitivo.",
+      "conceptos": [
+        "La demanda relaciona precio y cantidad que los compradores están dispuestos a adquirir; la oferta, precio y cantidad que los vendedores están dispuestos a ofrecer",
+        "Un cambio en el precio propio produce un movimiento a lo largo de la curva; un cambio en otros factores desplaza la curva",
+        "El equilibrio competitivo iguala cantidad ofrecida y demandada y maximiza el excedente total en condiciones ideales",
+        "La elasticidad mide la sensibilidad de cantidades y ingresos ante cambios de precio o ingreso",
+        "Controles de precios, impuestos, poder de mercado y externalidades generan pérdidas de bienestar o resultados ineficientes"
+      ],
+      "ruta": "academy/oferta-demanda-y-mercados.html"
+    },
+    {
       "id": "paradigmas-de-programacion",
       "slug": "paradigmas-de-programacion",
       "titulo": "Paradigmas de programación: imperativo, orientado a objetos y funcional",
@@ -850,6 +1230,46 @@
         "Los errores son información sobre el programa, no un veredicto sobre ti"
       ],
       "ruta": "academy/primer-programa-python.html"
+    },
+    {
+      "id": "probabilidad",
+      "slug": "probabilidad",
+      "titulo": "Probabilidad: azar, eventos y distribuciones",
+      "tipo": "disciplina",
+      "disciplina": "Matemáticas",
+      "tema": "Espacios muestrales, probabilidad condicional, Bayes, variables aleatorias y distribuciones",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se modela matemáticamente la incertidumbre: espacio muestral, reglas de probabilidad, independencia, probabilidad condicional, teorema de Bayes, variables aleatorias, esperanza, varianza y las distribuciones binomial y normal.",
+      "conceptos": [
+        "Un modelo de probabilidad asigna números entre 0 y 1 a los eventos de un espacio muestral",
+        "La probabilidad condicional actualiza creencias con información nueva",
+        "El teorema de Bayes relaciona probabilidad condicional en ambos sentidos",
+        "Una variable aleatoria resume un resultado numérico y tiene esperanza y varianza",
+        "Las distribuciones binomial y normal describen situaciones frecuentes y tienen supuestos"
+      ],
+      "ruta": "academy/probabilidad.html"
+    },
+    {
+      "id": "programacion-paralela",
+      "slug": "programacion-paralela",
+      "titulo": "Programación paralela y distribuida: tareas, mensajes y fallos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Dependencias, DAG de tareas, modelos de paralelismo, consistencia y tolerancia a fallos",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.",
+      "conceptos": [
+        "Paralelizar exige identificar dependencias entre tareas y respetarlas",
+        "El DAG de tareas describe qué puede ejecutarse a la vez y qué debe esperar",
+        "Memoria compartida y paso de mensajes resuelven la comunicación con costos distintos",
+        "La consistencia y la tolerancia a fallos son propiedades de diseño, no efectos automáticos",
+        "El rendimiento se evalúa con speedup, eficiencia y leyes de Amdahl y Gustafson"
+      ],
+      "ruta": "academy/programacion-paralela.html"
     },
     {
       "id": "pruebas-de-software",
@@ -992,6 +1412,46 @@
       "ruta": "academy/representacion-de-datos.html"
     },
     {
+      "id": "representacion-del-conocimiento-y-razonamiento",
+      "slug": "representacion-del-conocimiento-y-razonamiento",
+      "titulo": "Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos",
+      "tipo": "disciplina",
+      "disciplina": "Informática",
+      "tema": "Lógica, reglas, ontologías, redes bayesianas e inferencia",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué significa representar conocimiento de forma que una máquina pueda usarlo, qué son la lógica, las reglas, las ontologías y las redes bayesianas, y cómo se obtienen conclusiones nuevas con inferencia y sus límites.",
+      "conceptos": [
+        "Representar conocimiento es elegir una estructura que una máquina pueda consultar y manipular",
+        "La lógica permite deducir conclusiones que se siguen necesariamente de las premisas",
+        "Las reglas, ontologías y grafos de conocimiento organizan hechos y relaciones",
+        "Las redes bayesianas combinan relaciones de dependencia con probabilidades",
+        "Todo sistema de representación tiene supuestos, sesgos de modelado y límites de escala"
+      ],
+      "ruta": "academy/representacion-del-conocimiento-y-razonamiento.html"
+    },
+    {
+      "id": "salud-publica-y-prevencion",
+      "slug": "salud-publica-y-prevencion",
+      "titulo": "Salud pública y prevención: cuidar a toda una población",
+      "tipo": "disciplina",
+      "disciplina": "Ciencias de la Salud",
+      "tema": "Determinantes sociales, niveles de prevención, epidemiología, promoción de la salud y sistemas sanitarios",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Qué estudia la salud pública, cómo los determinantes sociales, económicos y ambientales influyen en el bienestar colectivo, qué son la prevención y la promoción de la salud, y cómo se usan medidas epidemiológicas para decidir dónde intervenir.",
+      "conceptos": [
+        "La salud pública se ocupa de la salud colectiva, no solo de pacientes individuales",
+        "Los determinantes sociales, económicos, ambientales y conductuales moldean la salud de una población",
+        "La prevención tiene niveles: primaria, secundaria y terciaria, además de la promoción de la salud",
+        "La epidemiología mide frecuencia y distribución de enfermedades para orientar decisiones",
+        "La vacunación, el acceso a servicios y la educación sanitaria reducen riesgos, pero dependen de la confianza y la equidad"
+      ],
+      "ruta": "academy/salud-publica-y-prevencion.html"
+    },
+    {
       "id": "seguridad-en-sistemas",
       "slug": "seguridad-en-sistemas",
       "titulo": "Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos",
@@ -1010,6 +1470,26 @@
         "La validación de entradas, el aislamiento y los registros de auditoría reducen ataques comunes"
       ],
       "ruta": "academy/seguridad-en-sistemas.html"
+    },
+    {
+      "id": "sistema-solar-y-ciclo-de-vida-estelar",
+      "slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "titulo": "El sistema solar y el ciclo de vida de las estrellas: de la nube a la supernova",
+      "tipo": "disciplina",
+      "disciplina": "Astronomía",
+      "tema": "Formación del sistema solar, planetas, Sol, clasificación estelar, evolución estelar y nucleosíntesis",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Cómo se formó el sistema solar a partir de una nube de gas y polvo, cómo se distinguen los planetas y cuerpos menores, y cómo las estrellas nacen, brillan, cambian y terminan sus vidas según su masa.",
+      "conceptos": [
+        "El sistema solar se formó hace unos 4,600 millones de años a partir de una nube molecular en rotación",
+        "Los planetas interiores son rocosos y los exteriores gigantes de gas o hielo; los cuerpos pequeños conservan pistas de la formación",
+        "Las estrellas son esferas de plasma en equilibrio entre gravedad y presión de radiación",
+        "El diagrama de Hertzsprung-Russell clasifica estrellas por luminosidad y temperatura",
+        "La masa determina la evolución de una estrella y los elementos químicos que dispersa"
+      ],
+      "ruta": "academy/sistema-solar-y-ciclo-de-vida-estelar.html"
     },
     {
       "id": "sistemas-operativos-procesos",
@@ -1206,6 +1686,26 @@
       "ruta": "academy/practica-analizar-un-espacio.html"
     },
     {
+      "id": "practica-automatizacion-shell",
+      "slug": "practica-automatizacion-shell",
+      "titulo": "Práctica — automatizar tareas y procesar texto con shell",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Scripts de shell, variables, condiciones, bucles, tuberías y códigos de salida",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Escribir y ejecutar un script de shell en una carpeta temporal que ordena una lista de notas, cuenta palabras repetidas y genera un reporte, comprobando cada paso y los códigos de salida.",
+      "conceptos": [
+        "Un script de shell es un archivo con comandos que se ejecutan en orden",
+        "Las variables y la sustitución de comandos permiten reutilizar valores",
+        "Las condiciones y los bucles automatizan decisiones y repeticiones",
+        "Las tuberías encadenan programas que hacen una cosa bien",
+        "Un código de salida distinto de cero indica error y se puede comprobar"
+      ],
+      "ruta": "academy/practica-automatizacion-shell.html"
+    },
+    {
       "id": "practica-comentar-un-texto-breve",
       "slug": "practica-comentar-un-texto-breve",
       "titulo": "Práctica — leer y comentar un texto breve con evidencia",
@@ -1261,6 +1761,26 @@
         "Una variación porcentual en ingreso o precios cambia las opciones disponibles"
       ],
       "ruta": "academy/practica-costo-de-oportunidad-y-presupuesto.html"
+    },
+    {
+      "id": "practica-criptografia-modular",
+      "slug": "practica-criptografia-modular",
+      "titulo": "Práctica — aritmética modular, Diffie-Hellman y RSA de juguete",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Aritmética modular, inversos, intercambio Diffie-Hellman, RSA con números pequeños, hash y generadores seguros",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Con Python de biblioteca estándar, calcular potencias modulares e inversos, simular un intercambio Diffie-Hellman y un cifrado RSA con números pequeños, y comprobar por qué estos juguetes no sirven para proteger información real.",
+      "conceptos": [
+        "La aritmética modular trabaja con restos de divisiones y permite calcular potencias enormes de forma eficiente",
+        "El inverso modular existe cuando dos números son coprimos y se calcula con el algoritmo extendido de Euclides",
+        "Diffie-Hellman permite a dos partes construir un secreto compartido por un canal público usando exponenciación modular",
+        "RSA se basa en la dificultad de factorizar números grandes; con claves pequeñas es trivial romperlo",
+        "El hash verifica integridad, pero no cifra; los secretos reales usan generadores criptográficos y bibliotecas revisadas"
+      ],
+      "ruta": "academy/practica-criptografia-modular.html"
     },
     {
       "id": "practica-densidad-con-agua",
@@ -1377,6 +1897,26 @@
       "ruta": "academy/practica-leer-una-fuente-primaria.html"
     },
     {
+      "id": "practica-logica-digital",
+      "slug": "practica-logica-digital",
+      "titulo": "Práctica — tablas de verdad, compuertas y un sumador binario",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Lógica booleana, compuertas lógicas, equivalencias y sumador completo",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Construir tablas de verdad de las compuertas básicas, comprobar equivalencias lógicas y simular con Python un medio sumador y un sumador completo de un bit, sin hardware ni instalaciones.",
+      "conceptos": [
+        "Las compuertas lógicas calculan funciones booleanas sobre bits",
+        "Una tabla de verdad enumera todas las combinaciones de entrada y su salida",
+        "Las equivalencias lógicas permiten simplificar circuitos",
+        "Un sumador completo combina dos bits más un acarreo de entrada",
+        "La misma lógica se puede comprobar a mano y con Python"
+      ],
+      "ruta": "academy/practica-logica-digital.html"
+    },
+    {
       "id": "practica-medir-altura-con-sombra",
       "slug": "practica-medir-altura-con-sombra",
       "titulo": "Práctica — medir una altura con sombra y triángulos semejantes",
@@ -1453,6 +1993,26 @@
       "ruta": "academy/practica-octava-con-regla.html"
     },
     {
+      "id": "practica-paralelismo-con-hilos",
+      "slug": "practica-paralelismo-con-hilos",
+      "titulo": "Práctica — condiciones de carrera, candados e hilos en Python",
+      "tipo": "practica",
+      "disciplina": "Informática",
+      "tema": "Condiciones de carrera, candados, productor-consumidor, ThreadPoolExecutor, ProcessPoolExecutor y GIL",
+      "nivel": "intermedio",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Reproducir una pérdida de actualización entre dos hilos, corregirla con un candado, coordinar un productor y un consumidor con una cola, comparar tareas de espera y tareas de CPU con hilos y procesos, y entender qué papel juega el GIL.",
+      "conceptos": [
+        "Una condición de carrera aparece cuando dos hilos acceden a datos compartidos sin sincronización",
+        "Un candado serializa secciones críticas, pero debe usarse con cuidado para no bloquearse",
+        "Una cola sincronizada permite comunicar hilos productores y consumidores sin condiciones de carrera",
+        "Los hilos convienen para esperas de E/S; los procesos permiten usar varios núcleos en cómputo intensivo",
+        "El GIL de CPython limita la ejecución simultánea de bytecode Python en muchos hilos"
+      ],
+      "ruta": "academy/practica-paralelismo-con-hilos.html"
+    },
+    {
       "id": "practica-precio-por-unidad",
       "slug": "practica-precio-por-unidad",
       "titulo": "Práctica — comparar precio por unidad en el súper",
@@ -1490,6 +2050,26 @@
         "Redondear al presentar evita mostrar artefactos de punto flotante"
       ],
       "ruta": "academy/practica-primer-programa.html"
+    },
+    {
+      "id": "practica-probabilidad-y-estadistica",
+      "slug": "practica-probabilidad-y-estadistica",
+      "titulo": "Práctica — simular azar y resumir datos con Python",
+      "tipo": "practica",
+      "disciplina": "Matemáticas",
+      "tema": "Simulación de dados y monedas, frecuencias, media, dispersión e intervalos de confianza",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Con un script de Python de biblioteca estándar, simular miles de lanzamientos de monedas y dados, comparar frecuencias con la probabilidad teórica, resumir los datos y observar cómo cambia la variabilidad al crecer la muestra.",
+      "conceptos": [
+        "La frecuencia observada se acerca a la probabilidad teórica al crecer la muestra",
+        "La media y la desviación estándar resumen centro y dispersión",
+        "Las muestras pequeñas varían más que las grandes",
+        "Un intervalo de confianza por simulación muestra la incertidumbre de una estimación",
+        "Fijar una semilla permite repetir exactamente el experimento"
+      ],
+      "ruta": "academy/practica-probabilidad-y-estadistica.html"
     },
     {
       "id": "practica-pruebas-unitarias",
@@ -1531,6 +2111,26 @@
         "ss muestra qué procesos escuchan en cada dirección y puerto"
       ],
       "ruta": "academy/practica-red-local.html"
+    },
+    {
+      "id": "practica-ritmo-con-percusion-corporal",
+      "slug": "practica-ritmo-con-percusion-corporal",
+      "titulo": "Práctica — pulso, subdivisión y polirritmia con percusión corporal",
+      "tipo": "practica",
+      "disciplina": "Música",
+      "tema": "Pulso, subdivisión binaria y ternaria, compases simples y compuestos, polirritmia 3:2, dictado rítmico y composición",
+      "nivel": "inicial",
+      "estado": "verificado",
+      "fecha_revision": "2026-12-29",
+      "resumen": "Sin instrumentos ni equipo especial, usar palmadas, muslos, pisadas y pecho para sentir el pulso, distinguir 4/4 de 6/8, mantener una polirritmia 3:2, transcribir un ritmo escuchado y crear una breve pieza de percusión corporal en capas.",
+      "conceptos": [
+        "El pulso es la referencia regular sobre la que se organiza el ritmo; el acento y la subdivisión crean el compás",
+        "En un compás simple cada pulso se divide en dos; en uno compuesto se divide en tres",
+        "El 4/4 agrupa cuatro pulsos binarios; el 6/8 agrupa dos pulsos ternarios de corchea cada uno en la práctica",
+        "La polirritmia 3:2 superpone tres pulsos regulares contra dos en el mismo lapso",
+        "Dictar y transcribir ritmos entrena la escucha; componer con capas desarrolla coordinación y forma"
+      ],
+      "ruta": "academy/practica-ritmo-con-percusion-corporal.html"
     },
     {
       "id": "practica-servicio-local",
@@ -1858,6 +2458,48 @@
       "destino_slug": "orden-ejecucion-idioma"
     },
     {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "graficos-e-interaccion",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "graficos-e-interaccion"
+    },
+    {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "probabilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "arboles-y-grafos",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "arboles-y-grafos"
+    },
+    {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "programacion-paralela",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "programacion-paralela"
+    },
+    {
+      "origen": "algebra-lineal-para-computacion",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "algebra-lineal-para-computacion",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
       "origen": "algoritmos-y-pseudocodigo",
       "destino": "investigar-y-verificar",
       "tipo": "prerrequisito",
@@ -1884,6 +2526,48 @@
       "tipo": "fundamenta",
       "origen_slug": "algoritmos-y-pseudocodigo",
       "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "psicologia-conducta-pensamiento-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "psicologia-conducta-pensamiento-y-metodo"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "practica-memoria-de-trabajo-y-atencion",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "practica-memoria-de-trabajo-y-atencion"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "celula-y-herencia",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "celula-y-herencia"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "generos-literarios-y-analisis-del-texto",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "generos-literarios-y-analisis-del-texto"
+    },
+    {
+      "origen": "aprendizaje-memoria-y-emocion",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "aprendizaje-memoria-y-emocion",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
     },
     {
       "origen": "arboles-y-grafos",
@@ -2089,6 +2773,55 @@
       "destino_slug": "practica-fases-de-la-luna-y-orientacion"
     },
     {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "practica-acidez-con-col-morada",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "practica-acidez-con-col-morada"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "practica-velocidad-disolucion",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "practica-velocidad-disolucion"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "practica-densidad-con-agua",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "practica-densidad-con-agua"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "practica-probabilidad-y-estadistica",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "practica-probabilidad-y-estadistica"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "materiales-estructuras-y-sostenibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "materiales-estructuras-y-sostenibilidad"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "celula-y-herencia",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "celula-y-herencia"
+    },
+    {
+      "origen": "atomos-enlaces-y-reacciones",
+      "destino": "sistema-solar-y-ciclo-de-vida-estelar",
+      "tipo": "relacionado_con",
+      "origen_slug": "atomos-enlaces-y-reacciones",
+      "destino_slug": "sistema-solar-y-ciclo-de-vida-estelar"
+    },
+    {
       "origen": "bases-de-datos-relacionales",
       "destino": "representacion-de-datos",
       "tipo": "prerrequisito",
@@ -2192,6 +2925,55 @@
       "tipo": "relacionado_con",
       "origen_slug": "busqueda-y-ordenamiento",
       "destino_slug": "practica-complejidad"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "practica-germinacion-frijol",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "practica-germinacion-frijol"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "practica-medir-tu-pulso",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "practica-medir-tu-pulso"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "circulacion-y-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "circulacion-y-corazon"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "salud-publica-y-prevencion",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "salud-publica-y-prevencion"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "atomos-enlaces-y-reacciones",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "atomos-enlaces-y-reacciones"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
+      "origen": "celula-y-herencia",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "celula-y-herencia",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
     },
     {
       "origen": "circulacion-y-corazon",
@@ -2341,6 +3123,48 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "computacion-sostenible",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "computacion-sostenible",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "relacionado_con",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "computacion-sostenible",
+      "destino": "fiabilidad-y-tolerancia-a-fallos",
+      "tipo": "relacionado_con",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "fiabilidad-y-tolerancia-a-fallos"
+    },
+    {
+      "origen": "computacion-sostenible",
+      "destino": "hci-y-accesibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "hci-y-accesibilidad"
+    },
+    {
+      "origen": "computacion-sostenible",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
+    },
+    {
+      "origen": "computacion-sostenible",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "computacion-sostenible",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "concurrencia-y-paralelismo",
       "destino": "sistemas-operativos-procesos",
       "tipo": "prerrequisito",
@@ -2446,6 +3270,90 @@
       "destino_slug": "proyecto-nivel-1"
     },
     {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "relacionado_con",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
+      "origen": "datos-y-ciclo-de-vida",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "datos-y-ciclo-de-vida",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "datos-y-ciclo-de-vida",
+      "tipo": "relacionado_con",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "datos-y-ciclo-de-vida"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "redes-tcp-ip",
+      "tipo": "relacionado_con",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "computacion-sostenible",
+      "tipo": "relacionado_con",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "computacion-sostenible"
+    },
+    {
+      "origen": "delitos-informaticos-y-marco-legal",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "delitos-informaticos-y-marco-legal",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "documentacion-y-colaboracion",
       "destino": "informatica-mapa",
       "tipo": "parte_de",
@@ -2523,6 +3431,48 @@
       "destino_slug": "practica-costo-de-oportunidad-y-presupuesto"
     },
     {
+      "origen": "entrada-salida-y-buses",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "prerrequisito",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "entrada-salida-y-buses",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "entrada-salida-y-buses",
+      "destino": "memoria-virtual-y-sistemas-de-archivos",
+      "tipo": "relacionado_con",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "memoria-virtual-y-sistemas-de-archivos"
+    },
+    {
+      "origen": "entrada-salida-y-buses",
+      "destino": "arranque-de-un-sistema",
+      "tipo": "relacionado_con",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "arranque-de-un-sistema"
+    },
+    {
+      "origen": "entrada-salida-y-buses",
+      "destino": "fiabilidad-y-tolerancia-a-fallos",
+      "tipo": "relacionado_con",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "fiabilidad-y-tolerancia-a-fallos"
+    },
+    {
+      "origen": "entrada-salida-y-buses",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "entrada-salida-y-buses",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "escalas-mayores-y-menores",
       "destino": "pulso-compas-y-subdivision",
       "tipo": "relacionado_con",
@@ -2542,6 +3492,125 @@
       "tipo": "fundamenta",
       "origen_slug": "escalas-mayores-y-menores",
       "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "probabilidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "practica-probabilidad-y-estadistica",
+      "tipo": "relacionado_con",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "practica-probabilidad-y-estadistica"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "relacionado_con",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "datos-y-ciclo-de-vida",
+      "tipo": "relacionado_con",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "datos-y-ciclo-de-vida"
+    },
+    {
+      "origen": "estadistica-descriptiva-e-inferencial",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "estadistica-descriptiva-e-inferencial",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "amplia",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "practica-analizar-un-argumento",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "practica-analizar-un-argumento"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "delitos-informaticos-y-marco-legal",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "delitos-informaticos-y-marco-legal"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "salud-publica-y-prevencion",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "salud-publica-y-prevencion"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "celula-y-herencia",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "celula-y-herencia"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "historia-de-mexico-siglo-xx",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "historia-de-mexico-siglo-xx"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "computacion-sostenible",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "computacion-sostenible"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "materiales-estructuras-y-sostenibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "materiales-estructuras-y-sostenibilidad"
+    },
+    {
+      "origen": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino": "aprendizaje-memoria-y-emocion",
+      "tipo": "relacionado_con",
+      "origen_slug": "etica-aplicada-y-teorias-de-la-justicia",
+      "destino_slug": "aprendizaje-memoria-y-emocion"
     },
     {
       "origen": "etica-licencias-y-profesion",
@@ -2600,6 +3669,55 @@
       "destino_slug": "proyecto-integrador-informatica"
     },
     {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "memoria-virtual-y-sistemas-de-archivos",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "memoria-virtual-y-sistemas-de-archivos"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "entrada-salida-y-buses",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "entrada-salida-y-buses"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "computacion-sostenible",
+      "tipo": "relacionado_con",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "computacion-sostenible"
+    },
+    {
+      "origen": "fiabilidad-y-tolerancia-a-fallos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "fiabilidad-y-tolerancia-a-fallos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "filosofia-argumentos-y-etica",
       "destino": "investigar-y-verificar",
       "tipo": "relacionado_con",
@@ -2654,6 +3772,55 @@
       "tipo": "amplia",
       "origen_slug": "funciones-y-modularidad",
       "destino_slug": "primer-programa-python"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
+      "tipo": "amplia",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "lengua-y-literatura-lenguaje-texto-e-interpretacion"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "practica-comentar-un-texto-breve",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "practica-comentar-un-texto-breve"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "historia-de-mexico-siglo-xx",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "historia-de-mexico-siglo-xx"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "filosofia-argumentos-y-etica",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "filosofia-argumentos-y-etica"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "psicologia-conducta-pensamiento-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "psicologia-conducta-pensamiento-y-metodo"
+    },
+    {
+      "origen": "generos-literarios-y-analisis-del-texto",
+      "destino": "aprendizaje-memoria-y-emocion",
+      "tipo": "relacionado_con",
+      "origen_slug": "generos-literarios-y-analisis-del-texto",
+      "destino_slug": "aprendizaje-memoria-y-emocion"
     },
     {
       "origen": "graficos-e-interaccion",
@@ -2738,6 +3905,97 @@
       "tipo": "relacionado_con",
       "origen_slug": "hci-y-accesibilidad",
       "destino_slug": "proyecto-integrador-informatica"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "etica-licencias-y-profesion",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "etica-licencias-y-profesion"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "compilacion-despliegue-y-ci",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "compilacion-despliegue-y-ci"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "historia-de-mexico-siglo-xx",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "historia-de-mexico-siglo-xx"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "computacion-sostenible",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "computacion-sostenible"
+    },
+    {
+      "origen": "historia-de-la-computacion",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "historia-de-la-computacion",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "amplia",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "practica-leer-una-fuente-primaria",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "practica-leer-una-fuente-primaria"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "historia-de-la-computacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "historia-de-la-computacion"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "generos-literarios-y-analisis-del-texto",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "generos-literarios-y-analisis-del-texto"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
+    },
+    {
+      "origen": "historia-de-mexico-siglo-xx",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "historia-de-mexico-siglo-xx",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
     },
     {
       "origen": "historia-fuentes-y-metodo",
@@ -3069,6 +4327,55 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "arquitectura-espacio-escala-y-estructura",
+      "tipo": "amplia",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "arquitectura-espacio-escala-y-estructura"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "practica-analizar-un-espacio",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "practica-analizar-un-espacio"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "atomos-enlaces-y-reacciones",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "atomos-enlaces-y-reacciones"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "movimiento-fuerzas-y-energia",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "movimiento-fuerzas-y-energia"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "computacion-sostenible",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "computacion-sostenible"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
+    },
+    {
+      "origen": "materiales-estructuras-y-sostenibilidad",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "materiales-estructuras-y-sostenibilidad",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
       "origen": "memoria-virtual-y-sistemas-de-archivos",
       "destino": "sistemas-operativos-procesos",
       "tipo": "prerrequisito",
@@ -3174,6 +4481,195 @@
       "destino_slug": "proyecto-nivel-2"
     },
     {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "investigar-y-verificar",
+      "tipo": "amplia",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "investigar-y-verificar"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "probabilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "psicologia-conducta-pensamiento-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "psicologia-conducta-pensamiento-y-metodo"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "historia-fuentes-y-metodo",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "historia-fuentes-y-metodo"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "practica-probabilidad-y-estadistica",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "practica-probabilidad-y-estadistica"
+    },
+    {
+      "origen": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino": "laboratorio-aislado-verificacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "destino_slug": "laboratorio-aislado-verificacion"
+    },
+    {
+      "origen": "modelos-formales-de-computo",
+      "destino": "complejidad-algoritmica",
+      "tipo": "prerrequisito",
+      "origen_slug": "modelos-formales-de-computo",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "modelos-formales-de-computo",
+      "destino": "lenguajes-y-compilacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "modelos-formales-de-computo",
+      "destino_slug": "lenguajes-y-compilacion"
+    },
+    {
+      "origen": "modelos-formales-de-computo",
+      "destino": "algoritmos-y-pseudocodigo",
+      "tipo": "relacionado_con",
+      "origen_slug": "modelos-formales-de-computo",
+      "destino_slug": "algoritmos-y-pseudocodigo"
+    },
+    {
+      "origen": "modelos-formales-de-computo",
+      "destino": "representacion-del-conocimiento-y-razonamiento",
+      "tipo": "relacionado_con",
+      "origen_slug": "modelos-formales-de-computo",
+      "destino_slug": "representacion-del-conocimiento-y-razonamiento"
+    },
+    {
+      "origen": "modelos-formales-de-computo",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "modelos-formales-de-computo",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "algebra-lineal-para-computacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "algebra-lineal-para-computacion"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "arquitectura-espacio-escala-y-estructura",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "arquitectura-espacio-escala-y-estructura"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "materiales-estructuras-y-sostenibilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "materiales-estructuras-y-sostenibilidad"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "practica-densidad-con-agua",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "practica-densidad-con-agua"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "practica-octava-con-regla",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "practica-octava-con-regla"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "practica-medir-altura-con-sombra",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "practica-medir-altura-con-sombra"
+    },
+    {
+      "origen": "movimiento-fuerzas-y-energia",
+      "destino": "sistema-solar-y-ciclo-de-vida-estelar",
+      "tipo": "relacionado_con",
+      "origen_slug": "movimiento-fuerzas-y-energia",
+      "destino_slug": "sistema-solar-y-ciclo-de-vida-estelar"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "economia-escasez-y-costo-de-oportunidad",
+      "tipo": "amplia",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "economia-escasez-y-costo-de-oportunidad"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "practica-costo-de-oportunidad-y-presupuesto",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "practica-costo-de-oportunidad-y-presupuesto"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "practica-precio-por-unidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "practica-precio-por-unidad"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "historia-de-mexico-siglo-xx",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "historia-de-mexico-siglo-xx"
+    },
+    {
+      "origen": "oferta-demanda-y-mercados",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "oferta-demanda-y-mercados",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
       "origen": "paradigmas-de-programacion",
       "destino": "funciones-y-modularidad",
       "tipo": "prerrequisito",
@@ -3242,6 +4738,83 @@
       "tipo": "relacionado_con",
       "origen_slug": "primer-programa-python",
       "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "probabilidad",
+      "destino": "razones-y-fracciones-equivalentes",
+      "tipo": "prerrequisito",
+      "origen_slug": "probabilidad",
+      "destino_slug": "razones-y-fracciones-equivalentes"
+    },
+    {
+      "origen": "probabilidad",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "probabilidad",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "probabilidad",
+      "destino": "practica-probabilidad-y-estadistica",
+      "tipo": "relacionado_con",
+      "origen_slug": "probabilidad",
+      "destino_slug": "practica-probabilidad-y-estadistica"
+    },
+    {
+      "origen": "probabilidad",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "relacionado_con",
+      "origen_slug": "probabilidad",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "probabilidad",
+      "destino": "complejidad-algoritmica",
+      "tipo": "relacionado_con",
+      "origen_slug": "probabilidad",
+      "destino_slug": "complejidad-algoritmica"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "prerrequisito",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "redes-tcp-ip",
+      "tipo": "relacionado_con",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "redes-tcp-ip"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "practica-paralelismo-con-hilos",
+      "tipo": "relacionado_con",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "practica-paralelismo-con-hilos"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "fiabilidad-y-tolerancia-a-fallos",
+      "tipo": "relacionado_con",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "fiabilidad-y-tolerancia-a-fallos"
+    },
+    {
+      "origen": "programacion-paralela",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "programacion-paralela",
+      "destino_slug": "informatica-mapa"
     },
     {
       "origen": "pruebas-de-software",
@@ -3531,6 +5104,104 @@
       "destino_slug": "primer-programa-python"
     },
     {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "inteligencia-artificial-fundamentos",
+      "tipo": "prerrequisito",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "inteligencia-artificial-fundamentos"
+    },
+    {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "bases-de-datos-relacionales",
+      "tipo": "relacionado_con",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "bases-de-datos-relacionales"
+    },
+    {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "modelos-formales-de-computo",
+      "tipo": "relacionado_con",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "modelos-formales-de-computo"
+    },
+    {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "lenguajes-y-compilacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "lenguajes-y-compilacion"
+    },
+    {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "probabilidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "representacion-del-conocimiento-y-razonamiento",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "representacion-del-conocimiento-y-razonamiento",
+      "destino_slug": "informatica-mapa"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "circulacion-y-corazon",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "circulacion-y-corazon"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "practica-medir-tu-pulso",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "practica-medir-tu-pulso"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "practica-leer-etiqueta-nutricional",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "practica-leer-etiqueta-nutricional"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "celula-y-herencia",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "celula-y-herencia"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "datos-y-ciclo-de-vida",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "datos-y-ciclo-de-vida"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "etica-aplicada-y-teorias-de-la-justicia",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "etica-aplicada-y-teorias-de-la-justicia"
+    },
+    {
+      "origen": "salud-publica-y-prevencion",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "salud-publica-y-prevencion",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
+    },
+    {
       "origen": "seguridad-en-sistemas",
       "destino": "memoria-virtual-y-sistemas-de-archivos",
       "tipo": "prerrequisito",
@@ -3585,6 +5256,41 @@
       "tipo": "relacionado_con",
       "origen_slug": "seguridad-en-sistemas",
       "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino": "astronomia-escala-cielo-y-observacion",
+      "tipo": "amplia",
+      "origen_slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino_slug": "astronomia-escala-cielo-y-observacion"
+    },
+    {
+      "origen": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino": "movimiento-fuerzas-y-energia",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino_slug": "movimiento-fuerzas-y-energia"
+    },
+    {
+      "origen": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino": "atomos-enlaces-y-reacciones",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino_slug": "atomos-enlaces-y-reacciones"
+    },
+    {
+      "origen": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino": "practica-fases-de-la-luna-y-orientacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino_slug": "practica-fases-de-la-luna-y-orientacion"
+    },
+    {
+      "origen": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino": "metodos-de-investigacion-cuantitativos-y-cualitativos",
+      "tipo": "relacionado_con",
+      "origen_slug": "sistema-solar-y-ciclo-de-vida-estelar",
+      "destino_slug": "metodos-de-investigacion-cuantitativos-y-cualitativos"
     },
     {
       "origen": "sistemas-operativos-procesos",
@@ -3881,6 +5587,41 @@
       "destino_slug": "practica-medir-altura-con-sombra"
     },
     {
+      "origen": "practica-automatizacion-shell",
+      "destino": "terminal-y-archivos",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-automatizacion-shell",
+      "destino_slug": "terminal-y-archivos"
+    },
+    {
+      "origen": "practica-automatizacion-shell",
+      "destino": "practica-terminal-segura",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-automatizacion-shell",
+      "destino_slug": "practica-terminal-segura"
+    },
+    {
+      "origen": "practica-automatizacion-shell",
+      "destino": "control-de-versiones",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-automatizacion-shell",
+      "destino_slug": "control-de-versiones"
+    },
+    {
+      "origen": "practica-automatizacion-shell",
+      "destino": "compilacion-despliegue-y-ci",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-automatizacion-shell",
+      "destino_slug": "compilacion-despliegue-y-ci"
+    },
+    {
+      "origen": "practica-automatizacion-shell",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-automatizacion-shell",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "practica-comentar-un-texto-breve",
       "destino": "lengua-y-literatura-lenguaje-texto-e-interpretacion",
       "tipo": "aplicacion_de",
@@ -3977,6 +5718,48 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-costo-de-oportunidad-y-presupuesto",
       "destino_slug": "practica-precio-por-unidad"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "seguridad-en-sistemas",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "seguridad-en-sistemas"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "delitos-informaticos-y-marco-legal",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "delitos-informaticos-y-marco-legal"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "algebra-lineal-para-computacion",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "algebra-lineal-para-computacion"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "representacion-de-datos",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "practica-criptografia-modular",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-criptografia-modular",
+      "destino_slug": "informatica-mapa"
     },
     {
       "origen": "practica-densidad-con-agua",
@@ -4126,6 +5909,34 @@
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "practica-logica-digital",
+      "destino": "representacion-de-datos",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-logica-digital",
+      "destino_slug": "representacion-de-datos"
+    },
+    {
+      "origen": "practica-logica-digital",
+      "destino": "arquitectura-de-computadoras",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-logica-digital",
+      "destino_slug": "arquitectura-de-computadoras"
+    },
+    {
+      "origen": "practica-logica-digital",
+      "destino": "modelos-formales-de-computo",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-logica-digital",
+      "destino_slug": "modelos-formales-de-computo"
+    },
+    {
+      "origen": "practica-logica-digital",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-logica-digital",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "practica-medir-altura-con-sombra",
       "destino": "razones-y-fracciones-equivalentes",
       "tipo": "aplicacion_de",
@@ -4217,6 +6028,48 @@
       "destino_slug": "investigar-y-verificar"
     },
     {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "concurrencia-y-paralelismo",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "concurrencia-y-paralelismo"
+    },
+    {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "programacion-paralela",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "programacion-paralela"
+    },
+    {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "sistemas-operativos-procesos",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "sistemas-operativos-procesos"
+    },
+    {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "practica-complejidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "practica-complejidad"
+    },
+    {
+      "origen": "practica-paralelismo-con-hilos",
+      "destino": "informatica-mapa",
+      "tipo": "parte_de",
+      "origen_slug": "practica-paralelismo-con-hilos",
+      "destino_slug": "informatica-mapa"
+    },
+    {
       "origen": "practica-precio-por-unidad",
       "destino": "razones-y-fracciones-equivalentes",
       "tipo": "aplicacion_de",
@@ -4299,6 +6152,48 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-primer-programa",
       "destino_slug": "proyecto-nivel-1"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "probabilidad",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "probabilidad",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "probabilidad"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "estadistica-descriptiva-e-inferencial",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "estadistica-descriptiva-e-inferencial"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "practica-complejidad",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "practica-complejidad"
+    },
+    {
+      "origen": "practica-probabilidad-y-estadistica",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-probabilidad-y-estadistica",
+      "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "practica-pruebas-unitarias",
@@ -4411,6 +6306,41 @@
       "tipo": "relacionado_con",
       "origen_slug": "practica-red-local",
       "destino_slug": "proyecto-nivel-3"
+    },
+    {
+      "origen": "practica-ritmo-con-percusion-corporal",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "prerrequisito",
+      "origen_slug": "practica-ritmo-con-percusion-corporal",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "practica-ritmo-con-percusion-corporal",
+      "destino": "pulso-compas-y-subdivision",
+      "tipo": "aplicacion_de",
+      "origen_slug": "practica-ritmo-con-percusion-corporal",
+      "destino_slug": "pulso-compas-y-subdivision"
+    },
+    {
+      "origen": "practica-ritmo-con-percusion-corporal",
+      "destino": "escalas-mayores-y-menores",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-ritmo-con-percusion-corporal",
+      "destino_slug": "escalas-mayores-y-menores"
+    },
+    {
+      "origen": "practica-ritmo-con-percusion-corporal",
+      "destino": "practica-octava-con-regla",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-ritmo-con-percusion-corporal",
+      "destino_slug": "practica-octava-con-regla"
+    },
+    {
+      "origen": "practica-ritmo-con-percusion-corporal",
+      "destino": "investigar-y-verificar",
+      "tipo": "relacionado_con",
+      "origen_slug": "practica-ritmo-con-percusion-corporal",
+      "destino_slug": "investigar-y-verificar"
     },
     {
       "origen": "practica-servicio-local",
