@@ -33,8 +33,8 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="assets/isotipo-180.png">
-<link rel="preload" href="assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -131,12 +131,12 @@
 <style>
   /* DatherX OS — atmósfera de plano técnico.
      Ónix, oro y hueso; Space Grotesk + Inter locales (SIL OFL 1.1). */
-  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-  @font-face{font-family:"Inter";src:url("assets/fuentes/Inter-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Inter";src:url("assets/fuentes/Inter-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("assets/fuentes/SpaceGrotesk-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("assets/fuentes/Inter-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("assets/fuentes/Inter-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
   :root{
     --onix:#0B0B0C;
@@ -308,6 +308,7 @@
   }
   .preview::before{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
   .preview::after{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 5px 0}
+  .preview picture{display:block}
   .preview img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:12px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .preview:hover img{transform:scale(1.02)}
   .preview-pie{
@@ -625,7 +626,7 @@
         </div>
         <div class="hero-plano">
           <div class="preview">
-            <img src="assets/wallpaper-oscuro.png" alt="Fondo ónix de DatherX OS con el isotipo en oro">
+            <picture><source srcset="assets/wallpaper-oscuro.webp" type="image/webp"><img src="assets/wallpaper-oscuro.png" alt="Fondo ónix de DatherX OS con el isotipo en oro"></picture>
             <span class="preview-pie">Fondo ónix de DatherX OS</span>
           </div>
           <div class="rieles" aria-label="Versiones de DatherX OS">

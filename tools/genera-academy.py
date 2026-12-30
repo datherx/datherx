@@ -894,8 +894,8 @@ def envolver_pagina(
 <meta name="twitter:image" content="{imagen_og}">
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="../assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="academy.css">
 <noscript><style>
 @media (max-width: 1179px) {{
@@ -1101,6 +1101,50 @@ def _texto_busqueda(meta: dict[str, Any]) -> str:
     return " ".join(partes)
 
 
+
+def construir_indice_portada(fichas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Subconjunto del índice para el buscador de portada (archivo aparte, carga diferida)."""
+    return [
+        {
+            "slug": str(f["meta"]["slug"]),
+            "titulo": str(f["meta"]["titulo"]),
+            "disciplina": str(f["meta"]["disciplina"]),
+            "tema": str(f["meta"].get("tema", "")),
+            "tipo": TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
+            "nivel": NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
+            "estado": ESTADOS_VALIDOS.get(str(f["meta"]["estado"]), str(f["meta"]["estado"])),
+            "estado_clave": str(f["meta"]["estado"]),
+            "resumen": str(f["meta"]["resumen"]),
+            "busqueda": " ".join([
+                _texto_busqueda(f["meta"]),
+                TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
+                NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
+                str(f["meta"]["slug"]),
+            ]),
+            "url": f"{f['meta']['slug']}.html",
+        }
+        for f in sorted(
+            fichas,
+            key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"])),
+        )
+    ]
+
+
+def construir_indice_wiki(indice: dict[str, Any]) -> dict[str, Any]:
+    """Índice reducido para la búsqueda de temas en Investigar."""
+    claves = ("id", "slug", "titulo", "tipo", "disciplina", "tema", "nivel", "estado", "resumen", "busqueda", "url")
+    return {
+        "version": indice.get("version", 1),
+        "generado_desde": indice.get("generado_desde", "academy/fichas/**/*.md"),
+        "nota": indice.get("nota", ""),
+        "articulos": [{k: a.get(k, "") for k in claves} for a in indice.get("articulos", [])],
+    }
+
+
+def _json_compacto(datos: Any) -> str:
+    return json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def _json_para_script(datos: Any) -> str:
     return json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -1268,7 +1312,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
   </div>
 </section>
 
-<script type="application/json" id="datos-rutas">{_json_para_script(rutas)}</script>
+<script type="application/json" id="datos-rutas" data-src="rutas.json"></script>
 """
     return envolver_pagina(
         titulo="Aprender — DatherX Academia",
@@ -1297,7 +1341,6 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
         f'<li><strong>{n}. {html.escape(t)}</strong><span>{html.escape(d)}</span></li>'
         for n, t, d in pasos
     )
-    indice = construir_indice(fichas)
     opciones_tipo = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(TIPOS_VALIDOS[t])}</option>'
         for t in TIPOS_VALIDOS
@@ -1668,7 +1711,7 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
           </div>
         </div>
       </div>
-      <script type="application/json" id="indice-wiki">{_json_para_script(indice)}</script>
+      <script type="application/json" id="indice-wiki" data-src="indice-wiki.json"></script>
     </div>
   </div>
 </section>
@@ -2775,30 +2818,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         for d in disciplinas
     ]
 
-    indice_portada = [
-        {
-            "slug": str(f["meta"]["slug"]),
-            "titulo": str(f["meta"]["titulo"]),
-            "disciplina": str(f["meta"]["disciplina"]),
-            "tema": str(f["meta"].get("tema", "")),
-            "tipo": TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
-            "nivel": NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
-            "estado": ESTADOS_VALIDOS.get(str(f["meta"]["estado"]), str(f["meta"]["estado"])),
-            "estado_clave": str(f["meta"]["estado"]),
-            "resumen": str(f["meta"]["resumen"]),
-            "busqueda": " ".join([
-                _texto_busqueda(f["meta"]),
-                TIPOS_VALIDOS.get(str(f["meta"]["tipo"]), str(f["meta"]["tipo"])),
-                NIVELES_VALIDOS.get(str(f["meta"]["nivel"]), str(f["meta"]["nivel"])),
-                str(f["meta"]["slug"]),
-            ]),
-            "url": f"{f['meta']['slug']}.html",
-        }
-        for f in sorted(
-            fichas,
-            key=lambda x: (orden_disciplina(str(x["meta"]["disciplina"])), str(x["meta"]["titulo"])),
-        )
-    ]
+    indice_portada = construir_indice_portada(fichas)
     opciones_buscador = '<option value="">Todas las disciplinas</option>' + "".join(
         f'<option value="{html.escape(d, quote=True)}">{html.escape(d)}</option>' for d in disciplinas
     )
@@ -2847,7 +2867,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     <div id="buscador-resultados" class="rejilla" aria-live="polite"></div>
     <p id="buscador-ayuda" class="muted">Escribe una palabra o elige una disciplina para ver resultados.</p>
     <noscript><p class="nota">El buscador necesita JavaScript. Las disciplinas de abajo listan todas las fichas y cada una se lee completa sin JavaScript.</p></noscript>
-    <script type="application/json" id="indice-busqueda">{_json_para_script(indice_portada)}</script>
+    <script type="application/json" id="indice-busqueda" data-src="indice-busqueda.json"></script>
   </div>
 </section>
 
@@ -3246,7 +3266,8 @@ def main() -> int:
         elif m["tipo"] == "conexion":
             item.update({"origen": m.get("origen", ""), "destino": m.get("destino", "")})
         catalogo.append(item)
-    esperados[SALIDA_DIR / "catalogo.json"] = json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n"
+    esperados[SALIDA_DIR / "catalogo.json"] = _json_compacto(catalogo)
+    esperados[SALIDA_DIR / "indice-busqueda.json"] = _json_compacto(construir_indice_portada(fichas))
 
     # Grafo de conocimiento (mismo modelo, derivado de las fichas).
     nodos = []
@@ -3288,10 +3309,12 @@ def main() -> int:
         "nodos": nodos,
         "aristas": aristas,
     }
-    esperados[SALIDA_DIR / "grafo.json"] = json.dumps(grafo, ensure_ascii=False, indent=2) + "\n"
-    esperados[SALIDA_DIR / "rutas.json"] = json.dumps(rutas, ensure_ascii=False, indent=2) + "\n"
-    esperados[SALIDA_DIR / "experiencias.json"] = json.dumps(experiencias, ensure_ascii=False, indent=2) + "\n"
-    esperados[SALIDA_DIR / "indice.json"] = json.dumps(construir_indice(fichas), ensure_ascii=False, indent=2) + "\n"
+    esperados[SALIDA_DIR / "grafo.json"] = _json_compacto(grafo)
+    esperados[SALIDA_DIR / "rutas.json"] = _json_compacto(rutas)
+    esperados[SALIDA_DIR / "experiencias.json"] = _json_compacto(experiencias)
+    indice_completo = construir_indice(fichas)
+    esperados[SALIDA_DIR / "indice.json"] = _json_compacto(indice_completo)
+    esperados[SALIDA_DIR / "indice-wiki.json"] = _json_compacto(construir_indice_wiki(indice_completo))
     fechas = sorted(str(f["meta"]["fecha_revision"]) for f in fichas)
     fecha_max = fechas[-1] if fechas else "2026-12-13"
     slugs_sitemap = [(f["meta"]["slug"], str(f["meta"]["fecha_revision"])) for f in fichas]

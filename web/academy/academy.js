@@ -259,11 +259,34 @@
   var buscadorVacio = document.getElementById('buscador-vacio');
   var buscadorAyuda = document.getElementById('buscador-ayuda');
   if (indiceBusquedaEl && buscadorInput && buscadorResultados) {
-    var indiceBusqueda = [];
+    var indiceBusqueda = null;
+    var errorIndiceBusqueda = false;
+    var promesaIndiceBusqueda = null;
     try {
-      var parsedBusqueda = JSON.parse(indiceBusquedaEl.textContent || '[]');
-      if (Array.isArray(parsedBusqueda)) indiceBusqueda = parsedBusqueda;
-    } catch (e) { indiceBusqueda = []; }
+      var textoIndice = (indiceBusquedaEl.textContent || '').trim();
+      if (textoIndice) {
+        var parsedBusqueda = JSON.parse(textoIndice);
+        if (Array.isArray(parsedBusqueda)) indiceBusqueda = parsedBusqueda;
+      }
+    } catch (e) { indiceBusqueda = null; }
+    function cargarIndiceBusqueda() {
+      if (indiceBusqueda !== null) return Promise.resolve(indiceBusqueda);
+      if (promesaIndiceBusqueda) return promesaIndiceBusqueda;
+      var urlIndice = indiceBusquedaEl.getAttribute('data-src') || 'indice-busqueda.json';
+      promesaIndiceBusqueda = fetch(urlIndice, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (datos) {
+          indiceBusqueda = Array.isArray(datos) ? datos : [];
+          errorIndiceBusqueda = false;
+          return indiceBusqueda;
+        })
+        .catch(function () {
+          indiceBusqueda = [];
+          errorIndiceBusqueda = true;
+          return indiceBusqueda;
+        });
+      return promesaIndiceBusqueda;
+    }
     var controlesBuscador = document.getElementById('buscador-controles');
     if (controlesBuscador) controlesBuscador.classList.remove('oculto');
     var btnLimpiarBuscador = document.getElementById('btn-limpiar-buscador');
@@ -272,6 +295,22 @@
       var q = normalizar(buscadorInput.value.trim());
       var disc = buscadorDisc ? buscadorDisc.value : '';
       var activo = !!(q || disc);
+      if (indiceBusqueda === null) {
+        if (!activo) return;
+        if (buscadorContador) buscadorContador.textContent = 'Cargando índice…';
+        cargarIndiceBusqueda().then(pintarBuscador);
+        return;
+      }
+      if (errorIndiceBusqueda && activo) {
+        if (buscadorContador) buscadorContador.textContent = '0 fichas';
+        if (buscadorAyuda) buscadorAyuda.classList.add('oculto');
+        if (buscadorVacio) {
+          buscadorVacio.classList.remove('oculto');
+          buscadorVacio.textContent = 'No se pudo cargar el índice local. Recarga la página o revisa tu conexión.';
+        }
+        buscadorResultados.innerHTML = '';
+        return;
+      }
       var visibles = indiceBusqueda.filter(function (a) {
         if (disc && a.disciplina !== disc) return false;
         if (!q) return true;
@@ -337,6 +376,7 @@
     instalarAtajoBusqueda(buscadorInput, function () {
       return !controlesBuscador || !controlesBuscador.classList.contains('oculto');
     });
+    cargarIndiceBusqueda();
     pintarBuscador();
   }
 
@@ -1625,14 +1665,30 @@
     var etiquetaConsentimientoIA = document.getElementById('etiqueta-consentimiento-ia');
     var consentimientoIA = document.getElementById('consentimiento-ia-wiki');
     var avisoPropuestaIA = document.getElementById('aviso-propuesta-ia');
-    var indiceWiki = [];
+    var indiceElJS = document.getElementById('indice-wiki');
+    var indiceWiki = null;
+    var promesaIndiceWiki = null;
     try {
-      var indiceElJS = document.getElementById('indice-wiki');
-      if (indiceElJS) {
-        var indiceJSON = JSON.parse(indiceElJS.textContent || '{}');
+      var textoIndiceWiki = indiceElJS ? (indiceElJS.textContent || '').trim() : '';
+      if (textoIndiceWiki) {
+        var indiceJSON = JSON.parse(textoIndiceWiki);
         if (indiceJSON && Array.isArray(indiceJSON.articulos)) indiceWiki = indiceJSON.articulos;
       }
-    } catch (e) { indiceWiki = []; }
+    } catch (e) { indiceWiki = null; }
+    function cargarIndiceWiki() {
+      if (indiceWiki !== null) return Promise.resolve(indiceWiki);
+      if (promesaIndiceWiki) return promesaIndiceWiki;
+      var urlWiki = (indiceElJS && indiceElJS.getAttribute('data-src')) || 'indice-wiki.json';
+      promesaIndiceWiki = fetch(urlWiki, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (datos) {
+          indiceWiki = datos && Array.isArray(datos.articulos) ? datos.articulos : [];
+          return indiceWiki;
+        })
+        .catch(function () { indiceWiki = []; return indiceWiki; });
+      return promesaIndiceWiki;
+    }
+    cargarIndiceWiki();
     var editandoInvWiki = null;
     var ultimoTema = { pregunta: '', campo: '' };
     var estadosInv = {
@@ -1756,16 +1812,27 @@
         if (temaPregunta) temaPregunta.focus();
         return;
       }
-      var resultados = buscarEnIndiceTema(q, campo);
-      ultimoTema = { pregunta: q, campo: campo };
-      if (estadoTema) {
-        estadoTema.textContent = resultados.length
-          ? 'Se encontraron ' + resultados.length + ' artículo(s) en el índice local. Revisa si responden tu pregunta; si falta evidencia, puedes crear una investigación local.'
-          : 'Sin artículos documentados en el índice local para «' + q + '». Puedes crear una investigación local; recuerda que buscar no es verificar.';
+      function aplicarBusquedaTema() {
+        var resultados = buscarEnIndiceTema(q, campo);
+        ultimoTema = { pregunta: q, campo: campo };
+        if (estadoTema) {
+          estadoTema.textContent = resultados.length
+            ? 'Se encontraron ' + resultados.length + ' artículo(s) en el índice local. Revisa si responden tu pregunta; si falta evidencia, puedes crear una investigación local.'
+            : 'Sin artículos documentados en el índice local para «' + q + '». Puedes crear una investigación local; recuerda que buscar no es verificar.';
+        }
+        pintarResultadosTema(resultados, q, campo);
+        if (btnCrearInvTema) btnCrearInvTema.disabled = false;
+        actualizarEnlacesFuentes();
       }
-      pintarResultadosTema(resultados, q, campo);
-      if (btnCrearInvTema) btnCrearInvTema.disabled = false;
-      actualizarEnlacesFuentes();
+      if (indiceWiki === null) {
+        ultimoTema = { pregunta: q, campo: campo };
+        if (estadoTema) estadoTema.textContent = 'Consultando el índice local…';
+        if (btnCrearInvTema) btnCrearInvTema.disabled = false;
+        actualizarEnlacesFuentes();
+        cargarIndiceWiki().then(aplicarBusquedaTema);
+        return;
+      }
+      aplicarBusquedaTema();
     }
     function abrirEditorInvestigacion(prefill) {
       if (!editorInvWiki) return;
@@ -2092,8 +2159,22 @@
   var datosRutasEl = document.getElementById('datos-rutas');
   var selObjetivo = document.getElementById('objetivo-ruta');
   if (datosRutasEl && selObjetivo) {
-    var datosRutas = {};
-    try { datosRutas = JSON.parse(datosRutasEl.textContent || '{}'); } catch (e) { datosRutas = {}; }
+    var datosRutas = null;
+    var promesaDatosRutas = null;
+    try {
+      var textoRutas = (datosRutasEl.textContent || '').trim();
+      if (textoRutas) datosRutas = JSON.parse(textoRutas);
+    } catch (e) { datosRutas = null; }
+    function cargarDatosRutas() {
+      if (datosRutas !== null) return Promise.resolve(datosRutas);
+      if (promesaDatosRutas) return promesaDatosRutas;
+      var urlRutas = datosRutasEl.getAttribute('data-src') || 'rutas.json';
+      promesaDatosRutas = fetch(urlRutas, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (datos) { datosRutas = datos && typeof datos === 'object' ? datos : {}; return datosRutas; })
+        .catch(function () { datosRutas = {}; return datosRutas; });
+      return promesaDatosRutas;
+    }
     var rutasGuardadas = leerJSON(KEY_RUTAS, null);
     var estadoRutas = (rutasGuardadas && typeof rutasGuardadas === 'object' && !Array.isArray(rutasGuardadas))
       ? rutasGuardadas
@@ -2130,6 +2211,11 @@
         resRuta.classList.add('oculto');
         if (wrapOcultar) wrapOcultar.classList.add('oculto');
         if (msgRuta) msgRuta.textContent = 'Elige un objetivo para ver su ruta.';
+        return;
+      }
+      if (datosRutas === null) {
+        if (msgRuta) msgRuta.textContent = 'Cargando rutas…';
+        cargarDatosRutas().then(construirRuta);
         return;
       }
       var objetivo = null;
@@ -2197,6 +2283,7 @@
     if (estadoRutas.objetivo) selObjetivo.value = estadoRutas.objetivo;
     selObjetivo.addEventListener('change', construirRuta);
     if (chkOcultar) chkOcultar.addEventListener('change', aplicarOcultarConocidos);
+    cargarDatosRutas();
     if (estadoRutas.objetivo) construirRuta();
   }
 
