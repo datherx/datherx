@@ -30,7 +30,7 @@ fuentes:
   - NIST — «FIPS 197: Advanced Encryption Standard (AES)» — https://csrc.nist.gov/pubs/fips/197/final
   - NIST — «FIPS 186-5: Digital Signature Standard» — https://csrc.nist.gov/pubs/fips/186-5/final
   - SafeCurves — «SafeCurves: choosing safe curves for elliptic-curve cryptography» — https://safecurves.cr.yp.to/
-  - MIT OpenCourseWare — «6.875 Cryptography and Cryptanalysis» — https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2018/
+  - MIT OpenCourseWare — «6.875 Cryptography and Cryptanalysis» — https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2005/
   - Singh, «The Code Book» (referencia bibliográfica, sin enlace)
   - Boneh y Shoup, «A Graduate Course in Applied Cryptography» (referencia bibliográfica, sin enlace)
 limites:

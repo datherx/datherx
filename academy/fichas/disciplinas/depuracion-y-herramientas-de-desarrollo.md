@@ -30,7 +30,7 @@ relaciones:
   - relacionado_con:sistemas-moviles-embebidos-y-robotica
   - parte_de:informatica-mapa
 fuentes:
-  - MIT OpenCourseWare — «6.031 Software Construction» — https://ocw.mit.edu/courses/6-031-software-construction-spring-2020/
+  - MIT OpenCourseWare — «6.005 Software Construction (hoy 6.031)» — https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/
   - MIT — «The Missing Semester of Your CS Education» — https://missing.csail.mit.edu/
   - GDB — «GDB Documentation» — https://sourceware.org/gdb/documentation/
   - Python — «pdb — The Python Debugger» — https://docs.python.org/3/library/pdb.html

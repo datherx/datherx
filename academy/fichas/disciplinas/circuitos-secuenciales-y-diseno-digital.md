@@ -28,7 +28,7 @@ relaciones:
 fuentes:
   - MIT OpenCourseWare — «6.004 Computation Structures» — https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/
   - Nand2Tetris — «Build a Modern Computer from First Principles» — https://www.nand2tetris.org/
-  - All About Circuits — «Digital» — https://www.allaboutcircuits.com/textbook/digital/
+  - SparkFun Learn — «Digital Logic» — https://learn.sparkfun.com/tutorials/digital-logic
   - Harris y Harris, «Digital Design and Computer Architecture» (referencia bibliográfica, sin enlace)
 limites:
   - Es una introducción de nivel digital; no cubre diseño con lenguajes HDL (Verilog/VHDL), FPGA ni temporización física detallada.

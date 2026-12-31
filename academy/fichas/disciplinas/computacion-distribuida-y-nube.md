@@ -30,7 +30,7 @@ relaciones:
   - relacionado_con:practica-red-local
   - parte_de:informatica-mapa
 fuentes:
-  - MIT OpenCourseWare — «6.824 Distributed Systems» — https://ocw.mit.edu/courses/6-824-distributed-systems-spring-2020/
+  - MIT OpenCourseWare — «6.824 Distributed Computer Systems Engineering» — https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/
   - Cloudflare Learning Center — «What is the cloud?» — https://www.cloudflare.com/learning/cloud/what-is-the-cloud/
   - AWS — «What is cloud computing?» — https://aws.amazon.com/what-is-cloud-computing/
   - Google Research — «MapReduce: Simplified Data Processing on Large Clusters» — https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/

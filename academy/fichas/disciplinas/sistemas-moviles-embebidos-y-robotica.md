@@ -34,7 +34,7 @@ fuentes:
   - Android Developers — «Application fundamentals» — https://developer.android.com/guide/components/fundamentals
   - Apple Developer — «Human Interface Guidelines» — https://developer.apple.com/design/human-interface-guidelines/
   - Arduino — «Arduino Documentation» — https://docs.arduino.cc/
-  - Raspberry Pi — «Documentation» — https://www.raspberrypi.com/documentation/
+  - Raspberry Pi — «Product Information Portal (documentación y datasheets)» — https://pip.raspberrypi.com/
   - ROS 2 — «ROS 2 Documentation» — https://docs.ros.org/en/jazzy/index.html
   - FreeRTOS — «FreeRTOS» — https://www.freertos.org/
   - Zephyr Project — «Zephyr Project» — https://www.zephyrproject.org/
