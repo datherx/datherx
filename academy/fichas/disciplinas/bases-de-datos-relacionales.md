@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Modelado relacional, SQL, restricciones, transacciones e índices
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.
 prerrequisitos:
   - Entender tablas y asociaciones clave-valor
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:http-y-web-estatica
   - relacionado_con:practica-sql
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:datos-y-ciclo-de-vida
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+
 fuentes:
   - SQLite — «SELECT» — https://www.sqlite.org/lang_select.html
   - SQLite — «CREATE TABLE» — https://www.sqlite.org/lang_createtable.html
@@ -42,7 +46,7 @@ fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Data Management — https://csed.acm.org/data-management/
 limites:
   - Los ejemplos usan SQLite 3, una base de datos embebida sin servidor; PostgreSQL y MySQL tienen diferencias de tipos, permisos y administración que se mencionan pero no se enseñan a fondo.
-  - No se cubren administración de bases de datos, replicación, respaldos a gran escala ni ajuste de rendimiento avanzado.
+  - No se cubren administración de bases de datos, respaldos a gran escala ni ajuste de rendimiento avanzado; la replicación y los almacenes distribuidos se introducen conceptualmente y se amplían en Computación distribuida y nube.
   - Las prácticas usan datos inventados en una carpeta temporal; no guardes datos personales reales.
   - Las transacciones se explican a nivel introductorio; los niveles de aislamiento y su interacción con la concurrencia se conectan con la ficha de concurrencia y el proyecto.
 ---
@@ -64,6 +68,12 @@ En el ejemplo de una biblioteca inventada hay tres entidades:
 La tabla `prestamos` guarda solo identificadores de socio e ISBN, no el nombre del socio ni el título: esa información vive en sus tablas y se recupera con `JOIN`. Las **llaves primarias** (`socios.id`, `libros.isbn`, `prestamos.id`) identifican filas únicas; las **llaves foráneas** (`prestamos.socio_id`, `prestamos.isbn`) exigen que el valor exista en la tabla referenciada.
 
 Un buen modelado suele cumplir formas normales básicas: cada columna guarda un valor simple (primera forma normal), cada atributo no llave depende de toda la llave primaria (segunda) y no hay dependencias transitivas entre atributos no llave (tercera). No necesitas memorizar definiciones; la idea práctica es **un hecho en un lugar** y relaciones explícitas.
+
+### Superclaves, claves candidatas y claves primarias
+
+En el modelo relacional, una **superclave** es cualquier conjunto de atributos que identifica de forma única cada fila de una tabla. En `socios(id, nombre, correo)`, tanto `{id}` como `{id, nombre}` y `{correo}` (si el correo es único) son superclaves: pueden sobrar atributos y seguir identificando. Una **clave candidata** es una superclave **mínima**: si quitas cualquier atributo deja de ser única. `{id, nombre}` no es candidata porque `{id}` ya identifica; `{id}` y `{correo}` sí pueden serlo.
+
+La **clave primaria** es la clave candidata que el diseñador elige como identificador principal; las demás claves candidatas se declaran con `UNIQUE`. Una clave puede ser **natural** (el correo, el ISBN, la CURP) o **sustituta** (un número autoincremental sin significado de negocio). Las sustitutas son estables si el dato de negocio cambia, pero no impiden duplicados si no se declara la restricción `UNIQUE` sobre la clave natural. Las **claves foráneas** referencian una clave candidata de otra tabla y garantizan integridad referencial; el conjunto de atributos que las forma también debe ser único en la tabla referenciada. Pensar en superclaves y candidatas antes de crear la tabla evita anomalías de actualización y duplicados que después son costosos de limpiar.
 
 ## Esquema y datos de ejemplo
 
@@ -312,6 +322,24 @@ None
 
 La tercera consulta ilustra qué haría una **inyección SQL** si concatenaras texto del usuario en la consulta: `'' OR '1'='1'` es siempre verdadera y devuelve todas las filas. Con `?`, el texto sospechoso se trata como un correo literal y no coincide con nadie. Esta regla aplica a cualquier motor y lenguaje: **parametriza siempre**; si además usas un ORM o un generador de consultas, verifica que no estés concatenando fragmentos no confiables.
 
+## Dentro del gestor de bases de datos
+
+Hasta aquí se usó SQLite como caja que recibe SQL y devuelve filas. Un **DBMS** (*Database Management System*) es un software complejo con varios componentes:
+
+- **Analizador y compilador de consultas:** revisa sintaxis, resuelve nombres de tablas y columnas contra el catálogo y construye un árbol lógico. El **catálogo** o diccionario de datos guarda esquemas, tipos, restricciones, índices y permisos.
+- **Planificador y optimizador:** convierte el árbol lógico en un **plan físico** (qué índices usar, en qué orden unir, cómo filtrar). El optimizador basado en costos estima filas y páginas usando estadísticas; por eso `EXPLAIN QUERY PLAN` cambia según los índices y la consulta.
+- **Ejecutor:** recorre el plan con operadores (scan, index seek, join, sort, aggregate) y produce el resultado.
+- **Gestor de transacciones y recuperación:** controla concurrencia (bloqueos o versiones), registra un **log** de cambios y garantiza atomicidad y durabilidad tras una caída (WAL en SQLite, redo/undo logs en motores de servidor).
+- **Gestor de almacenamiento y búfer:** organiza archivos, páginas y espacio libre; mantiene páginas calientes en memoria (buffer pool) y decide cuándo escribirlas. El **motor de almacenamiento** puede ser un árbol B+ para índices, un montículo para tablas o estructuras columnares según el caso.
+
+Dos ideas de diseño atraviesan todo: la **independencia de datos** permite cambiar el esquema físico (índices, archivos, particiones) sin reescribir las aplicaciones, y el **modelo lógico** se mantiene separado del almacenamiento. Las operaciones **CRUD** (*Create, Read, Update, Delete*) son la base de las aplicaciones: `INSERT`, `SELECT`, `UPDATE` y `DELETE`, con `WHERE` para acotar las modificaciones. `UPDATE` o `DELETE` sin `WHERE` afectan todas las filas; por eso conviene probar en transacción y mirar el conteo de filas antes de confirmar.
+
+### Más allá de las tablas: NoSQL, datos distribuidos y MapReduce
+
+No todo son tablas con esquema fijo. Los sistemas **NoSQL** renuncian a parte del rigor relacional para escalar o modelar datos flexibles: **clave-valor** (Redis, DynamoDB), **documentales** (MongoDB, CouchDB), **columnares** (Cassandra, HBase) y **de grafos** (Neo4j). El teorema **CAP** resume que ante una partición de red no se puede tener a la vez consistencia fuerte y disponibilidad total; los sistemas eligen y ofrecen modelos como consistencia eventual o lecturas monotónicas. [Computación distribuida y nube](computacion-distribuida-y-nube.html) desarrolla réplicas, particiones, quórums y **MapReduce**, un modelo de procesamiento por lotes que aplica una función *map* a cada registro y una *reduce* que agrega por clave; los almacenes columnares y los motores distribuidos lo usan para analítica de gran escala.
+
+Los datos **semiestructurados y no estructurados** (JSON, XML, texto, imágenes, logs) caben en documentos, objetos o bases especializadas, no solo en filas y columnas. La elección no es ideológica: una contabilidad bancaria quiere transacciones ACID y restricciones; un catálogo de productos con atributos cambiantes puede preferir documentos; una red social se beneficia de un grafo; un registro de eventos masivo puede usar almacenamiento por columnas. La pregunta es qué consultas, garantías y escala necesita el problema.
+
 ## Errores frecuentes
 
 - **Olvidar `PRAGMA foreign_keys = ON` en SQLite.** Cada conexión empieza con las llaves foráneas desactivadas por compatibilidad; sin activarlo, las referencias inválidas pasan.
@@ -332,6 +360,8 @@ La tercera consulta ilustra qué haría una **inyección SQL** si concatenaras t
 4. Compara `EXPLAIN QUERY PLAN` antes y después de crear un índice sobre `prestamos(isbn)`. Debe aparecer `SEARCH ... USING INDEX`; si no aparece, comprueba que el índice existe y que la consulta filtra por esa columna.
 5. Ejecuta el ejemplo de Python en una copia de la base. ¿Qué devuelve la consulta con el parámetro `"? OR '1'='1"`? Respuesta esperada: `None`; si devolviera una fila, estarías concatenando en lugar de parametrizar.
 6. Diseña una tabla `multas` que relacione un préstamo con un monto y una fecha. ¿Qué columna sería llave primaria y cuál sería llave foránea? Respuesta esperada: una llave primaria propia para la multa (o el préstamo si hay una multa por préstamo) y una llave foránea a `prestamos(id)`; el monto debería guardarse en centavos enteros.
+7. En `socios(id, nombre, correo)`, enumera dos superclaves, una clave candidata que no sea la primaria y explica por qué `{id, nombre}` no es candidata. Respuesta esperada: `{id}`, `{correo}`, `{id, correo}`, `{id, nombre}` son superclaves; `{correo}` es candidata si es única; `{id, nombre}` no es mínima porque `{id}` ya identifica.
+8. Nombra dos componentes internos del gestor de bases de datos y qué hace cada uno. Respuesta esperada: planificador/optimizador (elige índices y orden de unión), gestor de transacciones (atomicidad y concurrencia), gestor de almacenamiento/búfer (páginas), entre otros.
 
 Practica todo el flujo en [Práctica — SQL](practica-sql.html) y aplícalo al servicio de la [Práctica — servicio local](practica-servicio-local.html) y al [Proyecto de Nivel 3](proyecto-nivel-3.html), donde la base guarda eventos de seguridad.
 

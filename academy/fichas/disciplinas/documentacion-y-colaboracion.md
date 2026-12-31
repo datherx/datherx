@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Documentación técnica, mensajes de commit, revisión de código y colaboración
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo escribir documentación que otra persona pueda usar, organizar README y guías, redactar mensajes de commit y cambios revisables, revisar código con respeto y criterios claros y documentar decisiones y versiones en un proyecto de software.
 prerrequisitos:
   - Haber leído Control de versiones
@@ -26,6 +26,10 @@ relaciones:
   - relacionado_con:etica-licencias-y-profesion
   - relacionado_con:compilacion-despliegue-y-ci
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+  - relacionado_con:hci-y-accesibilidad
+  - relacionado_con:ingenieria-de-software
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/
   - Diátaxis — «A systematic framework for technical documentation» — https://diataxis.fr/
@@ -40,7 +44,7 @@ limites:
   - La ficha se enfoca en documentación técnica y colaboración en repositorios Git; no cubre manuales de usuario extensos, documentación regulada ni gestión de proyectos de una organización grande.
   - Se mencionan GitHub y sus flujos como ejemplo; los principios aplican a otros hospedadores y a trabajo local con ramas.
   - Las plantillas son mínimas y deben adaptarse al tamaño del proyecto; un proyecto personal no necesita la burocracia de uno con decenas de colaboradores.
-  - Los ejemplos usan datos y autores inventados; no se incluye información personal real ni credenciales.
+  - Los ejemplos usan datos y autores inventados; la comunicación oral, la dinámica de equipos y la diversidad se presentan como prácticas, no se incluye información personal real ni credenciales.
 ---
 
 ## Objetivo de aprendizaje
@@ -227,6 +231,34 @@ Si trabajas con otras personas, acuerda de forma explícita:
 - **Declaración de ayuda de IA:** si usas asistentes de IA para escribir código o documentación, indícalo y asegúrate de poder explicar y mantener cada línea que entregas.
 
 En un proyecto individual también aplican algunas de estas reglas: documenta tus decisiones, escribe para tu yo futuro y pide revisión cuando puedas. La colaboración empieza por hacer que otra persona pueda entender tu trabajo sin interrogarte.
+
+## Comunicación, audiencias y conflictos
+
+Documentar es una forma de comunicación; también hay que hablar. En un proyecto real hay **partes interesadas** (*stakeholders*) con intereses distintos: quien solicita una función, quien la va a usar, quien mantiene el sistema, quien paga, quien tendrá que auditar. Un mismo cambio se explica de forma distinta a cada audiencia:
+
+- **Personas usuarias:** qué pueden hacer ahora, cómo, qué cambió y qué hacer si algo falla; sin jerga innecesaria.
+- **Personas desarrolladoras:** decisiones, contratos, cómo probar, cómo extender; sí con detalles técnicos.
+- **Quien dirige o patrocina:** problema, alcance, riesgos, costo/tiempo estimado y valor esperado.
+- **Auditoría o cumplimiento:** controles, trazabilidad, licencias y manejo de datos.
+
+Buenas prácticas de comunicación oral y escrita: presentar el contexto antes del detalle, decir qué se decidió y por qué, escuchar sin interrumpir, comprobar que se entendió pidiendo a la otra persona que lo reformule, y distinguir hechos de opiniones. La **accesibilidad** también aplica a la comunicación: ofrecer subtítulos y transcripciones en reuniones grabadas, material en texto legible por lector de pantalla, buen contraste, sin depender del color o de solo audio. La **competencia cultural** implica adaptar ejemplos, idioma, horarios y formas de trabajo a personas de distintas regiones, edades, géneros, niveles educativos y contextos; no asumir que todo el mundo usa las mismas metáforas o referencias.
+
+Los **conflictos** son normales: dos personas pueden querer una solución distinta por información o prioridades diferentes, no por maldad. Estrategias útiles: centrarse en el problema y no en la persona, separar hechos de interpretaciones, buscar intereses compartidos (calidad, plazo, claridad), documentar acuerdos y escalar cuando haga falta. Un desacuerdo técnico en una revisión no es un ataque; la crítica debe ser específica y sobre el código o la decisión.
+
+## Equipos, roles y colaboración inclusiva
+
+En un equipo de software se reparten roles y responsabilidades. Algunos modelos clásicos: **propietario del producto** (prioriza qué construir), **líder técnico o arquitecto** (cuida decisiones técnicas), **desarrolladores**, **personas encargadas de pruebas o calidad**, **operaciones** (despliegue y confiabilidad) y **seguridad**. No son compartimentos rígidos; en equipos pequeños se combinan, pero conviene explicitar quién decide qué, cómo se revisa y cómo se informa un bloqueo.
+
+Procesos de equipo que funcionan:
+
+- **Acuerdos visibles:** cómo se nombran ramas y commits, qué revisión se exige, tiempos de respuesta, horario de reuniones, canal para urgentes.
+- **Reuniones cortas con propósito:** sincronización diaria o semanal para detectar bloqueos, no para reportar horas; actas breves de decisiones.
+- **Revisión por pares:** nadie integra sus propios cambios sin revisión cuando el proyecto lo permite. La revisión se hace con respeto y hechos; [Revisión de código](#revision-de-codigo) ya da listas concretas.
+- **Programación por parejas (*pair programming*):** dos personas escriben código juntas, una conduce el teclado y otra revisa, piensa en casos límite y propone. Alternar roles evita que una dependa de la otra y acelera el traspaso de conocimiento. En remoto funciona con pantalla compartida y turnos cortos. No es obligatoria todo el tiempo: se usa con ventaja en tareas complejas o cuando alguien está aprendiendo.
+- **Retrospectivas:** al final de un ciclo, qué funcionó, qué no y qué se probará distinto. Sin culpar a individuos.
+- **Reconocimiento y crédito:** registrar autoría en commits y documentos, agradecer contribuciones, no apropiarse del trabajo ajeno. En proyectos abiertos, respetar el código de conducta y las normas de contribución.
+
+**Diversidad e identidad:** equipos con personas diversas (formación, género, origen, edad, experiencia, neurodivergencia) suelen detectar mejor los supuestos ocultos, por ejemplo en accesibilidad, sesgos o usos no previstos. Para que esa diversidad rinda hace falta un entorno seguro: **lenguaje y comportamiento inclusivos**, sin bromas discriminatorias, sin interrumpir sistemáticamente a quien habla distinto, usando nombres y pronombres que cada persona prefiera, evitando chistes que refuercen estereotipos y dando espacio para opiniones que no son la mayoría. La **influencia profesional** no se ejerce por cargo: se construye con argumentos, evidencia, confianza ganada, mentoría y consistencia. Un equipo inclusivo también decide con transparencia y documenta por qué se tomó una decisión.
 
 ## Errores frecuentes
 

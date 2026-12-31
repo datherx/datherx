@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Listas, tuplas, diccionarios, conjuntos y recorridos
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-28
+fecha_revision: 2026-12-30
 resumen: Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.
 prerrequisitos:
   - Saber escribir funciones y ciclos for y while
@@ -21,6 +21,8 @@ relaciones:
   - prerrequisito:control-de-flujo
   - prerrequisito:funciones-y-modularidad
   - parte_de:informatica-mapa
+  - relacionado_con:representacion-de-datos
+
 fuentes:
   - Python Software Foundation — «Estructuras de datos» — https://docs.python.org/es/3/tutorial/datastructures.html
   - Python Software Foundation — «Tipos incorporados: list, tuple, dict, set» — https://docs.python.org/es/3/builtins/stdtypes.html
@@ -152,6 +154,46 @@ print(3 in a)          # True
 ```
 
 El conjunto vacío se escribe `set()`. Un conjunto no permite índice; si necesitas orden, conviértelo con `sorted(...)` o `list(...)`.
+
+## Cadenas: procesar texto
+
+Una cadena (`str`) es una **secuencia inmutable** de caracteres Unicode. Se puede indexar y recorrer como una lista, pero no modificar en su lugar: `texto[0] = "X"` falla; se crea una cadena nueva con métodos o concatenación.
+
+```python
+frase = "  Hola, mundo. Hola, Python.  "
+limpia = frase.strip().lower()
+print(limpia)                       # "hola, mundo. hola, python."
+print(limpia.split())               # ['hola,', 'mundo.', 'hola,', 'python.']
+print(limpia.replace("hola", "adiós"))
+print("-".join(["a", "b", "c"]))    # "a-b-c"
+print(limpia.startswith("hola"))    # True
+print(limpia.find("python"))        # posición de la subcadena o -1
+print(limpia.count("hola"))         # 2
+```
+
+Operaciones habituales con texto:
+
+- **Limpieza:** `strip()`, `lstrip()`, `rstrip()` quitan espacios o caracteres indicados; `lower()`/`upper()` normalizan mayúsculas; `casefold()` es más agresivo para comparar sin distinguir mayúsculas en varios idiomas.
+- **División y unión:** `split(sep)` separa; sin argumento parte por cualquier espacio y elimina vacíos; `splitlines()` separa por saltos de línea; `join(iterable)` une con un separador, más eficiente que concatenar en un ciclo.
+- **Búsqueda y reemplazo:** `in`, `find()`, `index()`, `startswith()`, `endswith()`, `replace()`, `count()`. Para patrones complejos se usa el módulo `re` (expresiones regulares), que conviene reservar para cuando los métodos simples no bastan.
+- **Formato:** f-strings (`f"{nombre}: {nota:.1f}"`) y `str.format()`; para tablas simples `ljust`, `rjust` y `center` alinean texto.
+- **Unicode:** `len("ñ")` cuenta caracteres, no bytes; al leer archivos hay que indicar `encoding="utf-8"` y al comparar textos de usuarios conviene normalizar (`unicodedata.normalize("NFC", texto)`) porque una `ñ` puede estar compuesta por dos code points. [Representación de datos](representacion-de-datos.html) explica la diferencia entre caracteres y bytes.
+
+Un ejemplo integrado: contar palabras de un texto y mostrar las más frecuentes.
+
+```python
+from collections import Counter
+
+def palabras_frecuentes(texto, n=3):
+    palabras = texto.lower().split()
+    palabras = [p.strip(".,;:¡!¿?()\"'") for p in palabras if p.strip(".,;:¡!¿?()\"'")]
+    return Counter(palabras).most_common(n)
+
+print(palabras_frecuentes("Hola, mundo. Hola, Python. Adiós, mundo."))
+# [('hola', 2), ('mundo', 2), ('python', 1)]
+```
+
+`Counter` es un diccionario especializado; también se puede resolver con un `dict` normal y un ciclo. Ten cuidado con `split()` sobre textos enormes: crea una lista de todas las palabras en memoria; para archivos grandes se procesa línea por línea. El **procesamiento de cadenas** aparece en validación de formularios, análisis de registros, plantillas, limpieza de datos y compiladores (el análisis léxico es, en parte, recorrer y cortar cadenas con reglas). [Práctica — automatización con shell](practica-automatizacion-shell.html) muestra cómo herramientas de terminal (`cut`, `awk`, `sed`) procesan texto sin escribir un programa completo.
 
 ## Combinar con funciones
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Capas de red, IP, TCP, UDP, DNS y diagnóstico en loopback
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.
 prerrequisitos:
   - Entender procesos y llamadas al sistema
@@ -28,6 +28,10 @@ relaciones:
   - relacionado_con:practica-red-local
   - relacionado_con:practica-servicio-local
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:criptografia-moderna-y-criptoanalisis
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+
 fuentes:
   - IETF — RFC 791, «Internet Protocol» — https://www.rfc-editor.org/rfc/rfc791
   - IETF — RFC 9293, «Transmission Control Protocol (TCP)» — https://www.rfc-editor.org/rfc/rfc9293
@@ -42,7 +46,7 @@ fuentes:
   - Python Software Foundation — «Socket Programming HOWTO» — https://docs.python.org/es/3/howto/sockets.html
 limites:
   - Las prácticas se hacen solo con la interfaz local (loopback) dentro de una VM o contenedor aislado; no se escanean redes ni dispositivos ajenos.
-  - No se profundiza en protocolos de enrutamiento, BGP, Wi-Fi, IPv6 avanzado, TLS ni en el diseño interno de DNS.
+  - No se profundiza en protocolos de enrutamiento interno, BGP, Wi-Fi, IPv6 avanzado ni en el diseño interno de DNS; se presentan ISP, conmutación, CDN, congestión y movilidad a nivel conceptual.
   - Las salidas de comandos de red varían según la máquina, la distribución y el entorno; se explican las columnas, no valores concretos.
   - No sustituye una certificación de redes ni enseña a administrar un cortafuegos de producción; es una base práctica para programar y diagnosticar servicios locales.
 ---
@@ -106,6 +110,16 @@ cat /etc/resolv.conf
 ```
 
 `getent hosts` usa la misma configuración que las aplicaciones (NSS) y sirve para ver qué resolución obtendría un programa. Los dominios `.invalid` están reservados por la RFC 2606 para ejemplos que nunca deben resolverse; si un ejercicio pide `servicio.example.invalid`, no esperes una IP real.
+
+## Internet como red de redes: ISP, conmutación y capas
+
+Ninguna computadora está conectada directamente a todas las demás. Internet es una **red de redes** interconectadas por **proveedores de servicios de Internet (ISP)**, puntos de intercambio y **sistemas autónomos (AS)**: conjuntos de redes administradas por una misma organización con una política de enrutamiento común. Los AS se comunican con **BGP** (Border Gateway Protocol), que anuncia qué rutas alcanzan y permite decidir por cuál salir; un error de configuración de BGP puede dejar regiones enteras sin acceso. En el hogar, el módem/router traduce direcciones privadas a públicas (**NAT**), asigna IP por DHCP y reenvía el tráfico al ISP.
+
+Dentro de una red, los dispositivos se conectan con **conmutadores** (switches) que reenvían tramas Ethernet según la dirección MAC, o mediante **Wi-Fi** en el mismo dominio de difusión; los **enrutadores** conectan redes distintas y deciden el siguiente salto según la IP. Las **CDN** (*Content Delivery Networks*) replican contenido en servidores cercanos al usuario y en puntos de presencia del ISP para reducir latencia y carga; explican por qué un video se ve fluido aunque el servidor origen esté en otro continente.
+
+La **conmutación** puede ser de circuitos (reservar un camino, como la telefonía clásica), de paquetes (cada paquete viaja por donde conviene, como Internet) o de mensajes; Internet usa conmutación de paquetes porque tolera fallos y comparte enlaces, a cambio de posibles retrasos, pérdidas y reordenamiento. Las **colas** en routers y switches absorben ráfagas; si llegan más paquetes de los que salen, se llenan y descartan paquetes. La **congestión** se gestiona con algoritmos como TCP (que reduce su ventana al detectar pérdidas o retrasos), **AQM** (gestión activa de colas, como CoDel) y **ECN** (marcar congestión en vez de descartar). Las capas (aplicación, transporte, red, enlace) separan responsabilidades: cada nivel ofrece un servicio al de arriba sin exponer sus detalles internos, y encapsula los datos del nivel superior con su propia cabecera.
+
+Los elementos físicos de una red —tarjetas de interfaz, cables, puntos de acceso, módems, switches, routers, firewalls, balanceadores y servidores— tienen costos, capacidades y puntos de fallo distintos. Diseñar una red implica decidir redundancia, segmentación, direccionamiento, calidad de servicio y monitoreo; en una red doméstica basta con poco, en un centro escolar o empresa pequeña ya conviene separar redes y documentar direcciones. Las prácticas de esta ficha usan solo `127.0.0.1` (loopback) para no depender de la red ni escanear equipos ajenos.
 
 ## TCP y UDP
 
@@ -182,6 +196,15 @@ Cuando algo «no tiene red», conviene revisar de abajo hacia arriba en lugar de
 | Aplicación | `curl -v http://127.0.0.1:8765/` | ¿Qué código HTTP, encabezados o error devuelve? |
 
 `ss` muestra sockets; `-l` lista los que escuchan, `-t` los de TCP, `-n` evita traducir nombres y `-p` puede mostrar el proceso si tienes permisos. `curl` puede usar HTTP o HTTPS según la URL; en la práctica solo usarás `http://127.0.0.1:...` para no salir a internet. Observa que un `ping` exitoso no garantiza que un servicio esté disponible, y que un `ping` bloqueado no implica que la máquina esté caída: depende de qué protocolos permita la red.
+
+## Más allá de la red local: P2P, nube, edge y movilidad
+
+- **P2P (*peer-to-peer*):** los nodos actúan a la vez como clientes y servidores; se usan para distribución de archivos, blockchain y mensajería. Evitan un servidor central, pero exigen descubrimiento de pares, tolerancia a nodos que entran y salen, y confianza distribuida.
+- **Nube y centros de datos:** los servicios corren en granjas de servidores con **balanceadores de carga** y escalado; desde la red del usuario se accede por HTTPS a un nombre DNS que resuelve a la CDN o al balanceador, no a una sola máquina. [Computación distribuida y nube](computacion-distribuida-y-nube.html) desarrolla modelos de servicio, contenedores y fallos parciales.
+- **Edge y niebla (*fog*):** procesar cerca del usuario (en la estación base, el gateway del edificio o el propio dispositivo) reduce latencia y tráfico de subida; es útil en video, vehículos, fábricas y sensores, pero multiplica nodos que administrar y asegurar.
+- **Diversidad de demandas:** no todo el tráfico necesita lo mismo. El video en streaming tolera algo de pérdida y prefiere ancho de banda estable; una videollamada prefiere baja latencia; un archivo grande prefiere velocidad; un juego en línea necesita latencia mínima y pocos tirones. Los operadores usan **QoS** y priorización para atenderlos, con el debate sobre neutralidad de la red.
+- **Movilidad:** cambiar de red Wi-Fi a datos móviles cambia la IP y puede cortar conexiones TCP; por eso hay mecanismos de handover en redes móviles y protocolos que amortiguan la interrupción. Las redes móviles 4G/5G agregan estaciones base, núcleo de paquetes y gestión de movilidad.
+- **Seguridad de red:** firewalls filtran tráfico, VPN cifra el túnel, TLS protege la capa de transporte y los IDS/IPS detectan patrones anómalos. La seguridad extremo a extremo no se logra solo en la red: también cuenta el sistema operativo y la aplicación. [Seguridad en sistemas](seguridad-en-sistemas.html) y [Criptografía moderna y criptoanálisis](criptografia-moderna-y-criptoanalisis.html) amplían estos mecanismos.
 
 ## Errores frecuentes
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Ética profesional, privacidad, licencias de software y contenido, atribución y divulgación responsable
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo actuar con responsabilidad profesional en Informática, proteger la privacidad y la seguridad de las personas, distinguir software libre, código abierto y propietario, elegir y cumplir licencias de software, contenido y datos, atribuir fuentes y declarar el uso de IA.
 prerrequisitos:
   - Haber leído Investigar antes de asumir, Seguridad en sistemas y Control de versiones
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:inteligencia-artificial-fundamentos
   - relacionado_con:hci-y-accesibilidad
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Society, Ethics, and Professionalism — https://csed.acm.org/society-ethics-and-professionalism/
   - Association for Computing Machinery — «ACM Code of Ethics and Professional Conduct» — https://www.acm.org/code-of-ethics
@@ -43,7 +47,7 @@ fuentes:
 limites:
   - La ficha introduce ética, licencias y responsabilidad profesional; no es asesoría legal. Para contratos, licencias comerciales, cumplimiento regulatorio o propiedad intelectual conviene consultar a una persona especializada.
   - La compatibilidad de licencias se resume de forma práctica; siempre hay que leer el texto de la licencia y el contexto de uso antes de decidir.
-  - No se cubren en detalle patentes, marcas, secretos comerciales, legislación laboral ni protección de datos de una jurisdicción concreta.
+  - La propiedad intelectual se introduce por tipo (derechos de autor, patentes, marcas, secretos, IDIP); no se cubre en detalle legislación laboral ni protección de datos de una jurisdicción concreta.
   - Los ejemplos usan proyectos inventados o el propio proyecto DatherX; las decisiones de licencia de tu proyecto deben adaptarse a tus objetivos y a los derechos de terceros.
 ---
 
@@ -184,6 +188,45 @@ Piensa también en el **impacto social** de lo que construyes:
 - ¿Quién se beneficia y quién carga con los riesgos?
 
 No hay una fórmula para responder; la ética profesional consiste en hacerse las preguntas antes y durante el desarrollo, documentar las decisiones y no esconder los límites.
+
+## Profesión, actualización y mentoría
+
+Ser profesional de la computación no termina al graduarse. Los códigos de ética más citados —ACM Code of Ethics, IEEE Code of Ethics, SE Code of Ethics y los principios de ACM/IEEE-CS— comparten obligaciones: **no dañar**, ser honesto, respetar la privacidad, dar crédito, mantener competencia y actuar en interés del público. Varios añaden deberes de **responsabilidad fiduciaria** cuando se administran sistemas, datos o recursos de otra persona: el interés del cliente o del usuario prevalece sobre el beneficio propio.
+
+- **Certificación y licencia:** algunas jurisdicciones (por ejemplo, ingeniería profesional en varios estados de EE. UU. o colegios profesionales en otros países) regulan ciertas prácticas con licencia; en software la certificación es habitualmente voluntaria (exámenes de proveedor, certificaciones de asociaciones). No sustituye la formación ni garantiza calidad, pero documenta competencia en un área.
+- **Actualización continua:** los lenguajes, herramientas y marcos cambian. Mantenerse al día implica leer documentación oficial, practicar, estudiar fuentes primarias, participar en comunidades y revisar lo que ya no se usa. Aprender a aprender y saber desaprender es parte del oficio.
+- **Mentoría:** quien tiene más experiencia guía a quien empieza con retroalimentación concreta, revisión de código, preguntas abiertas y un espacio seguro para equivocarse. La mentoría no es resolverle todo al novato ni tolerar maltrato; es transferir criterio. También existe la mentoría inversa: las personas nuevas traen herramientas y perspectivas que el equipo mayor necesita.
+- **Colaboración interdisciplinaria:** los proyectos reales incluyen a personas de otras áreas (salud, derecho, educación, diseño). Escuchar y traducir requisitos sin arrogancia técnica es una competencia profesional.
+
+## Propiedad intelectual: patentes, marcas, secretos e IDIP
+
+El software toca varias ramas de la **propiedad intelectual (PI)**, y no todas protegen lo mismo:
+
+| Figura | Qué protege | Ejemplo en software | Duración y notas |
+|---|---|---|---|
+| Derecho de autor | La expresión concreta del código, textos, imágenes y música | Un archivo `.py` o un manual | Larga (en México, vida del autor + 100 años); protege la expresión, no la idea |
+| Patente | Una invención nueva, no obvia y con aplicación industrial | Un algoritmo técnico novedoso implementado de forma concreta | 20 años desde la solicitud; territorial y costosa |
+| Marca | Signos distintivos que identifican productos o servicios | El nombre y logotipo de una aplicación | Renovable; evita confusión del público |
+| Secreto comercial | Información confidencial con valor económico | El código fuente propietario o una fórmula | Mientras se mantenga secreta y con medidas razonables |
+| IDIP | *Intangible Digital Intellectual Property*: derechos sobre recursos digitales intangibles (bases de datos, modelos, contenido digital, licencias de uso) | Un modelo entrenado, un conjunto de datos curado, una biblioteca digital | Concepto de CS2023 para razonar sobre lo digital; las reglas concretas dependen del marco legal |
+
+Los **algoritmos puros** suelen no ser patentables como tales en muchas jurisdicciones, pero su implementación técnica sí puede serlo; las **ideas** no se protegen por derecho de autor, solo su expresión. Por eso copiar una idea y reescribir el código no es plagio, pero copiar un archivo, un texto o una tabla sí. Las licencias de software (MIT, GPL, Apache) se apoyan en el derecho de autor: el autor concede permisos bajo condiciones.
+
+Los **sistemas de gestión de derechos digitales (DRM)** intentan controlar copias y usos (candados de contenido, activaciones, marcas de agua). Pueden proteger ingresos legítimos, pero también restringir usos lícitos (préstamo, accesibilidad, investigación), fallar y bloquear al usuario legítimo, y a veces entrar en conflicto con leyes de excepciones. Discutirlos exige distinguir infracción real de medidas técnicas que afectan derechos.
+
+El **plagio** es presentar como propio el trabajo ajeno; es una falta académica y profesional distinta de la infracción de derechos de autor (se puede plagiar algo de dominio público, y se puede infringir sin plagio). En ingeniería, las consecuencias son graves: código copiado sin licencia, tesis robadas, datos fabricados. Las herramientas de detección de similitud ayudan, pero el criterio y la cita correcta los pone la persona. [Investigación y verificación](investigar-y-verificar.html) enseña a citar y contrastar fuentes.
+
+## Justicia algorítmica y rendición de cuentas
+
+Cuando un sistema decide a quién contratar, a quién prestar dinero, qué estudiante recibe apoyo o qué persona es sospechosa, sus errores no son neutrales. La **justicia algorítmica** estudia cómo medir y corregir daños distributivos y de trato:
+
+- **Sesgo en datos:** si los datos históricos reflejan discriminación, el modelo la aprende. Un sistema de reconocimiento facial entrenado con piel clara puede fallar en otras pieles; uno de contratación entrenado con contrataciones pasadas puede perpetuar desequilibrios.
+- **Variables proxy:** aunque se excluya explícitamente el sexo o la etnia, un código postal, un nombre o la escuela pueden correlacionar con ellos y actuar como sustituto.
+- **Métricas en tensión:** no hay una única definición de justicia; paridad demográfica, igualdad de oportunidades, calibración y justicia individual pueden no cumplirse a la vez. Elegir una métrica es una decisión política, no solo técnica.
+- **Explicabilidad y derecho a una explicación:** una decisión automatizada relevante debería poder cuestionarse ante una persona y comprender sus motivos razonables. Los modelos opacos dificultan la revisión.
+- **Auditoría y rendición de cuentas:** registrar decisiones, probar subgrupos, documentar limitaciones (por ejemplo, una tarjeta de modelo) y asignar una persona responsable de revisar alertas. La responsabilidad no se delega a «la IA».
+
+Los marcos legales varían: el RGPD europeo habla de decisiones automatizadas y datos sensibles; en México la LFPDPPP trata datos personales y derechos ARCO. [Diseño y evaluación de interacción](diseno-y-evaluacion-de-interaccion.html) conecta esto con la evaluación con usuarios reales y [Privacidad, tecnología y libertades civiles](privacidad-tecnologia-y-libertades-civiles.html) con la protección de datos.
 
 ## Errores frecuentes
 

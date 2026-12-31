@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Lógica, reglas, ontologías, redes bayesianas e inferencia
 nivel: intermedio
 estado: verificado
-fecha_revision: 2026-12-29
+fecha_revision: 2026-12-30
 resumen: Qué significa representar conocimiento de forma que una máquina pueda usarlo, qué son la lógica, las reglas, las ontologías y las redes bayesianas, y cómo se obtienen conclusiones nuevas con inferencia y sus límites.
 prerrequisitos:
   - Haber leído Inteligencia artificial: fundamentos
@@ -23,6 +23,8 @@ relaciones:
   - relacionado_con:modelos-formales-de-computo
   - relacionado_con:lenguajes-y-compilacion
   - relacionado_con:probabilidad
+  - relacionado_con:agentes-y-busqueda-en-ia
+  - relacionado_con:modelos-formales-de-computo
   - parte_de:informatica-mapa
 fuentes:
   - Stanford Encyclopedia of Philosophy — «Logic and Artificial Intelligence» — https://plato.stanford.edu/entries/logic-ai/
@@ -31,9 +33,9 @@ fuentes:
   - ACM, IEEE-CS y AAAI — «Computer Science Curricula 2023: Knowledge Areas» — https://csed.acm.org/knowledge-areas/
 limites:
   - Es una introducción conceptual: no demuestra teoremas de completitud, solidez ni cálculo de modelos.
-  - No enseña a programar un motor de inferencia ni a usar lenguajes como Prolog, SPARQL o OWL en detalle.
+  - No enseña a programar un motor de inferencia completo ni a usar Prolog, SPARQL u OWL en profundidad; se muestran las ideas de resolución, encadenamiento e inferencia bayesiana.
   - Las ontologías y los grafos de conocimiento reales requieren trabajo de dominio, curaduría y gobernanza que esta ficha no cubre.
-  - Las redes bayesianas aquí se presentan solo como intuición; sus algoritmos exactos y aproximados son tema de cursos avanzados.
+  - La inferencia bayesiana se explica con enumeración y eliminación de variables; el muestreo avanzado, las redes dinámicas y el aprendizaje de estructura quedan fuera.
 ---
 
 ## Qué significa representar conocimiento
@@ -68,6 +70,51 @@ Una **ontología** es una especificación explícita de los conceptos de un domi
 No todo el conocimiento es seguro. Un síntoma no determina una enfermedad, una señal débiles no garantiza un fallo. La **red bayesiana** es un grafo dirigido que representa variables y dependencias condicionales: cada nodo guarda una distribución de probabilidad dado el estado de sus padres. Al observar evidencia, se propaga la información y se actualizan las probabilidades.
 
 Con el **teorema de Bayes** se combina lo que ya creíamos con la evidencia nueva. Si una prueba tiene pocos falsos positivos pero la condición es rara, un positivo puede seguir siendo poco probable; esa es la lección que conecta esta ficha con [Probabilidad](probabilidad.html) y con la lectura crítica de estadísticas.
+
+## Resolución y unificación: deducción automática
+
+Para que una máquina deduzca sin intervención humana, la lógica de predicados se transforma en una forma uniforme. El procedimiento tiene pasos mecánicos:
+
+1. Eliminar implicaciones y bicondicionales usando equivalencias (`A → B` equivale a `¬A ∨ B`).
+2. Llevar las negaciones hacia adentro con las leyes de De Morgan y eliminar dobles negaciones.
+3. Estandarizar las variables para que cada cuantificador use un nombre distinto.
+4. **Skolemizar:** sustituir cada variable existencial por una constante o función de Skolem que dependa de las universales que la preceden; así desaparecen los cuantificadores existenciales.
+5. Eliminar los cuantificadores universales implícitos (todas las variables que quedan son universales).
+6. Distribuir la disyunción sobre la conjunción para obtener una conjunción de **cláusulas**, donde cada cláusula es una disyunción de literales.
+
+La **regla de resolución** dice que de dos cláusulas que contienen literales complementarios (`A ∨ L` y `B ∨ ¬L'`) se puede deducir `A ∨ B`, siempre que exista un **unificador** que haga `L` y `L'` idénticos. Un unificador es una sustitución de variables; el más general (MGU) es el que menos restringe. Por ejemplo, de `¬Perro(x) ∨ Animal(x)` y `Perro(Argos)` se unifica `x = Argos` y se concluye `Animal(Argos)`. Si la cláusula resultante es la cláusula vacía, se ha llegado a una contradicción.
+
+**Resolución por refutación:** para demostrar que una base de conocimiento `KB` implica una fórmula `α`, se añade `¬α` a `KB` en forma clausal y se busca la cláusula vacía mediante resoluciones. El teorema de completitud de la resolución (Robinson, 1965) garantiza que si `KB ∧ ¬α` es insatisfacible, la refutación existe. El problema es que la búsqueda puede ser enorme y, por la indecidibilidad de la lógica de primer orden, el procedimiento es **semicomputable**: si la fórmula es consecuencia lógica, termina encontrando la refutación; si no lo es, puede no terminar. Por eso los motores prácticos usan estrategias de selección de cláusulas, orden y eliminación de tautologías.
+
+## Encadenamiento hacia adelante y hacia atrás
+
+Las **cláusulas de Horn** son cláusulas con a lo sumo un literal positivo. Una regla como `Padre(x, y) ∧ Padre(y, z) → Abuelo(x, z)` se escribe `¬Padre(x, y) ∨ ¬Padre(y, z) ∨ Abuelo(x, z)`, que tiene un solo literal positivo. Con cláusulas de Horn la inferencia es más tratable y aparecen dos estrategias:
+
+- **Encadenamiento hacia adelante (*forward chaining*):** parte de los hechos conocidos y aplica reglas cuyo antecedente ya está satisfecho, añadiendo hechos nuevos hasta que no se pueden derivar más. Es dirigido por los datos y se usa en sistemas de reglas, monitoreo y agentes reactivos; su costo se relaciona linealmente con el tamaño de la base para cada pasada.
+- **Encadenamiento hacia atrás (*backward chaining*):** parte de una consulta (meta) y busca reglas que puedan concluirla, reduciéndola a submetas. Es dirigido por objetivos y es la base de Prolog. Puede entrar en ciclos si las reglas son recursivas sin control; Prolog resuelve consultas con resolución SLD y orden de cláusulas, pero no es una lógica de primer orden completa en la práctica.
+
+Ejemplo con hechos `Padre(Ana, Beto)`, `Padre(Beto, Carla)` y la regla anterior: hacia adelante se deriva `Abuelo(Ana, Carla)`; hacia atrás, la consulta `Abuelo(Ana, Carla)` busca un `y` que cumpla `Padre(Ana, y)` y `Padre(y, Carla)`. Ambos caminos llegan a la misma respuesta, pero uno parte de los datos y otro de la pregunta.
+
+| Método | Dirección | Aplicación típica | Riesgo |
+|---|---|---|---|
+| Resolución | Refutación general | Demostradores de teoremas | Explosión combinatoria |
+| Encadenamiento hacia adelante | Datos → conclusiones | Monitoreo, reglas de negocio | Derivar hechos irrelevantes |
+| Encadenamiento hacia atrás | Objetivo → subobjetivos | Consultas, Prolog | Ciclos y orden de cláusulas |
+
+## Inferencia en redes bayesianas
+
+Una red bayesiana define una distribución conjunta factorizada: para variables `X₁, …, Xₙ`,
+
+`P(X₁, …, Xₙ) = ∏ P(Xᵢ | Padres(Xᵢ))`.
+
+Inferir es calcular la probabilidad posterior de variables de consulta dadas algunas evidencias. Dos métodos exactos básicos:
+
+- **Enumeración por inferencia:** sumar sobre todas las variables ocultas el producto de las probabilidades condicionales. Es correcto, pero cuesta exponencial en el número de variables ocultas. Para una red pequeña con `Cavidad`, `Dolor` y `Sensor`, se calcula `P(Cavidad | Dolor, Sensor)` sumando los estados de las variables no observadas.
+- **Eliminación de variables:** reorganizar las sumas para eliminar una variable a la vez, multiplicando solo los factores que la contienen. El costo depende del **ancho de árbol** de la red: una red muy conectada sigue siendo costosa. Es la base conceptual de algoritmos más avanzados y de bibliotecas probabilísticas.
+
+Cuando la red es grande o muy conectada se usan métodos aproximados por muestreo: muestreo directo de la distribución, rechazo de muestras que no coinciden con la evidencia (ineficiente si la evidencia es rara), **ponderación por verosimilitud** (simular las variables ocultas y ponderar por la probabilidad de la evidencia) y **MCMC** (Gibbs sampling). A cambio de exactitud estadística ganan escalabilidad. Un ejemplo de uso real es el diagnóstico médico asistido: la red no «decide» por sí sola, estima probabilidades que una persona interpreta junto con más evidencia.
+
+Con esto se cierra la parte de razonamiento simbólico y probabilístico; la búsqueda y la planificación se desarrollan en [Agentes y búsqueda en IA](agentes-y-busqueda-en-ia.html), y los límites de la deducción automática se conectan con [Modelos formales de cómputo](modelos-formales-de-computo.html).
 
 ## Dónde encaja con el resto de la carrera
 

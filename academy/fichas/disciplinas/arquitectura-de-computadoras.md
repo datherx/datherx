@@ -6,7 +6,7 @@ disciplina: Informática
 tema: CPU, registros, memoria y jerarquía de almacenamiento
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo ejecuta una computadora las instrucciones de un programa, qué papel tienen los registros y por qué la jerarquía de memoria obliga a pensar en el costo de acceder a los datos.
 prerrequisitos:
   - Saber representar datos en binario y hexadecimal
@@ -25,6 +25,10 @@ relaciones:
   - relacionado_con:sistemas-operativos-procesos
   - relacionado_con:lenguajes-y-compilacion
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+  - relacionado_con:circuitos-secuenciales-y-diseno-digital
+  - relacionado_con:sistemas-moviles-embebidos-y-robotica
+
 fuentes:
   - Dive into Systems — «What von Neumann Knew: Computer Architecture» — https://diveintosystems.org/book/C5-Arch/von.html
   - Dive into Systems — «Computer Architecture» (capítulo 5) — https://diveintosystems.org/book/C5-Arch/index.html
@@ -34,7 +38,7 @@ fuentes:
   - GCC — «Overall Options» (compilación con -E, -S y -c) — https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html
 limites:
   - No se enseña ensamblador de forma completa ni se optimizan programas; se usa x86-64 de forma ilustrativa y los registros exactos dependen de la arquitectura y del compilador.
-  - No se cubren a detalle pipeline, predicción de ramas, caché multinivel, GPUs ni aceleradores.
+  - El pipeline, la predicción de ramas y los aceleradores se presentan conceptualmente; el análisis cuantitativo de rendimiento se desarrolla en Rendimiento y evaluación de sistemas.
   - Las cifras de latencia son órdenes de magnitud aproximados que varían por máquina, carga y tecnología; no son constantes universales.
   - Es una base para leer código y razonar sobre el costo de acceder a memoria, no un sustituto de un curso con laboratorio de arquitectura.
 ---
@@ -169,9 +173,40 @@ int suma_columnas(int m[1000][1000]) {
 
 En C los arreglos se guardan por filas: `m[0][0]`, `m[0][1]`, … están seguidos en memoria. `suma_filas` avanza de forma secuencial y suele ser mucho más rápido que `suma_columnas`, que salta más de un kilobyte entre accesos y desaprovecha las líneas de caché. La diferencia exacta se mide con herramientas, no se adivina; pero la razón estructural es la localidad.
 
+### Cómo funciona una caché: mapeo, reemplazo, prefetch y coherencia
+
+Una caché guarda **líneas** o bloques (típicamente 64 bytes) que se traen de RAM; la dirección se divide en etiqueta, índice y desplazamiento. Según dónde puede colocarse un bloque hay tres organizaciones:
+
+| Organización | Dónde puede ir un bloque | Ventaja | Costo |
+|---|---|---|---|
+| Mapeo directo | Una sola línea fija | Sencilla, baja latencia | Conflictos si dos direcciones comparten línea |
+| Asociativa por conjuntos | En cualquiera de `k` vías de un conjunto | Buen equilibrio | Más comparadores y lógica |
+| Totalmente asociativa | En cualquier línea | Mínimos conflictos | Cara en hardware para cachés grandes |
+
+En una caché asociativa, cuando llega un bloque nuevo y el conjunto está lleno hay que **reemplazar** uno. Las políticas comunes son **LRU** (desalojar el usado menos recientemente), **FIFO** (el más antiguo) y aleatoria; LRU aproximada se usa mucho porque la exacta es costosa. En escritura se elige **write-through** (escribir también en RAM, simple y seguro) o **write-back** (marcar la línea sucia y escribirla al desalojarla, más rápido y con mayor complejidad). El **prefetch** intenta traer por adelantado líneas que se usarán pronto (secuencias, patrones de acceso) para ocultar latencia.
+
+En un procesador **multinúcleo** cada núcleo tiene su caché; si un núcleo modifica una línea que otro tiene copiada, aparece **coherencia de caché**. Los protocolos como **MESI** (modificada, exclusiva, compartida, inválida) usan mensajes entre cachés para invalidar copias viejas o compartir datos actualizados. Dos variables independientes que caen en la misma línea y las escriben núcleos distintos provocan **falso compartido**: las invalidaciones cuestan rendimiento aunque el programa no comparta datos. Por eso a veces se alinean o separan estructuras por núcleo.
+
+Otras dos tendencias amplían la jerarquía: la **memoria persistente** (como Intel Optane o NVDIMM, de tipo byte direccionable y con retención sin energía) se sitúa entre RAM y almacenamiento y exige pensar en consistencia y recuperación; la **compresión de memoria** y de caché (hardware como zram o compresión en líneas) intercambia ciclos de cómputo por capacidad efectiva. Los tres compromisos —capacidad, latencia y costo— siguen siendo el hilo conductor.
+
 ### Buses y entrada/salida
 
 La CPU se comunica con memoria y dispositivos mediante buses y controladores. Los lenguajes de alto nivel ofrecen llamadas al sistema (por ejemplo, `read` o `write`) para pedir al sistema operativo que haga la operación de entrada/salida en nombre del proceso. Esa frontera entre programa y sistema se estudia en [Sistemas operativos: procesos y llamadas al sistema](sistemas-operativos-procesos.html).
+
+## Paralelismo en la arquitectura: Flynn, SIMD y multicore
+
+La **taxonomía de Flynn** clasifica las arquitecturas según cuántos flujos de instrucciones y de datos procesan a la vez:
+
+| Clase | Significado | Ejemplo |
+|---|---|---|
+| SISD | Una instrucción, un dato | CPU escalar clásica |
+| SIMD | Una instrucción, varios datos | Instrucciones vectoriales (SSE, AVX, NEON), GPU |
+| MISD | Varias instrucciones, un dato | Raro; se cita por completitud |
+| MIMD | Varias instrucciones, varios datos | Multicore, clústeres, procesadores paralelos |
+
+**SIMD** (*Single Instruction, Multiple Data*) aplica la misma operación a varios elementos en paralelo: sumar dos vectores de 8 enteros con una instrucción vectorial cuesta menos que ocho sumas escalares. Los compiladores aprovechan **auto-vectorización** cuando el código tiene bucles simples sin dependencias, y también se puede escribir con **intrinciones** o con código que el compilador reconozca; es habitual en imágenes, audio, criptografía y machine learning.
+
+**MIMD** es el modelo de los procesadores **multicore** actuales: cada núcleo ejecuta su propio flujo de instrucciones y comparte memoria y caché de último nivel. Puede haber **multithreading simultáneo** (varios hilos lógicos por núcleo, como Hyper-Threading) para ocultar latencias. Añadir núcleos ya no duplica automáticamente el rendimiento: aparecen límites de memoria, coherencia, sincronización y consumo; es la **hoja de ruta** que conecta esta ficha con [Programación paralela](programacion-paralela.html) y [Rendimiento y evaluación de sistemas](rendimiento-y-evaluacion-de-sistemas.html). Los aceleradores heterogéneos (GPU, NPU, FPGAs) combinan SIMD masivo con MIMD y se usan cuando el problema encaja en su modelo de ejecución.
 
 ## Tamaños de tipos en C
 

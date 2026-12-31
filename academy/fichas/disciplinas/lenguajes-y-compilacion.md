@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Análisis léxico, árbol sintáctico, intérpretes, bytecode y compilación en C
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.
 prerrequisitos:
   - Saber programar funciones y estructuras básicas en Python y C
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:arquitectura-de-computadoras
   - relacionado_con:sistemas-operativos-procesos
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:modelos-formales-de-computo
+  - relacionado_con:depuracion-y-herramientas-de-desarrollo
+  - relacionado_con:complejidad-computacional-p-np
+
 fuentes:
   - Robert Nystrom — Crafting Interpreters — https://craftinginterpreters.com/
   - Robert Nystrom — Crafting Interpreters, «Scanning» — https://craftinginterpreters.com/scanning.html
@@ -43,7 +47,7 @@ fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Foundations of Programming Languages — https://csed.acm.org/programming-languages/
 limites:
   - No se implementa un compilador completo ni un lenguaje nuevo; se estudian las etapas con ejemplos pequeños de Python y C.
-  - No se cubren optimización avanzada, análisis estático formal, sistemas de tipos avanzados ni generación de código para múltiples arquitecturas.
+  - No se cubren optimización avanzada, análisis estático formal, sistemas de tipos avanzados ni generación de código para múltiples arquitecturas; la ambigüedad, los árboles de parseo y la compilación JIT se presentan con ejemplos.
   - Los ejemplos de C usan GCC y Linux x86-64; otros compiladores (Clang, MSVC) y sistemas (Windows, macOS) generan objetos y símbolos con formatos distintos.
   - El desensamblado de bytecode de Python cambia entre versiones; se explica el concepto y se enlaza la documentación en lugar de memorizar opcodes.
 ---
@@ -119,6 +123,12 @@ Module(
 
 La estructura revela la precedencia: la multiplicación `3 * 4` es el hijo derecho de la suma `2 + ...`, no al revés. Si el lenguaje no tuviera precedencia, el árbol sería ambiguo y cada implementación podría evaluar distinto. Los paréntesis `2 + (3 * 4)` no cambian el árbol, pero `(2 + 3) * 4` sí lo cambiaría colocando la suma como operando izquierdo de la multiplicación. El formato exacto de `ast.dump` puede variar ligeramente entre versiones de Python; lo importante es la jerarquía `Module → Assign → BinOp`.
 
+### Ambigüedad, notación BNF y árboles de parseo
+
+Una gramática es **ambigua** si una misma cadena tiene más de un árbol de derivación posible. La gramática clásica de expresiones `E → E + E | E * E | id` genera `1 + 2 * 3` de dos formas: `(1 + 2) * 3` o `1 + (2 * 3)`. Sin una regla que fije **precedencia** (la multiplicación agrupa más fuerte) y **asociatividad** (la suma y resta se asocian por la izquierda), el significado no está definido. Se reescribe con niveles: `Expr → Expr + Term | Term`, `Term → Term * Factor | Factor`, `Factor → id | ( Expr )`. Otro caso famoso es el **else colgado** en `if a if b s1 else s2`: la gramática no dice si el `else` pertenece al `if` interno o al externo; los lenguajes lo resuelven asociándolo al `if` más cercano.
+
+La **notación BNF** (Backus-Naur) describe gramáticas con reglas `no terminal ::= secuencia`; EBNF añade repeticiones `{}` y opciones `[]`. Un **árbol de parseo** (o árbol de derivación) muestra cada aplicación de regla, incluidos los no terminales intermedios; el **árbol de sintaxis abstracta (AST)** elimina esos nodos auxiliares y guarda solo la estructura semántica: para `1 + 2 * 3`, un AST con precedencia tiene `+` en la raíz con hijos `1` y `*`, y este con hijos `2` y `3`. Los generadores de analizadores (Yacc/Bison, ANTLR, PLY) convierten una gramática en un parser; si detectan conflictos (shift/reduce o reduce/reduce) avisan de ambigüedades. [Modelos formales de cómputo](modelos-formales-de-computo.html) presenta autómatas de pila y gramáticas libres de contexto.
+
 ## Análisis semántico y errores de sintaxis
 
 Un lexer detecta caracteres inválidos o tokens mal formados; un parser detecta errores de gramática, como un paréntesis sin cerrar. Después viene el **análisis semántico**: comprobar que las variables existen, que los tipos son compatibles, que una función se llama con la cantidad correcta de argumentos y que no hay declaraciones duplicadas. En Python, parte de estas comprobaciones sucede en tiempo de ejecución; en C, muchas se detectan al compilar.
@@ -142,6 +152,12 @@ Las ventajas de cada enfoque dependen del objetivo:
 - **Intérprete:** portabilidad y ciclo de edición rápido; suele ser más lento para cálculo puro.
 - **Compilador a código máquina:** mayor rendimiento potencial y detección temprana de errores; el binario depende de la arquitectura y del sistema.
 - **Bytecode + máquina virtual:** equilibrio entre portabilidad y velocidad; ejemplos: CPython, Java, C# o Lua.
+
+### Compilación JIT y ejecución híbrida
+
+Un compilador **JIT** (*Just-In-Time*) traduce código a instrucciones de máquina **durante la ejecución**, cuando ya sabe qué funciones se usan y con qué tipos de datos. Ventajas: arranque rápido si se pospone la compilación, optimizaciones guiadas por el perfil real (desenrollado de bucles, sustitución de llamadas, tipos estables) y portabilidad del bytecode. Costos: el propio compilador consume tiempo y memoria, y el comportamiento puede volverse impredecible.
+
+Ejemplos: la JVM de Java compila métodos calientes a código nativo con C1/C2 y puede **desoptimizar** si cambian las suposiciones; V8 (JavaScript) interpreta y compila en niveles (Ignition/Sparkplug/Maglev/TurboFan); PyPy implementa Python con un JIT que acelera bucles; los navegadores compilan WebAssembly con JIT o intérpretes. Existen JIT **basados en trazas** (registran bucles calientes) y **por método**. El JIT es una tercera vía frente a la compilación anticipada (AOT) y la interpretación pura, y explica por qué un mismo programa puede ir lento los primeros milisegundos y luego acelerar.
 
 ## La cadena de compilación en C
 

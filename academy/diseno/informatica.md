@@ -1,16 +1,17 @@
 # Diseño de la disciplina piloto: Informática
 
 > **Estado:** diseño aprobado por delegación del usuario, Bloques A, B, C y D
-> (niveles 1 a 4) escritos y **publicados el 2026-12-23**, y **segunda pasada
-> escrita y validada el 2026-12-29** (aún sin publicar): 1 mapa, 43 fichas de
-> disciplina, 13 prácticas y 4 proyectos (3 de nivel y 1 integrador), más los
-> 4 casos, 1 conexión y el mapa: 66 artículos de Informática. La **auditoría
-> CS2023 de escritorio** del 2026-12-29 (ver
+> (niveles 1 a 4) **publicados el 2026-12-23**, **segunda pasada publicada el
+> 2026-12-29** y **tercera pasada publicada el 2026-12-30**: 1 mapa, 55 fichas
+> de disciplina, 13 prácticas y 4 proyectos (3 de nivel y 1 integrador), más
+> los 4 casos, 1 conexión y el mapa: 78 artículos de Informática. La
+> **auditoría CS2023 de escritorio** del 2026-12-30 (ver
 > [`auditoria-cs2023.md`](auditoria-cs2023.md)) evaluó los 85 KUs del CS Core:
-> 17 Cubierta, 68 Parcial y 0 Ausente, con 77 KUs fuera del CS Core. Veredicto:
-> **no cumple todavía** el criterio de «Informática completa»; sigue «en
-> construcción». Objetivo: definir qué significa «Informática completa» en
-> DatherX Academia y qué falta para llegar ahí con honestidad.
+> 85 Cubierta, 0 Parcial y 0 Ausente, con 77 KUs fuera del CS Core. Veredicto:
+> cobertura temática completa en auditoría de escritorio, pero **no cumple
+> todavía** el criterio de «Informática completa»; sigue «en construcción».
+> Objetivo: definir qué significa «Informática completa» en DatherX Academia y
+> qué falta para llegar ahí con honestidad.
 
 ## 1. Decisión de alcance
 
@@ -79,14 +80,18 @@ clasifica así:
 | Graphics and Interactive Techniques | GIT | Introducción — nivel 4 |
 | Specialized Platform Development | SPD | Conexiones optativas (web local, estáticos) |
 
-La auditoría de escritorio del 2026-12-29 de los 85 KUs del CS Core (detalle en
-[`auditoria-cs2023.md`](auditoria-cs2023.md)) encontró 17 KUs `Cubierta`, 68
-`Parcial` y 0 `Ausente` (el 2026-12-23 eran 3, 70 y 12); los 77 KUs sin CS Core
-se documentan aparte con su acercamiento KA Core o Non-core. La segunda pasada
-añadió 9 fichas de disciplina y 4 prácticas de Informática, más 3 fichas de
-Matemáticas que apoyan MSF. El piloto **no cumple todavía** el criterio de
-cobertura completa; los huecos pendientes están sobre todo en AL, FPL, AR,
-SF, OS, SE, HCI, AI, GIT, SPD y en los 68 KUs parciales.
+La auditoría de escritorio del 2026-12-30 de los 85 KUs del CS Core (detalle en
+[`auditoria-cs2023.md`](auditoria-cs2023.md)) encontró 85 KUs `Cubierta`, 0
+`Parcial` y 0 `Ausente` (el 2026-12-23 eran 3, 70 y 12; el 2026-12-29, 17, 68
+y 0); los 77 KUs sin CS Core se documentan aparte con su acercamiento KA Core
+o Non-core. La segunda pasada añadió 9 fichas de disciplina y 4 prácticas de
+Informática, más 3 fichas de Matemáticas que apoyan MSF. La tercera pasada
+añadió 12 fichas de disciplina y amplió 26, más 1 ficha de Matemáticas de apoyo
+para MSF-Discrete. La cobertura temática del CS Core está completa en
+escritorio, pero el piloto **no cumple todavía** el criterio de cobertura
+completa: faltan la revisión por persona competente y la prueba con
+estudiantes, varias secciones tienen profundidad introductoria y no hay
+prácticas nuevas para todos los temas (ver §6).
 
 Las cinco fichas previas de Informática son **casos DatherX y una conexión**,
 no contenido de disciplina. Se conservan como evidencia y se enlazarán con la
@@ -181,8 +186,24 @@ al crear la ficha.
   (CLI o web local) con requisitos, diseño, código, pruebas, documentación,
   seguridad y presentación; rúbrica explícita.
 
-**Resumen:** 34 fichas de disciplina, 9 prácticas y 4 proyectos (3 de nivel +
-1 integrador), más las fichas de entrada y los 5 casos/conexión existentes.
+**Resumen de la ruta base:** 34 fichas de disciplina, 9 prácticas y 4 proyectos
+(3 de nivel + 1 integrador), más las fichas de entrada y los 5 casos/conexión
+existentes.
+
+**Ampliaciones de la tercera pasada (2026-12-30):** 12 fichas nuevas de
+disciplina (`estructuras-de-datos-avanzadas`, `paradigmas-algoritmicos`,
+`complejidad-computacional-p-np`, `agentes-y-busqueda-en-ia`,
+`circuitos-secuenciales-y-diseno-digital`,
+`rendimiento-y-evaluacion-de-sistemas`,
+`criptografia-moderna-y-criptoanalisis`,
+`diseno-y-evaluacion-de-interaccion`, `computacion-distribuida-y-nube`,
+`depuracion-y-herramientas-de-desarrollo`,
+`privacidad-tecnologia-y-libertades-civiles` y
+`sistemas-moviles-embebidos-y-robotica`), más 1 ficha de Matemáticas de apoyo
+(`matematica-discreta-demostraciones-y-conteo`). Se ampliaron 26 fichas de la
+ruta base para cerrar los KUs parciales; no se añadieron prácticas ni
+proyectos nuevos. Al 2026-12-30 el piloto tiene **55 fichas de disciplina, 13
+prácticas y 4 proyectos**: 78 artículos de Informática.
 
 ## 5. Estándar de contenido
 
@@ -218,12 +239,15 @@ Se considera completa solo cuando:
 - [ ] El sitio muestra «completa» solo después de cumplir lo anterior; mientras
       tanto se muestra «en construcción» y qué falta.
 
-**Resultado de la auditoría del 2026-12-29:** la mayoría de los criterios
-tienen primera versión, pero la disciplina **no está completa**. Las cinco
-áreas que no tenían práctica asociada (FPL, MSF, AR, SEC y PDC) ya cuentan con
-una; la matriz CS2023 ya no tiene KUs ausentes, pero 68 de 85 KUs CS Core
-siguen parciales; y la revisión por persona competente y la prueba con
-estudiantes siguen pendientes. El sitio debe permanecer en «en construcción».
+**Resultado de la auditoría del 2026-12-30:** la cobertura temática del CS Core
+está completa en auditoría de escritorio (85 de 85 KUs `Cubierta`, 0 `Parcial`,
+0 `Ausente`), con 55 fichas de disciplina, 13 prácticas y 4 proyectos; las
+cinco áreas que no tenían práctica asociada (FPL, MSF, AR, SEC y PDC) ya
+cuentan con una. Aun así, la disciplina **no está completa**: la revisión por
+persona competente y la prueba con estudiantes siguen pendientes, varias
+secciones tienen profundidad introductoria y las prácticas nuevas para los KUs
+recién cubiertos aún no existen. El sitio debe permanecer en «en
+construcción».
 
 ## 7. Plan de ejecución
 
@@ -248,6 +272,11 @@ estudiantes siguen pendientes. El sitio debe permanecer en «en construcción».
    publicación de la marca «completa». El contenido de los cuatro bloques está
    escrito, pero la disciplina sigue «en construcción» hasta cumplir los
    criterios de la sección 6.
+7. **Tercera pasada — cierre de cobertura CS2023 (2026-12-30):** 12 fichas
+   nuevas de disciplina y 26 ampliadas; la auditoría de escritorio sube a 85
+   de 85 KUs `Cubierta`, 0 `Parcial` y 0 `Ausente`, con 77 KUs fuera del CS
+   Core documentados. Sin prácticas nuevas; pendiente revisión competente,
+   prueba con estudiantes y profundización. Publicada el 2026-12-30.
 
 Cada bloque se trabaja en local, se valida con las herramientas del repo y no se
 publica ni se hace push sin autorización; los commits locales forman parte del

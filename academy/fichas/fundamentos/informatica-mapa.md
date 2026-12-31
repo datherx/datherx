@@ -6,8 +6,8 @@ disciplina: Informática
 tema: Mapa y ruta de la disciplina
 nivel: inicial
 estado: propuesta
-fecha_revision: 2026-12-29
-resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 a 4 tienen primera versión escrita, una segunda pasada suma 9 fichas de disciplina y 4 prácticas, y una auditoría CS2023 de escritorio reporta 17 de 85 KUs CS Core cubiertos, 68 parciales y 0 ausentes; la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.
+fecha_revision: 2026-12-30
+resumen: Qué cubre la disciplina piloto de Informática, cómo se organiza en cuatro niveles y qué falta para poder llamarla completa. Los niveles 1 a 4 tienen primera versión escrita; la segunda pasada sumó 9 fichas de disciplina y 4 prácticas, y la tercera añade 12 fichas de disciplina y amplía 26. La auditoría CS2023 de escritorio reporta 85 de 85 KUs CS Core cubiertos y 0 parciales o ausentes; la disciplina sigue en construcción y pendiente de revisión competente y prueba con estudiantes.
 prerrequisitos:
   - Ninguno para leer el mapa
   - Para recorrer el Nivel 1 conviene empezar por las fichas base que se enlazan abajo
@@ -26,10 +26,12 @@ fuentes:
   - DatherX Academia (2026-12-22) — Diseño de la disciplina piloto: Informática — academy/diseno/informatica.md
   - DatherX Academia (2026-12-23) — Auditoría CS2023 del piloto de Informática — academy/diseno/auditoria-cs2023.md
   - DatherX Academia (2026-12-29) — Auditoría CS2023, segunda pasada — academy/diseno/auditoria-cs2023.md
+  - DatherX Academia (2026-12-30) — Auditoría CS2023, tercera pasada — academy/diseno/auditoria-cs2023.md
 limites:
   - Este mapa es una propuesta en construcción; no existe todavía una disciplina completa ni una evaluación de egreso probada con estudiantes.
   - No es un plan de estudios oficial ni un título; no promete empleo, licencia profesional ni certificación.
   - La auditoría CS2023 es de escritorio y de cobertura temática general; no es una certificación ni sustituye una revisión por persona competente.
+  - Varias coberturas de la tercera pasada son introductorias; la revisión humana puede pedir más profundidad y prácticas nuevas.
   - La revisión por una persona experta y la prueba del proyecto con estudiantes están pendientes.
 ---
 
@@ -63,13 +65,14 @@ Al completar los cuatro niveles, la persona debería poder:
 
 La ruta tiene cuatro niveles. Cada uno combina fichas de contenido, prácticas en un entorno aislado y un proyecto final con rúbrica.
 
-| Nivel | Enfoque | Estado al 29-12-2026 |
+| Nivel | Enfoque | Estado al 30-12-2026 |
 |---|---|---|
 | Nivel 1 | Fundamentos de programación y entorno | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 2 | Algoritmos, estructuras y programación | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 3 | Sistemas, redes, datos y seguridad | Primera versión escrita: 10 fichas, 3 prácticas y 1 proyecto; pendiente de revisión y prueba con estudiantes |
 | Nivel 4 | Ingeniería, interacción y profesión | Primera versión escrita: 8 fichas, 2 prácticas y 1 proyecto integrador; pendiente de revisión y prueba con estudiantes |
 | Ampliación | Profundización transversal | Segunda pasada escrita: 9 fichas de disciplina y 4 prácticas adicionales; pendiente de revisión y prueba con estudiantes |
+| Tercera pasada | Profundización transversal | Tercera pasada escrita: 12 fichas nuevas de disciplina y 26 fichas ampliadas (más 1 ficha de Matemáticas de apoyo); pendiente de revisión y prueba con estudiantes |
 
 Temas de la ruta:
 
@@ -202,6 +205,17 @@ La segunda pasada suma 9 fichas de disciplina y 4 prácticas que profundizan la 
 - **Automatización:** [Práctica — automatizar tareas y procesar texto con shell](practica-automatizacion-shell.html).
 - **Matemáticas de apoyo (otra disciplina):** [Probabilidad](probabilidad.html), [Estadística descriptiva e inferencial](estadistica-descriptiva-e-inferencial.html), [Álgebra lineal para computación](algebra-lineal-para-computacion.html) y [Práctica — simular azar y resumir datos con Python](practica-probabilidad-y-estadistica.html).
 
+## Ampliaciones de la tercera pasada (30-12-2026)
+
+La tercera pasada no añade prácticas ni proyectos nuevos: profundiza el contenido de disciplina para cerrar los huecos que la auditoría CS2023 había marcado como parciales. Añade 12 fichas nuevas de Informática:
+
+- **Algoritmos y complejidad:** [Estructuras de datos avanzadas](estructuras-de-datos-avanzadas.html), [Paradigmas algorítmicos](paradigmas-algoritmicos.html) y [Complejidad computacional: P y NP](complejidad-computacional-p-np.html).
+- **Inteligencia artificial:** [Agentes y búsqueda en IA](agentes-y-busqueda-en-ia.html).
+- **Arquitectura y sistemas:** [Circuitos secuenciales y diseño digital](circuitos-secuenciales-y-diseno-digital.html), [Rendimiento y evaluación de sistemas](rendimiento-y-evaluacion-de-sistemas.html) y [Computación distribuida y nube](computacion-distribuida-y-nube.html).
+- **Seguridad, interacción y sociedad:** [Criptografía moderna y criptoanálisis](criptografia-moderna-y-criptoanalisis.html), [Diseño y evaluación de interacción](diseno-y-evaluacion-de-interaccion.html), [Depuración y herramientas de desarrollo](depuracion-y-herramientas-de-desarrollo.html), [Privacidad, tecnología y libertades civiles](privacidad-tecnologia-y-libertades-civiles.html) y [Sistemas móviles, embebidos y robótica](sistemas-moviles-embebidos-y-robotica.html).
+
+Además, **Matemáticas** suma una ficha de apoyo para MSF-Discrete: [Matemática discreta: demostraciones y conteo](matematica-discreta-demostraciones-y-conteo.html). Las 26 fichas ampliadas de Informática desarrollan temas como punto fijo, caché y coherencia, taxonomía de Flynn, independencia de datos y NoSQL, programación orientada a objetos y funcional avanzada, sistemas de tipos, ejecución de memoria, análisis léxico y JIT, spin-locks y protección de memoria, journaling y copia en escritura, autenticación y zero trust, fiabilidad y safety/liveness, pruebas y verificación, metodología de diseño, accesibilidad y marcos legales, enrutamiento, CDN y edge, movilidad, pair programming, mentoría, propiedad intelectual y plagio, entre otros.
+
 ## Qué significa que esté completa
 
 La disciplina solo se podrá presentar como **completa** cuando se cumplan estos criterios:
@@ -215,20 +229,19 @@ La disciplina solo se podrá presentar como **completa** cuando se cumplan estos
 - Una persona competente revisa el contenido antes de publicarlo y se declara como revisión, no como certificación.
 - El sitio muestra «completa» solo después de cumplir lo anterior; mientras tanto se muestra «en construcción» y dice qué falta.
 
-**Cumplimiento al 29 de diciembre de 2026:** todavía no se cumple. Hay 43 fichas de disciplina, 13 prácticas y 4 proyectos, y existen prácticas dedicadas para las cinco áreas que antes no tenían (FPL, MSF, AR, SEC y PDC). La matriz ya no tiene KUs ausentes, pero 68 del CS Core siguen parciales, y continúan pendientes la revisión competente y la prueba con estudiantes.
+**Cumplimiento al 30 de diciembre de 2026:** todavía no se cumple. Hay 55 fichas de disciplina, 13 prácticas y 4 proyectos. La cobertura temática del CS Core ya no tiene huecos en la auditoría de escritorio (85 de 85 `Cubierta`, 0 `Parcial`, 0 `Ausente`), y existen prácticas dedicadas para las cinco áreas que antes no tenían (FPL, MSF, AR, SEC y PDC). Aun así, no se cumple el criterio completo: faltan la revisión por una persona competente y la prueba con estudiantes, varias coberturas tienen profundidad introductoria y las prácticas específicas para los temas nuevos están pendientes.
 
-## Auditoría CS2023 (29 de diciembre de 2026)
+## Auditoría CS2023 (30 de diciembre de 2026)
 
-Se auditaron de escritorio los 85 Knowledge Units del **CS Core** de CS2023 (de 162 KUs en total, 118 con KA Core y 50 con Non-core) contra los 66 artículos del piloto de Informática (43 fichas de disciplina, 13 prácticas, 4 proyectos, 4 casos, 1 conexión y este mapa), con apoyo de fichas de Matemáticas para MSF y de Filosofía para ética. Resultado con criterio estricto:
+Se auditaron de escritorio los 85 Knowledge Units del **CS Core** de CS2023 (de 162 KUs en total, 118 con KA Core y 50 con Non-core) contra los 78 artículos del piloto de Informática (55 fichas de disciplina, 13 prácticas, 4 proyectos, 4 casos, 1 conexión y este mapa), con apoyo de fichas de Matemáticas para MSF (incluida la nueva de matemática discreta) y de Filosofía para ética. Resultado con criterio estricto:
 
-- **17 Cubierta:** AR-IO, DM-Data, DM-Modeling, DM-Querying, DM-Security, FPL-Scripting, MSF-Probability, MSF-Statistics, MSF-Linear, PDC-Programs, SDF-Algorithms, SEC-SEP, SEP-Ethical-Analysis, SEP-History, SEP-Security, SEP-Sustainability y SF-Reliability.
-- **68 Parcial:** hay contenido real, pero falta al menos un tema sustantivo del KU.
-- **0 Ausente:** los 12 KUs que faltaban el 23-12 ya tienen contenido; AI-KRR y AL-Models quedan parciales y los otros diez pasan a cubiertos.
+- **85 Cubierta:** todos los KUs del CS Core tienen contenido desarrollado y evidencia verificable en el piloto. La tercera pasada cerró los 68 KUs que seguían parciales el 29-12.
+- **0 Parcial** y **0 Ausente**.
 - **77 fuera del CS Core:** no cuentan como cobertura; se documentan con su acercamiento KA Core o Non-core.
 
-**Veredicto:** el piloto tiene una base amplia de introducción a la Informática y ya no tiene KUs ausentes en el CS Core, pero **no cumple todavía** el criterio de «Informática completa»; sigue **en construcción**. El detalle, la matriz de 162 filas, los huecos pendientes y el plan de remediación están en el documento interno `academy/diseno/auditoria-cs2023.md` del repositorio (no se publica como página web). Esta auditoría es de escritorio y no equivale a una revisión por persona competente ni a una certificación.
+**Veredicto:** el piloto cubre temáticamente todo el CS Core en auditoría de escritorio, pero **no cumple todavía** el criterio de «Informática completa»; sigue **en construcción**. La cobertura es de escritorio, varias secciones son introductorias y faltan la revisión por persona competente y la prueba con estudiantes. El detalle, la matriz de 162 filas, los límites de profundidad y el plan de remediación están en el documento interno `academy/diseno/auditoria-cs2023.md` del repositorio (no se publica como página web). Esta auditoría no equivale a una revisión humana ni a una certificación.
 
-## Estado real al 29 de diciembre de 2026
+## Estado real al 30 de diciembre de 2026
 
 | Aspecto | Estado |
 |---|---|
@@ -237,10 +250,11 @@ Se auditaron de escritorio los 85 Knowledge Units del **CS Core** de CS2023 (de 
 | Nivel 3 | 10 fichas de contenido, 3 prácticas y 1 proyecto escrito en primera versión |
 | Nivel 4 | 8 fichas de contenido, 2 prácticas y 1 proyecto integrador escrito en primera versión |
 | Ampliaciones de la segunda pasada | 9 fichas de disciplina y 4 prácticas adicionales; las matemáticas de apoyo viven en la disciplina Matemáticas |
-| Fichas totales de Informática | 66: 43 fichas de disciplina (34 base + 9 ampliaciones), 13 prácticas (9 base + 4 ampliaciones), 4 proyectos (3 de nivel y el integrador), 4 casos previos, 1 conexión y este mapa |
-| Fichas totales del sitio | 115 fichas en 15 materias (Informática 66; 36 prácticas en total) |
-| Bloques del piloto | A, B, C y D escritos, validados y publicados el 23-12-2026; segunda pasada escrita y validada el 29-12-2026; la disciplina sigue «en construcción» |
-| Auditoría CS2023 | 29-12-2026: 85 KUs CS Core evaluados (17 Cubierta, 68 Parcial, 0 Ausente) y 77 KUs fuera del CS Core; no cumple «completa» |
+| Tercera pasada | 12 fichas nuevas de disciplina y 26 fichas ampliadas (más 1 de Matemáticas de apoyo); sin prácticas nuevas |
+| Fichas totales de Informática | 78: 55 fichas de disciplina (34 base + 9 segunda pasada + 12 tercera pasada), 13 prácticas (9 base + 4 segunda pasada), 4 proyectos (3 de nivel y el integrador), 4 casos previos, 1 conexión y este mapa |
+| Fichas totales del sitio | 128 fichas en 15 materias (Informática 78; 36 prácticas en total) |
+| Bloques del piloto | A, B, C y D escritos, validados y publicados el 23-12-2026; segunda pasada publicada el 29-12-2026; tercera pasada escrita, validada y publicada el 30-12-2026; la disciplina sigue «en construcción» |
+| Auditoría CS2023 | 30-12-2026: 85 KUs CS Core evaluados (85 Cubierta, 0 Parcial, 0 Ausente) y 77 KUs fuera del CS Core; cobertura temática completa en escritorio, pero no cumple «completa» |
 | Revisión por una persona experta externa | Pendiente |
 | Prueba de los proyectos con estudiantes | Pendiente |
 

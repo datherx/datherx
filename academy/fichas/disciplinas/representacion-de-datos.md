@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Bits, bytes, binario, texto y punto flotante
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-28
+fecha_revision: 2026-12-30
 resumen: Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.
 prerrequisitos:
   - Saber sumar, restar, multiplicar y dividir números enteros y decimales
@@ -22,6 +22,10 @@ relaciones:
   - parte_de:informatica-mapa
   - relacionado_con:razones-y-fracciones-equivalentes
   - fundamenta:primer-programa-python
+  - relacionado_con:arquitectura-de-computadoras
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+  - relacionado_con:sistemas-moviles-embebidos-y-robotica
+
 fuentes:
   - Matthews, Newhall y Webb — Dive into Systems, capítulo 4 «Binary and Data Representation» — https://diveintosystems.org/book/C4-Binary/index.html
   - Matthews, Newhall y Webb — Dive into Systems, «Binary Numbers and Bases» — https://diveintosystems.org/book/C4-Binary/bases.html
@@ -29,7 +33,7 @@ fuentes:
   - Python Software Foundation — «Aritmética de punto flotante: problemas y limitaciones» — https://docs.python.org/es/3/tutorial/floatingpoint.html
   - IETF (2003) — RFC 3629: UTF-8, a transformation format of ISO 10646 — https://www.rfc-editor.org/rfc/rfc3629
 limites:
-  - Cubre la representación a nivel introductorio; no enseña circuitos, el formato IEEE 754 bit a bit ni aritmética binaria avanzada.
+  - Cubre la representación a nivel introductorio; el punto fijo se explica como alternativa, pero no se enseña el formato IEEE 754 bit a bit ni aritmética binaria avanzada.
   - Las imágenes y el sonido se presentan como ejemplos; no es un curso de formatos multimedia.
   - Los ejemplos usan enteros y flotantes de Python. Otros lenguajes usan tamaños fijos distintos y pueden desbordarse antes.
   - UTF-8 es una convención entre varias; no todos los sistemas, archivos antiguos o protocolos usan la misma codificación.
@@ -113,6 +117,16 @@ Una imagen sin comprimir se puede guardar como una cuadrícula de **píxeles**. 
 ```
 
 Por eso los formatos reales usan compresión. PNG comprime sin pérdida (los archivos se reducen y al descomprimir se recupera exactamente la imagen); JPEG comprime con pérdida (descarta información que el ojo humano nota menos) para lograr archivos mucho más pequeños. Ahí aparece una idea que se repetirá: **representar algo implica decidir qué se conserva y qué se sacrifica**.
+
+## Punto fijo: decimales sin exponente
+
+El punto flotante sacrifica precisión para cubrir rangos enormes. Cuando el rango es acotado y la precisión debe ser uniforme, se usa **punto fijo**: los bits se parten en una parte entera y una parte fraccionaria con un número fijo de bits para cada una. Por ejemplo, en un formato `Q8.8` con 16 bits, 8 bits son para la parte entera (con signo) y 8 para la fraccionaria; el valor real de un entero `N` almacenado es `N / 2^8 = N / 256`.
+
+- **Resolución:** el paso más pequeño representable es `2^-8 = 1/256 ≈ 0.0039`. Todos los valores son múltiplos exactos de ese paso.
+- **Rango:** con 8 bits enteros con signo, de -128 a 127.996; los valores muy grandes se desbordan y los muy pequeños se redondean a cero.
+- **Operaciones:** sumar y restar es sumar los enteros; multiplicar dos `Q8.8` exige desplazar el resultado 8 bits a la derecha para volver a la escala, y dividir desplaza a la izquierda. Cada operación puede perder bits y hay que decidir redondeo y saturación.
+
+El punto fijo es habitual en **DSP**, audio, control de motores y microcontroladores sin unidad de punto flotante: es predecible, rápido y no tiene sorpresas como `0.1 + 0.2 ≠ 0.3`. Su costo es que el programador debe vigilar el rango y la escala de cada variable. El punto flotante, en cambio, da un rango dinámico gigantesco con precisión relativa casi constante, a cambio de errores de redondeo variables y de un formato más complejo. Elegir entre ambos es un compromiso de ingeniería, no una cuestión de cuál es «mejor».
 
 ## Números decimales y redondeo
 

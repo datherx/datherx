@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Interacción humano-computadora, usabilidad, accesibilidad WCAG y medición de contraste
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo evaluar si una interfaz es usable y accesible, aplicar los principios de interacción humano-computadora, cumplir los criterios esenciales de WCAG 2.2 en un sitio estático y medir el contraste de color con una fórmula reproducible.
 prerrequisitos:
   - Haber leído HTTP y web estática
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:graficos-e-interaccion
   - relacionado_con:etica-licencias-y-profesion
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+  - relacionado_con:computacion-sostenible
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Human-Computer Interaction — https://csed.acm.org/human-computer-interaction/
   - W3C — «Web Content Accessibility Guidelines (WCAG) 2.2» — https://www.w3.org/TR/WCAG22/
@@ -54,7 +58,7 @@ limites:
   - La ficha cubre accesibilidad web y evaluación de interfaces de forma introductoria; no sustituye una auditoría de accesibilidad formal ni una certificación legal de conformidad.
   - Las pruebas automáticas y el cálculo de contraste detectan problemas objetivos, pero no reemplazan las pruebas con personas con discapacidad ni la revisión de usabilidad con personas reales.
   - Los ejemplos usan una página estática local con datos inventados; no se recopilan datos personales ni se publica nada.
-  - WCAG es un estándar técnico; las obligaciones legales varían por país y organización y requieren asesoría especializada cuando apliquen.
+  - WCAG es un estándar técnico; ADA, EN 301 549 y otras normas se mencionan como marcos, pero las obligaciones legales varían por país y organización y requieren asesoría especializada cuando apliquen.
 ---
 
 ## Objetivo de aprendizaje
@@ -225,6 +229,28 @@ Las herramientas automáticas como [WAVE](https://wave.webaim.org/), [axe](https
 5. **Personas:** si puedes, pide a alguien que use la página para una tarea real y observa dónde duda. Nada sustituye esa prueba, especialmente con personas con discapacidad.
 
 La práctica guiada está en [Práctica — accesibilidad web](practica-accesibilidad-web.html), donde construirás una página de inscripción a un taller y harás una auditoría con evidencia.
+
+## Marcos legales, tecnologías de apoyo y diseño inclusivo
+
+La accesibilidad no es solo buena práctica: en muchos contextos es obligación legal. Los marcos más citados:
+
+- **ADA (Estados Unidos, 1990):** prohíbe discriminación por discapacidad en lugares públicos y servicios; en la web se aplica especialmente a entidades gubernamentales y negocios abiertos al público. Las pautas técnicas se apoyan en WCAG.
+- **Sección 508 (EE. UU.):** exige accesibilidad en tecnología que compra el gobierno federal; referencia WCAG y otras normas.
+- **EN 301 549 (Unión Europea):** norma armonizada para contratación pública de TIC; incorpora WCAG 2.1/2.2 nivel AA y requisitos de hardware y documentos.
+- **WCAG (W3C):** estándar técnico internacional con cuatro principios —perceptible, operable, comprensible, robusto— y niveles A, AA y AAA. Las leyes suelen exigir AA.
+- **Otros países:** leyes de inclusión digital en Canadá (AODA en Ontario), Brasil (LBI), México (NOM y lineamientos de accesibilidad) y convenciones de la ONU sobre derechos de las personas con discapacidad.
+
+Las **tecnologías de apoyo** son herramientas que compensan barreras: lectores de pantalla (NVDA, JAWS, VoiceOver, TalkBack), ampliadores, líneas braille, conmutadores y control por voz, subtítulos y transcripciones, lectores de texto, tableros de comunicación aumentativa. Un sitio accesible no «hace funcionar» el lector por sí solo: le da información y estructura correctas (etiquetas, roles, orden de foco, texto alternativo, contraste).
+
+El **diseño inclusivo** y el **diseño universal** buscan que el mayor número de personas use un producto sin adaptaciones especiales. Sus principios clásicos (los 7 de Center for Universal Design) incluyen uso equitativo, flexibilidad, uso simple e intuitivo, información perceptible, tolerancia al error, bajo esfuerzo físico y tamaño y espacio apropiados. En la práctica se combina con **ajustes razonables** individuales y con la participación de personas con discapacidad en el diseño y las pruebas, no solo al final. [Diseño y evaluación de interacción](diseno-y-evaluacion-de-interaccion.html) desarrolla métodos de investigación y evaluación con usuarios.
+
+## Sostenibilidad, bienestar y rendición de cuentas
+
+La interacción también tiene costos ambientales y humanos. **Sostenibilidad:** cada página pesada, cada animación y cada modelo consumen energía en servidores y dispositivos; el diseño puede reducir peso (imágenes optimizadas, carga diferida, tipografías locales), favorecer equipos viejos y evitar obsolescencia por software. [Computación sostenible](computacion-sostenible.html) amplía el tema.
+
+**Bienestar digital:** las interfaces persuasivas pueden generar uso compulsivo (notificaciones infinitas, *scroll* infinito, recompensas variables, rachas que castigan pausas). El diseño ético incluye límites claros, opciones de desconexión, ausencia de patrones oscuros (suscripciones ocultas, confirmación engañosa) y respeto a la atención de las personas.
+
+**Cumplimiento y rendición de cuentas:** documentar la accesibilidad (declaración de accesibilidad, auditorías, método y fecha), tener un canal para reportar barreras, asignar responsables y medir resultados con personas reales. El incumplimiento puede traer reclamos legales, pero sobre todo excluye usuarios. Un equipo maduro publica lo que sabe que falta en lugar de declarar «100 % accesible» sin evidencia.
 
 ## Errores frecuentes
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Datos, aprendizaje supervisado, evaluación, sesgos, límites y IA generativa
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Qué es y qué no es la inteligencia artificial, cómo se entrena y evalúa un modelo sencillo de clasificación con datos inventados, por qué la exactitud puede engañar, cómo medir sesgos y límites y qué cuidados exige la IA generativa.
 prerrequisitos:
   - Haber leído Representación de datos, Colecciones básicas y Funciones y modularidad
@@ -28,6 +28,10 @@ relaciones:
   - relacionado_con:seguridad-en-sistemas
   - relacionado_con:bases-de-datos-relacionales
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:representacion-del-conocimiento-y-razonamiento
+  - relacionado_con:agentes-y-busqueda-en-ia
+  - relacionado_con:complejidad-computacional-p-np
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Artificial Intelligence — https://csed.acm.org/artificial-intelligence/
   - scikit-learn — «User Guide» — https://scikit-learn.org/stable/user_guide.html
@@ -41,7 +45,7 @@ fuentes:
   - Gebru et al. (2021) — «Datasheets for Datasets» — https://arxiv.org/abs/1803.09010
   - Python Software Foundation — «statistics — Mathematical statistics functions» — https://docs.python.org/es/3/library/statistics.html
 limites:
-  - La ficha es una introducción conceptual y práctica; no cubre redes profundas, procesamiento de lenguaje natural avanzado, visión por computadora ni matemáticas de optimización.
+  - La ficha es una introducción conceptual y práctica; las redes neuronales, el refuerzo y la regularización se explican de forma intuitiva, sin entrenar modelos profundos ni cubrir visión por computadora o procesamiento de lenguaje natural avanzado.
   - Los ejemplos usan datos inventados de sensores y se ejecutan con Python estándar; no se entrenan modelos con datos personales ni se usan servicios externos de IA.
   - La evaluación de riesgos de IA depende del contexto de uso y de marcos regulatorios aplicables; esta ficha no sustituye asesoría legal ni auditoría algorítmica.
   - La IA en DatherX Academia es opcional y nunca verifica afirmaciones; la responsabilidad de comprobar fuentes y decisiones sigue siendo humana.
@@ -216,6 +220,64 @@ Los modelos de lenguaje grandes generan texto prediciendo la siguiente pieza (to
 - **Autoría y responsabilidad:** si usas IA para escribir código o un texto, decláralo y asegúrate de poder explicar y sostener lo entregado.
 
 En esta misma Academia, la IA es **opcional**: un proveedor externo solo puede proponer un borrador en estado `propuesta` tras el consentimiento y nunca valida afirmaciones. El flujo está documentado en [Arquitectura](arquitectura.html). Es un ejemplo del principio: la IA puede ayudar a redactar o generar ideas, pero la verificación, la decisión y la responsabilidad son humanas.
+
+### Del modelo simple a las redes neuronales
+
+k-NN es fácil de entender, pero guarda todos los datos de entrenamiento y es lento para predecir. El **perceptrón** es el ladrillo de las **redes neuronales**: recibe varias entradas `x`, les asigna pesos `w`, suma un sesgo y aplica una función de activación (por ejemplo ReLU o sigmoide) para producir una salida. Una **red** apila capas: las de entrada reciben las características, las **ocultas** transforman la representación y la de salida da la predicción. Entrenar es ajustar los pesos para reducir una **función de pérdida** (error cuadrático, entropía cruzada) mediante **descenso de gradiente**: calcular cómo cambia la pérdida respecto a cada peso (retropropagación) y dar un paso pequeño en dirección contraria. En términos conceptuales: el modelo aprende combinaciones de características, no solo compara distancias.
+
+Las redes profundas han ganado en imágenes, voz y texto porque manejan millones de parámetros y datos, pero siguen teniendo los problemas de esta ficha: sobreajuste, sesgos, opacidad y sensibilidad a datos de mala calidad. Para problemas tabulares pequeños, modelos simples como k-NN, regresión logística o árboles suelen ser preferibles: se explican, se entrenan rápido y requieren menos datos.
+
+### Preparar datos: faltantes, codificación y limpieza
+
+Los datos del mundo real no vienen listos para un modelo:
+
+- **Valores faltantes:** se pueden eliminar (solo si son pocos y no sesgan la muestra) o **imputar** con la media, mediana, moda o un valor especial. La imputación con la media reduce la variabilidad y puede sesgar; siempre hay que documentar cuántos y por qué faltan (¿el sensor falló o el dato es desconocido?).
+- **Codificación de categóricos:** los modelos numéricos no entienden `"rojo"`; se usa **one-hot** (una columna 0/1 por categoría) o **etiquetas numéricas** (útil solo si hay orden real). Para texto se usan bolsas de palabras o incrustaciones (*embeddings*).
+- **Escalas:** normalizar a `[0,1]` o estandarizar restando la media y dividiendo por la desviación evita que una variable con números grandes domine distancias y optimización. Las estadísticas de normalización se calculan **solo** con el entrenamiento y se aplican a validación y prueba, para no filtrar información.
+- **Atípicos y ruido:** un valor 999 en un sensor puede ser un error; se detecta con reglas de dominio, rangos, boxplots o medianas. No se elimina a ciegas: un valor raro puede ser real e importante.
+- **Fuga de datos:** es el error más costoso. Ocurre cuando una característica del entrenamiento no estará disponible en el momento de predecir (por ejemplo, incluir «fue hospitalizado» para predecir «va a enfermar») o cuando se normaliza con todos los datos antes de dividir. Cualquier transformación debe aprenderla el entrenamiento y replicarla en producción.
+
+La **limpieza** (deduplicar, corregir formatos, unificar unidades, revisar etiquetas contradictorias) suele llevar más tiempo que elegir el algoritmo. Un modelo sofisticado entrenado con etiquetas ruidosas aprende ruido.
+
+### Regularización y generalización
+
+La **regularización** combate el sobreajuste penalizando la complejidad del modelo:
+
+- **L2 (Ridge):** añade a la pérdida una penalización proporcional al cuadrado de los pesos; los encoge hacia cero y suaviza la solución.
+- **L1 (Lasso):** penaliza el valor absoluto; puede llevar pesos a cero y seleccionar características.
+- **Early stopping:** detener el entrenamiento cuando la pérdida de validación deja de mejorar, antes de que el modelo empiece a memorizar.
+- **Dropout:** en redes, apagar aleatoriamente un porcentaje de neuronas durante cada paso de entrenamiento para que la red no dependa de una sola; al predecir se usan todas.
+- **Aumento de datos (*data augmentation*):** generar variaciones etiquetadas (rotaciones de imágenes, ruido leve en sensores) para ampliar el conjunto efectivo.
+- **Más datos o un modelo más simple:** en muchas ocasiones es la mejor regularización.
+
+La validación cruzada y una curva de aprendizaje (rendimiento en entrenamiento frente a validación según el tamaño de los datos) ayudan a distinguir sobreajuste de subajuste. Un modelo sobreajustado tiene buen entrenamiento y mala validación; un modelo subajustado tiene ambos malos.
+
+### Aprendizaje por refuerzo
+
+En el **aprendizaje por refuerzo (RL)** no hay etiquetas para cada ejemplo: un **agente** interactúa con un **entorno**, observa un **estado**, elige una **acción** y recibe una **recompensa**; el objetivo es aprender una **política** que maximice la recompensa acumulada a largo plazo. Elementos clave:
+
+- **Estado, acción, recompensa, política, valor.** El **valor** de un estado (o de un par estado-acción) estima la recompensa futura esperada; la política dice qué acción tomar.
+- **Exploración frente a explotación:** el agente debe probar acciones nuevas para descubrir si son mejores, aunque a corto plazo den menos recompensa. Estrategias como ε-greedy eligen la mejor acción con probabilidad `1-ε` y una acción aleatoria con `ε`.
+- **Q-learning (intuición):** una tabla `Q(s, a)` estima el valor de cada acción en cada estado; tras cada paso se actualiza acercándose a `recompensa + γ · máximo Q(siguiente, ·)`, donde `γ` descuenta recompensas lejanas. En problemas grandes la tabla se sustituye por una red neuronal (deep RL).
+- **Ejemplo:** un robot en una cuadrícula busca una meta; recibe -1 por paso y +10 al llegar. Sin exploración se queda en el primer camino corto encontrado; con recompensas mal diseñadas puede aprender a evitar la meta o a explotar un truco del entorno (recompensa mal especificada).
+
+El RL funciona cuando hay simulación o muchos intentos (juegos, robótica simulada, control), pero es costoso en datos reales, inestable y difícil de auditar. El **problema de la alineación de recompensas** (el agente optimiza la señal, no lo que queríamos) es un tema ético central.
+
+### No existe el algoritmo gratis: *no free lunch*
+
+El teorema **no free lunch** («no hay almuerzo gratis») dice que, promediado sobre todos los problemas posibles de un cierto tamaño, ningún algoritmo de aprendizaje o búsqueda supera a otro: lo que gana en un conjunto de problemas lo pierde en el complemento. La consecuencia práctica no es «todo da igual», sino que **las suposiciones importan**: un algoritmo brilla cuando sus sesgos inductivos (suavidad, localidad, invariancia a traslaciones) coinciden con la estructura del problema real. Por eso probar varios modelos, entender el dominio y validar con datos propios es más útil que buscar el algoritmo universal.
+
+## De los datos a una aplicación concreta
+
+Para el KU de aplicaciones y sociedad, un modelo debe formularse como **aplicación concreta** y evaluarse, no quedarse en el ejemplo de laboratorio. Supongamos un asistente de riego para una escuela:
+
+1. **Formular:** usuarios (encargados del huerto), tarea (decidir si regar hoy), entradas (humedad y luz medidas por sensores), salida (regar o esperar), contexto (riego manual, sin internet). Se definen requisitos: no vaciar el tanque, avisar cuando el sensor falla.
+2. **Preparar y limpiar:** revisar calibración de sensores, descartar lecturas imposibles, rellenar huecos de forma explícita y separar un conjunto de prueba de días distintos a los de entrenamiento para no evaluar con el mismo clima.
+3. **Evaluar:** además de exactitud, se miden falsos negativos (plantas sin riego) y falsos positivos (desperdicio de agua), el rendimiento por tipo de planta y el comportamiento cuando las lecturas faltan. Se compara contra una regla simple (por ejemplo, regar si la humedad cae bajo 30 %) y contra el criterio de las personas.
+4. **Desplegar con límites:** mostrar la recomendación y el motivo, permitir que la persona decida, registrar los resultados reales para revisar el modelo y definir qué hacer si el sensor se desconecta (seguir una regla segura). La persona conserva la autonomía y puede ignorar o corregir el sistema.
+5. **Monitorear:** revisar métricas por mes, drift de sensores y quejas; actualizar solo con evidencia.
+
+Este formato conecta con la **confianza calibrada**: un modelo que dice «80 % de probabilidad» debe acertar aproximadamente en 8 de cada 10 casos con esa confianza; si no está calibrado, conviene recortar la confianza o no mostrar porcentajes. La **explicabilidad** (mostrar qué características pesaron) ayuda a que las personas detecten errores, pero no vuelve automática a una decisión justa. La **limpieza de datos** y la **documentación** (model card y datasheet) son parte de la aplicación, no un trámite.
 
 ## Errores frecuentes
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Direcciones, punteros, memoria estática, pila, heap y errores comunes
 nivel: intermedio
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.
 prerrequisitos:
   - Entender qué es un byte y cómo se numeran las direcciones
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:tablas-hash
   - relacionado_con:paradigmas-de-programacion
   - relacionado_con:proyecto-nivel-2
+  - relacionado_con:seguridad-en-sistemas
+  - relacionado_con:lenguajes-y-compilacion
+  - relacionado_con:sistemas-operativos-procesos
+
 fuentes:
   - Matthews, Newhall y Webb — Dive into Systems, «C’s Pointer Variables» — https://diveintosystems.org/book/C2-C_depth/pointers.html
   - Matthews, Newhall y Webb — Dive into Systems, «Dynamic Memory Allocation» — https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html
@@ -37,7 +41,7 @@ fuentes:
 limites:
   - Es una introducción; no cubre todos los detalles de gestión de memoria de un sistema operativo ni la implementación de malloc en una libc concreta.
   - Los ejemplos se compilan y ejecutan en una VM o contenedor de práctica con GCC o Clang; no se prueba con todos los compiladores ni arquitecturas.
-  - No se estudian estructuras enlazadas completas, funciones de orden superior en C, hilos ni punteros a funciones.
+  - No se estudian estructuras enlazadas completas, hilos ni punteros a funciones en profundidad; las secciones de memoria y las abstracciones de control se explican conceptualmente.
   - Los errores de memoria en C son comportamiento indefinido: el programa puede fallar, imprimir basura o “parecer” funcionar. Las herramientas ayudan, pero no sustituyen pruebas ni revisión.
 ---
 
@@ -214,6 +218,31 @@ Es más lenta que ejecutar directamente, pero útil cuando el sanitizador no est
 | Copiar texto sin límite | Desbordas el arreglo de destino | Usa funciones con límite o valida tamaños; no confíes en datos externos |
 
 Estos errores son **comportamiento indefinido**: el estándar de C no garantiza qué hará el programa. Puede fallar con «segmentation fault», imprimir basura o funcionar aparentemente bien en tu máquina y fallar en otra. Por eso se combinan diseño cuidadoso, advertencias, pruebas con sanitizadores y revisión.
+
+## Secciones de memoria y abstracciones de control
+
+Un ejecutable en Linux organiza la memoria de un proceso en regiones con propósitos distintos:
+
+| Región | Qué guarda | Cuándo se reserva |
+|---|---|---|
+| Texto (`.text`) | Instrucciones del programa | Al cargar el ejecutable; solo lectura y ejecución |
+| Datos inicializados (`.data`) | Variables globales y `static` con valor inicial distinto de cero | Al cargar el ejecutable |
+| Datos sin inicializar (`.bss`) | Variables globales y `static` que empiezan en cero | Al cargar; el sistema la pone en cero |
+| Montículo (*heap*) | Memoria dinámica (`malloc`, `new`) | Durante la ejecución, crece hacia direcciones altas |
+| Pila (*stack*) | Marcos de función: parámetros, variables locales, dirección de retorno | Al llamar y salir de funciones, crece hacia direcciones bajas |
+
+Las variables **globales** y las `static` viven toda la ejecución del programa, por eso conservan su valor entre llamadas; las locales viven en la pila y desaparecen al volver. Un puntero a una local que ya salió de la función queda **colgado** (*dangling*), aunque la memoria aún contenga el valor viejo. Las variables `static` locales son la excepción: se guardan en `.data`/`.bss` y conservan estado entre llamadas (útil para contadores, pero también una fuente de acoplamiento oculto).
+
+### Cómo se ejecutan las abstracciones de control
+
+Las estructuras de control de alto nivel se apoyan en la pila y en saltos:
+
+- **Llamadas a función:** quien llama empuja los argumentos y la dirección de retorno; la función reserva su marco, guarda registros que debe preservar y al terminar restaura la pila y salta de vuelta. El **convenio de llamadas** (por ejemplo System V AMD64) decide qué registros se usan para argumentos y resultado.
+- **Recursión:** no hay magia; cada llamada crea un marco nuevo. Una recursión sin caso base o demasiado profunda agota la pila (*stack overflow*), que en C es un fallo en tiempo de ejecución.
+- **Objetos y cierres:** un objeto en C++ suele ser una estructura en memoria con un puntero a su tabla de métodos virtuales (*vtable*) para el despacho dinámico; un cierre (*closure*) en Python o JavaScript guarda la función junto con las variables capturadas en el montículo. Así, la «abstracción» se convierte en datos y código que el procesador puede ejecutar.
+- **Manejo de excepciones:** lenguajes como C++ o Java usan tablas de desenrollado que indican qué limpiar al salir de una función por una excepción; en C no hay excepciones nativas y se usan códigos de error o `setjmp`/`longjmp` con cuidado.
+
+Entender este mapa ayuda a diagnosticar segmentation faults, fugas, corrupción de la pila y por qué una variable local devuelta por referencia «funciona a veces». [Lenguajes y compilación](lenguajes-y-compilacion.html) conecta esto con el código generado y [Seguridad en sistemas](seguridad-en-sistemas.html) con los ataques que abusan de estas regiones.
 
 ## Errores frecuentes al aprender punteros
 

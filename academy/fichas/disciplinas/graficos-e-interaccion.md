@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Gráficos 2D, SVG, canvas, animación con requestAnimationFrame, interacción y rendimiento
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo distinguir imágenes raster de vectores, elegir entre canvas, SVG y WebGL, animar con requestAnimationFrame y tiempo delta, capturar interacción con puntero y teclado, y mantener el rendimiento y la accesibilidad de una animación web.
 prerrequisitos:
   - Haber leído Representación de datos y HTTP y web estática
@@ -24,6 +24,10 @@ relaciones:
   - prerrequisito:http-y-web-estatica
   - relacionado_con:hci-y-accesibilidad
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Graphics and Interactive Techniques — https://csed.acm.org/graphics-and-interactive-techniques/
   - MDN Web Docs — «Canvas API» — https://developer.mozilla.org/es/docs/Web/API/Canvas_API
@@ -39,7 +43,7 @@ fuentes:
   - MDN Web Docs — «CSS colors» — https://developer.mozilla.org/es/docs/Web/CSS/CSS_colors
   - MDN Web Docs — «prefers-reduced-motion» — https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
 limites:
-  - La ficha es una introducción a gráficos 2D y animación web; no cubre motores de videojuegos, gráficos 3D avanzados, shaders ni animación profesional.
+  - La ficha es una introducción a gráficos 2D y animación web; la visión humana, los formatos de imagen y el muestreo se presentan conceptualmente, sin motores de videojuegos, gráficos 3D avanzados ni shaders.
   - Los ejemplos usan canvas y SVG en una página local con datos inventados; no se emplean bibliotecas externas ni recursos de terceros.
   - El rendimiento depende del dispositivo y del navegador; las recomendaciones son cualitativas y deben medirse con herramientas de desarrollo.
   - La accesibilidad de animaciones y controles se complementa con [HCI y accesibilidad](hci-y-accesibilidad.html); una animación vistosa no justifica contenido inaccesible.
@@ -56,6 +60,37 @@ Una imagen **raster** (o mapa de bits) es una rejilla de píxeles: cada píxel g
 Una imagen **vector** describe formas geométricas (trazos, curvas, rellenos) con coordenadas y atributos. Un logotipo, un icono o un diagrama son buenos candidatos. Se escala sin perder definición y suele ocupar menos en gráficos simples; en cambio, no sirve para fotografías complejas. En la web, el formato vectorial estándar es **SVG**.
 
 El **color** en pantalla suele expresarse en RGB (rojo, verde, azul) con canales de 0 a 255, o en HSL (tono, saturación, luminosidad). En CSS puedes usar `#c9a227`, `rgb(201 162 39)`, `hsl(46 73% 47%)` o `oklch(...)`. Al elegir colores para una interfaz, recuerda [HCI y accesibilidad](hci-y-accesibilidad.html): el contraste y no depender solo del color son requisitos, no adornos. Para animaciones con transparencia, recuerda que componer muchas capas translúcidas cuesta más que dibujar colores opacos.
+
+## Visión humana, dispositivos y formatos de imagen
+
+La gráfica por computadora empieza por saber cómo percibimos. El ojo humano tiene tres tipos de conos sensibles a longitudes de onda largas, medias y cortas; de ahí nacen los modelos **RGB** (luces aditivas, pantallas) y **CMY/K** (tintas sustractivas, impresión). La percepción del brillo es no lineal: por eso las imágenes se guardan con **corrección gamma** y los espacios perceptuales como CIELAB buscan que distancias numéricas correspondan a diferencias percibidas. El **contraste** entre texto y fondo y la **paleta** segura no son capricho estético: afectan lectura y accesibilidad (ver [HCI y accesibilidad](hci-y-accesibilidad.html)).
+
+### Dispositivos de salida
+
+- **Pantallas:** LCD, OLED y e-ink difieren en contraste, consumo, ángulo de visión y tiempo de respuesta. La resolución se mide en píxeles (o *ppi* en impresión); la tasa de refresco en hercios; el espacio de color puede ser sRGB, Display P3 o HDR de mayor rango dinámico. El sistema operativo aplica escalado (por ejemplo, 1×, 1.5×, 2×) para que los elementos se vean del mismo tamaño físico.
+- **Impresoras:** usan tintas sustractivas CMYK, con gama más estrecha que la pantalla; por eso un color vivo en pantalla puede imprimirse apagado. Resolución en puntos por pulgada (*dpi*), tramado (*halftoning*) para simular tonos con puntos y perfiles ICC para gestionar color.
+- **Realidad virtual y aumentada:** dos pantallas o proyecciones por ojo, seguimiento de cabeza y manos, y requisitos estrictos de latencia (< 20 ms) y tasa de refresco (72–120 Hz) para evitar mareo. La percepción de profundidad usa estéreo, paralaje de movimiento, oclusión y sombras.
+
+### Muestreo, cuantización y compresión
+
+Una imagen digital discreta se obtiene **muestreando** una escena continua en una rejilla y **cuantizando** el color a un número finito de niveles. El **aliasing** aparece cuando la rejilla es demasiado gruesa para el detalle (bordes escalonados, patrones que se ven como ruido); se reduce con **supersampling** (tomar varias muestras por píxel y promediar), filtros o *mipmaps* en texturas 3D.
+
+Los **formatos** equilibran calidad, tamaño, transparencia y soporte:
+
+| Formato | Tipo | Transparencia | Uso típico |
+|---|---|---|---|
+| PNG | Sin pérdida, compresión deflate | Sí (canal alfa) | Logotipos, capturas, gráficos con texto |
+| JPEG | Con pérdida (DCT), sin alfa | No | Fotografías; evita bordes duros y texto |
+| WebP | Con y sin pérdida, alfa | Sí | Web moderno: buena relación peso/calidad |
+| AVIF / HEIF | Con pérdida, códecs modernos (AV1/HEVC) | Sí | Web y móvil; mejor compresión, decodificación más costosa |
+| SVG | Vectorial (XML) | Sí | Iconos, diagramas; escala sin pixeles |
+| GIF | Paleta 256 colores, animación | Transparencia binaria | Stickers y animaciones simples; peso ineficiente |
+
+Elegir formato es un compromiso: un logotipo como JPEG se ve borroso; una fotografía como PNG pesa demasiado. Los formatos con pérdida descartan información que el ojo nota poco (frecuencias altas), pero recomprimir muchas veces degrada. Guardar originales y generar versiones optimizadas para la web es la práctica habitual.
+
+### Usos y riesgos
+
+Las imágenes y visualizaciones permiten comunicar datos, diagnosticar (imagen médica), diseñar, entrenar modelos y entretener. También plantean riesgos: **manipulación** y *deepfakes* que erosionan la confianza; **privacidad** (fotos con metadatos EXIF de ubicación, capturas que revelan datos, reconocimiento facial); **sesgo** en visión por computadora; **derechos de autor** de imágenes usadas para entrenar o ilustrar; y **accesibilidad** cuando la información solo existe en una imagen sin texto alternativo. La visualización responsable incluye etiquetas claras, escalas honestas, alternativa textual y consentimiento para imágenes de personas.
 
 ## Canvas, SVG y WebGL: cuándo usar cada uno
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Funciones, parámetros, retorno, ámbito y módulos
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-28
+fecha_revision: 2026-12-30
 resumen: Cómo nombrar y encapsular partes de un programa con funciones, distinguir print de return, entender el ámbito de las variables y separar código en módulos.
 prerrequisitos:
   - Haber escrito programas con variables, condicionales y ciclos
@@ -21,6 +21,9 @@ relaciones:
   - prerrequisito:control-de-flujo
   - parte_de:informatica-mapa
   - amplia:primer-programa-python
+  - relacionado_con:depuracion-y-herramientas-de-desarrollo
+  - relacionado_con:pruebas-de-software
+
 fuentes:
   - Python Software Foundation — «Más herramientas para controlar el flujo: Definir funciones» — https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions
   - Python Software Foundation — «Módulos» — https://docs.python.org/es/3/tutorial/modules.html
@@ -28,7 +31,7 @@ fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — https://csed.acm.org/software-development-fundamentals/
 limites:
   - Cubre funciones básicas, parámetros con valor por defecto, ámbito local y módulos sencillos.
-  - No cubre cierres, decoradores, recursión, clases, paquetes instalables ni pruebas automáticas avanzadas.
+  - No cubre cierres, decoradores, recursión, clases ni paquetes instalables; las bibliotecas, las APIs y la depuración se introducen y se amplían en Depuración y herramientas de desarrollo.
   - Los conceptos de diseño de software se retoman en el Nivel 4; aquí el foco es la mecánica y el buen nombre.
   - Los ejemplos usan Python; otros lenguajes tienen reglas de ámbito y paso de parámetros distintas.
 ---
@@ -142,6 +145,40 @@ Guarda ambos archivos en la misma carpeta y ejecuta `python3 main.py` desde esa 
 
 También puedes usar `import utilidades` y llamar `utilidades.precio_con_iva(100)`. La versión con `from ... import ...` es cómoda para programas pequeños; con módulos grandes conviene ver de dónde viene cada nombre.
 
+## Bibliotecas, APIs y depuración
+
+Una **biblioteca** es código que otra persona escribió y que puedes reutilizar: la biblioteca estándar de Python trae `math`, `random`, `json`, `datetime`, `pathlib`, `collections` y muchas más. Una **API** (*Application Programming Interface*) es el contrato que una biblioteca o servicio expone: nombres de funciones, parámetros, tipos, valores de retorno, errores y garantías. Usar una biblioteca sin leer su contrato es como llamar a una función sin saber qué recibe.
+
+```python
+import math
+from collections import Counter
+from pathlib import Path
+
+print(math.gcd(48, 18))          # 6
+print(math.sqrt(2))              # 1.4142135623730951
+print(Counter("banana").most_common(2))  # [('a', 3), ('n', 2)]
+print(Path("notas.txt").suffix)  # .txt (no lee el archivo)
+```
+
+Buenas prácticas al usar bibliotecas y APIs:
+
+- **Lee la documentación de la versión que tienes instalada** (`help(funcion)`, `pydoc`, documentación oficial). Las firmas cambian entre versiones mayores.
+- **Aísla dependencias externas.** Para paquetes de terceros se usa un entorno virtual (`python3 -m venv .venv`, activarlo e instalar con `pip install`); así no mezclas versiones entre proyectos. Un archivo `requirements.txt` o `pyproject.toml` fija lo necesario para reproducir el entorno.
+- **Maneja los errores de la API.** Una función puede lanzar excepciones (`FileNotFoundError`, `ValueError`, `TimeoutError`) o devolver `None`; documenta y prueba esos casos, no solo el camino feliz.
+- **Revisa licencias y mantenimiento** antes de añadir una dependencia: quién la mantiene, cada cuánto se actualiza, qué licencia tiene y si de verdad ahorra más trabajo del que cuesta.
+- **No reinventes lo básico ni lo inseguro:** usa `json` en vez de parsear a mano, `secrets` en vez de `random` para contraseñas, `sqlite3` con parámetros en vez de concatenar SQL.
+
+### Depurar cuando algo falla
+
+Un **error** no se corrige adivinando. El método básico: reproducir el fallo, aislar la función o línea, formular una hipótesis, probarla y corregir la causa. Herramientas mínimas:
+
+- **Mensaje de error y traceback:** léelo de abajo hacia arriba; la última línea dice el tipo de error y la anterior señala el archivo y la línea. Un `NameError` suele ser un nombre mal escrito; un `TypeError`, un argumento con tipo inesperado; un `IndexError`, un índice fuera de rango.
+- **Impresiones y aserciones:** `print(valor, type(valor))` en el lugar sospechoso o `assert condicion` para invariantes internas. Para validar datos externos usa `if` y excepciones, no `assert` (se desactiva con `python -O`).
+- **Depurador `pdb`:** ejecuta `python3 -m pdb programa.py` o inserta `breakpoint()`; con `n` avanzas, `s` entras a una función, `p expr` inspeccionas una variable, `w` ves la pila y `c` continúas. [Depuración y herramientas de desarrollo](depuracion-y-herramientas-de-desarrollo.html) enseña el flujo completo con `pdb`, `gdb`, IDE y linters.
+- **Pruebas pequeñas:** convierte el caso que falla en una prueba automática (`assert`) para que no vuelva a romperse. [Pruebas de software](pruebas-de-software.html) explica cómo organizarlas.
+
+Un ejemplo típico: `promedio([])` lanza `ZeroDivisionError` porque `len([])` es 0. El traceback señala la línea de la división; reproduce con una lista vacía, decide si el contrato debe devolver `None` o lanzar `ValueError`, corrígelo y añade una prueba con lista vacía. Ese ciclo —reproducir, entender, corregir, blindar— es más valioso que memorizar excepciones.
+
 ## Cómo diseñar funciones
 
 - **Una sola responsabilidad:** si el nombre dice «y» («leer y validar y guardar»), probablemente sean varias funciones.
@@ -182,6 +219,8 @@ También puedes usar `import utilidades` y llamar `utilidades.precio_con_iva(100
    resultado_b = b * 9 / 5 + 32
    ```
    Debe devolver los valores `50.0` y `-40.0` para 10 y -40 sin depender de variables globales.
+5. Escribe una función que use `math.gcd` y otra que use `Counter` de `collections`; explica qué contrato esperas de cada biblioteca y qué pasa si la entrada está vacía.
+6. Provoca un `IndexError` en un programa pequeño, lee el traceback, localiza la línea y corrígelo con una validación. ¿Por qué no conviene usar `assert` para validar datos de usuario?
 
 ## Preguntas para seguir explorando
 

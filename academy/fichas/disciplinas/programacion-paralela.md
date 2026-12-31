@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Dependencias, DAG de tareas, modelos de paralelismo, consistencia y tolerancia a fallos
 nivel: intermedio
 estado: verificado
-fecha_revision: 2026-12-29
+fecha_revision: 2026-12-30
 resumen: Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.
 prerrequisitos:
   - Haber leído Concurrencia y paralelismo
@@ -24,16 +24,20 @@ relaciones:
   - relacionado_con:practica-paralelismo-con-hilos
   - relacionado_con:fiabilidad-y-tolerancia-a-fallos
   - parte_de:informatica-mapa
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:arquitectura-de-computadoras
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+
 fuentes:
   - MIT OpenCourseWare — «6.172 Performance Engineering of Software Systems» — https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/
   - Carnegie Mellon University — «15-418 Parallel Computer Architecture and Programming» — https://www.cs.cmu.edu/~418/
   - Lawrence Livermore National Laboratory — «OpenMP Tutorials» — https://hpc-tutorials.llnl.gov/openmp/
   - Python Software Foundation — «threading — Thread-based parallelism» — https://docs.python.org/es/3/library/threading.html
 limites:
-  - Es una introducción conceptual; no enseña a programar con MPI, CUDA ni OpenMP en profundidad.
+  - Es una introducción conceptual; no enseña a programar con MPI, CUDA ni OpenMP en profundidad, aunque muestra cómo se piensan RPC, map/reduce y la ejecución en GPU o clúster.
   - No cubre modelos formales de consistencia débil ni algoritmos de consenso en detalle.
   - Las leyes de Amdahl y Gustafson se explican como intuición, sin desarrollos algebraicos.
-  - No trata rendimiento energético ni sistemas distribuidos a escala industrial.
+  - El rendimiento energético se toca en Rendimiento y evaluación de sistemas y Computación sostenible; los sistemas distribuidos a escala industrial se amplían en Computación distribuida y nube.
 ---
 
 ## Por qué cuesta paralelizar
@@ -72,6 +76,34 @@ Tampoco la consistencia entre réplicas es automática. Si un cliente escribe en
 El **speedup** es el tiempo secuencial dividido por el tiempo paralelo; la **eficiencia** divide el speedup entre el número de procesadores. La **ley de Amdahl** recuerda que si una fracción del trabajo es inevitablemente secuencial, el speedup máximo está acotado por ella. La **ley de Gustafson** matiza: en problemas grandes, el trabajo paralelo crece con el tamaño y el límite se relaja.
 
 Además del speedup importan la latencia, el uso de memoria, el consumo energético y el costo de comunicación. Un programa que escala bien en 4 núcleos puede empeorar en 32 por contención o por datos que no caben en caché. Medir antes y después, con cargas realistas, es parte del oficio.
+
+## Heterogeneidad, memoria y coordinación fina
+
+En un sistema real los participantes no son idénticos: núcleos de distinta velocidad, aceleradores, nodos con más o menos memoria, redes con latencias variadas. La **heterogeneidad** obliga a repartir el trabajo según capacidad y a prever que la tarea más lenta determine el tiempo total (**straggler**). Estrategias: dividir en más tareas pequeñas, robar trabajo (*work stealing*), replicar tareas lentas o usar colas dinámicas en lugar de asignación fija.
+
+La **coherencia de memoria** es más débil de lo que suele suponerse. En un programa con varios hilos, cada CPU puede reordenar o almacenar en búfer sus escrituras; sin barreras o invalidaciones, un hilo puede ver valores viejos aunque otro ya los escribió. Los modelos de memoria (secuencial consistente, TSO, relajado) definen qué reordenamientos se permiten; las operaciones atómicas con orden (`acquire`/`release`, `seq_cst`) establecen las garantías mínimas. En sistemas distribuidos de **almacenes de datos** (bases replicadas, cachés, almacenes clave-valor) la coherencia de caché y la consistencia de réplicas se vuelven un problema de protocolo: quién puede leer, qué versión ve cada cliente y cómo se resuelven escrituras concurrentes.
+
+### Coordinación: sondeo, reintentos y flujos reactivos
+
+- **Sondeo (*polling*) frente a notificación:** preguntar cada cierto tiempo si hay trabajo es simple pero gasta CPU y añade latencia; las colas con bloqueo o notificación despiertan al consumidor cuando hay datos. En redes y sistemas distribuidos se combina: sondeos con espera creciente.
+- **Reintentos con retroceso exponencial y jitter:** si una operación falla por congestión o fallo transitorio, reintentar de inmediato empeora el problema. Se espera un tiempo que crece exponencialmente (1 s, 2 s, 4 s…) con un componente aleatorio para que muchos clientes no reintenten a la vez. Los reintentos deben ser **idempotentes** o acompañarse de claves de deduplicación; si no, una transferencia bancaria puede ejecutarse dos veces. Hay que fijar un máximo de intentos y distinguir errores transitorios de permanentes.
+- **Circuit breaker y timeouts:** si un servicio dependiente no responde, cortar las llamadas durante un tiempo evita agotar hilos y propagar la caída. Todo llamado de red necesita timeout; esperar indefinidamente es un interbloqueo disfrazado.
+- **Construcciones reactivas:** futuros, promesas, `async`/`await`, flujos observables y actores permiten expresar dependencias sin bloquear hilos. Un flujo reactivo con contrapresión (*backpressure*) regula la velocidad del productor según el consumidor; sin ella, un productor rápido desborda la memoria del consumidor lento. Los actores y las colas de mensajes acotan la concurrencia por diseño.
+
+### Map/reduce, RPC y aceleradores
+
+- **Map/reduce:** el modelo divide el problema en dos fases. *Map* procesa cada elemento y emite pares clave-valor; *Reduce* agrupa por clave y combina los valores. El sistema se encarga de particionar, ordenar, distribuir y tolerar fallos de tareas. Ejemplos: contar palabras por documento, calcular promedios por categoría, construir índices invertidos. No todo problema encaja: los algoritmos iterativos (aprendizaje automático, grafos) se benefician de otros modelos (BSP, grafos, memoria compartida distribuida). [Computación distribuida y nube](computacion-distribuida-y-nube.html) describe su implementación y límites.
+- **RPC (*Remote Procedure Call*):** permite invocar una función en otra máquina como si fuera local. gRPC y JSON-RPC usan HTTP/2 o conexiones propias y serializan con Protocol Buffers o JSON. Detrás de la apariencia local hay latencia, fallos parciales, duplicados y versiones de interfaz: un RPC puede fallar después de ejecutarse en el servidor sin que el cliente reciba la respuesta. Por eso los contratos llevan ID de solicitud, timeouts, reintentos idempotentes y compatibilidad hacia atrás.
+- **GPU, SIMD y clústeres:** SIMD y las GPU aplican la misma operación a muchos datos en paralelo (procesamiento de imágenes, álgebra lineal, entrenamiento de modelos); un clúster combina nodos completos comunicados por red con MPI, almacenamiento compartido o colas de trabajo. La nube ofrece clústeres y aceleradores bajo demanda, con el costo de transferir datos y de coordinarlos. Elegir el acelerador depende de la regularidad del paralelismo, la memoria disponible y la latencia de comunicación.
+
+### Evaluación formal: seguridad y progreso
+
+Además del speedup, en sistemas concurrentes se razona sobre dos propiedades:
+
+- **Seguridad (*safety*):** «nunca ocurre algo malo». Ejemplos: nunca hay dos hilos a la vez en la sección crítica; el saldo nunca queda negativo; nunca se lee una versión parcialmente escrita. Las invariantes y los candados se diseñan para garantizarla.
+- **Progreso (*liveness*):** «tarde o temprano ocurre algo bueno». Ejemplos: toda petición eventualmente recibe respuesta; un hilo que espera el candado finalmente lo obtiene (sin inanición); el sistema no se queda bloqueado. Los interbloqueos violan el progreso; los bloqueos con justicia (*fairness*) evitan que un hilo espere para siempre.
+
+Un sistema puede cumplir una y violar la otra: un programa que no entra nunca a la sección crítica es seguro pero no progresa; uno que entra siempre sin candado es progreso pero inseguro. **Lógica temporal** (LTL, CTL) formaliza estas propiedades con operadores como `G` (siempre), `F` (algún día) y `X` (siguiente) para verificar diseños; los system builders desarrollan además un **método de diseño** explícito (requisitos, invariantes, modelo de fallos, elección de mecanismos, verificación y medición) que luego conecta con [Fiabilidad y tolerancia a fallos](fiabilidad-y-tolerancia-a-fallos.html).
 
 ## Conexión con otras fichas
 

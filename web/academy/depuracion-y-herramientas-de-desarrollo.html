@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad — DatherX Academia</title>
+<meta name="description" content="Cómo se rastrea un error de forma metódica, cómo usar un depurador con puntos de interrupción y pila de llamadas, qué diferencias hay entre IDE y terminal, cómo se integra una biblioteca o API externa y qué herramientas de calidad (linter, formateador, pruebas, perfilador) conviene conocer.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/depuracion-y-herramientas-de-desarrollo.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/depuracion-y-herramientas-de-desarrollo.html">
+<meta property="og:title" content="Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad — DatherX Academia">
+<meta property="og:description" content="Cómo se rastrea un error de forma metódica, cómo usar un depurador con puntos de interrupción y pila de llamadas, qué diferencias hay entre IDE y terminal, cómo se integra una biblioteca o API externa y qué herramientas de calidad (linter, formateador, pruebas, perfilador) conviene conocer.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad — DatherX Academia">
+<meta name="twitter:description" content="Cómo se rastrea un error de forma metódica, cómo usar un depurador con puntos de interrupción y pila de llamadas, qué diferencias hay entre IDE y terminal, cómo se integra una biblioteca o API externa y qué herramientas de calidad (linter, formateador, pruebas, perfilador) conviene conocer.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Proceso de depuración, depuradores (pdb/gdb), IDE, bibliotecas y APIs, gestores de paquetes, linters y perfiladores</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</h1>
+    <p class="entrada">Cómo se rastrea un error de forma metódica, cómo usar un depurador con puntos de interrupción y pila de llamadas, qué diferencias hay entre IDE y terminal, cómo se integra una biblioteca o API externa y qué herramientas de calidad (linter, formateador, pruebas, perfilador) conviene conocer.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Proceso de depuración, depuradores (pdb/gdb), IDE, bibliotecas y APIs, gestores de paquetes, linters y perfiladores</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 10 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/depuracion-y-herramientas-de-desarrollo.md" rel="noopener noreferrer">academy/fichas/disciplinas/depuracion-y-herramientas-de-desarrollo.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/depuracion-y-herramientas-de-desarrollo.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-es-depurar">Qué es depurar</a></li><li><a href="#instrumentos-basicos-impresiones-aserciones-y-registro">Instrumentos básicos: impresiones, aserciones y registro</a></li><li><a href="#el-depurador-paso-a-paso">El depurador paso a paso</a></li><li><a href="#ide-frente-a-terminal">IDE frente a terminal</a></li><li><a href="#bibliotecas-apis-y-gestores-de-paquetes">Bibliotecas, APIs y gestores de paquetes</a></li><li><a href="#calidad-continua-linters-tipos-pruebas-y-perfiles">Calidad continua: linters, tipos, pruebas y perfiles</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-es-depurar">Qué es depurar</h2>
+<p><strong>Depurar</strong> (<em>debugging</em>) es el proceso de encontrar y corregir la causa de un comportamiento incorrecto. Un <strong>bug</strong> no es solo un error de sintaxis: puede ser un cálculo equivocado, un caso límite no previsto, una condición de carrera, un error de integración o una suposición falsa sobre los datos. El objetivo no es «hacer que pase la prueba», sino entender por qué falla y evitarlo en el futuro.</p>
+<p>Un método práctico:</p>
+<ol>
+<li><strong>Reproducir</strong> el fallo de forma fiable, con el menor ejemplo posible. Si no puedes reproducirlo, no puedes saber si lo arreglaste.</li>
+<li><strong>Aislar</strong> dónde ocurre: qué entrada, qué función, qué caso. Reduce el problema dividiendo el espacio (mitad del código, mitad de los datos).</li>
+<li><strong>Formular una hipótesis</strong> concreta: «el índice se sale del arreglo cuando la lista está vacía».</li>
+<li><strong>Probar la hipótesis</strong> con una observación, no con fe. Si es falsa, vuelve al paso 2.</li>
+<li><strong>Corregir la causa</strong>, no el síntoma, y añadir una <strong>prueba de regresión</strong> que falle antes y pase después.</li>
+<li><strong>Revisar</strong> si el mismo error puede aparecer en otros lugares.</li>
+</ol>
+<p>Errores de proceso frecuentes: cambiar cosas al azar a ver si funciona, culpar al compilador, ignorar la advertencia que ya señalaba el problema o arreglar el síntoma con un <code>if</code> especial sin entender el caso general.</p>
+<h2 id="instrumentos-basicos-impresiones-aserciones-y-registro">Instrumentos básicos: impresiones, aserciones y registro</h2>
+<p>La forma más simple de observar un programa es <strong>imprimir</strong> o registrar valores. En Python, <code>print(valor, type(valor))</code> en el lugar sospechoso; en C, <code>printf</code> con el formato correcto. Es útil al principio, pero se vuelve difícil de administrar si dejas impresiones por todo el código.</p>
+<p><strong>Aserciones:</strong> <code>assert condicion, &quot;mensaje&quot;</code> en Python, <code>assert.h</code> en C, expresan una invariante que debe cumplirse siempre. Si falla, el programa se detiene y te dice dónde. Se usan para comprobar precondiciones internas, no para validar datos de usuario (esos necesitan manejo de errores).</p>
+<p>**Registro (<em>logging</em>):** <code>logging</code> en Python o <code>syslog</code>/bibliotecas en otros lenguajes permiten niveles (depuración, información, advertencia, error), salida a archivo y activar o desactivar el detalle sin editar el código. Un buen mensaje de error incluye qué se intentaba, qué datos lo causaron y qué se esperaba; nunca incluye contraseñas ni datos personales innecesarios.</p>
+<h2 id="el-depurador-paso-a-paso">El depurador paso a paso</h2>
+<p>Un <strong>depurador</strong> es un programa que ejecuta otro bajo control: pausa en puntos definidos, muestra el estado interno y deja avanzar de forma controlada. Conceptos comunes a todos:</p>
+<ul>
+<li>**Punto de interrupción (<em>breakpoint</em>):** línea donde la ejecución se detiene. Puede ser condicional (<code>break 42 if i == 0</code>).</li>
+<li><strong>Paso a paso:</strong> <em>step into</em> entra a la función llamada; <em>step over</em> ejecuta la línea completa; <em>step out</em> termina la función actual y vuelve a quien la llamó.</li>
+<li>**Pila de llamadas (<em>call stack</em>):** la cadena de funciones activas, de la actual hacia atrás; permite ver desde dónde se llegó.</li>
+<li><strong>Inspección:</strong> ver variables locales, globales, argumentos y expresiones.</li>
+<li>**Punto de observación (<em>watchpoint</em>):** se detiene cuando una variable cambia de valor.</li>
+</ul>
+<h3 id="python-pdb">Python: <code>pdb</code></h3>
+<p>El módulo estándar <code>pdb</code> viene con Python. Se puede invocar con <code>python3 -m pdb programa.py</code>, o insertar <code>breakpoint()</code> (desde Python 3.7) en el código para pausar ahí.</p>
+<p>Comandos frecuentes de <code>pdb</code>: <code>n</code> (siguiente línea), <code>s</code> (entrar), <code>r</code> (terminar función), <code>c</code> (continuar), <code>l</code> (listar código), <code>p expr</code> (imprimir expresión), <code>pp expr</code> (imprimir bonito), <code>b linea</code> (breakpoint), <code>w</code> (dónde, pila), <code>q</code> (salir). Ejemplo:</p>
+<pre><code class="language-python">def promedio(valores):
+    total = 0
+    for i in range(len(valores) + 1):  # error: se pasa un índice
+        total += valores[i]
+    return total / len(valores)
+
+notas = [8, 9, 10]
+print(promedio(notas))</code></pre>
+<p>Al ejecutar con <code>pdb</code>, coloca <code>b promedio</code> y <code>b 3</code>, corre y observa: en la segunda iteración <code>i</code> vale 3 e <code>i &lt; len(valores)</code> es falso, pero el rango lo incluye. La pila y la inspección muestran el error sin adivinar. (Además, si <code>notas</code> estuviera vacía, <code>len(valores)</code> sería 0 y la división fallaría; vale la pena cubrir ambos casos con pruebas.)</p>
+<h3 id="c-gdb">C: <code>gdb</code></h3>
+<p>En C, compila con información de depuración: <code>gcc -g -O0 programa.c -o programa</code>. Ejecuta <code>gdb ./programa</code>, y dentro: <code>break main</code> o <code>break archivo.c:linea</code>, <code>run</code>, <code>next</code>, <code>step</code>, <code>print variable</code>, <code>backtrace</code>, <code>continue</code>, <code>watch variable</code>, <code>quit</code>. <code>valgrind</code> complementa para fugas de memoria y accesos inválidos; <code>gdb</code> también sirve para inspeccionar el núcleo de un programa que abortó (<code>ulimit -c unlimited</code> y <code>gdb ./programa core</code>).</p>
+<h3 id="extensiones-de-navegador-y-otros-entornos">Extensiones de navegador y otros entornos</h3>
+<p>En JavaScript, las herramientas de desarrollo del navegador (F12) ofrecen depuración con puntos de interrupción, pila, inspección del DOM y red. Los IDE como VS Code, PyCharm o CLion integran un depurador gráfico con la misma lógica: clic en el margen para un punto de interrupción, panel de variables, pila y consola. Aprender los conceptos en <code>pdb</code> o <code>gdb</code> hace que cualquier IDE resulte familiar.</p>
+<h2 id="ide-frente-a-terminal">IDE frente a terminal</h2>
+<p>Un <strong>IDE</strong> (entorno de desarrollo integrado) reúne editor, autocompletado, navegación de símbolos, construcción, depuración, pruebas y control de versiones en una interfaz. Ventajas: productividad en proyectos grandes, refactorizaciones seguras, integración con el depurador. Costos: consumo de recursos, configuración, dependencia de complementos.</p>
+<p>La <strong>terminal</strong> y editores como Vim o VS Code sin extensiones siguen siendo portables, automatizables y fáciles de usar por SSH o en contenedores. En proyectos reales suele haber una mezcla: editor/IDE para el día a día, scripts y herramientas de línea de comandos en integración continua. No hay una única respuesta correcta; conviene saber usar lo básico de ambas.</p>
+<p>Herramientas de línea de comandos que ayudan a depurar:</p>
+<ul>
+<li><code>git bisect</code> para encontrar con búsqueda binaria el commit que introdujo un fallo, si tienes una prueba que distingue bueno de malo.</li>
+<li><code>git blame</code> para ver quién y cuándo cambió una línea (con cuidado: sirve para entender contexto, no para culpar).</li>
+<li><code>diff</code>/<code>git diff</code> para comparar versiones; <code>strace</code>/<code>ltrace</code> en Linux para ver llamadas al sistema y de biblioteca; <code>perf</code> para perfilar.</li>
+<li><code>python -m pdb</code>, <code>gdb</code>, <code>valgrind</code>, <code>sanitizers</code> (<code>-fsanitize=address,undefined</code>) según el lenguaje.</li>
+</ul>
+<h2 id="bibliotecas-apis-y-gestores-de-paquetes">Bibliotecas, APIs y gestores de paquetes</h2>
+<p>Una <strong>biblioteca</strong> es código reutilizable con una interfaz estable; una <strong>API</strong> (interfaz de programación de aplicaciones) es el contrato que expone funciones, tipos, errores y formatos. Usar bibliotecas bien mantenidas evita reinventar estructuras de datos, clientes HTTP o criptografía; el costo es aprender su contrato y aceptar sus dependencias.</p>
+<p>Buenas prácticas al integrar una biblioteca o servicio externo:</p>
+<ol>
+<li><strong>Leer la documentación</strong> y comprobar la versión que usas; las firmas cambian entre versiones mayores.</li>
+<li><strong>Aislar la dependencia</strong> detrás de una capa propia si es probable cambiarla; no esparzas sus tipos por todo el código si no hace falta.</li>
+<li><strong>Manejar sus errores</strong>: una petición HTTP puede fallar por red, timeout, 4xx (error del cliente) o 5xx (del servidor). No asumas que siempre responde.</li>
+<li><strong>Respetar la licencia</strong>: revisa si permite uso comercial, requisitos de atribución o copyleft (ver <a href="etica-licencias-y-profesion.html" class="enlace">Ética, licencias y profesión</a>).</li>
+<li><strong>Fijar versiones y revisar actualizaciones</strong>: <code>requirements.txt</code> con versiones fijas o lockfiles (<code>package-lock.json</code>, <code>poetry.lock</code>); actualizar periódicamente con pruebas.</li>
+<li><strong>Cuidado con la cadena de suministro</strong>: un paquete malicioso o abandonado puede comprometer el proyecto; verifica el origen y evita dependencias innecesarias.</li>
+<li><strong>APIs web:</strong> documenta claves de API fuera del código (variables de entorno), respeta límites de tasa, maneja reintentos, versiona la integración y nunca registres secretos.</li>
+</ol>
+<p>En Python, el entorno virtual (<code>python3 -m venv .venv</code>) aísla las dependencias del proyecto; <code>pip install</code> instala y <code>pip freeze</code> lista. En Node, <code>npm install</code> y <code>package.json</code>. Los gestores de paquetes no son solo comodidad: reproducen el entorno en otra máquina y en CI.</p>
+<h3 id="ejemplo-de-uso-de-una-api-con-manejo-de-errores">Ejemplo de uso de una API con manejo de errores</h3>
+<pre><code class="language-python">import json
+import urllib.error
+import urllib.parse
+import urllib.request
+
+def obtiene_temperatura(ciudad):
+    url = f&quot;https://api.ejemplo.invalid/clima?ciudad={urllib.parse.quote(ciudad)}&quot;
+    try:
+        with urllib.request.urlopen(url, timeout=5) as respuesta:
+            if respuesta.status != 200:
+                return None
+            datos = json.load(respuesta)
+    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+        print(f&quot;No se pudo consultar el clima: {error}&quot;)
+        return None
+    return datos.get(&quot;temperatura&quot;)</code></pre>
+<p>El ejemplo es didáctico (el dominio no existe); lo importante es el timeout, el manejo de errores, la validación de la respuesta y no imprimir claves.</p>
+<h2 id="calidad-continua-linters-tipos-pruebas-y-perfiles">Calidad continua: linters, tipos, pruebas y perfiles</h2>
+<ul>
+<li><strong>Linter:</strong> analiza el código sin ejecutarlo y señala errores probables, variables sin usar, estilos inconsistentes. En Python, <code>ruff</code> o <code>flake8</code>; en JS, ESLint; en C, <code>clang-tidy</code> y advertencias del compilador (<code>-Wall -Wextra</code>).</li>
+<li><strong>Formateador:</strong> aplica un estilo uniforme automáticamente (Black, Prettier, clang-format). Elimina discusiones de estilo y hace los diffs más legibles.</li>
+<li><strong>Comprobador de tipos:</strong> <code>mypy</code> o <code>pyright</code> en Python, TypeScript en JS, Rust o Haskell por diseño. Detectan errores antes de ejecutar (ver <a href="lenguajes-y-compilacion.html" class="enlace">Lenguajes y compilación</a>).</li>
+<li><strong>Pruebas automatizadas:</strong> unitarias, de integración y de regresión; se ejecutan en cada cambio con <code>unittest</code>/<code>pytest</code> o el marco del lenguaje (ver <a href="pruebas-de-software.html" class="enlace">Pruebas de software</a>).</li>
+<li><strong>Perfilador:</strong> mide dónde se consume el tiempo o la memoria (<code>cProfile</code>, <code>perf</code>, DevTools Performance). Sirve para optimizar con datos y no por intuición.</li>
+<li><strong>Sanitizadores:</strong> AddressSanitizer y UndefinedBehaviorSanitizer en C/C++ detectan accesos fuera de límites y comportamiento indefinido.</li>
+</ul>
+<p>No todas las herramientas son obligatorias en un proyecto pequeño, pero un flujo sano combina formateo, advertencias, pruebas y revisión. La integración continua (CI) automatiza estas comprobaciones en cada <em>push</em> (ver <a href="compilacion-despliegue-y-ci.html" class="enlace">Compilación, despliegue y CI</a>).</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Tienes un programa que falla solo cuando la lista está vacía. Describe los pasos que seguirías para reproducir y aislar el fallo. Respuesta esperada: ejecutar con lista vacía, localizar la función y línea con el depurador o trazas, formular hipótesis sobre la división por cero o índice fuera de rango, corregir y añadir prueba con lista vacía.</li>
+<li>¿Qué diferencia hay entre <code>next</code> y <code>step</code> en un depurador? Respuesta esperada: <code>next</code> ejecuta la línea actual sin entrar en funciones llamadas; <code>step</code> entra en la función llamada si la hay.</li>
+<li>En <code>pdb</code>, escribe los comandos para poner un punto de interrupción en la línea 10, ejecutar el programa, ver la pila y continuar. Respuesta esperada: <code>b 10</code>, <code>run</code>, <code>w</code>, <code>c</code>.</li>
+<li>¿Por qué no debes validar datos de usuario con <code>assert</code>? Respuesta esperada: las aserciones pueden desactivarse con <code>python -O</code> y no son un mecanismo de manejo de errores para entradas externas; usa excepciones y validación explícita.</li>
+<li>Menciona tres cosas que revisarías antes de añadir una biblioteca de terceros a tu proyecto. Respuesta esperada: licencia compatible, mantenimiento/versión y seguridad/origen; además de si de verdad necesitas la dependencia.</li>
+<li>¿Qué ventaja tiene un IDE frente a la terminal y qué ventaja tiene la terminal? Respuesta esperada: IDE integra navegación, depuración y refactorización; la terminal es portable, ligera y automatizable.</li>
+<li>Explica cómo <code>git bisect</code> te ayuda a encontrar un bug que apareció en algún commit de las últimas 50 versiones. Respuesta esperada: marcas una versión buena y una mala y pruebas commits intermedios; la búsqueda binaria encuentra el primero malo en unas 6 pruebas.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No sustituye la práctica de depurar proyectos reales ni cubre depuración remota, de kernel o de sistemas distribuidos.</li>
+<li>No enseña a fondo un IDE ni las herramientas de un lenguaje específico; presenta conceptos transferibles.</li>
+<li>No cubre seguridad de la cadena de suministro, firma de paquetes ni auditoría de dependencias en profundidad.</li>
+<li>No aborda perfilado avanzado de memoria ni optimización de rendimiento; eso pertenece a herramientas y rendimiento de sistemas.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cómo reproducirías un fallo que solo ocurre en producción y no en tu máquina?</li>
+<li>¿Qué ventaja tiene un punto de interrupción condicional frente a uno normal?</li>
+<li>¿Cómo comprobarías que una biblioteca no ha cambiado su comportamiento al actualizar la versión?</li>
+<li>¿Qué información nunca deberías registrar en un mensaje de error?</li>
+<li>¿Cómo usarías un perfilador para saber si tu optimización vale la pena?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción práctica con Python y C; no cubre depuración de kernels, drivers, sistemas distribuidos en producción ni memoria gráfica.</li><li>No enseña un IDE en particular a fondo; los conceptos de puntos de interrupción, pila e inspección aplican a casi todos.</li><li>No sustituye la lectura de la documentación oficial de cada herramienta ni la experiencia de depurar proyectos reales.</li><li>La discusión de APIs y bibliotecas es introductoria; no cubre diseño de API, versionado semántico exhaustivo ni seguridad de la cadena de suministro en profundidad.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Funciones y modularidad, Pruebas de software y Terminal y archivos</li><li>Saber ejecutar y leer un programa en Python o C</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li aria-current="step"><strong>Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Depurar es reproducir, aislar, hipotetizar, probar y corregir; no es adivinar cambios al azar</li><li>El depurador permite pausar la ejecución, inspeccionar variables y avanzar instrucción por instrucción</li><li>Un IDE integra edición, construcción, depuración y control de versiones; la terminal sigue siendo portable y automatizable</li><li>Las bibliotecas y APIs ahorran trabajo pero traen contratos, versiones, licencias y riesgos de suministro</li><li>Linters, formateadores, tipos, pruebas y perfiladores complementan al depurador para prevenir y localizar errores</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT OpenCourseWare — «6.031 Software Construction» — <a class="enlace" href="https://ocw.mit.edu/courses/6-031-software-construction-spring-2020/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-031-software-construction-spring-2020/</a></li><li>MIT — «The Missing Semester of Your CS Education» — <a class="enlace" href="https://missing.csail.mit.edu/" rel="noopener noreferrer">https://missing.csail.mit.edu/</a></li><li>GDB — «GDB Documentation» — <a class="enlace" href="https://sourceware.org/gdb/documentation/" rel="noopener noreferrer">https://sourceware.org/gdb/documentation/</a></li><li>Python — «pdb — The Python Debugger» — <a class="enlace" href="https://docs.python.org/3/library/pdb.html" rel="noopener noreferrer">https://docs.python.org/3/library/pdb.html</a></li><li>Visual Studio Code — «Debugging» — <a class="enlace" href="https://code.visualstudio.com/docs/debugtest/debugging" rel="noopener noreferrer">https://code.visualstudio.com/docs/debugtest/debugging</a></li><li>Real Python — «Python Debugging With pdb» — <a class="enlace" href="https://realpython.com/python-debugging-pdb/" rel="noopener noreferrer">https://realpython.com/python-debugging-pdb/</a></li><li>Git — «git-bisect» — <a class="enlace" href="https://git-scm.com/docs/git-bisect" rel="noopener noreferrer">https://git-scm.com/docs/git-bisect</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="documentacion-y-colaboracion.html">Documentación y colaboración: README, commits, revisión de código y equipo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="depuracion-y-herramientas-de-desarrollo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

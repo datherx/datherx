@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Git local, staging, commits, ramas, fusión y deshacer cambios
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo usar Git en local para registrar la evolución de un proyecto, comparar cambios, trabajar en ramas y recuperar una versión anterior sin depender de la nube.
 prerrequisitos:
   - Haber usado una terminal y saber moverte entre directorios
@@ -22,6 +22,10 @@ relaciones:
   - prerrequisito:terminal-y-archivos
   - relacionado_con:dos-versiones-mismo-archivo
   - fundamenta:proyecto-nivel-1
+  - relacionado_con:documentacion-y-colaboracion
+  - relacionado_con:compilacion-despliegue-y-ci
+  - relacionado_con:ingenieria-de-software
+
 fuentes:
   - Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Obteniendo un repositorio Git» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Obteniendo-un-repositorio-Git
   - Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio
@@ -30,8 +34,8 @@ fuentes:
   - Chacon y Straub — Pro Git (2.ª edición), «Ramificaciones en Git: Flujos de Trabajo Ramificados» — https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados
   - MIT — The Missing Semester of Your CS Education 2020: «Version control (Git)» — https://missing.csail.mit.edu/2020/version-control/
 limites:
-  - Cubre Git local y una introducción a remotos; no enseña GitHub, GitLab, pull requests ni integración continua.
-  - No cubre reescritura avanzada de historial, rebase interactivo, submodules ni administración de servidores Git.
+  - Cubre Git local y una introducción a remotos; GitHub, GitLab, pull requests y la integración continua se presentan en Documentación y colaboración y Compilación, despliegue y CI.
+  - El rebase se explica como idea y comando básico; no cubre reescritura avanzada de historial, rebase interactivo, submodules ni administración de servidores Git.
   - Las reglas de configuración y las rutas de archivos pueden variar según el sistema; los ejemplos usan una carpeta temporal de práctica.
   - Git no cifra el repositorio ni los archivos: no guardes contraseñas, tokens ni datos personales en un repositorio que pueda publicarse.
 ---
@@ -199,6 +203,27 @@ Buenas prácticas al fusionar:
 - Crea una rama por tema o experimento; no mezcles cambios no relacionados en el mismo commit.
 - Vuelve a `main` y actualízala antes de fusionar si trabajas con más personas.
 - Prueba el resultado **después** de fusionar; que no haya conflictos no significa que el código funcione.
+
+## Rebase y estrategias de ramas
+
+Hay dos formas de integrar una rama. La **fusión** (*merge*) conserva la historia real y crea un commit de unión cuando hace falta. El **rebase** reaplica los commits de una rama sobre otra base, como si se hubieran escrito después:
+
+```sh
+git switch experimento
+git rebase main
+```
+
+Si no hay conflictos, los commits de `experimento` se reescriben (con nuevos hashes) encima de `main`; si los hay, se resuelven uno por uno con `git add` y `git rebase --continue`. El resultado es una historia lineal y fácil de leer. La regla de oro: **no reescribas commits que ya compartiste** (una rama publicada que otros tienen); si lo haces, los demás tendrán que reconciliar historias divergentes. El rebase es para limpiar tu rama local antes de integrarla, no para reescribir `main`.
+
+Las **estrategias de ramas** responden a cómo se organiza el trabajo:
+
+| Estrategia | Cómo funciona | Ventaja | Costo |
+|---|---|---|---|
+| Trunk-based (*desarrollo basado en tronco*) | Todos integran a `main` con ramas muy cortas (horas o días), a menudo con *feature flags* | Integración continua real, menos conflictos | Disciplina de pruebas y despliegue; requiere equipos maduros |
+| GitHub flow | Una rama por cambio, pull request, revisión y fusión a `main` desplegable | Simple, revisión visible | Ramas que viven demasiado se desactualizan |
+| Git flow | Ramas `main`, `develop`, `feature/*`, `release/*`, `hotfix/*` | Ordena versiones programadas | Pesado para equipos pequeños o despliegue continuo |
+
+Un **feature flag** (bandera de funcionalidad) es una condición en el código que activa o desactiva una función sin desplegar otra versión; permite integrar cambios incompletos a `main` sin mostrarlos. Requiere limpiar banderas viejas para que no se acumulen. Cualquiera que sea la estrategia, lo importante es que las ramas sean **cortas**, que `main` siempre pase las pruebas y que los cambios se integren pronto: una rama de meses es un conflicto garantizado. Un ayudante útil es `git log --oneline --graph --all` para visualizar la historia y `git fetch --prune` para borrar referencias remotas eliminadas.
 
 ## Archivos que no deben entrar
 

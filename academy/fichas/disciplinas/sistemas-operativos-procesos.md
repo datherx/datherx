@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Procesos, hilos, planificación y llamadas al sistema
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Qué hace el sistema operativo para aislar programas, cómo se crea y termina un proceso con fork, exec y wait, en qué se diferencia de un hilo y cómo el planificador reparte la CPU.
 prerrequisitos:
   - Entender qué es una dirección de memoria y qué guarda la pila
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:concurrencia-y-paralelismo
   - relacionado_con:arranque-de-un-sistema
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:sistemas-moviles-embebidos-y-robotica
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:rendimiento-y-evaluacion-de-sistemas
+
 fuentes:
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — Operating Systems: Three Easy Pieces, «A Dialogue on the Book» — https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-threeeasy.pdf
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: The Process» — https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
@@ -40,7 +44,7 @@ limites:
   - Los ejemplos son de Linux y POSIX; Windows y macOS tienen interfaces distintas aunque conceptos equivalentes.
   - Las prácticas se hacen en una VM o contenedor desechable con procesos propios; no se administran servicios del sistema anfitrión.
   - No se estudia a fondo el planificador interno de Linux ni se mide latencia de cambio de contexto; se explica el modelo y se usan herramientas de observación.
-  - No se cubren seguridad de procesos, contenedores ni virtualización completa; eso se conecta con otras fichas del nivel.
+  - La seguridad de procesos, los contenedores y la virtualización se conectan con otras fichas del nivel; aquí se presentan sus principios y mecanismos de protección.
 ---
 
 ## Objetivo de aprendizaje
@@ -167,6 +171,42 @@ En una terminal puedes ver hilos con `ps -L -p <pid>` (la columna `LWP` identifi
 - **Prioridad y equidad:** los procesos interactivos suelen necesitar respuesta rápida; los procesos de fondo pueden ceder tiempo. Los sistemas modernos usan políticas con prioridades dinámicas y herencia de prioridad, pero el objetivo es parecido: mantener la máquina utilizable y repartir el recurso de forma razonable.
 
 Medir la planificación real es difícil y depende de la carga; las herramientas como `top` o `ps` muestran el uso de CPU, no la política exacta. Lo importante es distinguir **concurrencia** (varios procesos progresan en el mismo intervalo de tiempo) de **paralelismo** (varias instrucciones se ejecutan literalmente al mismo tiempo en distintos núcleos).
+
+## Funciones especializadas y compromisos de diseño
+
+Un sistema operativo no es solo el de una laptop. Sus funciones y prioridades cambian según el entorno:
+
+- **Servidores:** muchos procesos y usuarios, red intensiva, virtualización, aislamiento, disponibilidad y administración remota. Priorizan rendimiento sostenido, seguridad y capacidad de observar el sistema.
+- **Escritorio:** interfaz gráfica, controladores de periféricos, archivos locales, actualizaciones y compatibilidad con aplicaciones diversas.
+- **Móviles:** gestión agresiva de energía, ciclo de vida de apps, permisos en tiempo de ejecución, actualizaciones firmadas y aislamiento entre aplicaciones.
+- **Embebidos y tiempo real:** recursos escasos, plazos deterministas, arranque rápido, a veces sin memoria virtual ni sistema de archivos; un RTOS o Linux embebido cubre ese nicho (ver [Sistemas móviles, embebidos y robótica](sistemas-moviles-embebidos-y-robotica.html)).
+- **Sistemas distribuidos y nube:** el SO de cada nodo se coordina con hipervisores, contenedores y orquestadores; la frontera entre sistema operativo y aplicación se vuelve difusa.
+
+Los **compromisos de diseño** aparecen en cada decisión: rendimiento frente a aislamiento (una llamada al sistema tiene costo), seguridad frente a compatibilidad (un mecanismo nuevo puede romper apps viejas), simplicidad frente a funciones, y latencia frente a eficiencia energética. La **seguridad es una preocupación transversal**: no es una capa que se añade al final, sino una propiedad que se diseña en la gestión de memoria, procesos, archivos, permisos y actualizaciones.
+
+## Enfoques de diseño y evolución
+
+La organización del núcleo (*kernel*) varía:
+
+| Enfoque | Idea | Ventaja | Costo |
+|---|---|---|---|
+| Monolítico | Todo el núcleo (procesos, memoria, archivos, drivers) en un espacio privilegiado | Rápido, llamadas internas directas | Un fallo en un driver puede tumbar el sistema; núcleo grande |
+| Capas | Servicios organizados en niveles que solo dependen del inferior | Diseño claro y depurable | Capas rígidas y sobrecarga al cruzar fronteras |
+| Microkernel | Núcleo mínimo (IPC, planificación básica, memoria); drivers y archivos como servidores en espacio de usuario | Aislamiento, fácil de verificar | Costo de paso de mensajes y complejidad de IPC |
+| Híbrido / modular | Núcleo con módulos cargables y algunos servicios fuera | Equilibrio práctico | Fronteras menos puras |
+
+Linux es un núcleo **monolítico modular** (drivers y módulos cargables); Minix, QNX y seL4 son **microkernels**; Windows y macOS combinan núcleo con servicios en espacio de usuario (**híbridos**). La **evolución** acompaña al hardware: de máquinas sin protección a memoria virtual, modo dual, interrupciones, multiprocesadores, virtualización asistida por hardware y contenedores. Cada avance agregó abstracciones (procesos, hilos, máquinas virtuales, espacios de nombres) para que las aplicaciones no dependan de los detalles físicos.
+
+## Recursos, asignación justa y ataques a la planificación
+
+Un SO administra **recursos** de distinto tipo: tiempo de CPU, memoria, espacio en disco, ancho de banda de red, descriptores de archivo, impresoras y dispositivos. La asignación puede buscar equidad, prioridad, plazo o rendimiento:
+
+- **Turno rotatorio (*round robin*) y colas multinivel:** reparten la CPU por rodajas y favorecen procesos interactivos.
+- **Participación proporcional (*fair share*):** cada usuario o grupo recibe una fracción definida del recurso, por ejemplo con cuotas de CPU o de disco.
+- **Subasta y lotería:** asignan probabilísticamente según prioridades o tickets; son justas a largo plazo y simples de implementar.
+- **Límites y grupos de control:** en Linux, `nice`, `ulimit`, cuotas y *cgroups* acotan CPU, memoria y E/S por proceso o contenedor. Sin límites, un proceso puede consumir todo y degradar al resto.
+
+La planificación también es blanco de **ataques**: un **fork bomb** crea procesos hasta agotar la tabla de procesos; un bucle de alta prioridad deja en inanición a los demás; un ataque de **agotamiento** de memoria o descriptores provoca fallos; la **inversión de prioridad** hace que una tarea de baja prioridad que retiene un recurso bloquee a una de alta (se mitiga con herencia de prioridad). Las **vulnerabilidades del SO** incluyen desbordamientos de búfer en el núcleo o drivers, escalada de privilegios, condiciones de carrera en llamadas al sistema y errores de validación (por ejemplo, `TOCTOU` entre comprobar y usar). Mitigaciones: mínimo privilegio, separación de espacios de usuario y núcleo, actualizaciones oportunas, `seccomp` y capacidades restringidas, `namespaces`/contenedores, verificación de entradas en el núcleo y mecanismos como ASLR, NX y canarios de pila (ver [Seguridad en sistemas](seguridad-en-sistemas.html)).
 
 ## Llamadas al sistema en la práctica
 

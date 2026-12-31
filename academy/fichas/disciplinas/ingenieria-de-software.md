@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Requisitos, diseño, ciclos de vida, deuda técnica y mantenimiento
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo pasar de una idea vaga a requisitos observables, descomponer un sistema en partes con responsabilidades claras, elegir un ciclo de vida según el riesgo, reconocer y pagar deuda técnica y mantener el software sin romper lo que ya funciona.
 prerrequisitos:
   - Haber leído Control de versiones y Paradigmas de programación
@@ -27,6 +27,10 @@ relaciones:
   - relacionado_con:documentacion-y-colaboracion
   - relacionado_con:proyecto-nivel-3
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:depuracion-y-herramientas-de-desarrollo
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/
   - IEEE Computer Society — «Software Engineering Body of Knowledge (SWEBOK)» — https://www.computer.org/education/bodies-of-knowledge/software-engineering
@@ -39,7 +43,7 @@ fuentes:
   - GitHub Docs — «GitHub flow» — https://docs.github.com/es/get-started/using-github/github-flow
 limites:
   - La ficha presenta prácticas generales de ingeniería de software; no sustituye experiencia supervisada en equipos, procesos de una empresa ni certificaciones profesionales.
-  - Los marcos ágiles se explican a nivel introductorio; no se cubren certificaciones, estimación avanzada, contratos ni gestión de equipos grandes.
+  - Los marcos ágiles se explican a nivel introductorio; los estilos arquitectónicos y los olores de código se presentan como criterios para proyectos pequeños, sin certificaciones, estimación avanzada ni gestión de equipos grandes.
   - Los ejemplos usan proyectos locales pequeños y datos inventados; no se trabaja con sistemas reales de clientes ni con información personal.
   - No hay una única metodología correcta: la elección depende del riesgo, el equipo, el plazo y el contexto legal o regulatorio.
 ---
@@ -109,6 +113,24 @@ Las decisiones importantes se registran en un **ADR** (*Architecture Decision Re
 - **ADR-002: solo biblioteca estándar.** Contexto: el entorno de práctica no siempre tiene internet. Decisión: Python estándar. Consecuencias: menos dependencias por auditar; algunas comodidades se escriben a mano.
 
 No necesitas una plantilla complicada: un archivo `docs/decisiones.md` con un párrafo por decisión es mucho mejor que no dejar rastro de por qué se eligió algo.
+
+### Niveles de abstracción, ocultamiento de información y estilos
+
+Un buen diseño se lee en varios **niveles de abstracción**: la interfaz habla de reservas y cupos, el dominio de reglas de negocio, la persistencia de tablas y transacciones, y el hardware de bytes. Cada nivel esconde los detalles del inferior y ofrece un vocabulario propio. El **ocultamiento de información** (Parnas) no es solo encapsular datos: es esconder las decisiones que probablemente cambien (el formato de archivo, el motor de base de datos, el proveedor de correo) detrás de una interfaz estable, para que un cambio local no se propague.
+
+Estilos de organización frecuentes:
+
+| Estilo | Idea | Cuándo conviene | Riesgo |
+|---|---|---|---|
+| Capas | Presentación → aplicación → dominio → datos | Aplicaciones con interfaz y reglas claras | Capas ceremoniales que solo reenvían llamadas |
+| MVC (*Model-View-Controller*) | Modelo (datos/reglas), vista (presentación) y controlador (coordina entrada) | Interfaces con varias vistas sobre los mismos datos | Controladores gordos con lógica de negocio |
+| Tuberías y filtros (*pipes-and-filters*) | Una secuencia de transformaciones sobre flujos de datos | Procesamiento de texto, compiladores, ETL | Difícil de ramificar o de dar retroalimentación |
+| Microservicios | Varios servicios desplegables por separado, comunicados por red | Equipos grandes con dominios independientes y escala desigual | Complejidad distribuida: latencia, fallos parciales, versiones y observabilidad |
+| Monolito modular | Una sola unidad desplegable con módulos bien separados | Proyectos pequeños y medianos, equipos pequeños | Si no se cuidan fronteras, se vuelve un monolito enredado |
+
+La elección no es ideológica. Un proyecto escolar o un servicio local casi siempre está mejor con un **monolito modular** que con microservicios: desplegar y depurar es mucho más simple, y las fronteras se pueden extraer después si hace falta. [Computación distribuida y nube](computacion-distribuida-y-nube.html) explica los costos reales de lo distribuido.
+
+**Olores de código** (término de Martin Fowler) son señales de que el diseño se está degradando: funciones demasiado largas, parámetros de más, nombres crípticos, duplicación, clases que conocen los detalles de otras («envidia de funciones»), cambios con escopeta que tocan diez archivos, comentarios que explican código confuso. No son errores de compilación, pero anuncian deuda técnica. La respuesta habitual es **refactorizar** en pasos pequeños y con pruebas: extraer función, renombrar, mover, eliminar duplicación. La lista completa no es una religión; si un olor no duele, no hace falta perseguirlo.
 
 ## Ciclos de vida: cascada, iterativo y ágil
 

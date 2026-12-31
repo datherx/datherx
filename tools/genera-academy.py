@@ -73,7 +73,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Matemáticas": {
         "orden": 2,
-        "descripcion": "Razones, proporciones, probabilidad, estadística y álgebra lineal para comparar, modelar y decidir con datos.",
+        "descripcion": "Razones, proporciones, probabilidad, estadística, álgebra lineal y matemática discreta para comparar, modelar y demostrar con datos.",
         "icono": _svg('<path d="M3 20h18L3 4v16Z"/><path d="M7 16h3v3"/>'),
     },
     "Física": {
@@ -115,7 +115,7 @@ DISCIPLINAS_INFO: dict[str, dict[str, str | int]] = {
     },
     "Informática": {
         "orden": 8,
-        "descripcion": "Programación, algoritmos, sistemas, redes, datos, seguridad, ingeniería de software, ética e historia: piloto alineado con CS2023 y aún en construcción.",
+        "descripcion": "Programación, algoritmos, sistemas, redes, datos, seguridad, ingeniería de software, IA, interacción, ética e historia: piloto alineado con CS2023 y aún en construcción.",
         "icono": _svg(
             '<rect x="7" y="7" width="10" height="10" rx="2"/>'
             '<path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>'
@@ -2040,6 +2040,11 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 
 def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
+        (
+            "2026-12-30",
+            "Tercera pasada de contenido: 128 fichas y auditoría CS2023 al 85/85",
+            "Se añaden 13 fichas verificadas (12 de Informática y 1 de Matemáticas para matemática discreta) y se amplían 26 fichas de Informática. El sitio llega a 128 fichas en 15 materias (Informática 78; 36 prácticas). La auditoría CS2023 de escritorio pasa a 85 KUs cubiertos, 0 parciales y 0 ausentes; Informática sigue en construcción y pendiente de revisión competente y prueba con estudiantes.",
+        ),
         (
             "2026-12-29",
             "Segunda pasada de contenido: 115 fichas en 15 materias",

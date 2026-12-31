@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Paginación, inodos, permisos y montaje de sistemas de archivos
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.
 prerrequisitos:
   - Entender procesos y llamadas al sistema
@@ -26,6 +26,9 @@ relaciones:
   - relacionado_con:seguridad-en-sistemas
   - relacionado_con:arranque-de-un-sistema
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:fiabilidad-y-tolerancia-a-fallos
+  - relacionado_con:computacion-distribuida-y-nube
+
 fuentes:
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: Address Spaces» — https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Files and Directories» — https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf
@@ -40,7 +43,7 @@ fuentes:
 limites:
   - El montaje con imagen loop se practica solo en una VM o contenedor desechable; no montes imágenes ni cambies montajes en el sistema anfitrión.
   - Se describe ext4 como ejemplo concreto; otros sistemas de archivos (FAT, NTFS, Btrfs, XFS) tienen estructuras distintas.
-  - No se cubren RAIDs, cifrado de disco completo, cuotas ni depuración de sistemas de archivos dañados.
+  - No se cubren RAID, cifrado de disco completo ni depuración de sistemas de archivos dañados; RAID y replicación se amplían en Fiabilidad y tolerancia a fallos.
   - La traducción de direcciones se explica de forma conceptual; no se implementa un simulador de tablas de páginas ni se estudian TLB avanzados.
 ---
 
@@ -164,6 +167,23 @@ Los paréntesis ejecutan la máscara en una subshell, así no cambias la `umask`
 ### Diagnóstico rápido de permisos
 
 Si un script no se ejecuta, comprueba al menos: existe el archivo, tiene bit `x`, la ruta completa tiene permisos `x` en todos los directorios y el intérprete de la primera línea (`#!/bin/sh`, `#!/usr/bin/env python3`) existe. Si un archivo no se puede abrir, mira `ls -l`, `stat` y si el sistema de archivos está montado como solo lectura.
+
+## Sistemas de archivos modernos: journaling, volúmenes y protección
+
+Si se corta la energía mientras se actualiza un inodo y un bloque de datos, el sistema de archivos puede quedar inconsistente. Los sistemas **con journaling** (ext3/ext4, XFS, NTFS) escriben primero en un **diario** (*journal*) la intención de los cambios y después los aplican; tras una caída, el sistema reproduce o descarta las transacciones pendientes y vuelve a un estado consistente. Los modos de journaling de ext4 (`data=journal`, `data=ordered`, `data=writeback`) difieren en qué se registra: el más seguro registra datos y metadatos, el más rápido solo metadatos. Los sistemas **copy-on-write** (Btrfs, ZFS) nunca sobrescriben bloques en uso: escriben datos nuevos y actualizan la raíz con una transacción atómica, lo que facilita instantáneas y verificaciones de integridad.
+
+Los **volúmenes lógicos** (LVM en Linux) separan discos físicos de volúmenes lógicos: se agrupan dispositivos en un *volume group* y se crean *logical volumes* que se pueden redimensionar, crear instantáneas o combinar con RAID por software. La **cuota** de disco limita cuánto puede ocupar un usuario o grupo, y el sistema de archivos virtual `/proc`, `/sys` y `tmpfs` muestra que «archivo» es una abstracción que también sirve para exponer información del núcleo o memoria RAM. Los **sistemas de archivos en red** (NFS, SMB) y distribuidos (HDFS, Ceph) llevan la abstracción más allá de una máquina; [Computación distribuida y nube](computacion-distribuida-y-nube.html) los sitúa en su contexto.
+
+## Protección de memoria: ASLR, NX/DEP y canarios
+
+La memoria virtual no solo aísla procesos; también permite aplicar protecciones contra explotación de errores:
+
+- **Páginas no ejecutables (NX/DEP):** el hardware permite marcar páginas de datos, pila y montículo como no ejecutables; un ataque que inyecta código en la pila y salta a él falla. En Linux se combina con `readelf -l`/`GNU_STACK` y la tecnología NX del procesador.
+- **ASLR (*Address Space Layout Randomization*):** aleatoriza las direcciones base del ejecutable, la pila, el montículo y las bibliotecas en cada ejecución; complica los ataques que necesitan direcciones conocidas. Es una mitigación probabilística, no una garantía absoluta.
+- **Canarios de pila (*stack canaries*):** el compilador coloca un valor aleatorio antes de la dirección de retorno; si un desbordamiento lo sobrescribe, el programa aborta antes de volver. `-fstack-protector-strong` lo activa en GCC/Clang.
+- **Marcado W^X y separación de código/datos:** regiones que no son a la vez escribibles y ejecutables, junto con la aleatorización de la pila y el aislamiento de espacios de direcciones (KPTI), endurecen el sistema.
+
+Estas mitigaciones elevan el costo de un ataque, pero no arreglan el error de programación: la causa raíz sigue siendo un desbordamiento o un uso después de liberar memoria. [Seguridad en sistemas](seguridad-en-sistemas.html) explica cómo se combinan con validación de entradas, mínimo privilegio y lenguajes con seguridad de memoria.
 
 ## Errores frecuentes
 

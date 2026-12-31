@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Modelo de amenazas, permisos, aislamiento, secretos, criptografía práctica y validación
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo pensar en activos, amenazas y mitigaciones, aplicar mínimo privilegio y permisos, aislar servicios, manejar secretos con cuidado, distinguir hash, cifrado y derivación de contraseñas, y evitar errores comunes como inyección y exposición de datos.
 prerrequisitos:
   - Entender permisos de archivos y directorios
@@ -27,6 +27,11 @@ relaciones:
   - relacionado_con:concurrencia-y-paralelismo
   - relacionado_con:practica-servicio-local
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:criptografia-moderna-y-criptoanalisis
+  - relacionado_con:memoria-y-punteros-en-c
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+  - relacionado_con:etica-licencias-y-profesion
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Security — https://csed.acm.org/security/
   - ArchWiki — «Security» — https://wiki.archlinux.org/title/Security
@@ -42,7 +47,7 @@ fuentes:
   - MDN Web Docs — «Seguridad web» — https://developer.mozilla.org/es/docs/Web/Security
 limites:
   - Esta ficha introduce conceptos y prácticas defensivas; no enseña a explotar sistemas ni sustituye una auditoría o asesoría de seguridad profesional.
-  - No se cubre criptografía matemática, PKI completa, cumplimiento legal, normas sectoriales ni respuesta a incidentes avanzada.
+  - La criptografía matemática y los modelos formales de seguridad se amplían en Criptografía moderna y criptoanálisis; no se cubre PKI completa, normas sectoriales ni respuesta a incidentes avanzada.
   - Todas las prácticas se hacen en una VM o carpeta temporal con datos inventados; no uses credenciales reales ni pruebes ataques contra sistemas ajenos.
   - Las recomendaciones son generales y deben adaptarse al riesgo del sistema; no existe una configuración «100 % segura».
 ---
@@ -151,7 +156,7 @@ Debe mostrar el mismo valor `b221d9db...` que en Python. Fíjate en el uso de `s
 
 ### TLS y HTTPS
 
-Cuando dos programas se comunican por internet, **TLS** (la capa que usa HTTPS) cifra el canal, autentica al servidor con un certificado y protege contra escucha y modificación en tránsito. En Python, `ssl` envuelve sockets; en aplicaciones web, el hosting suele encargarse de TLS. TLS no protege contra un servidor malicioso, contra código vulnerable en el servidor ni contra un cliente que guarda datos de forma insegura: es una capa, no una solución completa. No inventes tu propio esquema de cifrado o de firmas; usa bibliotecas revisadas y protocolos estándar como TLS 1.3.
+Cuando dos programas se comunican por internet, **TLS** (la capa que usa HTTPS) cifra el canal, autentica al servidor con un certificado y protege contra escucha y modificación en tránsito. En Python, `ssl` envuelve sockets; en aplicaciones web, el hosting suele encargarse de TLS. TLS no protege contra un servidor malicioso, contra código vulnerable en el servidor ni contra un cliente que guarda datos de forma insegura: es una capa, no una solución completa. No inventes tu propio esquema de cifrado o de firmas; usa bibliotecas revisadas y protocolos estándar como TLS 1.3. [Criptografía moderna y criptoanálisis](criptografia-moderna-y-criptoanalisis.html) explica los modelos de seguridad y los ataques que justifican estas decisiones.
 
 ## Validación de entradas y ataques comunes
 
@@ -178,6 +183,50 @@ Una **bitácora de auditoría** registra quién hizo qué y cuándo. Para que se
 - Rota y conserva los registros según su utilidad; un registro que crece sin límite llena el disco.
 
 El [Proyecto de Nivel 3](proyecto-nivel-3.html) implementa exactamente esa idea: una base SQLite para los eventos, una bitácora en texto con cadena de hashes y permisos `600`, además de validación y límites de tamaño.
+
+## Autenticación, autorización y principios de diseño
+
+**Autenticación** responde «¿quién eres?»; **autorización**, «¿qué puedes hacer?». Confundirlas es un error clásico: un usuario autenticado como alumno no debe poder modificar las calificaciones de otro.
+
+- **Factores de autenticación:** algo que sabes (contraseña, PIN), algo que tienes (llave hardware, token, teléfono) y algo que eres (huella, rostro). La autenticación multifactor combina al menos dos categorías distintas; dos contraseñas no son dos factores. Las contraseñas se guardan con KDF lentos con sal; los tokens de sesión, en cookies `HttpOnly`, `Secure` y `SameSite` cuando el navegador lo permite.
+- **Protocolos modernos:** OAuth 2.0 y OpenID Connect delegan el inicio de sesión a un proveedor sin compartir la contraseña; los tokens de acceso deben ser de corta vida y con alcance limitado. Los JWT se validan (firma, emisor, audiencia, expiración), no solo se decodifican.
+- **Modelos de autorización:** listas de control de acceso (ACL), roles (RBAC: alumno, docente, administrador), atributos (ABAC: departamento, hora, recurso) y principio de mínimo privilegio. La comprobación se hace en el servidor para cada recurso, no solo al ocultar un botón.
+- **Zero trust:** no se confía automáticamente en la red interna ni en el dispositivo por estar «dentro»; cada acceso se verifica según identidad, dispositivo, contexto y mínimo privilegio. En redes planas, un equipo infectado alcanza a todos los demás; segmentar y verificar reduce el movimiento lateral.
+
+Principios de diseño de seguridad que siguen vigentes (Saltzer y Schroeder, 1975):
+
+- **Mínimo privilegio:** cada proceso y usuario tiene solo los permisos necesarios, y por el tiempo necesario.
+- **Valores por defecto seguros (*fail-safe defaults*):** lo que no está explícitamente permitido se deniega; ante un error, el sistema se cierra en vez de abrirse. Un firewall que permite todo si falla la regla es un mal ejemplo.
+- **Diseño abierto (*open design*):** la seguridad no reside en ocultar el mecanismo (principio de Kerckhoffs) sino en la llave y en la implementación revisable. Los algoritmos y protocolos públicos resisten el escrutinio; la «seguridad por oscuridad» se rompe al filtrarse el diseño. Esto no significa publicar contraseñas ni configuraciones internas.
+- **Separación de privilegios y de funciones:** dos personas o dos mecanismos deben cooperar para una acción sensible (aprobar un pago, firmar un certificado); separar quién desarrolla de quién despliega reduce abuso.
+- **Mecanismo mínimo y mediación completa:** cada acceso pasa por un punto de control verificable y se usan los mecanismos más simples que basten.
+- **Defensa en profundidad:** varias capas independientes (validación, permisos, aislamiento, cifrado, monitoreo) para que un fallo no comprometa todo.
+
+La **inteligencia artificial** cambia el panorama en ambos lados. Los atacantes generan *phishing* más convincente, *deepfakes* de voz y video para fraude o ingeniería social, y automatizan la búsqueda de vulnerabilidades; los defensores usan IA para detectar anomalías, clasificar alertas y responder más rápido. Riesgos específicos: modelos que memorizan datos sensibles y los filtran, *prompt injection* en asistentes conectados a herramientas, dependencias de modelos de terceros sin revisión. La regla sigue siendo desconfiar de la entrada no confiable y verificar la identidad por canales alternos en operaciones críticas.
+
+## Seguridad del código: tipos, enteros y desbordamientos
+
+La seguridad no empieza en el firewall: muchos fallos nacen en el código.
+
+- **Seguridad de tipos y de memoria:** los lenguajes con gestión de memoria y tipos fuertes (Rust, Java, C#, Python en gran medida) eliminan o reducen errores de desbordamiento y uso después de liberar. En C y C++ el programador debe validar tamaños, inicializar punteros y respetar límites; las herramientas (ASan, Valgrind, cadenas de compilación endurecidas) ayudan pero no vuelven seguro un código descuidado.
+- **Desbordamiento de enteros:** los enteros tienen rango finito. En C, `int` de 32 bits con signo va de -2 147 483 648 a 2 147 483 647; sumar 1 al máximo puede ser comportamiento indefinido (o dar vuelta en aritmética sin signo). Un cálculo de tamaño `ancho * alto` que desborda puede reservar un búfer pequeño y luego copiar una imagen grande encima. En lenguajes como Python los enteros crecen solos, pero al pasar a C o a SQL hay que comprobar límites. Mitigación: validar rangos antes de calcular, usar tipos sin signo con comprobaciones explícitas o funciones seguras (`__builtin_add_overflow`, `checked` en Rust).
+- **Stack smashing (desbordamiento de pila):** copiar más datos de los que caben en un búfer local (por ejemplo, con `strcpy` sin límite) sobrescribe la dirección de retorno y el atacante puede intentar redirigir la ejecución. Se evita con funciones que reciben el tamaño (`snprintf`, `strlcpy`), validando longitudes y usando canarios de pila, ASLR y NX (ver [Memoria virtual y sistemas de archivos](memoria-virtual-y-sistemas-de-archivos.html)). [Memoria y punteros en C](memoria-y-punteros-en-c.html) explica la pila y el montículo.
+- **Errores lógicos y de validación:** inyecciones, control de acceso roto, condiciones de carrera (TOCTOU: comprobar un archivo y usarlo después de que cambió) y autenticación mal implementada no los atrapa el compilador. Se cubren con revisión, pruebas adversariales y minimizar el código de seguridad propio.
+
+## Ingeniería de seguridad: privacidad, riesgo y retorno
+
+La seguridad es un proceso de ingeniería, no una lista de herramientas:
+
+- **Metas de privacidad:** minimizar datos recogidos, definir finalidad y retención, anonimizar o seudonimizar cuando sea posible, limitar accesos y permitir al titular consultar, corregir y borrar. La privacidad se diseña desde el requisito, no se añade como aviso legal al final.
+- **Análisis situacional y modelado de amenazas:** identificar activos, actores, capacidades, superficies de exposición y escenarios. Metodologías como STRIDE (suplantación, manipulación, repudio, divulgación, denegación de servicio, elevación de privilegios) o árboles de ataque ayudan a priorizar. La pregunta no es «¿es seguro?» sino «¿contra qué, con qué probabilidad y con qué impacto?».
+- **Compromisos:** toda medida cuesta tiempo, dinero, usabilidad y complejidad. Cifrar todo y pedir MFA en cada clic puede ser inviable; no hacerlo en datos de salud es negligencia. El **retorno de inversión en seguridad (ROI)** se estima comparando costo de la medida con reducción esperada de pérdidas (fraude, multas, interrupción, reputación). No es una fórmula exacta: es una conversación documentada con los responsables del sistema.
+- **Ciclo de vida:** requisitos de seguridad, diseño, codificación segura, pruebas (incluidas pruebas de penetración autorizadas), despliegue endurecido, monitoreo, respuesta y mejora. Las dependencias se inventarían y actualizan; los secretos se rotan.
+
+## Forense, gobernanza y respuesta a incidentes
+
+Cuando algo falla hace falta responder con orden: **preparación**, **detección y análisis**, **contención**, **erradicación**, **recuperación** y **lecciones aprendidas** (NIST SP 800-61). En la fase forense importa preservar la evidencia: imágenes de disco y volcados de memoria antes de reiniciar, hashes para demostrar integridad, cadena de custodia documentada y registros de auditoría protegidos. Sin evidencia confiable no se puede determinar el alcance ni aprender del incidente.
+
+La **gobernanza de seguridad** define políticas, roles, normas y controles de cumplimiento; marcos como ISO/IEC 27001 (sistema de gestión), NIST Cybersecurity Framework (identificar, proteger, detectar, responder, recuperar) y controles CIS orientan a organizaciones. En proyectos pequeños basta con empezar por lo esencial: inventario, actualizaciones, copias de seguridad probadas, mínimos privilegios, registros y un plan de qué hacer si se filtra un secreto. La ética profesional y los marcos legales de privacidad se conectan en [Ética, licencias y profesión](etica-licencias-y-profesion.html) y [Privacidad, tecnología y libertades civiles](privacidad-tecnologia-y-libertades-civiles.html).
 
 ## Errores frecuentes
 

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Dato, información, ciclo de vida, calidad, custodia y privacidad
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-29
+fecha_revision: 2026-12-30
 resumen: Qué es un dato, en qué se diferencia de la información y del conocimiento, cómo se organiza su ciclo de vida desde la captura hasta la eliminación, y por qué la calidad, la procedencia, la custodia y la privacidad se deciden en cada etapa.
 prerrequisitos:
   - Ninguno; conviene saber qué es una tabla o una hoja de cálculo
@@ -23,13 +23,16 @@ relaciones:
   - relacionado_con:estadistica-descriptiva-e-inferencial
   - relacionado_con:metodos-de-investigacion-cuantitativos-y-cualitativos
   - parte_de:informatica-mapa
+  - relacionado_con:computacion-distribuida-y-nube
+  - relacionado_con:privacidad-tecnologia-y-libertades-civiles
+
 fuentes:
   - NIST — «Privacy Framework» — https://www.nist.gov/privacy-framework
   - OWASP — «Top Ten» — https://owasp.org/www-project-top-ten/
   - OpenStax — «Principles of Data Science» (si está disponible en tu catálogo) — https://openstax.org/subjects
   - ACM, IEEE-CS y AAAI — «CS2023: Knowledge Areas» — https://csed.acm.org/knowledge-areas/
 limites:
-  - Es una ficha introductoria: no cubre almacenes de datos, ETL, streaming ni gobierno de datos a nivel empresarial.
+  - Es una ficha introductoria: presenta la escala y la propiedad de los datos como conceptos; no enseña ETL, streaming ni gobierno de datos a nivel empresarial.
   - No da asesoría legal sobre protección de datos personales ni sobre plazos de retención concretos.
   - La distinción entre seguridad y privacidad se presenta de forma general; cada marco regulatorio tiene sus matices.
   - Las herramientas y formatos mencionados son ejemplos, no una guía exhaustiva.
@@ -77,6 +80,21 @@ Los **metadatos** son datos sobre los datos: quién los creó, cuándo, con qué
 Un dato personal identificable (PII) es cualquier dato que permita identificar directa o indirectamente a una persona: nombre, CURP, número de teléfono, matrícula, dirección IP combinada con otros registros. La **seudonimización** sustituye identificadores por códigos, pero no garantiza el anonimato si otros campos permiten reidentificar; la **anonimización** busca que ninguna persona sea razonablemente identificable, algo más difícil de lo que parece.
 
 La custodia define quién responde por el dato a lo largo de su ciclo de vida: quién puede leerlo, quién lo modifica, cuánto se conserva y cómo se elimina. [Seguridad en sistemas](seguridad-en-sistemas.html) profundiza en los mecanismos técnicos; [Ética, licencias y profesión](etica-licencias-y-profesion.html) en las obligaciones profesionales.
+
+## Escala y propiedad de los datos
+
+Cuando el volumen crece de una hoja de cálculo a millones o billones de registros aparecen problemas de **escala**: una máquina ya no alcanza para almacenar o procesar; el costo de mover datos por la red supera al de calcular; los esquemas rígidos estorban cuando las fuentes cambian. Se habla de **datos masivos** (*big data*) cuando el volumen, la velocidad de llegada o la variedad de formatos desbordan las herramientas tradicionales; a veces se añade la veracidad (calidad) y el valor como dimensiones. Las respuestas técnicas incluyen **almacenes de datos** para analítica integrada, **lagos de datos** para guardar crudos en su formato original, procesamiento distribuido (MapReduce, Spark) y muestreo cuando no hace falta leer todo. [Computación distribuida y nube](computacion-distribuida-y-nube.html) explica por qué particionar y replicar es difícil.
+
+La escala también multiplica los riesgos de privacidad: combinar dos bases grandes puede reidentificar a personas aunque cada una esté «anonimizada»; por eso la **minimización** y la **privacidad diferencial** cobran más importancia cuanto más datos se acumulan. [Privacidad, tecnología y libertades civiles](privacidad-tecnologia-y-libertades-civiles.html) desarrolla estas técnicas.
+
+La **propiedad de los datos** es una pregunta distinta de quién los custodia: ¿a quién pertenecen los registros generados por una escuela, una app, un sensor o una red social? La respuesta mezcla ley, contrato y ética. Quien genera un dato (una persona que llena un formulario, una empresa con sus ventas) no siempre es quien lo controla después; los términos de servicio pueden licenciar su uso, y los datos agregados pueden venderse o compartirse. Conviene distinguir:
+
+- **Titularidad:** la persona o entidad a la que se refieren los datos y que conserva derechos (acceso, corrección, supresión en muchos marcos).
+- **Custodia:** quien los almacena y responde técnicamente por su seguridad y disponibilidad.
+- **Licencia o cesión de uso:** qué permite hacer el titular o el contrato con esos datos, durante cuánto tiempo y con qué fines.
+- **Valor derivado:** quién se beneficia de los análisis y modelos entrenados con los datos, y si hubo consentimiento o compensación.
+
+Un ejemplo: una escuela recoge datos de asistencia con un lector biométrico. El alumnado es titular de sus datos; la escuela es custodia; la empresa que provee el lector no debería quedarse con la base para fines publicitarios sin autorización. Documentar propiedad, finalidad y caducidad desde el inicio evita conflictos legales y pérdida de confianza.
 
 ## Un ejemplo: datos de una escuela
 

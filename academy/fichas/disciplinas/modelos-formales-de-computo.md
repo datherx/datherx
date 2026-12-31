@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Autómatas, lenguajes formales, gramáticas, máquinas de Turing y decidibilidad
 nivel: intermedio
 estado: verificado
-fecha_revision: 2026-12-29
+fecha_revision: 2026-12-30
 resumen: Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.
 prerrequisitos:
   - Haber leído Complejidad algorítmica
@@ -22,6 +22,8 @@ relaciones:
   - relacionado_con:lenguajes-y-compilacion
   - relacionado_con:algoritmos-y-pseudocodigo
   - relacionado_con:representacion-del-conocimiento-y-razonamiento
+  - relacionado_con:complejidad-computacional-p-np
+  - relacionado_con:matematica-discreta-demostraciones-y-conteo
   - parte_de:informatica-mapa
 fuentes:
   - Stanford Encyclopedia of Philosophy — «Turing Machines» — https://plato.stanford.edu/entries/turing-machine/
@@ -29,9 +31,9 @@ fuentes:
   - MIT OpenCourseWare — «6.045J Automata, Computability and Complexity» — https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/
   - Sipser, «Introduction to the Theory of Computation» (referencia bibliográfica, sin enlace)
 limites:
-  - Es una introducción conceptual; no desarrolla demostraciones completas de minimización de autómatas, pumping lemma ni reducciones.
-  - No cubre autómatas de pila ni máquinas de Turing no deterministas con detalle formal.
-  - No trata complejidad de circuitos, lógica temporal ni semántica formal de lenguajes.
+  - Es una introducción conceptual; el pumping lemma se demuestra con un ejemplo y no se cubren todas las técnicas de demostración ni la minimización de autómatas paso a paso.
+  - No cubre máquinas de Turing cuánticas, autómatas de pila deterministas frente a no deterministas con detalle formal ni la equivalencia completa de gramáticas.
+  - No trata complejidad de circuitos, lógica temporal ni semántica formal de lenguajes; P y NP se desarrollan en Complejidad computacional.
   - Las afirmaciones sobre decidibilidad se presentan sin la construcción completa de la máquina universal.
 ---
 
@@ -69,6 +71,37 @@ factor  ::= numero | "(" expr ")"
 
 La **jerarquía de Chomsky** clasifica gramáticas según el modelo necesario para reconocer su lenguaje: regulares (tipo 3, autómatas finitos), libres de contexto (tipo 2, autómatas de pila), sensibles al contexto (tipo 1) y sin restricciones (tipo 0, máquinas de Turing). Los compiladores usan gramáticas libres de contexto para analizar la sintaxis y construyen un árbol de derivación; los analizadores léxicos suelen usar autómatas finitos.
 
+## No determinismo
+
+Un autómata o una máquina pueden ser **deterministas** (una sola transición posible para cada estado y símbolo) o **no deterministas** (varias alternativas). Un AFN acepta si **existe** algún camino que consume toda la entrada y termina en aceptación. Aunque parezca más poderoso, un AFN se puede convertir en un AFD con la **construcción de subconjuntos**: los estados del AFD son conjuntos de estados del AFN. El precio es que el número de estados puede pasar de `n` a `2ⁿ`, pero el poder de reconocimiento es el mismo.
+
+En las máquinas de Turing, el no determinismo significa que en cada paso puede haber varias configuraciones siguientes; la máquina acepta si alguna rama acepta. Tampoco aumenta el conjunto de problemas decidibles: una máquina determinista puede simular la no determinista explorando el árbol de configuraciones (con costo exponencial). Lo que sí cambia es **cómo se mide el tiempo**: la clase **NP** se define con máquinas de Turing no deterministas que deciden en tiempo polinomial, equivalente a «verificable en tiempo polinomial». El no determinismo modela la idea de adivinar una solución y comprobarla.
+
+## Autómatas de pila y lenguajes libres de contexto
+
+Un **autómata de pila (PDA)** es como un autómata finito con una **pila** de memoria ilimitada LIFO (último en entrar, primero en salir). En cada paso lee un símbolo, cambia de estado y puede apilar o desapilar. No puede leer directamente del fondo o del medio: solo la cima. Los PDA (**no deterministas**) reconocen exactamente los **lenguajes libres de contexto**, los mismos que generan las gramáticas libres de contexto.
+
+Ejemplo clásico: `L = {0ⁿ1ⁿ | n ≥ 0}` (tantos ceros como unos). Un PDA lo reconoce así: por cada `0` apila un símbolo; al ver el primer `1` empieza a desapilar; si la pila se vacía justo al terminar la entrada, acepta. Un autómata finito no puede hacerlo porque necesita recordar cuántos ceros vio, y no tiene memoria ilimitada. La correspondencia con gramáticas se ve en la gramática `S → 0S1 | ε`, que genera esas cadenas; los árboles de derivación son su estructura sintáctica.
+
+Aplicaciones directas: los **analizadores sintácticos** de compiladores usan gramáticas libres de contexto (y PDA) para validar el anidamiento de paréntesis, bloques, expresiones y lenguajes. Los formatos como JSON o XML tienen gramáticas de este tipo; validar si un archivo está bien formado es reconocer un lenguaje libre de contexto. Los PDA deterministas reconocen una subclase (lenguajes deterministas libres de contexto) suficiente para la mayoría de lenguajes de programación; los no deterministas son más generales y por eso los generadores de analizadores usan algoritmos como Earley o CYK, mientras que los analizadores LL y LR restringen la gramática.
+
+## El pumping lemma
+
+Para demostrar que un lenguaje **no** es regular se usa el **pumping lemma (lema de bombeo)**. Si `L` es regular, existe una constante `p` (dependiente de `L`) tal que toda cadena `w ∈ L` con `|w| ≥ p` se puede escribir como `w = xyz` cumpliendo:
+
+1. `|xy| ≤ p` y `|y| ≥ 1` (el segmento que se repite no está vacío y aparece cerca del inicio);
+2. para todo `i ≥ 0`, la cadena `x yⁱ z` también pertenece a `L`.
+
+La intuición: el AFD tiene `p` estados, así que cualquier cadena de longitud `p` o más debe repetir un estado; el tramo entre la primera y la segunda visita se puede repetir o quitar sin salir del lenguaje.
+
+**Ejemplo de demostración por contradicción:** supongamos que `L = {0ⁿ1ⁿ | n ≥ 0}` fuera regular y sea `p` su constante. Tomamos `w = 0^p 1^p`, que pertenece a `L` y tiene longitud `2p ≥ p`. El lema dice que `w = xyz` con `|xy| ≤ p` y `|y| ≥ 1`. Como los primeros `p` símbolos son ceros, `y` está formado solo por ceros: `y = 0^k`, `k ≥ 1`. Al bombear con `i = 2` obtenemos `x y² z = 0^(p+k) 1^p`, que tiene más ceros que unos y no pertenece a `L`. Contradicción. Por tanto `L` no es regular.
+
+Cuidados: el pumping lemma es una condición **necesaria**, no suficiente; que un lenguaje lo cumpla no demuestra que sea regular. La versión para lenguajes libres de contexto es más elaborada: `w = uvwxy` con `|vwx| ≤ p`, `|vx| ≥ 1` y `u vⁱ w xⁱ y ∈ L`; sirve, por ejemplo, para demostrar que `{aⁿbⁿcⁿ | n ≥ 0}` no es libre de contexto.
+
+## Dónde encaja
+
+Estos modelos son la base de [Lenguajes y compilación](lenguajes-y-compilacion.html) (léxico con autómatas, sintaxis con gramáticas y PDA), de [Complejidad computacional](complejidad-computacional-p-np.html) (P, NP y el no determinismo) y de [Matemática discreta](matematica-discreta-demostraciones-y-conteo.html) (diagonalización y cardinalidad).
+
 ## Máquinas de Turing y los límites del cálculo
 
 Alan Turing propuso en 1936 una máquina con una cinta infinita, una cabeza que lee y escribe y una tabla finita de reglas. Aunque parezca humilde, puede simular cualquier computadora actual: la **máquina universal** toma como entrada la descripción de otra máquina y su cinta, y ejecuta su comportamiento. Esta idea es el fundamento teórico de los lenguajes interpretados y de los sistemas operativos.
@@ -92,7 +125,7 @@ Aprender a pensar con invariantes ayuda a escribir código más seguro y a enten
 
 ## Lo que esta ficha no resuelve
 
-- No es un curso completo de teoría de autómatas ni de teoría de la computabilidad; las demostraciones formales requieren desarrollo.
+- No es un curso completo de teoría de autómatas ni de teoría de la computabilidad; las demostraciones completas de equivalencias y minimización requieren desarrollo.
 - No cubre lenguajes sensibles al contexto ni la jerarquía con detalle, ni máquinas de Turing no deterministas o cuánticas.
 - No trata la complejidad computacional (P, NP, NP-completos), que pertenece a otra ficha.
 - No enseña a construir analizadores sintácticos reales, solo la idea de gramática y de árbol de derivación.

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos — DatherX Academia</title>
+<meta name="description" content="Qué tienen en común los teléfonos, los microcontroladores, los robots y las consolas portátiles, por qué las restricciones de energía, memoria y tiempo real cambian el diseño del software, cómo se leen sensores y se controlan actuadores, y qué particularidades tienen las APIs de cada plataforma.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/sistemas-moviles-embebidos-y-robotica.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/sistemas-moviles-embebidos-y-robotica.html">
+<meta property="og:title" content="Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos — DatherX Academia">
+<meta property="og:description" content="Qué tienen en común los teléfonos, los microcontroladores, los robots y las consolas portátiles, por qué las restricciones de energía, memoria y tiempo real cambian el diseño del software, cómo se leen sensores y se controlan actuadores, y qué particularidades tienen las APIs de cada plataforma.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos — DatherX Academia">
+<meta name="twitter:description" content="Qué tienen en común los teléfonos, los microcontroladores, los robots y las consolas portátiles, por qué las restricciones de energía, memoria y tiempo real cambian el diseño del software, cómo se leen sensores y se controlan actuadores, y qué particularidades tienen las APIs de cada plataforma.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Plataformas móviles, embebidos, robótica y juegos; sensores y actuadores, restricciones de energía, tiempo real y APIs</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</h1>
+    <p class="entrada">Qué tienen en común los teléfonos, los microcontroladores, los robots y las consolas portátiles, por qué las restricciones de energía, memoria y tiempo real cambian el diseño del software, cómo se leen sensores y se controlan actuadores, y qué particularidades tienen las APIs de cada plataforma.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Plataformas móviles, embebidos, robótica y juegos; sensores y actuadores, restricciones de energía, tiempo real y APIs</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 10 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/sistemas-moviles-embebidos-y-robotica.md" rel="noopener noreferrer">academy/fichas/disciplinas/sistemas-moviles-embebidos-y-robotica.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/sistemas-moviles-embebidos-y-robotica.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#un-mismo-problema-muchas-plataformas-especializadas">Un mismo problema, muchas plataformas especializadas</a></li><li><a href="#sensores-actuadores-y-buses">Sensores, actuadores y buses</a></li><li><a href="#energia-memoria-y-tiempo-real">Energía, memoria y tiempo real</a></li><li><a href="#moviles-apps-permisos-y-ciclo-de-vida">Móviles: apps, permisos y ciclo de vida</a></li><li><a href="#embebidos-microcontroladores-rtos-y-linux">Embebidos: microcontroladores, RTOS y Linux</a></li><li><a href="#robotica-percibir-planear-actuar">Robótica: percibir, planear, actuar</a></li><li><a href="#juegos-y-realidad-aumentada-presupuesto-de-cuadro">Juegos y realidad aumentada: presupuesto de cuadro</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="un-mismo-problema-muchas-plataformas-especializadas">Un mismo problema, muchas plataformas especializadas</h2>
+<p><a href="http-y-web-estatica.html" class="enlace">HTTP y web estática</a> y <a href="graficos-e-interaccion.html" class="enlace">Gráficos e interacción</a> mostraron plataformas generales. Existen <strong>plataformas especializadas</strong> donde el software no solo muestra información, sino que controla dispositivos físicos y depende de recursos limitados:</p>
+<ul>
+<li><strong>Móviles:</strong> teléfonos y tabletas con pantalla táctil, batería, sensores, conectividad intermitente, permisos y tiendas de aplicaciones.</li>
+<li><strong>Embebidos:</strong> sistemas dedicados dentro de un electrodoméstico, un coche, un dron o un sensor de campo. Van desde un microcontrolador de unos kilobytes de RAM hasta una Raspberry Pi con Linux.</li>
+<li><strong>Robótica:</strong> robots que perciben, deciden y actúan en el mundo físico, a menudo con requisitos de tiempo real y seguridad.</li>
+<li><strong>Juegos y realidad aumentada:</strong> motores gráficos y de física que deben sostener una tasa de cuadros estable y responder al usuario con baja latencia.</li>
+</ul>
+<p>El común denominador es que <strong>el software toca el mundo físico</strong>. Un error en una página web puede molestar; un error en un freno ABS o un marcapasos puede matar. Esa diferencia exige otra disciplina de pruebas, documentación y gestión de fallos.</p>
+<h2 id="sensores-actuadores-y-buses">Sensores, actuadores y buses</h2>
+<p>Un <strong>sensor</strong> convierte una magnitud física (temperatura, luz, distancia, aceleración, presión, humedad) en una señal eléctrica que un convertidor analogico-digital (ADC) o un chip digital entrega al procesador. Un <strong>actuador</strong> hace lo contrario: un motor, un relé, un LED, un servo o un altavoz convierte una orden del procesador en movimiento o energía.</p>
+<p>Los dispositivos se conectan por buses e interfaces con distintos compromisos:</p>
+<div class="tabla-env"><table><thead><tr><th>Interfaz</th><th>Tipo</th><th>Uso típico</th><th>Cuidado</th></tr></thead><tbody><tr><td>GPIO</td><td>Pin digital</td><td>Leer botón, encender LED</td><td>Sin protección de corriente puede dañar el pin</td></tr><tr><td>PWM</td><td>Modulación por ancho de pulso</td><td>Regular brillo, velocidad de motor</td><td>Frecuencia y resolución limitadas</td></tr><tr><td>ADC</td><td>Analógico a digital</td><td>Leer potenciómetro, sensor analógico</td><td>Resolución y referencia de voltaje</td></tr><tr><td>I2C</td><td>Bus de dos hilos</td><td>Sensores de temperatura, pantallas OLED</td><td>Comparte bus, direcciones fijas</td></tr><tr><td>SPI</td><td>Bus síncrono de alta velocidad</td><td>Pantallas, tarjetas SD, radio</td><td>Más pines</td></tr><tr><td>UART</td><td>Serie asíncrona</td><td>GPS, módulos Bluetooth, consola</td><td>Velocidad y niveles de voltaje</td></tr><tr><td>USB / Ethernet / Wi-Fi</td><td>Red</td><td>Cámara, conexión a nube</td><td>Consumo y complejidad</td></tr></tbody></table></div>
+<p>Un ejemplo conceptual en Arduino (el boceto real depende de la placa y del pin):</p>
+<pre><code class="language-cpp">// Enciende un LED cuando un sensor analógico supera un umbral.
+const int pinSensor = A0;   // entrada analógica
+const int pinLed = 9;       // salida PWM
+const int umbral = 500;
+
+void setup() {
+  pinMode(pinLed, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lectura = analogRead(pinSensor);  // 0..1023
+  if (lectura &gt; umbral) {
+    digitalWrite(pinLed, HIGH);
+  } else {
+    digitalWrite(pinLed, LOW);
+  }
+  Serial.println(lectura);
+  delay(50);
+}</code></pre>
+<p><code>delay(50)</code> bloquea el bucle: el procesador no hace nada durante 50 ms. En un sistema pequeño puede bastar; si también hay que atender un botón o un motor, el bloqueo se vuelve un problema. Ese es el punto de partida de los <strong>sistemas operativos de tiempo real</strong> y de los eventos.</p>
+<h2 id="energia-memoria-y-tiempo-real">Energía, memoria y tiempo real</h2>
+<p>Un teléfono o un sensor a batería debe durar días o meses. Los consumos se reparten entre CPU, pantalla, radio y sensores; una radio encendida a menudo puede consumir más que el procesador. Técnicas habituales:</p>
+<ul>
+<li><strong>Dormir en lugar de girar en vacío:</strong> usar modos de bajo consumo e interrupciones en vez de <code>while</code> esperando.</li>
+<li><strong>Agrupar operaciones:</strong> despertar la radio, enviar varios datos juntos y apagar; reducir la frecuencia de muestreo; usar sensores de bajo consumo.</li>
+<li><strong>Consciencia térmica:</strong> una app que calienta el teléfono provoca limitación de frecuencia y incomodidad; los juegos y la visión por computadora deben vigilar el perfil térmico.</li>
+<li><strong>Memoria escasa:</strong> en microcontroladores no hay sistema operativo con memoria virtual ni <code>malloc</code> generoso; se usan búferes estáticos, se evitan fragmentaciones y se mide la pila.</li>
+</ul>
+<p><strong>Tiempo real</strong> no significa «muy rápido», sino <strong>determinista</strong>: existe un plazo máximo <em>deadline</em> que debe cumplirse siempre. Un sistema de tiempo real <em>hard</em> (freno de auto, marcapasos) no puede fallar ni una vez; uno <em>soft</em> (reproducción de audio, actualización de pantalla) tolera fallos ocasionales con degradación. Las técnicas incluyen:</p>
+<ul>
+<li>Planificación con prioridades y plazos (Rate Monotonic, Earliest Deadline First), frente a un planificador <em>best effort</em>.</li>
+<li><strong>Interrupciones</strong> y manejadores cortos que despiertan tareas; el trabajo pesado se hace fuera de la interrupción.</li>
+<li><strong>RTOS</strong> (FreeRTOS, Zephyr) con tareas, colas y semáforos; alternativa: bucle principal con máquina de estados no bloqueante.</li>
+<li><strong>Watchdog:</strong> temporizador que reinicia el sistema si el programa se cuelga.</li>
+<li><strong>Modelado del peor caso:</strong> medir y acotar el tiempo de ejecución de las rutas críticas, no solo el caso promedio.</li>
+</ul>
+<p>Los lenguajes y prácticas de seguridad son clave para evitar asignación dinámica sin control, comprobar desbordamientos de búfer, usar tipos de ancho fijo y validar datos de sensores y comunicaciones.</p>
+<h2 id="moviles-apps-permisos-y-ciclo-de-vida">Móviles: apps, permisos y ciclo de vida</h2>
+<p>Una <strong>app móvil</strong> nativa (Kotlin/Java en Android, Swift en iOS) se ejecuta en un sistema operativo con <strong>ciclo de vida</strong> gobernado por el sistema: la app puede pasar a segundo plano, ser suspendida o cerrada por falta de memoria. El código debe guardar estado y restaurarlo, liberar recursos y no bloquear el hilo de interfaz. Los componentes frecuentes en Android son actividades, servicios, receptores y proveedores de contenido; en iOS equivalen a controladores de vista, tareas en segundo plano y extensiones.</p>
+<p>Características propias de la plataforma:</p>
+<ul>
+<li><strong>Permisos en tiempo de ejecución:</strong> cámara, ubicación, contactos, micrófono. El sistema pregunta al usuario y el desarrollador debe pedir solo lo necesario y explicar por qué (minimización de datos).</li>
+<li><strong>Restricciones de segundo plano:</strong> notificaciones push, trabajos periódicos, ubicación en segundo plano y acceso a red tienen límites para proteger la batería.</li>
+<li><strong>Interfaz táctil:</strong> áreas de toque de al menos 44×44 puntos, gestos, orientación, tamaños de pantalla y muescas; las guías de diseño (Material Design en Android, Human Interface Guidelines en Apple) recomiendan patrones y accesibilidad.</li>
+<li><strong>Tiendas de aplicaciones:</strong> revisión, firma del paquete, actualizaciones, política de privacidad obligatoria, compras integradas y comisiones.</li>
+<li><strong>Alternativa web:</strong> las <strong>PWA</strong> (<em>Progressive Web Apps</em>) usan HTML/CSS/JS, service workers para funcionar sin conexión, manifiesto e instalación en la pantalla de inicio. Tienen menos acceso a hardware y APIs nativas, pero un solo código y distribución directa.</li>
+<li><strong>Fragmentación:</strong> versiones de sistema operativo, tamaños, chips y capas de fabricante obligan a probar en varios dispositivos o emuladores.</li>
+</ul>
+<p>En móviles modernos, la <strong>privacidad</strong> y la seguridad de las actualizaciones son críticas: una app que pide ubicación y contactos sin justificación es sospechosa; los permisos amplios aumentan el daño de una vulnerabilidad.</p>
+<h2 id="embebidos-microcontroladores-rtos-y-linux">Embebidos: microcontroladores, RTOS y Linux</h2>
+<p>Un <strong>microcontrolador</strong> (MCU) integra CPU, memoria flash, RAM y periféricos en un solo chip; ejemplos populares son familias AVR (Arduino Uno), ARM Cortex-M (STM32, Raspberry Pi Pico) y ESP32 con Wi-Fi. Sin sistema operativo se programa un <strong>superloop</strong>:</p>
+<pre><code class="language-c">while (1) {
+    leer_boton();
+    actualizar_led();
+    // nunca bloquearse aquí sin control
+}</code></pre>
+<p>Cuando el sistema crece, se usa un <strong>RTOS</strong> o Linux embebido (Raspberry Pi, BeagleBone). El RTOS ofrece tareas con prioridades, colas de mensajes, semáforos y temporizadores; usa menos recursos que Linux y ofrece tiempos más predecibles. Linux embebido da acceso a pilas de red, sistemas de archivos y Python, a cambio de mayor consumo y un arranque más lento.</p>
+<p>Particularidades de los embebidos:</p>
+<ul>
+<li><strong>Compilación cruzada:</strong> el compilador corre en tu PC pero genera código para la arquitectura del dispositivo (ARM, RISC-V, AVR). Se usa un <em>toolchain</em> y un archivo de configuración de placa.</li>
+<li><strong>Firmware y actualizaciones:</strong> el software se graba en flash; las actualizaciones OTA deben ser seguras (firma, recuperación si falla la instalación) y considerar el riesgo de «ladrillo» (dejar el dispositivo inutilizable).</li>
+<li><strong>Sin protecciones modernas:</strong> muchos MCU no tienen MMU ni ASLR; un desbordamiento puede ser explotado directamente. Las buenas prácticas de <a href="memoria-y-punteros-en-c.html" class="enlace">Memoria y punteros en C</a> y <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> son imprescindibles.</li>
+<li><strong>Depuración limitada:</strong> <code>printf</code> por UART, LEDs de estado, osciloscopio, emuladores JTAG/SWD y trazas; a veces el dispositivo está en campo y solo puedes actualizar el firmware.</li>
+</ul>
+<h2 id="robotica-percibir-planear-actuar">Robótica: percibir, planear, actuar</h2>
+<p>Un robot reúne sensores, actuadores, cómputo y energía. El ciclo clásico <strong>percibir → planear → actuar</strong> se ejecuta en bucle:</p>
+<ol>
+<li><strong>Percepción:</strong> leer sensores (encoders, IMU, cámara, LIDAR, ultrasónico), filtrar ruido y estimar el estado (posición, orientación, velocidad). La <strong>fusión de sensores</strong> combina mediciones complementarias; el filtro de Kalman es la técnica clásica.</li>
+<li><strong>Planificación:</strong> decidir una trayectoria o secuencia de acciones. En robots móviles se usan mapas y algoritmos como A* (vistos en <a href="agentes-y-busqueda-en-ia.html" class="enlace">Agentes y búsqueda en IA</a>) o planificación de movimiento con obstáculos.</li>
+<li><strong>Control:</strong> enviar órdenes a los motores para seguir una trayectoria. El controlador <strong>PID</strong> (proporcional-integral-derivativo) ajusta la señal según el error actual, acumulado y la tasa de cambio; se usa para velocidad, posición y temperatura. Hay que sintonizarlo y considerar saturación y retardo.</li>
+</ol>
+<p><strong>ROS 2</strong> (Robot Operating System) es un conjunto de bibliotecas y convenciones para sistemas robóticos: los programas se organizan en <strong>nodos</strong> que publican y se suscriben a <strong>temas</strong> (mensajes asíncronos), ofrecen <strong>servicios</strong> (petición-respuesta) y <strong>acciones</strong> (tareas largas con retroalimentación y cancelación). Los nodos pueden estar en máquinas distintas; en simulación se usa Gazebo. Para robots reales se añaden consideraciones de seguridad funcional: paradas de emergencia, límites de velocidad, detección de fallos y comportamiento seguro al perder comunicación.</p>
+<h2 id="juegos-y-realidad-aumentada-presupuesto-de-cuadro">Juegos y realidad aumentada: presupuesto de cuadro</h2>
+<p>Un juego interactivo debe dibujar al menos 30 o 60 cuadros por segundo y responder en menos de ~100 ms a la entrada. Ese <strong>presupuesto de cuadro</strong> (16.7 ms a 60 Hz) se reparte entre lógica, simulación física, animación, renderizado y sonido. Si una parte se pasa, hay tirones. Técnicas: agrupar dibujos (<em>batching</em>), usar atlas de texturas, limitar partículas, precargar recursos, usar <em>object pooling</em> para evitar reservar memoria en cada cuadro y mostrar siempre el fps en desarrollo. En móviles, además, el calor reduce la frecuencia del procesador; los juegos deben ofrecer calidad gráfica ajustable.</p>
+<p>Los motores (Godot, Unity, Unreal) aportan escena, física, animación y exportación multiplataforma, pero el rendimiento sigue dependiendo de cómo se usan. La <strong>realidad aumentada</strong> añade seguimiento de cámara y superposición de objetos; requiere calibración, permisos de cámara y cuidado con la seguridad del usuario (no mostrar información que distraiga en movimiento).</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>¿Por qué un sistema de tiempo real no es simplemente «un sistema rápido»? Respuesta esperada: porque importa cumplir los plazos en el peor caso; un sistema rápido en promedio pero que a veces se retrasa no es de tiempo real.</li>
+<li>Clasifica: control de un marcapasos, reproducción de música en un reproductor, actualización de un reloj inteligente. Respuesta esperada: tiempo real duro; tiempo real blando; blando o no crítico.</li>
+<li>Explica dos diferencias entre un microcontrolador con superloop y uno con RTOS. Respuesta esperada: el superloop es simple pero bloqueante y no tiene prioridades; el RTOS da tareas concurrentes, prioridades y temporización más predecible con más complejidad.</li>
+<li>¿Qué ventajas y desventajas tiene una PWA frente a una app nativa? Respuesta esperada: ventaja un código y distribución web sin tienda; desventaja menor acceso a hardware, rendimiento y notificaciones limitadas.</li>
+<li>Un robot móvil se desvía de su ruta. Describe cómo usarías el ciclo percibir-planear-actuar y qué revisarías primero. Respuesta esperada: revisar percepción (sensores/estimación), luego planificación y control (PID, saturación); medir con datos.</li>
+<li>Menciona tres técnicas para reducir el consumo de batería en una app móvil. Respuesta esperada: agrupar peticiones de red, reducir frecuencia de ubicación/sensores, evitar trabajo en segundo plano innecesario y usar trabajos diferidos.</li>
+<li>¿Por qué es peligroso usar <code>delay()</code> dentro de un bucle que también debe atender un botón? Respuesta esperada: porque bloquea el procesador; durante ese tiempo no se leen los eventos y se pierde la respuesta.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No forma expertos en electrónica, diseño de PCB, control avanzado ni robótica industrial.</li>
+<li>No enseña un SDK móvil ni un RTOS concretos a fondo; los conceptos se ilustran y se enlaza la documentación oficial.</li>
+<li>No cubre seguridad funcional certificada (ISO 26262, IEC 61508) ni normativas médicas.</li>
+<li>No reemplaza la práctica con hardware real; los ejemplos de código son esquemáticos.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un sistema de tiempo real blando puede usar un planificador no determinista y uno duro no?</li>
+<li>¿Cómo diseñarías la actualización remota segura de un sensor agrícola conectado a energía solar?</li>
+<li>¿Qué sensores usarías para que un robot siga una línea y cómo filtrarías el ruido?</li>
+<li>¿En qué se parecen los nodos de ROS 2 a los servicios de una arquitectura distribuida?</li>
+<li>¿Qué implicaciones de privacidad tiene una app que pide acceso permanente a la ubicación?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción panorámica; no enseña a programar una app móvil completa ni a configurar un robot real paso a paso.</li><li>No cubre diseño de hardware, electrónica analógica, control avanzado (LQR/MPC) ni robótica industrial.</li><li>Las APIs y versiones de plataformas cambian con frecuencia; se explican conceptos y se remite a la documentación oficial.</li><li>No sustituye prácticas con hardware; los ejemplos de GPIO son esquemáticos y deben probarse con supervisión y equipo adecuado.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Sistemas operativos: procesos, Programación paralela y Redes TCP/IP</li><li>Conocer representación de datos y circuitos secuenciales básicos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li aria-current="step"><strong>Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>En móviles, embebidos y robótica el software interactúa con el mundo físico y debe responder a tiempo</li><li>Los sensores convierten magnitudes físicas en datos y los actuadores al revés; se comunican por buses como GPIO, I2C, SPI, UART y ADC</li><li>Las restricciones de batería, memoria, cómputo y conectividad obligan a diseños eficientes y tolerantes a fallos</li><li>Los sistemas de tiempo real se juzgan por cumplir plazos deterministas, no solo por su promedio de velocidad</li><li>Cada plataforma tiene APIs, ciclos de vida, permisos y modelos de actualización propios que condicionan la aplicación</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Android Developers — «Application fundamentals» — <a class="enlace" href="https://developer.android.com/guide/components/fundamentals" rel="noopener noreferrer">https://developer.android.com/guide/components/fundamentals</a></li><li>Apple Developer — «Human Interface Guidelines» — <a class="enlace" href="https://developer.apple.com/design/human-interface-guidelines/" rel="noopener noreferrer">https://developer.apple.com/design/human-interface-guidelines/</a></li><li>Arduino — «Arduino Documentation» — <a class="enlace" href="https://docs.arduino.cc/" rel="noopener noreferrer">https://docs.arduino.cc/</a></li><li>Raspberry Pi — «Documentation» — <a class="enlace" href="https://www.raspberrypi.com/documentation/" rel="noopener noreferrer">https://www.raspberrypi.com/documentation/</a></li><li>ROS 2 — «ROS 2 Documentation» — <a class="enlace" href="https://docs.ros.org/en/jazzy/index.html" rel="noopener noreferrer">https://docs.ros.org/en/jazzy/index.html</a></li><li>FreeRTOS — «FreeRTOS» — <a class="enlace" href="https://www.freertos.org/" rel="noopener noreferrer">https://www.freertos.org/</a></li><li>Zephyr Project — «Zephyr Project» — <a class="enlace" href="https://www.zephyrproject.org/" rel="noopener noreferrer">https://www.zephyrproject.org/</a></li><li>MDN — «Progressive web apps» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="sistemas-moviles-embebidos-y-robotica">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

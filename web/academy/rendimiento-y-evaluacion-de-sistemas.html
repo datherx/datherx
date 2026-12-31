@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología — DatherX Academia</title>
+<meta name="description" content="Cómo se mide y se explica el rendimiento de un sistema, qué significa CPI y cómo se relaciona con frecuencia y tiempo, cómo afectan la caché y la coherencia de memoria, cómo se diseñan y leen benchmarks y por qué medir sin metodología lleva a conclusiones falsas.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/rendimiento-y-evaluacion-de-sistemas.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/rendimiento-y-evaluacion-de-sistemas.html">
+<meta property="og:title" content="Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología — DatherX Academia">
+<meta property="og:description" content="Cómo se mide y se explica el rendimiento de un sistema, qué significa CPI y cómo se relaciona con frecuencia y tiempo, cómo afectan la caché y la coherencia de memoria, cómo se diseñan y leen benchmarks y por qué medir sin metodología lleva a conclusiones falsas.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología — DatherX Academia">
+<meta name="twitter:description" content="Cómo se mide y se explica el rendimiento de un sistema, qué significa CPI y cómo se relaciona con frecuencia y tiempo, cómo afectan la caché y la coherencia de memoria, cómo se diseñan y leen benchmarks y por qué medir sin metodología lleva a conclusiones falsas.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / CPI, efectos de caché, coherencia, benchmarks, figuras de mérito y metodología de medición</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</h1>
+    <p class="entrada">Cómo se mide y se explica el rendimiento de un sistema, qué significa CPI y cómo se relaciona con frecuencia y tiempo, cómo afectan la caché y la coherencia de memoria, cómo se diseñan y leen benchmarks y por qué medir sin metodología lleva a conclusiones falsas.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>CPI, efectos de caché, coherencia, benchmarks, figuras de mérito y metodología de medición</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/rendimiento-y-evaluacion-de-sistemas.md" rel="noopener noreferrer">academy/fichas/disciplinas/rendimiento-y-evaluacion-de-sistemas.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/rendimiento-y-evaluacion-de-sistemas.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-significa-rendir">Qué significa rendir</a></li><li><a href="#el-modelo-basico-instrucciones-cpi-y-reloj">El modelo básico: instrucciones, CPI y reloj</a></li><li><a href="#jerarquia-de-memoria-y-efectos-de-cache">Jerarquía de memoria y efectos de caché</a></li><li><a href="#evaluacion-de-rendimiento-y-benchmarks">Evaluación de rendimiento y benchmarks</a></li><li><a href="#metodologia-de-analisis-de-rendimiento">Metodología de análisis de rendimiento</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-significa-rendir">Qué significa rendir</h2>
+<p>El <strong>rendimiento</strong> de un sistema se puede mirar desde varios ángulos:</p>
+<ul>
+<li><strong>Latencia (tiempo de respuesta):</strong> cuánto tarda una operación individual, por ejemplo una consulta o un clic.</li>
+<li>**Rendimiento o caudal (<em>throughput</em>):** cuántas operaciones se completan por unidad de tiempo.</li>
+<li><strong>Tiempo de ejecución:</strong> cuánto tarda un programa completo en terminar.</li>
+<li><strong>Utilización:</strong> qué fracción de un recurso (CPU, disco, red, memoria) está ocupada.</li>
+<li><strong>Eficiencia energética:</strong> operaciones por joule o energía por operación.</li>
+</ul>
+<p>No son intercambiables. Un servidor con mucha concurrencia puede tener buen caudal y mala latencia para cada usuario. Un algoritmo con menor tiempo de CPU puede hacer más lecturas de disco y tardar más en pared. Por eso, antes de medir hay que decidir <strong>qué métrica importa</strong> para el objetivo: ¿que la página cargue rápido para una persona? ¿Que el lote termine antes de medianoche? ¿Que el teléfono gaste menos batería?</p>
+<h2 id="el-modelo-basico-instrucciones-cpi-y-reloj">El modelo básico: instrucciones, CPI y reloj</h2>
+<p>Para un programa en un procesador, el tiempo de CPU se descompone así:</p>
+<pre><code class="language-text">Tiempo_CPU = Número_de_instrucciones × CPI × Duración_del_ciclo
+Duración_del_ciclo = 1 / Frecuencia</code></pre>
+<ul>
+<li><strong>Número de instrucciones:</strong> depende del algoritmo, del compilador y del conjunto de instrucciones (ISA).</li>
+<li><strong>CPI (ciclos por instrucción):</strong> promedio de ciclos que tarda cada instrucción; depende de la microarquitectura, la caché, las dependencias y los saltos.</li>
+<li><strong>Frecuencia:</strong> ciclos por segundo; subirla reduce la duración del ciclo, pero aumenta consumo y calor y puede obligar a más ciclos de espera por memoria.</li>
+</ul>
+<p>Ejemplo: si un programa ejecuta 2 × 10⁹ instrucciones con CPI promedio 1.5 en un procesador de 3 GHz:</p>
+<pre><code class="language-text">Tiempo = 2e9 × 1.5 / 3e9 = 1.0 segundo</code></pre>
+<p>Esta fórmula es una herramienta de razonamiento, no una promesa. Optimizar el número de instrucciones puede aumentar el CPI (por ejemplo, usar instrucciones complejas o provocar más fallos de caché); subir la frecuencia puede aumentar la latencia de memoria en ciclos. Las decisiones de diseño se evalúan con el producto completo.</p>
+<h3 id="leyes-de-escala">Leyes de escala</h3>
+<ul>
+<li><strong>Ley de Amdahl:</strong> si una fracción <code>p</code> del trabajo se puede paralelizar y el resto <code>1-p</code> es secuencial, el speedup máximo con infinitos procesadores es <code>1 / (1 - p)</code>. Si solo el 10 % es paralelo, el máximo es 10× aunque tengas mil núcleos.</li>
+<li><strong>Ley de Gustafson:</strong> si el problema crece con los recursos, el speedup escalable puede ser mayor que el que sugiere Amdahl para un problema fijo.</li>
+<li><strong>Escalado de frecuencia y voltaje:</strong> el consumo dinámico crece aproximadamente con <code>C·V²·f</code>; subir frecuencia suele exigir subir voltaje, con un costo energético no lineal. Por eso el escalamiento moderno es más por núcleos y especialización que por frecuencia bruta.</li>
+</ul>
+<p>Estas leyes conectan el rendimiento con <a href="programacion-paralela.html" class="enlace">Programación paralela</a> y <a href="computacion-sostenible.html" class="enlace">Computación sostenible</a>.</p>
+<h2 id="jerarquia-de-memoria-y-efectos-de-cache">Jerarquía de memoria y efectos de caché</h2>
+<p>La memoria es una jerarquía: registros (≈1 ciclo), caché L1 (≈4 ciclos), L2 (≈12-20), L3 (≈30-70), RAM (≈100-300 ciclos) y disco/SSD (miles o millones). Las cifras cambian generación a generación, pero el orden de magnitud es estable; consulta <a href="https://colin-scott.github.io/personal_website/research/interactive_latency.html" class="enlace" rel="noopener noreferrer">Latency Numbers Every Programmer Should Know</a> para una referencia interactiva.</p>
+<p>La <strong>caché</strong> guarda bloques de memoria cercanos a la CPU porque los programas tienen:</p>
+<ul>
+<li><strong>Localidad temporal:</strong> volver a usar pronto el mismo dato.</li>
+<li><strong>Localidad espacial:</strong> usar pronto direcciones cercanas (arreglos, instrucciones consecutivas).</li>
+</ul>
+<p>Un acceso a caché puede ser <strong>acierto</strong> o <strong>fallo</strong>. La <strong>tasa de aciertos</strong> y la <strong>latencia media</strong> dependen del tamaño, la asociatividad, la política de reemplazo y, sobre todo, del patrón de acceso del programa. Un arreglo recorrido por filas en C es amigable; recorrer una matriz por columnas puede provocar un fallo de caché por acceso.</p>
+<p>La caché también introduce problemas de <strong>coherencia</strong>: si varios núcleos tienen copias del mismo dato, ¿qué pasa cuando uno escribe? Los protocolos de coherencia (basados en invalidación o actualización, como las ideas de MESI) mantienen una noción de qué copia es válida. En programas paralelos, el <strong>falso compartido</strong> ocurre cuando dos hilos escriben variables distintas que caen en la misma línea de caché: la línea rebota entre núcleos y el rendimiento se derrumba aunque no haya una condición de carrera lógica.</p>
+<p>Además de la caché de datos, el <strong>prefetch</strong> intenta traer bloques antes de que se usen, y la <strong>memoria persistente</strong> (NVDIMM, almacenamiento con persistencia) y la <strong>compresión de memoria</strong> buscan mejorar capacidad y latencia con otros compromisos. Un análisis de rendimiento serio pregunta siempre: ¿el cuello de botella es de CPU, de memoria, de caché, de disco o de red?</p>
+<h2 id="evaluacion-de-rendimiento-y-benchmarks">Evaluación de rendimiento y benchmarks</h2>
+<p>Para comparar dos sistemas o dos versiones de un programa, se usan <strong>figuras de mérito</strong> como:</p>
+<ul>
+<li><strong>Speedup:</strong> <code>T_antes / T_después</code>.</li>
+<li><strong>Eficiencia:</strong> speedup dividido entre el número de recursos; 100 % si escala linealmente.</li>
+<li><strong>Tiempo de respuesta percentil 95/99:</strong> más informativo que el promedio para sistemas con colas y picos.</li>
+<li><strong>Operaciones por segundo, transacciones por minuto, peticiones por segundo.</strong></li>
+<li><strong>IPC (instrucciones por ciclo):</strong> recíproco del CPI; útil para entender si un cambio mejora o empeora la ejecución.</li>
+</ul>
+<p>Los <strong>benchmarks</strong> son cargas de prueba estandarizadas. Los hay de aplicación (compilar un proyecto grande, renderizar una escena, servir una base de datos) y de microbenchmark (medir una operación aislada). SPEC publica suites como SPEC CPU, SPECpower y SPECvirt para evaluar CPU, consumo y virtualización. Un benchmark es útil si:</p>
+<ol>
+<li><strong>Representa la carga real</strong> que te importa; si tu programa hace consultas pequeñas a una base de datos, ganar en renderizado 3D no dice mucho.</li>
+<li><strong>Es reproducible:</strong> misma versión, mismo hardware, mismas condiciones de sistema, mismo compilador.</li>
+<li><strong>Reporta lo que promete:</strong> si anuncia rendimiento, debe publicar métricas de rendimiento y condiciones.</li>
+<li><strong>No se optimiza para el benchmark:</strong> si el programa detecta la prueba y hace trampa, el resultado pierde valor. Los benchmarks conducen a optimizaciones reales y a veces a comportamientos artificiales.</li>
+</ol>
+<p>Un <strong>microbenchmark</strong> es fácil de hacer mal: el calentamiento de caché, el compilador que elimina código muerto, la resolución del reloj, el ruido del sistema operativo o el gobernador de frecuencia distorsionan los resultados. Por eso se repite muchas veces, se reportan mediana y dispersión, y se usa <code>perf</code> u otras herramientas para ver qué hace realmente la CPU.</p>
+<h2 id="metodologia-de-analisis-de-rendimiento">Metodología de análisis de rendimiento</h2>
+<p>Un método práctico, inspirado en la ingeniería de sistemas:</p>
+<ol>
+<li><strong>Define el objetivo y la métrica.</strong> ¿Reducir latencia p95 de una API? ¿Lograr que un lote termine en 2 horas? ¿Bajar el consumo?</li>
+<li><strong>Establece una línea base reproducible.</strong> Versión, configuración, datos, hardware, comando exacto y variabilidad.</li>
+<li><strong>Mide antes de optimizar.</strong> Perfila con <code>perf</code>, <code>strace</code>, contadores del sistema o herramientas del lenguaje para ubicar el <strong>cuello de botella</strong>. No optimices lo que no has medido: la intuición se equivoca con frecuencia.</li>
+<li><strong>Forma una hipótesis.</strong> «El 70 % del tiempo se va en consultas N+1 a la base de datos» o «los fallos de caché L3 dominan por recorrer la matriz por columnas».</li>
+<li><strong>Haz un cambio pequeño y vuelve a medir.</strong> Si no mejora, revierte. Un cambio por vez facilita atribuir el efecto.</li>
+<li><strong>Comprueba regresiones y casos límite.</strong> Que un benchmark mejore no significa que todos los casos mejoren; mide cargas representativas y verifica correctitud.</li>
+<li><strong>Documenta el resultado y las condiciones.</strong> Sin condiciones, un número no es comparable.</li>
+</ol>
+<p>Errores de método frecuentes:</p>
+<ul>
+<li><strong>Medir una vez y declarar victoria.</strong> El ruido del sistema puede ser mayor que la mejora.</li>
+<li><strong>Optimizar el promedio e ignorar los picos.</strong> Un sistema puede tener buen promedio y sufrir pausas de segundos por recolección de basura o compactación.</li>
+<li><strong>Ignorar el efecto de la caché y del compilador.</strong> Un bucle «vacío» puede desaparecer si el compilador ve que su resultado no se usa.</li>
+<li><strong>Comparar manzanas con naranjas.</strong> Diferente hardware, carga, versión de biblioteca o tamaño de datos invalida la comparación.</li>
+<li><strong>Confundir correlación con causa.</strong> «Subí la memoria y mejoró» puede deberse a que también cambió el índice.</li>
+<li><strong>No considerar la energía y el costo.</strong> A veces un sistema más lento en tiempo de pared consume más energía total por hacer más trabajo; en otros casos lo contrario.</li>
+</ul>
+<h3 id="observabilidad-y-herramientas">Observabilidad y herramientas</h3>
+<p>En Linux, <code>perf stat</code> y <code>perf record</code> leen contadores de hardware (ciclos, instrucciones, fallos de caché, ramas mal predichas) y generan perfiles de dónde se va el tiempo. <code>time</code> mide tiempo real, de usuario y de sistema. <code>strace</code> muestra llamadas al sistema. En Python, <code>cProfile</code> y <code>timeit</code> dan una primera orientación. En aplicaciones web, las métricas de servidor (latencia, errores, saturación) y las trazas distribuidas ayudan a ubicar el componente lento. La clave es medir el sistema completo, no solo la función que sospechas.</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Si un programa ejecuta 5 × 10⁸ instrucciones con CPI 2 en un CPU de 2.5 GHz, ¿cuánto tarda? Respuesta esperada: <code>5e8 × 2 / 2.5e9 = 0.4 s</code>.</li>
+<li>Subes la frecuencia un 20 % pero los fallos de caché hacen que el CPI suba de 1.5 a 1.9. ¿Mejora el tiempo? Respuesta esperada: el factor de frecuencia 1.2 se pierde frente al CPI 1.9/1.5 ≈ 1.27; el tiempo empeora ligeramente (<code>1.27/1.2 ≈ 1.06</code>).</li>
+<li>¿Por qué recorrer una matriz por filas suele ser más rápido que por columnas en C? Respuesta esperada: los elementos de una fila están contiguos en memoria, hay localidad espacial y menos fallos de caché; por columnas se salta de línea.</li>
+<li>Explica la diferencia entre latencia y caudal con un ejemplo de una cafetería. Respuesta esperada: latencia es lo que tarda tu café desde que lo pides; caudal es cuántos cafés sirve la barra por hora. Muchas tazas en paralelo pueden mejorar el caudal sin mejorar el tiempo de una taza.</li>
+<li>Si el 80 % de un programa se puede paralelizar, ¿cuál es el speedup máximo según Amdahl? Respuesta esperada: <code>1 / (1 - 0.8) = 5×</code>.</li>
+<li>Diseña un experimento para comparar dos versiones de una función de ordenamiento en Python. ¿Qué medirías, cómo evitarías el ruido y qué reportarías? Respuesta esperada: medir tiempos de varias ejecuciones con datos de distintos tamaños, usar <code>timeit</code> o <code>perf</code>, fijar versión y hardware, reportar mediana, dispersión y complejidad observada, no solo un número.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No enseña microarquitectura avanzada, predicción de ramas ni diseño de cachés concretas.</li>
+<li>No cubre protocolos de coherencia ni modelos de consistencia formal; solo la intuición de por qué importan.</li>
+<li>No ejecuta ni certifica benchmarks SPEC; explica cómo leerlos y qué cuidar.</li>
+<li>No reemplaza el análisis estadístico riguroso ni el perfilado de un sistema real.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un programa con menos instrucciones puede ser más lento que uno con más instrucciones?</li>
+<li>¿Cuándo el falso compartido arruina el rendimiento y cómo se evita en la práctica?</li>
+<li>¿Qué métrica usarías para evaluar una API y cuál para un sistema de procesamiento por lotes?</li>
+<li>¿Cómo saber si una mejora del 5 % es real y no ruido?</li>
+<li>¿Qué tradeoffs entre rendimiento, energía y costo ves en tu propio equipo?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-paralelismo-con-hilos.html">Práctica — condiciones de carrera, candados e hilos en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-sostenible.html">Computación sostenible: energía, residuos y ciclo de vida</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción metodológica; no enseña microarquitectura avanzada, predicción de ramas ni diseño de procesadores.</li><li>No cubre protocolos de coherencia concretos (MESI/AMBA) con detalle formal ni modelos de consistencia de memoria.</li><li>Los benchmarks se explican conceptualmente; no se ejecuta una suite SPEC ni se certifican resultados.</li><li>No sustituye medir el sistema real con cargas representativas y análisis estadístico riguroso.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Arquitectura de computadoras y Complejidad algorítmica</li><li>Conocer la jerarquía de memoria y la idea de hilos y procesos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li aria-current="step"><strong>Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El tiempo de ejecución depende de instrucciones, ciclos por instrucción y duración del ciclo</li><li>La caché reduce la latencia media usando localidad temporal y espacial, pero introduce fallos y coherencia</li><li>Los benchmarks estandarizados permiten comparar sistemas si se controla el entorno</li><li>Latencia y rendimiento (throughput) son métricas distintas y a veces opuestas</li><li>Medir rendimiento exige hipótesis, instrumentación, repetición y escepticismo</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT OpenCourseWare — «6.172 Performance Engineering of Software Systems» — <a class="enlace" href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/</a></li><li>SPEC — «Standard Performance Evaluation Corporation: Benchmarks» — <a class="enlace" href="https://www.spec.org/benchmarks.html" rel="noopener noreferrer">https://www.spec.org/benchmarks.html</a></li><li>Colin Scott — «Latency Numbers Every Programmer Should Know» — <a class="enlace" href="https://colin-scott.github.io/personal_website/research/interactive_latency.html" rel="noopener noreferrer">https://colin-scott.github.io/personal_website/research/interactive_latency.html</a></li><li>Brendan Gregg, «Systems Performance: Enterprise and the Cloud» (referencia bibliográfica, sin enlace)</li><li>Hennessy y Patterson, «Computer Architecture: A Quantitative Approach» (referencia bibliográfica, sin enlace)</li><li>Linux perf wiki — «Perf Wiki» — <a class="enlace" href="https://perfwiki.github.io/main/" rel="noopener noreferrer">https://perfwiki.github.io/main/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-paralelismo-con-hilos.html">Práctica — condiciones de carrera, candados e hilos en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-sostenible.html">Computación sostenible: energía, residuos y ciclo de vida</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="rendimiento-y-evaluacion-de-sistemas">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

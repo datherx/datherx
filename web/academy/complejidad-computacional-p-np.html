@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Complejidad computacional: notación asintótica formal, P, NP y NP-completos — DatherX Academia</title>
+<meta name="description" content="Qué significan formalmente las cotas O, Ω y Θ, qué son las clases P, NP y NP-completo, cómo se relaciona un problema con otro mediante reducciones y por qué la pregunta P frente a NP sigue abierta y qué consecuencias prácticas tiene.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/complejidad-computacional-p-np.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/complejidad-computacional-p-np.html">
+<meta property="og:title" content="Complejidad computacional: notación asintótica formal, P, NP y NP-completos — DatherX Academia">
+<meta property="og:description" content="Qué significan formalmente las cotas O, Ω y Θ, qué son las clases P, NP y NP-completo, cómo se relaciona un problema con otro mediante reducciones y por qué la pregunta P frente a NP sigue abierta y qué consecuencias prácticas tiene.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Complejidad computacional: notación asintótica formal, P, NP y NP-completos — DatherX Academia">
+<meta name="twitter:description" content="Qué significan formalmente las cotas O, Ω y Θ, qué son las clases P, NP y NP-completo, cómo se relaciona un problema con otro mediante reducciones y por qué la pregunta P frente a NP sigue abierta y qué consecuencias prácticas tiene.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Cotas asintóticas, clases de complejidad, reducciones y problemas NP-completos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Complejidad computacional: notación asintótica formal, P, NP y NP-completos</h1>
+    <p class="entrada">Qué significan formalmente las cotas O, Ω y Θ, qué son las clases P, NP y NP-completo, cómo se relaciona un problema con otro mediante reducciones y por qué la pregunta P frente a NP sigue abierta y qué consecuencias prácticas tiene.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Cotas asintóticas, clases de complejidad, reducciones y problemas NP-completos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/complejidad-computacional-p-np.md" rel="noopener noreferrer">academy/fichas/disciplinas/complejidad-computacional-p-np.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/complejidad-computacional-p-np.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#de-big-o-a-cotas-formales">De Big-O a cotas formales</a></li><li><a href="#tiempo-espacio-y-modelos-de-computo">Tiempo, espacio y modelos de cómputo</a></li><li><a href="#la-clase-p">La clase P</a></li><li><a href="#la-clase-np-y-los-certificados">La clase NP y los certificados</a></li><li><a href="#reducciones-y-np-completitud">Reducciones y NP-completitud</a></li><li><a href="#consecuencias-practicas-de-np-completitud">Consecuencias prácticas de NP-completitud</a></li><li><a href="#mas-alla-de-np">Más allá de NP</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="de-big-o-a-cotas-formales">De Big-O a cotas formales</h2>
+<p>En <a href="complejidad-algoritmica.html" class="enlace">Complejidad algorítmica</a> se usó Big-O de forma intuitiva: «este algoritmo es O(n²)». Para razonar sobre clases de problemas hace falta precisión.</p>
+<p>Sean <code>f(n)</code> y <code>g(n)</code> funciones de los naturales a reales no negativos:</p>
+<ul>
+<li><strong><code>f(n) = O(g(n))</code></strong> si existen constantes <code>c &gt; 0</code> y <code>n₀</code> tales que <code>0 ≤ f(n) ≤ c·g(n)</code> para todo <code>n ≥ n₀</code>. Es una <strong>cota superior</strong>: <code>f</code> no crece más rápido que <code>g</code>.</li>
+<li><strong><code>f(n) = Ω(g(n))</code></strong> si existen <code>c &gt; 0</code> y <code>n₀</code> tales que <code>f(n) ≥ c·g(n)</code> para todo <code>n ≥ n₀</code>. Es una <strong>cota inferior</strong>: <code>f</code> crece al menos como <code>g</code>.</li>
+<li><strong><code>f(n) = Θ(g(n))</code></strong> si <code>f(n) = O(g(n))</code> y <code>f(n) = Ω(g(n))</code>. Las dos funciones crecen al mismo orden.</li>
+</ul>
+<p>Ejemplos:</p>
+<ul>
+<li><code>3n² + 5n + 2 = Θ(n²)</code> y también <code>= O(n³)</code>, pero no <code>= O(n)</code>.</li>
+<li><code>log₂ n = Ω(1)</code> y <code>n log n = Ω(n)</code>, pero <code>n log n</code> no es <code>Θ(n)</code>.</li>
+<li><code>2ⁿ = Ω(nᵏ)</code> para cualquier <code>k</code> fijo: ningún polinomio alcanza a una exponencial.</li>
+</ul>
+<p>Estas definiciones comparan comportamiento <strong>asintótico</strong> (para n grande), no tiempos exactos. Un algoritmo O(n²) con constante pequeña puede ser más rápido que uno O(n log n) con constante enorme para n moderada; por eso la medición empírica y el análisis asintótico se complementan. Las cotas inferiores son más difíciles: demostrar que <strong>ningún</strong> algoritmo puede resolver un problema más rápido que Ω(f(n)) requiere un modelo de cómputo preciso, como la máquina de Turing o el árbol de decisión.</p>
+<h2 id="tiempo-espacio-y-modelos-de-computo">Tiempo, espacio y modelos de cómputo</h2>
+<p>Las clases de complejidad agrupan problemas según los recursos que necesitan. Tomamos como modelo una máquina de Turing determinista o, de forma equivalente, una computadora con memoria ilimitada y operaciones elementales de costo constante.</p>
+<ul>
+<li><strong>Tiempo polinomial:</strong> O(nᵏ) para alguna constante k.</li>
+<li><strong>Tiempo exponencial:</strong> O(2^(nᵏ)) o peor.</li>
+<li><strong>Espacio:</strong> memoria adicional usada durante el cálculo.</li>
+</ul>
+<p>Cuando decimos que un problema es <strong>tratable</strong> en la práctica, solemos referirnos a que existe un algoritmo polinomial con constante razonable. Un problema puede tener un algoritmo exponencial y seguir siendo decidible: la <strong>indecidibilidad</strong> de <a href="modelos-formales-de-computo.html" class="enlace">Modelos formales de cómputo</a> es un límite más fuerte, porque ni siquiera termina siempre.</p>
+<h2 id="la-clase-p">La clase P</h2>
+<p><strong>P</strong> es el conjunto de problemas de decisión que se pueden resolver en tiempo polinomial. Ejemplos:</p>
+<ul>
+<li>¿Una cadena contiene un patrón? (KMP o expresiones regulares acotadas)</li>
+<li>¿Hay camino entre dos vértices de un grafo? (BFS)</li>
+<li>¿Un número es primo? (AKS es polinomial, aunque en la práctica se usan pruebas probabilísticas)</li>
+<li>¿Se puede ordenar una lista con comparaciones? (merge sort)</li>
+<li>¿Hay un árbol de expansión mínimo? (Prim/Kruskal)</li>
+<li>¿Dos cadenas tienen LCS de longitud al menos k? (programación dinámica)</li>
+</ul>
+<p>P contiene los problemas que consideramos «fáciles» desde el punto de vista teórico. Eso no significa que todo algoritmo P sea simple ni que su constante sea pequeña; significa que el crecimiento es manejable cuando n crece.</p>
+<h2 id="la-clase-np-y-los-certificados">La clase NP y los certificados</h2>
+<p><strong>NP</strong> es el conjunto de problemas de decisión para los que una respuesta <strong>«sí»</strong> se puede <strong>verificar en tiempo polinomial</strong> si alguien nos da un certificado (una pista o solución). Formalmente, existe un verificador polinomial <code>V</code> y un certificado <code>c</code> de tamaño polinomial tal que la respuesta es «sí» si y solo si <code>V(x, c)</code> acepta.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><strong>SAT:</strong> ¿existe una asignación de verdad que haga verdadera una fórmula booleana? El certificado es la asignación; verificar lleva tiempo lineal en el tamaño de la fórmula.</li>
+<li><strong>Camino hamiltónico:</strong> ¿hay un recorrido que visite todos los vértices una vez? El certificado es el orden de los vértices; verificar que cada consecutivo tenga arista es polinomial.</li>
+<li><strong>Clique de tamaño k:</strong> ¿hay k vértices todos conectados entre sí? El certificado es el conjunto; verificar toma O(k²).</li>
+<li><strong>Mochila 0/1:</strong> ¿hay una selección con peso ≤ C y valor ≥ V? El certificado es el subconjunto.</li>
+<li><strong>3-coloración de grafos:</strong> ¿se pueden colorear los vértices con 3 colores sin que dos adyacentes compartan color? El certificado es la coloración.</li>
+</ul>
+<p>Todo problema de P está en NP: si puedes resolverlo en tiempo polinomial, también puedes verificar una solución (ignorando el certificado). No se conoce si P = NP; es el famoso <strong>problema P vs NP</strong>, uno de los siete Problemas del Milenio del Clay Mathematics Institute. La intuición mayoritaria es que P ≠ NP, pero nadie lo ha demostrado.</p>
+<p>Un matiz importante: NP <strong>no significa «no polinomial»</strong> ni «imposible». Significa «verificable en tiempo polinomial». Un problema NP puede ser fácil o difícil; la pregunta es si también tiene un algoritmo polinomial para encontrarlo.</p>
+<h2 id="reducciones-y-np-completitud">Reducciones y NP-completitud</h2>
+<p>Una <strong>reducción polinomial</strong> de un problema A a un problema B es un algoritmo que transforma cualquier instancia de A en una instancia de B en tiempo polinomial, de modo que la respuesta es la misma: A tiene solución «sí» si y solo si B la tiene.</p>
+<p>Si A se reduce a B, resolver B resuelve A con el mismo costo más la transformación. En notación: <code>A ≤ₚ B</code>. Esto permite comparar dificultades: B es al menos tan difícil como A.</p>
+<p>Un problema es <strong>NP-completo</strong> si:</p>
+<ol>
+<li>Pertenece a NP, y</li>
+<li>Todo problema de NP se reduce a él en tiempo polinomial.</li>
+</ol>
+<p><strong>Teorema de Cook-Levin (1971):</strong> SAT es NP-completo. La demostración traduce el funcionamiento de una máquina de Turing no determinista que verifica una instancia a una fórmula booleana grande pero polinomial. A partir de SAT se demostró que muchos otros problemas son NP-completos por reducción:</p>
+<div class="tabla-env"><table><thead><tr><th>Problema</th><th>Reducción típica</th><th>Ejemplo de uso</th></tr></thead><tbody><tr><td>3-SAT</td><td>Caso especial de SAT</td><td>Verificación de fórmulas</td></tr><tr><td>Clique</td><td>Desde 3-SAT o independiente</td><td>Detección de grupos densos</td></tr><tr><td>Conjunto independiente</td><td>Desde clique (grafo complemento)</td><td>Selección sin conflictos</td></tr><tr><td>Cubrimiento de vértices</td><td>Desde independiente</td><td>Monitoreo de redes</td></tr><tr><td>Camino hamiltónico</td><td>Desde 3-SAT o ciclo hamiltónico</td><td>Rutas que pasan por todos</td></tr><tr><td>Viajante (TSP de decisión)</td><td>Desde hamiltónico</td><td>Logística</td></tr><tr><td>Mochila 0/1</td><td>Desde partición/SAT</td><td>Selección con presupuesto</td></tr><tr><td>3-coloración</td><td>Desde 3-SAT</td><td>Planificación de horarios</td></tr></tbody></table></div>
+<p>Para demostrar que un problema nuevo X es NP-completo, el camino habitual es:</p>
+<ol>
+<li>Mostrar que X está en NP (describir el certificado y cómo verificarlo en tiempo polinomial).</li>
+<li>Elegir un problema Y ya conocido como NP-completo.</li>
+<li>Construir una reducción polinomial de Y a X y demostrar que conserva la respuesta «sí» en ambos sentidos.</li>
+</ol>
+<p>No basta con decir «X se parece a un problema NP-completo»: hay que construir la transformación y justificarla. En esta ficha no desarrollamos las construcciones completas; se citan como orientación y se recomienda estudiar las pruebas en Garey y Johnson o en Arora y Barak.</p>
+<h2 id="consecuencias-practicas-de-np-completitud">Consecuencias prácticas de NP-completitud</h2>
+<p>Si un problema es NP-completo:</p>
+<ul>
+<li><strong>No se espera un algoritmo polinomial general</strong> salvo que P = NP.</li>
+<li>En instancias pequeñas la fuerza bruta o la programación dinámica pueden ser suficientes.</li>
+<li>En instancias grandes se usan <strong>algoritmos de aproximación</strong> (con garantía de cuán cerca del óptimo), <strong>heurísticas</strong> (buenas soluciones sin garantía), <strong>algoritmos parametrizados</strong> (exponenciales solo en un parámetro pequeño como k) o <strong>restricciones</strong> (resolver un caso especial que sí es P).</li>
+<li>Los solucionadores modernos (SAT, programación entera, restricciones) resuelven instancias reales grandes aprovechando estructura, aunque su peor caso sea exponencial.</li>
+</ul>
+<p>La NP-completitud no es una excusa para rendirse: es una guía para elegir la estrategia correcta y no perder semanas buscando un algoritmo mágico que probablemente no existe.</p>
+<h2 id="mas-alla-de-np">Más allá de NP</h2>
+<p>Menciones breves para ubicar el mapa:</p>
+<ul>
+<li><strong>coNP:</strong> problemas cuyo «no» se verifica en tiempo polinomial (como comprobar que una fórmula es siempre verdadera). Se cree que NP ≠ coNP, pero no está demostrado.</li>
+<li><strong>PSPACE:</strong> resolubles con memoria polinomial; incluye a NP y a juegos como las damas generalizadas.</li>
+<li><strong>Problemas indecidibles:</strong> no tienen algoritmo que siempre termine (parada, equivalencia de programas); son un límite distinto y más fuerte que la dificultad de tiempo.</li>
+<li><strong>Clases probabilísticas (BPP):</strong> algoritmos aleatorizados que aciertan con alta probabilidad; las pruebas de primalidad de Miller-Rabin son un ejemplo práctico.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Decir «NP significa no polinomial».</strong> Falso: significa verificable en tiempo polinomial.</li>
+<li><strong>Afirmar que un problema es NP-completo sin demostrar la reducción.</strong> La fama no es prueba.</li>
+<li><strong>Confundir Θ con O.</strong> O es cota superior; Θ es ajustada.</li>
+<li><strong>Creer que un algoritmo exponencial práctico demuestra P = NP.</strong> Los datos reales suelen ser pequeños o tener estructura.</li>
+<li><strong>Olvidar el tamaño de entrada.</strong> Un algoritmo O(n²) es polinomial; uno O(2ⁿ) no.</li>
+<li><strong>Confundir reducción con «resolver B y luego adaptar».</strong> La reducción debe ser polinomial y conservar exactamente la respuesta.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Demuestra que <code>2n² + 3n = Θ(n²)</code> encontrando <code>c₁</code>, <code>c₂</code> y <code>n₀</code>. Respuesta esperada: para n ≥ 1, <code>2n² ≤ 2n² + 3n ≤ 5n²</code>, así que <code>c₁=2</code>, <code>c₂=5</code>, <code>n₀=1</code>.</li>
+<li>¿Por qué el problema de decidir si un número es primo está en P y en NP? Respuesta esperada: existe un algoritmo polinomial (AKS) y también un certificado verificable (la factorización o una prueba de primalidad) aunque en la práctica se usen pruebas probabilísticas.</li>
+<li>Describe un certificado polinomial para el problema de la mochila 0/1 y explica cómo verificar la respuesta «sí» en tiempo polinomial. Respuesta esperada: el subconjunto de objetos; se suman pesos y valores y se comprueba que no superen la capacidad y alcancen el valor pedido.</li>
+<li>Si un problema A se reduce a B y B es P, ¿qué sabes de A? Respuesta esperada: A está en P, porque se resuelve transformando a B y ejecutando el algoritmo de B.</li>
+<li>¿Qué consecuencias tendría para la criptografía que P = NP? Respuesta esperada: los problemas base de RSA o Diffie-Hellman se resolverían en tiempo polinomial si estuvieran en NP y la reducción existiera; muchos esquemas actuales quedarían rotos. (Nota: no se sabe si esos problemas están en NP; es una intuición de por qué importa.)</li>
+<li>Elige un problema NP-completo de la tabla y explica por qué una heurística puede ser aceptable aunque no garantice el óptimo. Respuesta esperada: porque en la práctica se busca una buena solución en tiempo razonable y no la óptima absoluta, si el contexto lo permite.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No sustituye un curso formal de teoría de la complejidad ni enseña a construir reducciones completas.</li>
+<li>No cubre clases avanzadas, jerarquías, ni demostraciones de cotas inferiores para problemas concretos.</li>
+<li>No da una receta mágica para decidir si un problema nuevo es NP-completo; eso requiere práctica y lectura de pruebas.</li>
+<li>No evalúa el rendimiento empírico de solucionadores SAT ni de algoritmos de aproximación.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué demostrar P ≠ NP es tan difícil si la intuición dice que debería ser cierto?</li>
+<li>¿Qué diferencia hay entre una reducción polinomial y una reducción que tarda tiempo exponencial?</li>
+<li>Si un problema es NP-completo, ¿qué estrategia usarías para una instancia de tu trabajo?</li>
+<li>¿Cómo se relaciona la verificación de pruebas de primalidad con la clase NP?</li>
+<li>¿Por qué el problema de la parada no es un problema de NP?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="estructuras-de-datos-avanzadas.html">Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual; no construye la reducción de Cook-Levin ni demuestra NP-completitud de cada problema citado.</li><li>No cubre clases más finas como NL, PSPACE, BPP, coNP ni jerarquías de tiempo y espacio.</li><li>No enseña técnicas avanzadas de aproximación, parametrización ni algoritmos aleatorizados.</li><li>Los ejemplos de reducción son esquemas, no pruebas formales completas.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Complejidad algorítmica y Modelos formales de cómputo</li><li>Manejar grafos, conjuntos y demostraciones sencillas</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li aria-current="step"><strong>Complejidad computacional: notación asintótica formal, P, NP y NP-completos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>O, Ω y Θ describen cómo crece una función respecto a otra en el límite</li><li>P es la clase de problemas decidibles en tiempo polinomial</li><li>NP es la clase de problemas cuya solución se verifica en tiempo polinomial</li><li>Un problema es NP-completo si está en NP y todo problema de NP se reduce a él en tiempo polinomial</li><li>Si P = NP o no es una pregunta abierta con consecuencias prácticas y teóricas</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Stanford Encyclopedia of Philosophy — «Computability and Complexity» — <a class="enlace" href="https://plato.stanford.edu/entries/computability/" rel="noopener noreferrer">https://plato.stanford.edu/entries/computability/</a></li><li>MIT OpenCourseWare — «6.045J Automata, Computability and Complexity» — <a class="enlace" href="https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/</a></li><li>Clay Mathematics Institute — «P vs NP» — <a class="enlace" href="https://www.claymath.org/millennium/p-vs-np/" rel="noopener noreferrer">https://www.claymath.org/millennium/p-vs-np/</a></li><li>Garey y Johnson, «Computers and Intractability» (referencia bibliográfica, sin enlace)</li><li>Arora y Barak, «Computational Complexity: A Modern Approach» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="estructuras-de-datos-avanzadas.html">Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="agentes-y-busqueda-en-ia.html">Agentes y búsqueda en inteligencia artificial: entornos, espacio de estados y A*</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="complejidad-computacional-p-np">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

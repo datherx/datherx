@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad — DatherX Academia</title>
+<meta name="description" content="Cómo evolucionó la criptografía de los cifrados clásicos a AES, RSA, Diffie-Hellman y curvas elípticas, qué papel juegan los campos finitos y los números primos, qué significa demostrar seguridad con modelos de ataque y por qué la criptografía mal usada se rompe aunque el algoritmo sea bueno.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/criptografia-moderna-y-criptoanalisis.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/criptografia-moderna-y-criptoanalisis.html">
+<meta property="og:title" content="Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad — DatherX Academia">
+<meta property="og:description" content="Cómo evolucionó la criptografía de los cifrados clásicos a AES, RSA, Diffie-Hellman y curvas elípticas, qué papel juegan los campos finitos y los números primos, qué significa demostrar seguridad con modelos de ataque y por qué la criptografía mal usada se rompe aunque el algoritmo sea bueno.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad — DatherX Academia">
+<meta name="twitter:description" content="Cómo evolucionó la criptografía de los cifrados clásicos a AES, RSA, Diffie-Hellman y curvas elípticas, qué papel juegan los campos finitos y los números primos, qué significa demostrar seguridad con modelos de ataque y por qué la criptografía mal usada se rompe aunque el algoritmo sea bueno.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Cifrados clásicos, criptografía simétrica y asimétrica, campos finitos, curvas elípticas y modelos de ataque</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</h1>
+    <p class="entrada">Cómo evolucionó la criptografía de los cifrados clásicos a AES, RSA, Diffie-Hellman y curvas elípticas, qué papel juegan los campos finitos y los números primos, qué significa demostrar seguridad con modelos de ataque y por qué la criptografía mal usada se rompe aunque el algoritmo sea bueno.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Cifrados clásicos, criptografía simétrica y asimétrica, campos finitos, curvas elípticas y modelos de ataque</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 11 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/criptografia-moderna-y-criptoanalisis.md" rel="noopener noreferrer">academy/fichas/disciplinas/criptografia-moderna-y-criptoanalisis.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/criptografia-moderna-y-criptoanalisis.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-es-la-criptografia-y-que-no">Qué es la criptografía y qué no</a></li><li><a href="#cifrados-clasicos-y-su-criptoanalisis">Cifrados clásicos y su criptoanálisis</a></li><li><a href="#seguridad-perfecta-y-criptografia-simetrica">Seguridad perfecta y criptografía simétrica</a></li><li><a href="#campos-finitos-y-matematicas-para-criptografia">Campos finitos y matemáticas para criptografía</a></li><li><a href="#criptografia-asimetrica-en-practica">Criptografía asimétrica en práctica</a></li><li><a href="#criptoanalisis-formal-modelos-y-demostraciones">Criptoanálisis formal: modelos y demostraciones</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-es-la-criptografia-y-que-no">Qué es la criptografía y qué no</h2>
+<p>La <strong>criptografía</strong> es la disciplina que estudia cómo proteger información frente a adversarios: confidencialidad (que no la lean), integridad (que no la alteren), autenticidad (que sepan quién la envió) y disponibilidad (que el sistema siga funcionando). Se apoya en matemáticas y en teoría de la complejidad, y se usa a diario en TLS, mensajería, pagos, discos cifrados y firmas digitales.</p>
+<p>Un principio clave es la <strong>ley de Kerckhoffs</strong>: la seguridad de un sistema debe residir en la clave, no en mantener secreto el algoritmo. Los algoritmos modernos se publican, se analizan durante años y se estandarizan; el atacante conoce el diseño y el único secreto es la clave. «Seguridad por obscuridad» (un algoritmo inventado y escondido) suele fallar cuando alguien lo descubre o lo filtra.</p>
+<p>La criptografía no resuelve todos los problemas: no elimina la ingeniería social, no protege contra malware que ya controla tu dispositivo, no arregla una aplicación que filtra datos por otro lado y no garantiza que la clave no se guarde en un lugar inseguro. Es una capa dentro de un sistema, no una capa mágica.</p>
+<h2 id="cifrados-clasicos-y-su-criptoanalisis">Cifrados clásicos y su criptoanálisis</h2>
+<p>Antes de las computadoras, los cifrados se hacían a mano:</p>
+<ul>
+<li><strong>César:</strong> desplaza cada letra un número fijo de posiciones; la clave es el desplazamiento. Se rompe probando 26 posibles o por análisis de frecuencia.</li>
+<li><strong>Sustitución monoalfabética:</strong> asigna cada letra a otra de forma arbitraria. El espacio de claves es grande, pero las frecuencias de letras y bigramas del idioma delatan la sustitución.</li>
+<li><strong>Vigenère:</strong> suma una palabra clave repetida; durante siglos se creyó irrompible. El <strong>análisis de Kasiski</strong> y el índice de coincidencia descubren la longitud de la clave y luego rompen cada columna como un César.</li>
+<li><strong>Máquina Enigma:</strong> cifrado polialfabético con rotores; su ruptura en Bletchley Park combinó matemáticas, procedimientos operativos y esfuerzo humano. Fue un hito histórico y una lección de que los errores de uso importan tanto como el diseño.</li>
+</ul>
+<p>Estos cifrados tienen una <strong>clave corta o estructura estadística</strong> y no sirven para seguridad actual. Su valor es didáctico: enseñan que el criptoanálisis no adivina, explota regularidades y errores. Un principio que sigue vigente es que el texto cifrado no debe revelar patrones del texto claro.</p>
+<h2 id="seguridad-perfecta-y-criptografia-simetrica">Seguridad perfecta y criptografía simétrica</h2>
+<p>El <strong>cifrado de Vernam</strong> (one-time pad) usa una clave aleatoria tan larga como el mensaje, usada una sola vez. Shannon demostró que ofrece <strong>secreto perfecto</strong>: el texto cifrado no da ninguna información sobre el mensaje. Es inutilizable a gran escala porque repartir claves tan largas y no reutilizarlas es carísimo. Si la clave se repite, se rompe: dos mensajes cifrados con la misma clave filtran la diferencia entre ambos.</p>
+<p>La criptografía simétrica práctica relaja la exigencia: usa una clave corta (128 o 256 bits) y una función segura que resiste ataques computacionales. <strong>AES</strong> (Advanced Encryption Standard, FIPS 197) es un cifrado de bloque de 128 bits con claves de 128, 192 o 256 bits; se usa en modo (GCM, CBC, CTR, entre otros) porque cifrar bloques sueltos no basta. En cifrado autenticado (AEAD), como AES-GCM, se cifra y se autentica a la vez con un nonce/tag.</p>
+<p>Reglas críticas de uso:</p>
+<ul>
+<li><strong>Nunca reutilices un nonce</strong> con la misma clave en AES-GCM: permite forjar mensajes y recuperar información.</li>
+<li><strong>Usa IVs/nonces aleatorios</strong> cuando el modo lo requiere; un IV predecible puede filtrar datos en CBC.</li>
+<li><strong>No uses ECB</strong> para datos con estructura: bloques iguales producen salida igual y el patrón del texto claro se ve.</li>
+<li><strong>Deriva claves</strong> de contraseñas con Argon2, scrypt o PBKDF2, no con un hash rápido.</li>
+<li><strong>Prefiere bibliotecas y construcciones estándar</strong> (libsodium, OpenSSL, NaCl) a implementar primitivas desde cero. La criptografía es fácil de hacer mal.</li>
+</ul>
+<p>Los <strong>hashes criptográficos</strong> (SHA-256, SHA-3) producen una huella de tamaño fijo resistente a preimagen y colisiones. Un <strong>MAC</strong> (HMAC) autentica mensajes con clave; una <strong>firma digital</strong> autentica y da no repudio usando clave pública.</p>
+<h2 id="campos-finitos-y-matematicas-para-criptografia">Campos finitos y matemáticas para criptografía</h2>
+<p>Los cifrados asimétricos usan grupos matemáticos donde ciertas operaciones son fáciles y otras difíciles.</p>
+<p>Un <strong>cuerpo finito</strong> (o campo) <code>GF(p)</code> con <code>p</code> primo es el conjunto <code>{0, 1, ..., p-1}</code> con suma y multiplicación módulo <code>p</code>. Todo elemento distinto de cero tiene inverso multiplicativo, calculable con el algoritmo extendido de Euclides. También existen campos de <code>2^m</code> elementos, <code>GF(2^m)</code>, que se usan en criptografía de hardware y en ciertos esquemas basados en códigos.</p>
+<p>En <code>GF(p)</code>, para un generador <code>g</code> y un primo <code>p</code> grande:</p>
+<ul>
+<li><strong>Exponenciación modular:</strong> calcular <code>g^a mod p</code> es rápido, incluso con <code>a</code> de miles de bits, usando exponenciación por cuadrados (O(log a) multiplicaciones).</li>
+<li><strong>Logaritmo discreto:</strong> dado <code>g</code> y <code>h = g^a mod p</code>, hallar <code>a</code> se cree difícil cuando <code>p</code> es grande y está bien elegido. No se conoce algoritmo polinomial clásico.</li>
+</ul>
+<p>Esa asimetría sostiene a Diffie-Hellman y a DSA/ECDSA. La <strong>factorización de enteros</strong> es el problema análogo que sostiene a RSA: multiplicar dos primos grandes es fácil, factorizar su producto se cree difícil. Ojo: no se sabe si estos problemas son NP-completos ni si están en NP; son problemas con propiedad de trampa (<em>trapdoor</em>) o de un solo sentido que la comunidad cree difíciles por evidencia acumulada.</p>
+<h3 id="curvas-elipticas">Curvas elípticas</h3>
+<p>Una <strong>curva elíptica</strong> sobre un campo finito es el conjunto de puntos <code>(x, y)</code> que satisfacen una ecuación como <code>y² = x³ + ax + b</code> (más el punto en el infinito). Los puntos forman un grupo con una operación de suma geométrica; repetir la suma de un punto genera múltiplos <code>kP</code>.</p>
+<p>La <strong>criptografía de curva elíptica (ECC)</strong> usa el problema del logaritmo discreto en el grupo de puntos: dado <code>P</code> y <code>Q = kP</code>, hallar <code>k</code> se cree difícil. La ventaja es que se obtiene la misma seguridad con claves mucho más cortas que RSA o Diffie-Hellman de campo finito: una clave de 256 bits en Curve25519 equivale aproximadamente a 3072 bits de RSA en seguridad práctica. Eso ahorra memoria, ancho de banda y tiempo.</p>
+<p>No todas las curvas son seguras: hay curvas con propiedades raras o suaves. <strong>SafeCurves</strong> documenta criterios para elegir curvas resistentes (como Curve25519 y Curve448, usadas en TLS y Signal). Implementar ECC desde cero es especialmente peligroso por ataques de canal lateral (tiempo, caché, consumo) y por la necesidad de validar puntos; por eso se usan bibliotecas auditadas.</p>
+<h2 id="criptografia-asimetrica-en-practica">Criptografía asimétrica en práctica</h2>
+<ul>
+<li><strong>Diffie-Hellman:</strong> dos partes acuerdan un secreto compartido sobre un canal público. Cada una elige un exponente secreto, intercambia <code>g^a</code> y <code>g^b</code>, y calcula <code>g^(ab)</code>. Un observador no puede calcular el secreto sin resolver el logaritmo discreto. En la práctica se usa DH efímero (ECDHE) para dar <em>forward secrecy</em>: si la clave privada se filtra mañana, las sesiones de ayer siguen siendo seguras.</li>
+<li><strong>RSA:</strong> se genera <code>n = p·q</code>, se elige <code>e</code> coprimo con <code>φ(n)</code> y se calcula <code>d = e⁻¹ mod φ(n)</code>. Cifrar es <code>c = m^e mod n</code>; descifrar <code>m = c^d mod n</code>. Solo funciona con <strong>padding seguro</strong> (OAEP para cifrado, PSS para firma); el RSA de libro de texto es determinista y vulnerable. RSA también se usa para firmas digitales.</li>
+<li><strong>Firmas digitales (ECDSA, Ed25519, RSA-PSS):</strong> firman un hash del mensaje con la clave privada; cualquiera verifica con la pública. Ed25519 es una opción moderna, rápida y determinista.</li>
+<li><strong>Intercambio de claves y certificados:</strong> TLS combina ECDHE para el acuerdo de claves, certificados X.509 firmados por una autoridad de certificación para autenticar el servidor y AEAD (AES-GCM o ChaCha20-Poly1305) para cifrar y autenticar los datos. La confianza en TLS depende de la PKI, de que el cliente valide el certificado y de que no haya errores de configuración.</li>
+</ul>
+<h3 id="generadores-aleatorios">Generadores aleatorios</h3>
+<p>La aleatoriedad es un ingrediente de seguridad. Los generadores <strong>pseudoaleatorios criptográficos (CSPRNG)</strong> toman una semilla secreta (entropía del sistema) y producen una secuencia impredecible; <code>/dev/urandom</code> en Linux es un ejemplo. Usar <code>random</code> de Python (que es predecible) para generar tokens, claves o nonces es un error clásico. Un generador con estado filtrado o con semilla débil puede comprometer todo el sistema aunque el cifrado sea AES.</p>
+<h2 id="criptoanalisis-formal-modelos-y-demostraciones">Criptoanálisis formal: modelos y demostraciones</h2>
+<p>Decir «este esquema es seguro» exige precisión. El criptoanálisis formal define:</p>
+<ol>
+<li><strong>Modelo de adversario:</strong> qué puede hacer el atacante (ver texto cifrado, elegir mensajes, adaptarse, corromper partes, medir tiempo).</li>
+<li><strong>Objetivo:</strong> distinguir el cifrado de un texto aleatorio (IND), recuperar la clave, falsificar una firma (EUF-CMA), etc.</li>
+<li><strong>Modelo de seguridad:</strong> por ejemplo <strong>IND-CPA</strong> (indistinguibilidad ante ataque de texto plano elegido) o <strong>IND-CCA2</strong> (también puede pedir descifrados de otros textos cifrados).</li>
+<li><strong>Reducción:</strong> se demuestra que si un adversario rompe el esquema, entonces se usa ese adversario para resolver el problema matemático difícil subyacente (factorizar RSA, romper el logaritmo discreto, romper AES). Como se cree que el problema es difícil, el esquema es seguro en el modelo.</li>
+</ol>
+<p>AES o SHA-256 no tienen una demostración de seguridad desde problemas matemáticos porque los criptógrafos desconfían de reducciones basadas en su propia estructura; su confianza viene de años de análisis público. En cambio, protocolos de clave pública y construcciones como OAEP, PSS, GCM o los esquemas de firma sí tienen pruebas bajo supuestos. Las demostraciones tienen límites: no cubren fallos de implementación, canales laterales ni errores de uso.</p>
+<h3 id="ataques-que-importan-en-la-practica">Ataques que importan en la práctica</h3>
+<ul>
+<li><strong>Fuerza bruta:</strong> depende del tamaño de clave; 128 bits es inalcanzable con tecnología clásica, pero una contraseña de 8 caracteres no.</li>
+<li><strong>Ataque del cumpleaños:</strong> con un hash de n bits, encontrar una colisión cuesta ~2^(n/2). Por eso SHA-256 tiene 128 bits de seguridad de colisión, no 256.</li>
+<li><strong>Padding oracles:</strong> un servidor que responde distinto ante un padding inválido puede filtrar el texto claro (caso histórico de CBC en SSL/TLS).</li>
+<li><strong>Nonce repetido:</strong> en AES-GCM o ECDSA repetir el nonce permite recuperar la clave o falsificar; es un fallo devastador.</li>
+<li><strong>Canales laterales:</strong> tiempos de ejecución, caché, consumo o radiación electromagnética pueden filtrar claves aunque el algoritmo sea correcto. Las implementaciones de tiempo constante importan.</li>
+<li><strong>Errores de protocolo y configuración:</strong> aceptar versiones viejas de TLS, no verificar el nombre del certificado, usar HTTP en lugar de HTTPS o confiar en un RNG predecible rompe el sistema sin romper la matemática.</li>
+<li><strong>Computación cuántica (futuro):</strong> el algoritmo de Shor resolvería factorización y logaritmo discreto en tiempo polinomial si existiera una computadora cuántica a escala suficiente. Por eso se investiga criptografía post-cuántica (basada en retículos, códigos, hashes) y se recomienda migrar a largo plazo; AES y SHA-256 adelgazan su seguridad pero siguen siendo útiles con claves más grandes.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Inventar tu propio cifrado.</strong> La regla es usar construcciones estándar y bibliotecas auditadas.</li>
+<li><strong>Reutilizar clave o nonce.</strong> Un nonce repetido puede romper AES-GCM, ECDSA o un one-time pad.</li>
+<li><strong>Usar ECB.</strong> Filtra patrones; nunca es adecuado para datos estructurados.</li>
+<li><strong>Guardar contraseñas con hash rápido o cifrado reversible.</strong> Usa Argon2 o scrypt con sal única; nunca guardes contraseñas en texto claro.</li>
+<li><strong>Creer que RSA es seguro con clave de 1024 bits.</strong> Está deprecado; usa al menos 2048 o mejor ECC.</li>
+<li><strong>Usar un algoritmo seguro con un generador aleatorio inseguro.</strong> La entropía es parte del sistema.</li>
+<li><strong>Implementar criptografía en software de producción sin necesidad.</strong> La probabilidad de un error sutil es alta; usa TLS y bibliotecas bien mantenidas.</li>
+<li><strong>Confundir cifrar con autenticar.</strong> El cifrado sin integridad puede ser manipulado; usa AEAD.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Cifra «HOLA» con César desplazamiento 3 y descífralo. ¿Por qué un atacante con el texto cifrado puede recuperarlo sin saber el desplazamiento? Respuesta esperada: «KROD»; solo hay 26 claves y por fuerza bruta o frecuencia se encuentra el desplazamiento.</li>
+<li>En RSA de juguete con <code>p=61</code>, <code>q=53</code>, <code>e=17</code>, calcula <code>n</code>, <code>φ(n)</code> y <code>d</code>. Respuesta esperada: <code>n=3233</code>, <code>φ(3233)=3120</code>, <code>d=2753</code> (17×2753 mod 3120 = 1).</li>
+<li>Explica por qué repetir el nonce en AES-GCM es catastrófico. Respuesta esperada: el flujo de clave se reutiliza para cifrar dos mensajes; su XOR filtra la diferencia de textos y se pueden forjar tags.</li>
+<li>¿Por qué se dice que Curve25519 da la misma seguridad que RSA con claves mucho más cortas? Respuesta esperada: porque el problema del logaritmo discreto en el grupo de la curva es difícil y las estimaciones de seguridad sitúan 256 bits de ECC a la altura de ~3072 bits de RSA.</li>
+<li>¿Qué significa que un esquema sea IND-CCA2? Respuesta esperada: que un atacante con acceso a un oráculo de descifrado (salvo el reto) no puede distinguir entre cifrados de dos mensajes que eligió.</li>
+<li>¿Por qué un hash de 256 bits ofrece 128 bits contra colisiones? Respuesta esperada: por el ataque del cumpleaños, que encuentra colisión en ~2^(n/2) intentos.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No enseña a implementar AES, RSA, ECC ni TLS desde cero; hacerlo bien es un proyecto especializado.</li>
+<li>No cubre criptografía post-cuántica, pruebas de conocimiento cero, firmas agregadas ni protocolos avanzados.</li>
+<li>No trata criptoanálisis ofensivo ni explotación de sistemas reales; es material educativo.</li>
+<li>No sustituye las guías de seguridad de bibliotecas ni una auditoría profesional.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué la criptografía simétrica y la asimétrica se usan juntas en TLS en lugar de usar solo una?</li>
+<li>¿Qué diferencia hay entre un hash, un MAC y una firma digital?</li>
+<li>¿Qué pasaría con tus contraseñas si mañana se rompiera SHA-256?</li>
+<li>¿Cómo diseñarías un sistema que no necesite confiar en un servidor central de claves?</li>
+<li>¿Por qué una implementación de tiempo constante puede ser necesaria aunque el algoritmo sea seguro?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="delitos-informaticos-y-marco-legal.html">Delitos informáticos, políticas y marco legal</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual y matemática; no demuestra teoremas de seguridad ni construye reducciones completas.</li><li>No cubre criptografía post-cuántica, pruebas de conocimiento cero, cifrado homomórfico ni protocolos avanzados.</li><li>No enseña a romper implementaciones reales ni a explotar vulnerabilidades; los ejemplos de ataque son educativos y sobre datos propios.</li><li>No sustituye las recomendaciones de bibliotecas criptográficas auditadas ni asesoría profesional.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Seguridad en sistemas y Practica — aritmética modular, Diffie-Hellman y RSA de juguete</li><li>Manejar aritmética modular, potencias y congruencias básicas</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><a class="enlace" href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li aria-current="step"><strong>Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La criptografía moderna se basa en problemas computacionales difíciles, no en secretos sobre el algoritmo</li><li>Los cifrados simétricos usan la misma clave para cifrar y descifrar; los asimétricos usan pares de claves</li><li>Los campos finitos y las curvas elípticas permiten construir grupos donde el problema del logaritmo discreto es difícil</li><li>El criptoanálisis formal define modelos de ataque y demuestra seguridad reduciendo a problemas difíciles</li><li>Un buen algoritmo con mal uso (nonce repetido, padding, clave débil) sigue siendo inseguro</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Crypto101 — «Crypto101» — <a class="enlace" href="https://www.crypto101.io/" rel="noopener noreferrer">https://www.crypto101.io/</a></li><li>NIST — «FIPS 197: Advanced Encryption Standard (AES)» — <a class="enlace" href="https://csrc.nist.gov/pubs/fips/197/final" rel="noopener noreferrer">https://csrc.nist.gov/pubs/fips/197/final</a></li><li>NIST — «FIPS 186-5: Digital Signature Standard» — <a class="enlace" href="https://csrc.nist.gov/pubs/fips/186-5/final" rel="noopener noreferrer">https://csrc.nist.gov/pubs/fips/186-5/final</a></li><li>SafeCurves — «SafeCurves: choosing safe curves for elliptic-curve cryptography» — <a class="enlace" href="https://safecurves.cr.yp.to/" rel="noopener noreferrer">https://safecurves.cr.yp.to/</a></li><li>MIT OpenCourseWare — «6.875 Cryptography and Cryptanalysis» — <a class="enlace" href="https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2018/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-875-cryptography-and-cryptanalysis-spring-2018/</a></li><li>Singh, «The Code Book» (referencia bibliográfica, sin enlace)</li><li>Boneh y Shoup, «A Graduate Course in Applied Cryptography» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="delitos-informaticos-y-marco-legal.html">Delitos informáticos, políticas y marco legal</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="privacidad-tecnologia-y-libertades-civiles.html">Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="criptografia-moderna-y-criptoanalisis">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="arquitectura.html">Arquitectura y limitaciones</a></li>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Condiciones de carrera, candados, hilos, procesos y sistemas distribuidos
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Por qué dos tareas que comparten datos pueden perder actualizaciones, cómo proteger secciones críticas con candados sin caer en interbloqueos, cuándo conviene usar hilos o procesos y qué retos añaden los sistemas distribuidos.
 prerrequisitos:
   - Entender procesos, hilos y cambios de contexto
@@ -27,6 +27,9 @@ relaciones:
   - relacionado_con:bases-de-datos-relacionales
   - relacionado_con:seguridad-en-sistemas
   - relacionado_con:proyecto-nivel-3
+  - relacionado_con:sistemas-operativos-procesos
+  - relacionado_con:programacion-paralela
+
 fuentes:
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Concurrency: An Introduction» — https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf
   - Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Lock-based Data Structures» — https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf
@@ -141,6 +144,19 @@ Otro patrón peligroso es «comprobar y luego actuar» sin candado:
 ```
 
 El comentario del ejemplo evita ejecutar código ficticio; la idea es que si `existe_usuario` y `crear_usuario` son dos pasos separados, dos hilos pueden pasar la comprobación a la vez y crear duplicados. En una base de datos esto se resuelve con restricciones `UNIQUE`, transacciones o bloqueos; en memoria, con un candado que cubra ambos pasos o con una estructura de datos concurrente adecuada. Es el mismo patrón que la condición de carrera de la transferencia bancaria de [Bases de datos relacionales](bases-de-datos-relacionales.html).
+
+## Spin-locks, interrupciones y espera activa
+
+Un **spin-lock** (candado de giro) es un candado que, si está ocupado, hace que el hilo **gire** comprobando una y otra vez hasta que se libera, en lugar de dormir. Se implementa con una operación atómica como *test-and-set* o *compare-and-swap* y una barrera de memoria. Ventaja: si la sección crítica dura muy poco (unos pocos ciclos), evita el costo de dormir y despertar; en un sistema con varios núcleos es eficiente para candados cortos. Desventaja: desperdicia CPU si la espera se alarga, y en un sistema de un solo núcleo puede ser fatal si el hilo que tiene el candado fue desalojado: el que gira nunca lo suelta y se pierde tiempo. Por eso los spin-locks solo se usan en código de bajo nivel, con secciones muy cortas y a menudo con interrupciones desactivadas.
+
+Las **interrupciones** son la forma en que hardware y software avisan al procesador de un evento (un temporizador, un paquete de red, una tecla). En concurrencia cumplen varios papeles:
+
+- **Cambio de contexto forzado:** el temporizador interrumpe al proceso actual y da oportunidad al planificador de ejecutar otro; sin esa interrupción, un bucle infinito monopolizaría la CPU.
+- **Despertar bloqueados:** un hilo que espera un candado o una operación de E/S se marca como listo cuando llega la interrupción del dispositivo o se libera el recurso.
+- **Protección de estructuras del núcleo:** durante una sección crítica muy corta, un núcleo puede desactivar interrupciones locales en esa CPU para que no lo interrumpan a medias; es peligroso si la sección se alarga o si se intenta tomar un candado que puede estar retenido por otro núcleo (puede provocar interbloqueo).
+- **Manejadores (ISR):** deben ser cortos y no bloquearse; el trabajo pesado se difiere a una segunda mitad o a un hilo del núcleo. En sistemas de tiempo real, la latencia de atención de interrupciones es parte del peor caso.
+
+En resumen: el temporizador y las interrupciones hacen posible el multiprograma y la concurrencia; los candados y semáforos coordinan; los spin-locks optimizan esperas mínimas. Ninguna herramienta sustituye entender qué recurso se comparte y qué invariante se protege.
 
 ## Hilos, procesos y el GIL
 

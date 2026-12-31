@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Pruebas unitarias, integración, regresión, cobertura y propiedades
 nivel: profundo
 estado: verificado
-fecha_revision: 2026-12-22
+fecha_revision: 2026-12-30
 resumen: Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.
 prerrequisitos:
   - Haber leído Funciones y modularidad y Control de flujo
@@ -31,6 +31,10 @@ relaciones:
   - relacionado_con:proyecto-nivel-2
   - relacionado_con:proyecto-nivel-3
   - relacionado_con:proyecto-integrador-informatica
+  - relacionado_con:depuracion-y-herramientas-de-desarrollo
+  - relacionado_con:seguridad-en-sistemas
+  - relacionado_con:diseno-y-evaluacion-de-interaccion
+
 fuentes:
   - ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — https://csed.acm.org/software-engineering/
   - Python Software Foundation — «unittest — Unit testing framework» — https://docs.python.org/es/3/library/unittest.html
@@ -42,7 +46,7 @@ fuentes:
   - Martin Fowler — «Test Pyramid» — https://martinfowler.com/bliki/TestPyramid.html
   - Martin Fowler — «Continuous Integration» — https://martinfowler.com/articles/continuousIntegration.html
 limites:
-  - No se cubren herramientas comerciales de pruebas, pruebas de carga a gran escala ni automatización de navegador; se usan ejemplos con biblioteca estándar y se mencionan alternativas.
+  - No se cubren herramientas comerciales de pruebas, pruebas de carga a gran escala ni automatización de navegador; los objetivos de prueba y los contratos se presentan como criterios y se usan ejemplos con biblioteca estándar.
   - Las pruebas demostrarían presencia de errores en los casos probados, no su ausencia: la ficha insiste en ese límite lógico.
   - Los ejemplos se ejecutan en una VM, contenedor o carpeta temporal con datos inventados; no usan servicios externos ni datos reales.
   - La práctica concreta de pruebas unitarias con cobertura y propiedades está en `practica-pruebas-unitarias`.
@@ -75,6 +79,28 @@ El ejemplo usa `assert` de estilo `pytest`. Con `unittest` sería `self.assertEq
 ### Lo que una prueba no puede hacer
 
 Una suite en verde demuestra que los casos probados pasan en ese entorno. **No** demuestra que no haya errores en casos no probados, ni que el programa cumpla requisitos que nadie escribió, ni que funcione en otro sistema operativo o con datos distintos. Esta limitación no vuelve inútil a las pruebas: cambia qué debemos exigirles. Una buena suite ataca los casos donde es más probable equivocarse: fronteras, entradas inválidas, estados vacíos, concurrencia y los errores que ya ocurrieron.
+
+## Verificación, validación y objetivos de prueba
+
+Dos preguntas distintas se confunden a menudo:
+
+- **Verificación:** ¿estamos construyendo el producto **correctamente**? ¿Cumple lo que especificamos, con contratos e invariantes?
+- **Validación:** ¿estamos construyendo el producto **correcto**? ¿Resuelve la necesidad real de quien lo usa?
+
+Un sistema puede pasar todas las pruebas unitarias (verificación) y ser inútil si resuelve el problema equivocado (falla de validación). Por eso las pruebas no son solo unitarias: incluyen aceptación con personas usuarias, revisión de requisitos y pruebas de usabilidad.
+
+Las pruebas buscan objetivos distintos; una suite completa cubre varios:
+
+| Objetivo | Pregunta que responde | Cómo se prueba |
+|---|---|---|
+| Corrección funcional | ¿Hace lo que dice? | Casos funcionales, particiones y fronteras |
+| Usabilidad | ¿Se entiende y se puede usar? | Pruebas con usuarios, evaluación heurística, accesibilidad |
+| Confiabilidad | ¿Funciona consistentemente bajo fallos y carga? | Pruebas de estrés, inyección de fallos, repetición |
+| Rendimiento | ¿Cumple tiempos y recursos? | Medir latencia, throughput, memoria con cargas realistas |
+| Seguridad | ¿Resiste entradas maliciosas y accesos indebidos? | Pruebas adversariales, revisión de permisos, escaneo de dependencias |
+| Conformidad | ¿Cumple normas, licencias o regulación? | Listas de verificación, auditoría, estándares aplicables |
+
+**DAMP frente a DRY:** DRY («no te repitas») pide evitar duplicación en el código de producción; en las pruebas, en cambio, se recomienda a menudo **DAMP** (*Descriptive And Meaningful Phrases*): cada prueba debe leerse como una historia y ser independiente aunque repita preparación. Un ayudante claro está bien, pero una prueba con demasiada abstracción compartida se vuelve frágil: si el ayudante cambia, fallan cien pruebas y no sabes por qué. La duplicación en pruebas es aceptable cuando hace que cada caso sea explícito. En producción, en cambio, la duplicación es deuda técnica.
 
 ## Tipos de prueba
 
@@ -217,6 +243,22 @@ Cuidados para que no se vuelvan frágiles:
 - **Recursos compartidos:** cada prueba crea su propio directorio temporal y puerto; borra al terminar aunque falle (`try`/`finally` o context managers).
 - **Dependencia de la red:** no llames a servicios reales en pruebas automáticas. Si necesitas simular una API, usa un doble de prueba local o un servidor falso.
 - **Pruebas intermitentes (flaky):** una prueba que falla a veces es un problema, no algo normal. Investiga si hay una condición de carrera o una suposición sobre el orden. No la marques como «reintentar hasta que pase» sin entender.
+
+## Contratos, precondiciones e invariantes
+
+Las pruebas verifican un **contrato**: qué promete una función o módulo a quien lo usa. El contrato tiene tres partes:
+
+- **Precondiciones:** lo que quien llama debe garantizar (por ejemplo, `promedio(lista)` exige una lista no vacía de números). Si no se cumple, el comportamiento puede ser una excepción documentada o un error del llamador. `assert` sirve para invariantes internas; para validar datos externos conviene lanzar excepciones (por ejemplo `ValueError`) porque `assert` se desactiva con `-O`.
+- **Postcondiciones:** lo que la función garantiza si se cumplieron las precondiciones (devuelve un número entre 0 y 10, deja el archivo con permisos `600`, ordena la lista de entrada o devuelve una nueva sin modificar la original).
+- **Invariantes:** condiciones que se cumplen antes y después de cada operación (el saldo de una cuenta nunca es negativo; la suma de las partes de un presupuesto es el total; el índice de una tabla está ordenado). Se pueden violar temporalmente dentro de una operación, pero no entre llamadas.
+
+Escribir el contrato explícitamente —en la documentación, en los tipos o en las pruebas— evita ambigüedades y permite probar fronteras. Ejemplos de contratos que conviene declarar en un pequeño sistema:
+
+- `validar_reserva(fecha_inicio, fecha_fin, cupo)`: precondición `fecha_inicio <= fecha_fin`; postcondición lanza `ValueError` si el cupo es 0 o las fechas se traslapan; invariante: el cupo nunca queda negativo.
+- `agregar_evento(bitacora, evento)`: postcondición el archivo termina con una línea válida y la cadena de hashes sigue verificando; si falla la escritura, la bitácora no queda a medias (atomicidad).
+- `retirar(cuenta, monto)`: precondición `monto > 0` y saldo suficiente; postcondición el saldo se reduce exactamente por `monto`; invariante la suma de movimientos coincide con el saldo.
+
+Las **pruebas basadas en contratos** se derivan de estas condiciones: un caso con lista vacía, con fechas invertidas, con monto cero, con cupo al límite. Diseño por contrato (*Design by Contract*) lleva la idea más lejos: el lenguaje o una biblioteca comprueba pre/postcondiciones en ejecución o en pruebas. En proyectos pequeños basta con documentar el contrato y convertirlo en pruebas; el hábito detecta errores antes de que se conviertan en incidentes.
 
 ## Errores frecuentes
 
