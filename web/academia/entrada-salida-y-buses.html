@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo — DatherX Academia</title>
+<meta name="description" content="Cómo un procesador intercambia datos con teclados, discos, tarjetas de red y pantallas, qué son los buses, por qué las interrupciones y el DMA liberan al procesador, y cómo se organizan los dispositivos de almacenamiento.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/entrada-salida-y-buses.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/entrada-salida-y-buses.html">
+<meta property="og:title" content="Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo — DatherX Academia">
+<meta property="og:description" content="Cómo un procesador intercambia datos con teclados, discos, tarjetas de red y pantallas, qué son los buses, por qué las interrupciones y el DMA liberan al procesador, y cómo se organizan los dispositivos de almacenamiento.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo — DatherX Academia">
+<meta name="twitter:description" content="Cómo un procesador intercambia datos con teclados, discos, tarjetas de red y pantallas, qué son los buses, por qué las interrupciones y el DMA liberan al procesador, y cómo se organizan los dispositivos de almacenamiento.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / E/S programada, interrupciones, DMA, buses y almacenamiento externo</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</h1>
+    <p class="entrada">Cómo un procesador intercambia datos con teclados, discos, tarjetas de red y pantallas, qué son los buses, por qué las interrupciones y el DMA liberan al procesador, y cómo se organizan los dispositivos de almacenamiento.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>E/S programada, interrupciones, DMA, buses y almacenamiento externo</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-29</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/entrada-salida-y-buses.md" rel="noopener noreferrer">academy/fichas/disciplinas/entrada-salida-y-buses.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/entrada-salida-y-buses.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#el-problema-de-la-entrada-salida">El problema de la entrada/salida</a></li><li><a href="#sondeo-interrupciones-y-dma">Sondeo, interrupciones y DMA</a></li><li><a href="#buses-el-camino-compartido">Buses: el camino compartido</a></li><li><a href="#dispositivos-de-almacenamiento-externo">Dispositivos de almacenamiento externo</a></li><li><a href="#como-se-conecta-con-el-sistema-operativo">Cómo se conecta con el sistema operativo</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="el-problema-de-la-entrada-salida">El problema de la entrada/salida</h2>
+<p>Un procesador solo entiende registros y memoria. El teclado, el ratón, la pantalla, el disco, la tarjeta de red y un sensor externo hablan otros lenguajes y tiempos. La <strong>entrada/salida (E/S)</strong> es el conjunto de mecanismos que conectan el mundo exterior con la CPU y la memoria. Entenderla explica por qué abrir un archivo parece lento, por qué el sistema sigue respondiendo mientras descarga, y por qué un disco lleno o un cable flojo pueden tumbar un servidor.</p>
+<h2 id="sondeo-interrupciones-y-dma">Sondeo, interrupciones y DMA</h2>
+<p>En la <strong>E/S programada</strong> (o <em>polling</em>), el procesador pregunta una y otra vez al dispositivo si tiene un dato listo. Es simple, pero desperdicia ciclos: mientras espera, no hace otra cosa.</p>
+<p>Con <strong>interrupciones</strong>, el dispositivo avisa a la CPU cuando necesita atención. La CPU suspende brevemente lo que estaba haciendo, guarda su estado, ejecuta una <strong>rutina de servicio de interrupción</strong> y vuelve. Las interrupciones <strong>vectorizadas</strong> usan una tabla de vectores para saltar rápido a la rutina correcta. Las interrupciones tienen prioridad y se pueden enmascarar; un mal control de interrupciones produce latencia o pérdida de eventos.</p>
+<p>El <strong>acceso directo a memoria (DMA)</strong> permite que un controlador mueva bloques entre un dispositivo y la memoria principal sin que la CPU copie cada byte. La CPU programa la transferencia, sigue trabajando y recibe una interrupción al terminar. Así funcionan las tarjetas de red modernas, los discos y los controladores de pantalla.</p>
+<div class="tabla-env"><table><thead><tr><th>Mecanismo</th><th>Quién mueve los datos</th><th>Costo para la CPU</th><th>Uso típico</th></tr></thead><tbody><tr><td>Sondeo</td><td>La CPU pregunta y copia</td><td>Alto, espera activa</td><td>Dispositivos muy simples o cortos</td></tr><tr><td>Interrupción</td><td>CPU atiende el aviso</td><td>Medio, entra y sale</td><td>Teclado, temporizador, eventos</td></tr><tr><td>DMA</td><td>Controlador del dispositivo</td><td>Bajo, solo programa y aviso</td><td>Discos, red, gráficos, audio</td></tr></tbody></table></div>
+<h2 id="buses-el-camino-compartido">Buses: el camino compartido</h2>
+<p>Un <strong>bus</strong> es un conjunto de líneas que transportan datos, direcciones y señales de control entre componentes. Se describe por su <strong>anchura</strong> (bits por transferencia), su <strong>frecuencia</strong> y su <strong>protocolo</strong> (cómo se pide el turno, se confirma la transmisión y se reportan errores). Hay buses internos del chip y buses de expansión como PCI Express.</p>
+<p>El ancho de banda teórico es, a grandes rasgos, anchura × frecuencia × transferencias por ciclo, pero el rendimiento real depende de la latencia, del arbitraje y del patrón de acceso. Cuando varios dispositivos comparten un bus, hace falta un <strong>árbitro</strong> que decide quién transmite y evita que dos hablen a la vez. Los cuellos de botella en el bus explican por qué una máquina con buen procesador puede ir lenta al mover archivos pequeños.</p>
+<h2 id="dispositivos-de-almacenamiento-externo">Dispositivos de almacenamiento externo</h2>
+<p>El almacenamiento externo guarda datos de forma persistente. Los discos duros (HDD) tienen platos y cabezales con costo de búsqueda y latencia de rotación; las unidades de estado sólido (SSD) usan memoria flash y no tienen partes móviles, pero tienen desgaste por bloques y patrones de escritura que importan. NVMe es un protocolo y conector diseñado para aprovechar la velocidad de los SSD por el bus PCI Express.</p>
+<p>Los dispositivos se leen y escriben en <strong>bloques</strong> (por ejemplo, sectores de 512 o 4096 bytes), no en bytes aislados. El sistema operativo y el sistema de archivos gestionan cachés, ordenan solicitudes y mantienen la coherencia. Por eso «borrar archivos» o «actualizar un archivo» implica cambios en varios niveles: memoria caché, sistema de archivos, controlador y medio físico. La fiabilidad de esos medios se trata en <a href="fiabilidad-y-tolerancia-a-fallos.html" class="enlace">Fiabilidad y tolerancia a fallos</a>.</p>
+<h2 id="como-se-conecta-con-el-sistema-operativo">Cómo se conecta con el sistema operativo</h2>
+<p>El sistema operativo expone la E/S mediante llamadas al sistema y controladores. También evita que un programa acceda directamente a cualquier dispositivo: usa memoria mapeada con permisos, interrupciones controladas y colas de E/S. Un programa que lee un archivo en Python está pasando por varias capas: biblioteca estándar, llamada al sistema, sistema de archivos, cola de bloque, controlador y dispositivo.</p>
+<p>En <a href="memoria-virtual-y-sistemas-de-archivos.html" class="enlace">Memoria virtual y sistemas de archivos</a> se explica cómo se organizan los archivos; en <a href="arranque-de-un-sistema.html" class="enlace">Arranque de un sistema</a> se ve cómo la BIOS/UEFI inicializa los dispositivos mínimos antes de cargar el núcleo. Todo eso depende de la misma maquinaria de E/S.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No enseña a programar controladores ni a configurar interrupciones a nivel de registros.</li>
+<li>No detalla protocolos como PCI Express, USB, SATA o NVMe ni sus capas eléctricas.</li>
+<li>No cubre E/S asíncrona, selectores ni colas de red a nivel de sistemas operativos modernos.</li>
+<li>No analiza el rendimiento de un dispositivo concreto ni recomienda comprar hardware.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un dispositivo que usa DMA libera más a la CPU que uno que solo interrumpe?</li>
+<li>Si un bus tiene 64 bits de datos a 1 GHz, ¿cuál es su ancho de banda máximo ideal y por qué el real suele ser menor?</li>
+<li>¿Qué ventaja y qué desventaja tiene un SSD frente a un HDD para una base de datos?</li>
+<li>¿Qué ocurre en tu computadora, paso a paso, cuando presionas una tecla?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Presenta conceptos generales de arquitectura; no cubre protocolos eléctricos, temporización ni diseño de controladores.</li><li>No desarrolla PCI Express, USB, SATA o NVMe a nivel de especificación.</li><li>No entra en programación de controladores ni en sistemas embebidos concretos.</li><li>Las cifras de latencia y velocidad son órdenes de magnitud que cambian con la tecnología.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Arquitectura de computadoras</li><li>Conocer la idea de memoria principal y registros</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li aria-current="step"><strong>Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La E/S conecta el procesador y la memoria con dispositivos externos</li><li>El sondeo desperdicia ciclos; las interrupciones avisan cuando hay trabajo útil</li><li>El DMA mueve bloques de datos sin que la CPU esté pendiente de cada byte</li><li>Un bus es un conjunto de líneas con protocolo, anchura y frecuencia que determinan su rendimiento</li><li>El almacenamiento externo es mucho más lento que la memoria y se organiza por bloques</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Matthews, Newhall y Webb — «Dive into Systems» — <a class="enlace" href="https://diveintosystems.org/book/" rel="noopener noreferrer">https://diveintosystems.org/book/</a></li><li>MIT OpenCourseWare — «6.004 Computation Structures» — <a class="enlace" href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/</a></li><li>NIST — «Special Publication 800-209: Security Guidelines for Storage Infrastructure» — <a class="enlace" href="https://csrc.nist.gov/pubs/sp/800/209/final" rel="noopener noreferrer">https://csrc.nist.gov/pubs/sp/800/209/final</a></li><li>ACM, IEEE-CS y AAAI — «CS2023: Knowledge Areas» — <a class="enlace" href="https://csed.acm.org/knowledge-areas/" rel="noopener noreferrer">https://csed.acm.org/knowledge-areas/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="entrada-salida-y-buses">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

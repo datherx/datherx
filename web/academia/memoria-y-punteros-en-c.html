@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Memoria y punteros en C: pila, montículo y malloc/free — DatherX Academia</title>
+<meta name="description" content="Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/memoria-y-punteros-en-c.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/memoria-y-punteros-en-c.html">
+<meta property="og:title" content="Memoria y punteros en C: pila, montículo y malloc/free — DatherX Academia">
+<meta property="og:description" content="Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memoria y punteros en C: pila, montículo y malloc/free — DatherX Academia">
+<meta name="twitter:description" content="Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Direcciones, punteros, memoria estática, pila, heap y errores comunes</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Memoria y punteros en C: pila, montículo y malloc/free</h1>
+    <p class="entrada">Cómo una variable ocupa una dirección en memoria, cómo se usan punteros y memoria dinámica con malloc y free en C, y cómo detectar fugas, accesos fuera de rango y dobles liberaciones.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Direcciones, punteros, memoria estática, pila, heap y errores comunes</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 10 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/memoria-y-punteros-en-c.md" rel="noopener noreferrer">academy/fichas/disciplinas/memoria-y-punteros-en-c.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/memoria-y-punteros-en-c.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#por-que-c-en-el-nivel-2">Por qué C en el Nivel 2</a></li><li><a href="#variables-direcciones-y-punteros">Variables, direcciones y punteros</a></li><li><a href="#pila-y-monticulo">Pila y montículo</a></li><li><a href="#ejemplo-completo-arreglo-dinamico">Ejemplo completo: arreglo dinámico</a></li><li><a href="#herramientas-para-detectar-errores">Herramientas para detectar errores</a></li><li><a href="#errores-comunes-de-memoria-en-c">Errores comunes de memoria en C</a></li><li><a href="#secciones-de-memoria-y-abstracciones-de-control">Secciones de memoria y abstracciones de control</a></li><li><a href="#errores-frecuentes-al-aprender-punteros">Errores frecuentes al aprender punteros</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar qué guarda un puntero, usar <code>&amp;</code> y <code>*</code> para modificar variables desde una función, reservar y liberar memoria con <code>malloc</code> y <code>free</code>, distinguir pila y montículo y reconocer los errores de memoria más comunes antes de que se conviertan en fallos silenciosos.</p>
+<h2 id="por-que-c-en-el-nivel-2">Por qué C en el Nivel 2</h2>
+<p>En Python no gestionas direcciones ni liberas memoria: el intérprete crea objetos, los referencia y un recolector se encarga de limpiar lo que ya no se usa. Eso es cómodo y seguro, pero esconde lo que ocurre debajo.</p>
+<p>C te obliga a ver la memoria como es: bytes con dirección, variables locales en una <strong>pila</strong> de llamadas, reservas explícitas en el <strong>montículo</strong> y responsabilidad de liberar lo que reservas. Esa comprensión sirve para entender sistemas operativos, errores de programas reales, lenguajes compilados y por qué una estructura enlazada necesita punteros. No significa que C sea siempre mejor que Python: cada lenguaje cambia comodidad por control.</p>
+<h2 id="variables-direcciones-y-punteros">Variables, direcciones y punteros</h2>
+<p>Una variable ocupa una o más posiciones de memoria. El operador <code>&amp;</code> obtiene su dirección y <code>*</code>, aplicado a un tipo puntero, accede al valor almacenado en esa dirección.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int x = 3;
+    int *p = &amp;x;          /* p guarda la dirección de x */
+
+    printf(&quot;x=%d, *p=%d\n&quot;, x, *p);
+    *p = 10;              /* modifica x a través de p */
+    printf(&quot;x=%d\n&quot;, x);
+    return 0;
+}</code></pre>
+<p>Salida esperada:</p>
+<pre><code class="language-text">x=3, *p=3
+x=10</code></pre>
+<p><code>p</code> es un puntero a <code>int</code>: guarda una dirección, no el número. <code>&amp;x</code> es la dirección de <code>x</code>; <code>*p</code> es «el valor que está en la dirección guardada por <code>p</code>». Al escribir <code>*p = 10</code> modificas la variable <code>x</code> original.</p>
+<p>Los punteros permiten que una función modifique una variable del llamador. En C los argumentos se pasan por valor; si pasas un entero, la función recibe una copia. Si pasas la dirección, puede modificar el original:</p>
+<pre><code class="language-c">void intercambiar(int *a, int *b) {
+    int temporal = *a;
+    *a = *b;
+    *b = temporal;
+}</code></pre>
+<p>Con <code>intercambiar(&amp;x, &amp;y)</code> se intercambian los valores de <code>x</code> y <code>y</code>. Sin los <code>&amp;</code> y sin desreferenciar con <code>*</code>, solo se intercambiarían copias locales.</p>
+<h2 id="pila-y-monticulo">Pila y montículo</h2>
+<p>Cuando llamas a una función, sus variables locales viven en un marco de la <strong>pila</strong> (<em>stack</em>). Al regresar, ese marco desaparece y la memoria se reutiliza. La pila es rápida y automática, pero:</p>
+<ul>
+<li>No debe usarse después de que la función regresa: devolver la dirección de una variable local (<code>return &amp;x;</code>) es un error.</li>
+<li>Suele tener un tamaño limitado; reservar arreglos enormes como variable local puede desbordarla.</li>
+</ul>
+<p>El <strong>montículo</strong> (<em>heap</em>) es una zona de memoria más grande y flexible donde puedes reservar bloques en tiempo de ejecución con <code>malloc</code>. Esa memoria permanece reservada hasta que la liberas con <code>free</code>. Si olvidas liberarla, el programa pierde memoria mientras sigue vivo; si la usas después de liberarla, el comportamiento es indefinido.</p>
+<h2 id="ejemplo-completo-arreglo-dinamico">Ejemplo completo: arreglo dinámico</h2>
+<p>Guarda este archivo como <code>memoria.c</code> en tu máquina virtual o carpeta de práctica:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+void intercambiar(int *a, int *b) {
+    int temporal = *a;
+    *a = *b;
+    *b = temporal;
+}
+
+int main(void) {
+    int x = 3;
+    int y = 8;
+    int *p = &amp;x;
+
+    printf(&quot;x=%d, *p=%d, direccion=%p\n&quot;, x, *p, (void *)p);
+    *p = 10;
+    printf(&quot;x despues de *p = 10: %d\n&quot;, x);
+
+    intercambiar(&amp;x, &amp;y);
+    printf(&quot;x=%d, y=%d\n&quot;, x, y);
+
+    int n = 4;
+    int *valores = malloc((size_t)n * sizeof(int));
+    if (valores == NULL) {
+        fprintf(stderr, &quot;No hay memoria\n&quot;);
+        return 1;
+    }
+    for (int i = 0; i &lt; n; i++) {
+        valores[i] = (i + 1) * 10;
+    }
+    int suma = 0;
+    for (int i = 0; i &lt; n; i++) {
+        suma += valores[i];
+        printf(&quot;valores[%d]=%d\n&quot;, i, valores[i]);
+    }
+    printf(&quot;suma=%d\n&quot;, suma);
+    free(valores);
+    valores = NULL;
+    return 0;
+}</code></pre>
+<p>Compila con advertencias activadas:</p>
+<pre><code class="language-sh">gcc -std=c11 -Wall -Wextra -Werror -g memoria.c -o memoria
+./memoria</code></pre>
+<p>La dirección que imprime <code>%p</code> cambia en cada ejecución; el resto de la salida debe ser:</p>
+<pre><code class="language-text">x=3, *p=3, direccion=0x...
+x despues de *p = 10: 10
+x=8, y=10
+valores[0]=10
+valores[1]=20
+valores[2]=30
+valores[3]=40
+suma=100</code></pre>
+<p>Puntos clave del ejemplo:</p>
+<ul>
+<li><code>malloc((size_t)n * sizeof(int))</code> reserva espacio para <code>n</code> enteros y devuelve la dirección del inicio del bloque. Multiplicar por <code>sizeof(int)</code> es esencial: no reservas <code>n</code> bytes, sino <code>n</code> enteros.</li>
+<li>Hay que comprobar si <code>malloc</code> devuelve <code>NULL</code> (fallo de reserva).</li>
+<li><code>valores[i]</code> equivale a <code>*(valores + i)</code>.</li>
+<li><code>free(valores)</code> devuelve el bloque al montículo. Asignar <code>NULL</code> después ayuda a que un uso accidental posterior sea más fácil de detectar, pero no lo corrige por sí solo.</li>
+<li>No liberes dos veces el mismo bloque ni uses <code>valores</code> después de <code>free</code>.</li>
+</ul>
+<h2 id="herramientas-para-detectar-errores">Herramientas para detectar errores</h2>
+<h3 id="advertencias-del-compilador">Advertencias del compilador</h3>
+<p><code>-Wall -Wextra -Werror</code> hace que muchas sospechas se conviertan en advertencias o errores de compilación. No detecta todo, pero es lo mínimo. Compila con <code>-g</code> para tener información de líneas al depurar.</p>
+<h3 id="addresssanitizer-y-undefinedbehaviorsanitizer">AddressSanitizer y UndefinedBehaviorSanitizer</h3>
+<p>Con GCC o Clang en Linux puedes instrumentar el programa:</p>
+<pre><code class="language-sh">gcc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined memoria.c -o memoria-asan
+./memoria-asan</code></pre>
+<p>Si el programa accede fuera de un arreglo, libera dos veces, usa memoria liberada o hace una operación indefinida, el sanitizador suele abortar con un informe detallado y un código de salida distinto de cero. En el ejemplo correcto termina con código 0.</p>
+<h3 id="valgrind">Valgrind</h3>
+<p>Valgrind es otra herramienta que ejecuta el programa bajo supervisión y reporta fugas y accesos inválidos:</p>
+<pre><code class="language-sh">valgrind --leak-check=full ./memoria</code></pre>
+<p>Es más lenta que ejecutar directamente, pero útil cuando el sanitizador no está disponible. Recuerda que estas herramientas trabajan en tu VM o contenedor de práctica, no en un sistema de producción.</p>
+<h2 id="errores-comunes-de-memoria-en-c">Errores comunes de memoria en C</h2>
+<div class="tabla-env"><table><thead><tr><th>Error</th><th>Qué pasa</th><th>Cómo prevenirlo o detectarlo</th></tr></thead><tbody><tr><td>Puntero sin inicializar</td><td>Apunta a una dirección arbitraria; <code>*p</code> es indefinido</td><td>Inicializa con <code>NULL</code> y asigna antes de usar</td></tr><tr><td>Ignorar <code>malloc</code> que devuelve <code>NULL</code></td><td>Se desreferencia una dirección nula y el programa falla</td><td>Comprueba <code>if (ptr == NULL)</code> y maneja el error</td></tr><tr><td>Acceso fuera de rango</td><td>Escribes antes o después del bloque reservado</td><td>Revisa índices <code>0 &lt;= i &lt; n</code>; usa sanitizadores</td></tr><tr><td>Fuga de memoria</td><td>Reservas y no llamas a <code>free</code></td><td>Libera cada bloque en todos los caminos de salida</td></tr><tr><td>Doble <code>free</code></td><td>Liberas el mismo bloque dos veces</td><td>Una sola variable responsable de liberar; pon <code>NULL</code> después</td></tr><tr><td>Uso después de <code>free</code></td><td>Lees o escribes memoria ya liberada</td><td>No conserves punteros al bloque liberado</td></tr><tr><td>Devolver dirección de variable local</td><td>El marco desaparece y el puntero queda colgando</td><td>Reserva memoria dinámica o devuelve por valor</td></tr><tr><td>Copiar texto sin límite</td><td>Desbordas el arreglo de destino</td><td>Usa funciones con límite o valida tamaños; no confíes en datos externos</td></tr></tbody></table></div>
+<p>Estos errores son <strong>comportamiento indefinido</strong>: el estándar de C no garantiza qué hará el programa. Puede fallar con «segmentation fault», imprimir basura o funcionar aparentemente bien en tu máquina y fallar en otra. Por eso se combinan diseño cuidadoso, advertencias, pruebas con sanitizadores y revisión.</p>
+<h2 id="secciones-de-memoria-y-abstracciones-de-control">Secciones de memoria y abstracciones de control</h2>
+<p>Un ejecutable en Linux organiza la memoria de un proceso en regiones con propósitos distintos:</p>
+<div class="tabla-env"><table><thead><tr><th>Región</th><th>Qué guarda</th><th>Cuándo se reserva</th></tr></thead><tbody><tr><td>Texto (<code>.text</code>)</td><td>Instrucciones del programa</td><td>Al cargar el ejecutable; solo lectura y ejecución</td></tr><tr><td>Datos inicializados (<code>.data</code>)</td><td>Variables globales y <code>static</code> con valor inicial distinto de cero</td><td>Al cargar el ejecutable</td></tr><tr><td>Datos sin inicializar (<code>.bss</code>)</td><td>Variables globales y <code>static</code> que empiezan en cero</td><td>Al cargar; el sistema la pone en cero</td></tr><tr><td>Montículo (<em>heap</em>)</td><td>Memoria dinámica (<code>malloc</code>, <code>new</code>)</td><td>Durante la ejecución, crece hacia direcciones altas</td></tr><tr><td>Pila (<em>stack</em>)</td><td>Marcos de función: parámetros, variables locales, dirección de retorno</td><td>Al llamar y salir de funciones, crece hacia direcciones bajas</td></tr></tbody></table></div>
+<p>Las variables <strong>globales</strong> y las <code>static</code> viven toda la ejecución del programa, por eso conservan su valor entre llamadas; las locales viven en la pila y desaparecen al volver. Un puntero a una local que ya salió de la función queda <strong>colgado</strong> (<em>dangling</em>), aunque la memoria aún contenga el valor viejo. Las variables <code>static</code> locales son la excepción: se guardan en <code>.data</code>/<code>.bss</code> y conservan estado entre llamadas (útil para contadores, pero también una fuente de acoplamiento oculto).</p>
+<h3 id="como-se-ejecutan-las-abstracciones-de-control">Cómo se ejecutan las abstracciones de control</h3>
+<p>Las estructuras de control de alto nivel se apoyan en la pila y en saltos:</p>
+<ul>
+<li><strong>Llamadas a función:</strong> quien llama empuja los argumentos y la dirección de retorno; la función reserva su marco, guarda registros que debe preservar y al terminar restaura la pila y salta de vuelta. El <strong>convenio de llamadas</strong> (por ejemplo System V AMD64) decide qué registros se usan para argumentos y resultado.</li>
+<li><strong>Recursión:</strong> no hay magia; cada llamada crea un marco nuevo. Una recursión sin caso base o demasiado profunda agota la pila (<em>stack overflow</em>), que en C es un fallo en tiempo de ejecución.</li>
+<li><strong>Objetos y cierres:</strong> un objeto en C++ suele ser una estructura en memoria con un puntero a su tabla de métodos virtuales (<em>vtable</em>) para el despacho dinámico; un cierre (<em>closure</em>) en Python o JavaScript guarda la función junto con las variables capturadas en el montículo. Así, la «abstracción» se convierte en datos y código que el procesador puede ejecutar.</li>
+<li><strong>Manejo de excepciones:</strong> lenguajes como C++ o Java usan tablas de desenrollado que indican qué limpiar al salir de una función por una excepción; en C no hay excepciones nativas y se usan códigos de error o <code>setjmp</code>/<code>longjmp</code> con cuidado.</li>
+</ul>
+<p>Entender este mapa ayuda a diagnosticar segmentation faults, fugas, corrupción de la pila y por qué una variable local devuelta por referencia «funciona a veces». <a href="lenguajes-y-compilacion.html" class="enlace">Lenguajes y compilación</a> conecta esto con el código generado y <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> con los ataques que abusan de estas regiones.</p>
+<h2 id="errores-frecuentes-al-aprender-punteros">Errores frecuentes al aprender punteros</h2>
+<ul>
+<li><strong>Confundir <code>*</code> en la declaración con <code>*</code> en una expresión.</strong> <code>int *p = &amp;x;</code> declara; <code>*p = 5;</code> desreferencia y asigna.</li>
+<li><strong>Pensar que <code>p</code> y <code>*p</code> son lo mismo.</strong> <code>p</code> es una dirección; <code>*p</code> es el valor guardado en esa dirección.</li>
+<li><strong>Reservar <code>n</code> bytes en lugar de <code>n</code> enteros.</strong> Usa <code>n * sizeof(int)</code> (o el tipo correspondiente) y comprueba desbordamientos si <code>n</code> es muy grande.</li>
+<li><strong>No liberar memoria en una función que retorna temprano.</strong> Revisa todos los caminos de salida; a veces conviene un único punto de limpieza.</li>
+<li><strong>Creer que <code>free</code> pone el puntero a <code>NULL</code>.</strong> <code>free</code> no modifica la variable puntero; después de liberar, el puntero sigue guardando la dirección antigua.</li>
+<li><strong>Compilar sin advertencias y confiar en que «funciona».</strong> Un programa con acceso fuera de rango puede pasar pruebas pequeñas y fallar después.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Compila y ejecuta <code>memoria.c</code> con <code>gcc -std=c11 -Wall -Wextra -Werror -g memoria.c -o memoria</code>. Debes ver <code>x=8, y=10</code>, los cuatro valores <code>10, 20, 30, 40</code> y <code>suma=100</code>.</li>
+<li>Compila la versión con <code>-fsanitize=address,undefined</code> y comprueba que termina sin errores.</li>
+<li>Modifica el programa para reservar <code>n = 6</code>, llena los valores con <code>i * 3</code> y calcula la suma. Resultado esperado: <code>0 + 3 + 6 + 9 + 12 + 15 = 45</code>.</li>
+<li>Provoca a propósito una fuga de memoria (quita <code>free(valores)</code>) y ejecuta <code>valgrind --leak-check=full ./memoria</code>. Localiza en el informe la línea de la reserva y explica cómo volver a liberarla.</li>
+<li>Responde: ¿por qué <code>free(valores)</code> va al final y no dentro del primer ciclo <code>for</code>? ¿Qué pasaría si se llamara dentro del ciclo?</li>
+</ol>
+<p>Para ver cómo estas ideas aparecen en estructuras de datos, revisa <a href="listas-pilas-y-colas.html" class="enlace">Listas, pilas y colas</a> y <a href="tablas-hash.html" class="enlace">Tablas hash</a>. En <a href="paradigmas-de-programacion.html" class="enlace">Paradigmas de programación</a> compararás este control explícito con la gestión automática de memoria de Python.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué una variable local no debe devolverse por puntero desde una función?</li>
+<li>¿Qué diferencia hay entre <code>malloc</code> y <code>calloc</code> al reservar un arreglo?</li>
+<li>¿Cómo detectarías un acceso fuera de rango si el programa no se cae en tu máquina?</li>
+<li>¿Qué ventajas y riesgos tiene dejar que un recolector de basura gestione la memoria por ti?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción; no cubre todos los detalles de gestión de memoria de un sistema operativo ni la implementación de malloc en una libc concreta.</li><li>Los ejemplos se compilan y ejecutan en una VM o contenedor de práctica con GCC o Clang; no se prueba con todos los compiladores ni arquitecturas.</li><li>No se estudian estructuras enlazadas completas, hilos ni punteros a funciones en profundidad; las secciones de memoria y las abstracciones de control se explican conceptualmente.</li><li>Los errores de memoria en C son comportamiento indefinido: el programa puede fallar, imprimir basura o “parecer” funcionar. Las herramientas ayudan, pero no sustituyen pruebas ni revisión.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender qué es un byte y cómo se numeran las direcciones</li><li>Escribir funciones y programas sencillos en Python</li><li>Saber usar una terminal y compilar un archivo en un entorno aislado</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li aria-current="step"><strong>Memoria y punteros en C: pila, montículo y malloc/free</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un puntero guarda una dirección de memoria; &amp; obtiene la dirección y * accede al valor</li><li>Las variables locales viven en la pila y se liberan al salir de la función</li><li>malloc reserva memoria en el montículo (heap) y free la devuelve al sistema</li><li>Los errores de memoria en C no siempre fallan de inmediato y pueden ser difíciles de reproducir</li><li>Herramientas como las advertencias del compilador, AddressSanitizer y Valgrind ayudan a detectarlos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Matthews, Newhall y Webb — Dive into Systems, «C’s Pointer Variables» — <a class="enlace" href="https://diveintosystems.org/book/C2-C_depth/pointers.html" rel="noopener noreferrer">https://diveintosystems.org/book/C2-C_depth/pointers.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Dynamic Memory Allocation» — <a class="enlace" href="https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html" rel="noopener noreferrer">https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Arrays in C» — <a class="enlace" href="https://diveintosystems.org/book/C2-C_depth/arrays.html" rel="noopener noreferrer">https://diveintosystems.org/book/C2-C_depth/arrays.html</a></li><li>Free Software Foundation — Using the GNU Compiler Collection: Instrumentation Options — <a class="enlace" href="https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html" rel="noopener noreferrer">https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html</a></li><li>Valgrind Developers — The Valgrind Quick Start Guide — <a class="enlace" href="https://valgrind.org/docs/manual/quick-start.html" rel="noopener noreferrer">https://valgrind.org/docs/manual/quick-start.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — <a class="enlace" href="https://csed.acm.org/software-development-fundamentals/" rel="noopener noreferrer">https://csed.acm.org/software-development-fundamentals/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="memoria-y-punteros-en-c">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

@@ -54,8 +54,8 @@ def url_esperada(pagina: Path) -> str:
     rel = pagina.relative_to(WEB).as_posix()
     if rel == "index.html":
         return f"{BASE}/"
-    if rel == "academy/index.html":
-        return f"{BASE}/academy/"
+    if rel == "academia/index.html":
+        return f"{BASE}/academia/"
     return f"{BASE}/{rel}"
 
 
@@ -261,6 +261,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     errores: list[str] = []
+    for prohibida in (WEB / "academia" / "arquitectura.html", WEB / "academy" / "arquitectura.html"):
+        if prohibida.exists():
+            errores.append(f"{prohibida.relative_to(RAIZ)}: la página de arquitectura no debe publicarse")
     ids: dict[Path, set[str]] = {}
     contenidos: dict[Path, str] = {}
     enlaces_internos = 0
@@ -296,10 +299,42 @@ def main(argv: list[str] | None = None) -> int:
                 errores.append(f"{rel}: falta canonical (esperado {esperado})")
             elif es_noindex:
                 destino = html_mod.unescape(canon.group(1))
-                if not destino.startswith("https://datherx.github.io/datherx/academy/"):
+                if not destino.startswith("https://datherx.github.io/datherx/academia/"):
                     errores.append(f"{rel}: canonical de stub noindex fuera de Academia: {destino}")
             elif html_mod.unescape(canon.group(1)) != esperado:
                 errores.append(f"{rel}: canonical {canon.group(1)} != {esperado}")
+
+        refresh = re.search(
+            r'<meta\b[^>]*http-equiv="refresh"[^>]*content="([^"]+)"', s, re.I
+        )
+        es_redireccion = bool(refresh)
+        if es_redireccion:
+            if not es_noindex:
+                errores.append(f"{rel}: página de redirección sin noindex")
+            m_url = re.search(r"url=([^;\s\"']+)", refresh.group(1), re.I)
+            if not m_url:
+                errores.append(f"{rel}: meta refresh sin destino")
+            else:
+                destino_crudo = html_mod.unescape(m_url.group(1).strip())
+                if destino_crudo.startswith(("http://", "https://", "//", "/")):
+                    errores.append(f"{rel}: redirección con destino no relativo: {destino_crudo}")
+                else:
+                    objetivo = (p.parent / urlsplit(destino_crudo).path).resolve()
+                    try:
+                        objetivo.relative_to(WEB.resolve())
+                    except ValueError:
+                        errores.append(f"{rel}: redirección sale de web/: {destino_crudo}")
+                    else:
+                        if objetivo.is_dir() or destino_crudo.endswith("/"):
+                            objetivo = objetivo / "index.html"
+                        if not objetivo.is_file():
+                            errores.append(f"{rel}: redirección a destino inexistente: {destino_crudo}")
+                        else:
+                            canon = re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"', s, re.I)
+                            if canon and html_mod.unescape(canon.group(1)) != url_esperada(objetivo):
+                                errores.append(
+                                    f"{rel}: canonical de redirección {canon.group(1)} != {url_esperada(objetivo)}"
+                                )
 
         # Enlaces y recursos locales en a, link, img, script, source, iframe.
         for m in re.finditer(
@@ -414,8 +449,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
+    redirecciones = sum(
+        1 for p in paginas if re.search(r'<meta\b[^>]*http-equiv="refresh"', contenidos[p], re.I)
+    )
     print(
-        f"OK: {len(paginas)} páginas, {enlaces_internos} enlaces internos, "
+        f"OK: {len(paginas)} páginas ({redirecciones} redirecciones), {enlaces_internos} enlaces internos, "
         "sitemap/canonical/JSON-LD correctos."
     )
     if args.externos:

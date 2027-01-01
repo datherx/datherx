@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fiabilidad y tolerancia a fallos: cuando algo va a fallar — DatherX Academia</title>
+<meta name="description" content="Qué diferencia hay entre fallo, error y defecto, cómo se miden la fiabilidad y la disponibilidad, qué técnicas de redundancia y detección de errores existen, y por qué RAID, réplica y respaldo no son lo mismo.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/fiabilidad-y-tolerancia-a-fallos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/fiabilidad-y-tolerancia-a-fallos.html">
+<meta property="og:title" content="Fiabilidad y tolerancia a fallos: cuando algo va a fallar — DatherX Academia">
+<meta property="og:description" content="Qué diferencia hay entre fallo, error y defecto, cómo se miden la fiabilidad y la disponibilidad, qué técnicas de redundancia y detección de errores existen, y por qué RAID, réplica y respaldo no son lo mismo.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fiabilidad y tolerancia a fallos: cuando algo va a fallar — DatherX Academia">
+<meta name="twitter:description" content="Qué diferencia hay entre fallo, error y defecto, cómo se miden la fiabilidad y la disponibilidad, qué técnicas de redundancia y detección de errores existen, y por qué RAID, réplica y respaldo no son lo mismo.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Fallos, disponibilidad, redundancia, detección de errores, RAID, replicación y respaldos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Fiabilidad y tolerancia a fallos: cuando algo va a fallar</h1>
+    <p class="entrada">Qué diferencia hay entre fallo, error y defecto, cómo se miden la fiabilidad y la disponibilidad, qué técnicas de redundancia y detección de errores existen, y por qué RAID, réplica y respaldo no son lo mismo.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Fallos, disponibilidad, redundancia, detección de errores, RAID, replicación y respaldos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/fiabilidad-y-tolerancia-a-fallos.md" rel="noopener noreferrer">academy/fichas/disciplinas/fiabilidad-y-tolerancia-a-fallos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/fiabilidad-y-tolerancia-a-fallos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#fallo-error-y-defecto">Fallo, error y defecto</a></li><li><a href="#modos-de-fallo-y-redundancia">Modos de fallo y redundancia</a></li><li><a href="#detectar-y-corregir-errores">Detectar y corregir errores</a></li><li><a href="#replicacion-respaldos-y-recuperacion">Replicación, respaldos y recuperación</a></li><li><a href="#propiedades-formales-y-metodo-de-diseno">Propiedades formales y método de diseño</a></li><li><a href="#como-se-conecta-con-otras-fichas">Cómo se conecta con otras fichas</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="fallo-error-y-defecto">Fallo, error y defecto</h2>
+<p>Tres palabras que suelen usarse como sinónimos no lo son. Un <strong>defecto</strong> es una imperfección en el diseño o el código; un <strong>error</strong> es un estado incorrecto que aparece durante la ejecución; un <strong>fallo</strong> es el evento observable en que el sistema deja de cumplir su función. Un defecto puede no manifestarse nunca, un error puede detectarse y corregirse antes de que nadie lo note, y un fallo es lo que ve el usuario.</p>
+<p>La <strong>fiabilidad</strong> es la probabilidad de que un sistema funcione correctamente durante un periodo bajo condiciones definidas. La <strong>disponibilidad</strong> es la fracción del tiempo que el servicio está operativo. Un sistema puede ser muy disponible pero poco fiable (se reinicia siempre a tiempo) o muy fiable pero con mantenimientos largos que bajan la disponibilidad.</p>
+<p>Las métricas clásicas son <strong>MTBF</strong> (tiempo medio entre fallos), <strong>MTTF</strong> (tiempo medio hasta el primer fallo) y <strong>MTTR</strong> (tiempo medio de reparación). La disponibilidad aproximada es MTBF / (MTBF + MTTR). Los «nueves» de disponibilidad (99 %, 99.9 %, 99.99 %) se traducen en minutos de caída al mes o al año; cada nueve adicional cuesta más.</p>
+<h2 id="modos-de-fallo-y-redundancia">Modos de fallo y redundancia</h2>
+<p>Un fallo <strong>fail-stop</strong> detiene el sistema y es fácil de detectar; un fallo <strong>bizantino</strong> produce respuestas incorrectas que parecen válidas y es mucho más difícil de manejar. Un fallo por <strong>partición</strong> divide una red en grupos que no se comunican; cada grupo debe decidir si sigue atendiendo o se detiene para no contradecirse.</p>
+<p>La <strong>redundancia</strong> añade componentes que solo son necesarios cuando algo falla:</p>
+<ul>
+<li><strong>Redundancia activa:</strong> dos componentes trabajan a la vez; si uno falla, el otro continúa.</li>
+<li><strong>Redundancia pasiva:</strong> un componente de reserva espera y se activa al detectar el fallo.</li>
+<li><strong>TMR (triple redundancia modular):</strong> tres unidades calculan y una votación decide el resultado; tolera un fallo bizantino con supuestos.</li>
+<li><strong>Degradación graciosa:</strong> el sistema reduce funciones en vez de caerse por completo.</li>
+</ul>
+<p>La redundancia no elimina la causa raíz ni protege contra errores de software compartidos: tres servidores con el mismo bug pueden fallar juntos.</p>
+<h2 id="detectar-y-corregir-errores">Detectar y corregir errores</h2>
+<p>La <strong>paridad</strong> añade un bit para detectar un número impar de errores en un bloque. Un <strong>checksum</strong> como CRC detecta alteraciones en paquetes o archivos. Los códigos <strong>ECC</strong> de memoria corrigen errores de un bit y detectan dos, y son comunes en servidores. El código de <strong>Hamming</strong> ilustra la idea de añadir bits redundantes para localizar y corregir.</p>
+<p>En almacenamiento, los sistemas <strong>RAID</strong> combinan discos:</p>
+<div class="tabla-env"><table><thead><tr><th>Nivel</th><th>Cómo organiza</th><th>Tolera</th><th>Advertencia</th></tr></thead><tbody><tr><td>RAID 0</td><td>Reparte datos</td><td>Ningún fallo de disco</td><td>Más rápido, más frágil</td></tr><tr><td>RAID 1</td><td>Espeja</td><td>Un disco</td><td>Menos capacidad útil</td></tr><tr><td>RAID 5</td><td>Paridad distribuida</td><td>Un disco</td><td>Reconstrucción lenta y riesgo</td></tr><tr><td>RAID 6</td><td>Doble paridad</td><td>Dos discos</td><td>Más costo de escritura</td></tr><tr><td>RAID 10</td><td>Espejo + reparto</td><td>Un disco por espejo</td><td>Mayor costo</td></tr></tbody></table></div>
+<p>RAID protege de fallos de disco, pero no de borrados accidentales, ransomware, errores lógicos ni desastres del sitio. <strong>RAID no es un respaldo.</strong></p>
+<h2 id="replicacion-respaldos-y-recuperacion">Replicación, respaldos y recuperación</h2>
+<p>La <strong>replicación</strong> mantiene copias consistentes de datos en varios nodos. Puede ser síncrona (se confirma cuando todas las réplicas escriben) o asíncrona (más rápida, con posible retraso). En sistemas distribuidos se usa consenso (Raft, Paxos) para que las réplicas acuerden el orden de las operaciones. Aun así, si un borrado lógico se replica, desaparece en todas partes.</p>
+<p>Un <strong>respaldo</strong> es una copia independiente para recuperarte de errores y desastres. La regla <strong>3-2-1</strong> recomienda tres copias, en dos medios distintos, con una fuera del sitio. Tan importante como copiar es <strong>probar la restauración</strong>: un respaldo que nunca se restauró puede estar corrupto o incompleto. También conviene definir cuánto dato puedes perder (RPO) y cuánto tiempo puedes tardar en volver (RTO).</p>
+<p>La <strong>recuperación</strong> incluye detección, aislamiento, restauración, verificación y análisis posterior (<em>postmortem</em>). La práctica de <strong>chaos engineering</strong> introduce fallos controlados para comprobar que la resiliencia funciona antes de que ocurra un incidente real.</p>
+<h2 id="propiedades-formales-y-metodo-de-diseno">Propiedades formales y método de diseño</h2>
+<p>La confiabilidad se puede describir con precisión usando dos familias de propiedades, las mismas que se usan en concurrencia y en lógica temporal:</p>
+<ul>
+<li>**Seguridad (<em>safety</em>):** nada malo ocurre jamás. «El sistema nunca pierde una escritura confirmada», «nunca se muestran datos de un usuario a otro», «la temperatura nunca supera el límite». Se viola de forma finita y observable: basta un mal instante. Se garantiza con invariantes, validaciones, redundancia y protocolos que acotan el estado.</li>
+<li>**Progreso (<em>liveness</em>):** algo bueno ocurre tarde o temprano. «Toda petición recibe respuesta en algún momento», «un nodo caído se recupera o se reemplaza», «el respaldo termina». No se viola en un instante concreto sino por no suceder nunca (un sistema que evita responder para no equivocarse viola el progreso). Requiere suposiciones de justicia y de que el entorno no se detenga por completo.</li>
+</ul>
+<p>Al diseñar se fijan <strong>suposiciones de fallo</strong> (¿qué se rompe: discos, nodos, red, relojes? ¿fallos de parada o bizantinos?), <strong>modelo de datos</strong> (¿qué debe conservarse y durante cuánto?) y <strong>objetivos</strong> (disponibilidad, durabilidad, integridad, tiempo de recuperación). De ahí salen las métricas: <strong>RTO</strong> (tiempo máximo de recuperación aceptable), <strong>RPO</strong> (pérdida máxima de datos aceptable, medida en tiempo), <strong>MTBF/MTTR</strong> y disponibilidad \(A = MTBF / (MTBF + MTTR)\). Los números orientan el gasto: no se monta una réplica geo-redundante para un blog personal ni se confía un sistema de salud a un solo disco sin respaldo.</p>
+<p>El <strong>método de diseño</strong> que resume CS2023 y la práctica de sistemas confiables:</p>
+<ol>
+<li><strong>Especificar</strong> el servicio y las propiedades deseadas (seguridad y progreso) en lenguaje claro y, si aplica, formal.</li>
+<li><strong>Identificar fallos</strong> y modos de fallo con análisis (FMEA, árboles de fallos, <em>what-if</em>); decidir cuáles se toleran y cuáles se detectan.</li>
+<li><strong>Elegir mecanismos</strong> proporcionados: redundancia, detección de errores, aislamiento, puntos de control, límites de recursos, timeouts y reintentos idempotentes.</li>
+<li>**Construir con <em>fail-fast</em> y separación de fallos:** que un componente falle visiblemente y no contagie a los demás; aislar dominios de fallo (procesos, máquinas, zonas), evitar puntos únicos de fallo y dependencias circulares.</li>
+<li><strong>Probar el fallo</strong>, no solo el camino feliz: inyección de fallos, apagados controlados, restauración de respaldos cronometrada, pruebas chaos en entornos controlados. Un respaldo no probado no es un respaldo.</li>
+<li><strong>Monitorear y medir</strong> señales de salud, errores y latencia; definir alertas útiles y revisar incidentes para cerrar el ciclo.</li>
+</ol>
+<p>La confiabilidad no es un estado que se alcanza una vez, sino una propiedad que se mantiene con operación, mantenimiento y revisión.</p>
+<h2 id="como-se-conecta-con-otras-fichas">Cómo se conecta con otras fichas</h2>
+<p><a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> trata amenazas intencionales; esta ficha añade fallos accidentales y disponibilidad. <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a> explica las condiciones de carrera que también pueden corromper datos. La <a href="memoria-virtual-y-sistemas-de-archivos.html" class="enlace">Memoria virtual y sistemas de archivos</a> describe dónde se guardan los datos y por qué un disco no es infinitamente confiable.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No enseña a administrar un sistema RAID real ni a configurar una nube o un clúster.</li>
+<li>No cubre análisis de causa raíz ni metodologías de gestión de incidentes con detalle.</li>
+<li>No demuestra códigos de corrección de errores ni protocolos de consenso.</li>
+<li>No es un plan de recuperación para una organización concreta.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un RAID 1 no te salva de un borrado accidental?</li>
+<li>Si tu respaldo vive en el mismo disco que tus datos, ¿de qué fallos te protege y de cuáles no?</li>
+<li>¿Qué significa que un servicio tenga «tres nueves» de disponibilidad y cuánto puede caer al mes?</li>
+<li>¿Por qué un error bizantino es más peligroso que un fallo que apaga el sistema?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-sostenible.html">Computación sostenible: energía, residuos y ciclo de vida</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>No es un manual de ingeniería de confiabilidad ni de administración de sistemas de almacenamiento.</li><li>No cubre protocolos de consenso ni replicación distribuida con detalle matemático.</li><li>Las fórmulas de disponibilidad se presentan de forma simplificada.</li><li>El método de diseño y las propiedades formales se presentan como marco; no sustituye un plan de continuidad ni una auditoría de riesgos de una organización.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Memoria virtual y sistemas de archivos</li><li>Conocer la idea de bit y de paridad o estar dispuesto a aprenderla</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un sistema fiable sigue funcionando o falla de forma predecible</li><li>La disponibilidad se mide con el tiempo operativo y depende del MTBF y del MTTR</li><li>La redundancia y la detección de errores reducen el impacto de fallos individuales</li><li>RAID no sustituye a los respaldos, y las réplicas no sustituyen a las copias de seguridad</li><li>Toda recuperación debe probarse; un respaldo no probado es una suposición</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Google — «Site Reliability Engineering» (libro completo en línea) — <a class="enlace" href="https://sre.google/sre-book/table-of-contents/" rel="noopener noreferrer">https://sre.google/sre-book/table-of-contents/</a></li><li>CISA — «Cybersecurity Best Practices» — <a class="enlace" href="https://www.cisa.gov/topics/cybersecurity-best-practices" rel="noopener noreferrer">https://www.cisa.gov/topics/cybersecurity-best-practices</a></li><li>NIST — «Computer Security Resource Center» — <a class="enlace" href="https://csrc.nist.gov/" rel="noopener noreferrer">https://csrc.nist.gov/</a></li><li>Matthews, Newhall y Webb — «Dive into Systems» — <a class="enlace" href="https://diveintosystems.org/book/" rel="noopener noreferrer">https://diveintosystems.org/book/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-sostenible.html">Computación sostenible: energía, residuos y ciclo de vida</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-sostenible.html">Computación sostenible: energía, residuos y ciclo de vida</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="fiabilidad-y-tolerancia-a-fallos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

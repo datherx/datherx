@@ -23,7 +23,7 @@ relaciones:
   - relacionado_con:circulacion-y-corazon
   - relacionado_con:dos-versiones-mismo-archivo
 fuentes:
-  - DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academy/catalogo.json
+  - DatherX Academia (2026-12-13) — Catálogo de fichas — https://datherx.github.io/datherx/academia/catalogo.json
   - DatherX Academia (2026-12-13) — Visión fundacional, secciones 21 y 23 — https://github.com/datherx/datherx/blob/main/academy/vision.md
 limites:
   - Esta ruta es una propuesta de quien escribe Academia, no una regla. Si otro orden te funciona, úsalo y dilo.
@@ -94,7 +94,6 @@ Esta ruta se escribió cuando Academia tenía trece fichas. Hoy hay más fichas 
 - **Prácticas (`practicas.html`)** reúne las prácticas de bajo riesgo y su cuaderno local.
 - **Laboratorios (`laboratorios.html`)** presenta **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se abren en el navegador sin conexión.
 - **Mi aprendizaje (`mi-aprendizaje.html`)** reúne tu progreso y el respaldo general, incluido el avance de Códice si existe.
-- **Arquitectura (`arquitectura.html`)** dice qué está implementado, cómo se prueba y qué falta.
 
 ## La analogía y su límite
 

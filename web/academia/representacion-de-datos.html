@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Representación de datos: bits, bytes, texto y errores de redondeo — DatherX Academia</title>
+<meta name="description" content="Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/representacion-de-datos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/representacion-de-datos.html">
+<meta property="og:title" content="Representación de datos: bits, bytes, texto y errores de redondeo — DatherX Academia">
+<meta property="og:description" content="Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Representación de datos: bits, bytes, texto y errores de redondeo — DatherX Academia">
+<meta name="twitter:description" content="Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Bits, bytes, binario, texto y punto flotante</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Representación de datos: bits, bytes, texto y errores de redondeo</h1>
+    <p class="entrada">Cómo se guardan números, texto e imágenes como bits y por qué aparecen errores de redondeo y límites al representar el mundo con un número finito de símbolos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Bits, bytes, binario, texto y punto flotante</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 8 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/representacion-de-datos.md" rel="noopener noreferrer">academy/fichas/disciplinas/representacion-de-datos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/representacion-de-datos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#todo-es-bits">Todo es bits</a></li><li><a href="#bases-numericas">Bases numéricas</a></li><li><a href="#enteros-con-signo-y-limites">Enteros con signo y límites</a></li><li><a href="#texto-de-los-caracteres-a-los-bytes">Texto: de los caracteres a los bytes</a></li><li><a href="#imagenes-muchos-numeros-juntos">Imágenes: muchos números juntos</a></li><li><a href="#punto-fijo-decimales-sin-exponente">Punto fijo: decimales sin exponente</a></li><li><a href="#numeros-decimales-y-redondeo">Números decimales y redondeo</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar esta ficha podrás explicar cómo se guarda información con bits, convertir números pequeños entre decimal y binario, distinguir bytes de caracteres en texto UTF-8 y anticipar los errores de redondeo de los números decimales. También podrás reconocer cuándo un límite de representación explica un resultado raro.</p>
+<h2 id="todo-es-bits">Todo es bits</h2>
+<p>Una computadora digital trabaja con dos estados que llamamos <strong>0</strong> y <strong>1</strong>. Un <strong>bit</strong> es uno de esos valores. Un <strong>byte</strong> es un grupo de ocho bits, así que hay <code>2^8 = 256</code> combinaciones distintas por byte.</p>
+<p>El mismo byte puede significar cosas muy diferentes según cómo se interprete:</p>
+<div class="tabla-env"><table><thead><tr><th>Byte (hexadecimal)</th><th>Como entero sin signo</th><th>Como carácter ASCII</th><th>Como parte de una imagen</th></tr></thead><tbody><tr><td><code>0x41</code></td><td>65</td><td><code>A</code></td><td>valor de un canal de color</td></tr><tr><td><code>0x7A</code></td><td>122</td><td><code>z</code></td><td>otro valor de canal</td></tr><tr><td><code>0x0A</code></td><td>10</td><td>salto de línea</td><td>otro valor de canal</td></tr></tbody></table></div>
+<p>No hay separación mágica entre «texto» y «número» dentro de la memoria: hay patrones de bits y una convención que dice cómo leerlos. Esta es la primera idea importante de la ficha.</p>
+<h2 id="bases-numericas">Bases numéricas</h2>
+<p>Nosotros contamos en base 10 con diez dígitos. En base 2 solo hay dos dígitos, y cada posición vale una potencia de 2: 1, 2, 4, 8, 16, 32, 64, 128...</p>
+<p>Para convertir un entero decimal a binario, divide entre 2 y guarda los residuos de abajo hacia arriba. Ejemplo con 13:</p>
+<pre><code>13 / 2 = 6   residuo 1
+ 6 / 2 = 3   residuo 0
+ 3 / 2 = 1   residuo 1
+ 1 / 2 = 0   residuo 1</code></pre>
+<p>Leídos de abajo hacia arriba: <code>1101</code>. Comprobación: <code>8 + 4 + 0 + 1 = 13</code>.</p>
+<p>Otra base muy usada al trabajar con bytes es la <strong>hexadecimal</strong> (base 16), con dígitos <code>0-9</code> y <code>A-F</code>. Un byte se escribe con dos dígitos hexadecimales porque <code>16^2 = 256</code>. Por eso <code>45</code> en decimal es <code>0b101101</code> en binario y <code>0x2D</code> en hexadecimal.</p>
+<p>En Python puedes comprobarlo:</p>
+<pre><code class="language-python">print(bin(45))   # 0b101101
+print(hex(45))   # 0x2d
+print(0b101101, 0x2D)  # 45 45</code></pre>
+<h2 id="enteros-con-signo-y-limites">Enteros con signo y límites</h2>
+<p>Un byte tiene 256 patrones posibles. Si se usa para representar enteros <strong>sin signo</strong>, caben de 0 a 255. Si se usa para enteros <strong>con signo</strong> en complemento a dos, caben de -128 a 127: la mitad de los patrones se reserva para negativos.</p>
+<p>En general, con <code>n</code> bits hay <code>2^n</code> patrones. Ese límite es físico: si un lenguaje usa enteros de 8 bits y sumas 127 + 1, el resultado no cabe y ocurre un <strong>desbordamiento</strong> (overflow). El resultado puede dar la vuelta y sorprender.</p>
+<p>Python es distinto: sus enteros tienen precisión arbitraria, así que <code>2**100</code> se calcula exactamente. Eso no significa que no existan límites: el tamaño de la memoria y el costo de operar con números enormes siguen ahí. Pero el concepto de «número que no cabe en n bits» es esencial para entender C, binarios, protocolos y archivos.</p>
+<h2 id="texto-de-los-caracteres-a-los-bytes">Texto: de los caracteres a los bytes</h2>
+<p>Para representar texto necesitamos una tabla que asocie caracteres con números. <strong>ASCII</strong> es una tabla antigua de 128 caracteres: por ejemplo, <code>A</code> es 65, <code>a</code> es 97 y el espacio es 32. Solo alcanza para inglés básico.</p>
+<p><strong>Unicode</strong> asigna un número llamado <em>code point</em> a muchísimos caracteres de muchos sistemas de escritura. Por ejemplo, <code>A</code> es U+0041, <code>ñ</code> es U+00F1 y <code>é</code> es U+00E9. Pero Unicode es la tabla de caracteres, no una única forma de guardarlos en bytes.</p>
+<p><strong>UTF-8</strong> es una codificación que traduce code points a bytes usando entre 1 y 4 bytes según el carácter. Es compatible con ASCII en los primeros 128 caracteres y es la codificación más usada en la web. En Python:</p>
+<pre><code class="language-python">texto = &quot;é&quot;
+print(len(texto))                    # 1: un carácter
+print(texto.encode(&quot;utf-8&quot;))         # b&#x27;\xc3\xa9&#x27;
+print(len(texto.encode(&quot;utf-8&quot;)))    # 2: dos bytes
+print(ord(&quot;A&quot;), ord(&quot;ñ&quot;))            # 65 241</code></pre>
+<p>Esa diferencia entre <strong>caracteres</strong> y <strong>bytes</strong> explica confusión al cortar cadenas, al leer archivos con la codificación equivocada o al ver «mojibake» (texto como <code>Ã©</code> cuando algo se leyó como Latin-1 en vez de UTF-8). Si el emisor y el receptor no acuerdan la codificación, los bytes existen pero el significado se rompe.</p>
+<h2 id="imagenes-muchos-numeros-juntos">Imágenes: muchos números juntos</h2>
+<p>Una imagen sin comprimir se puede guardar como una cuadrícula de <strong>píxeles</strong>. En color RGB, cada píxel se guarda con tres valores (rojo, verde y azul), normalmente un byte por canal. Una imagen de 1920 × 1080 píxeles ocuparía:</p>
+<pre><code>1920 · 1080 · 3 bytes = 6 220 800 bytes ≈ 5,93 MiB</code></pre>
+<p>Por eso los formatos reales usan compresión. PNG comprime sin pérdida (los archivos se reducen y al descomprimir se recupera exactamente la imagen); JPEG comprime con pérdida (descarta información que el ojo humano nota menos) para lograr archivos mucho más pequeños. Ahí aparece una idea que se repetirá: <strong>representar algo implica decidir qué se conserva y qué se sacrifica</strong>.</p>
+<h2 id="punto-fijo-decimales-sin-exponente">Punto fijo: decimales sin exponente</h2>
+<p>El punto flotante sacrifica precisión para cubrir rangos enormes. Cuando el rango es acotado y la precisión debe ser uniforme, se usa <strong>punto fijo</strong>: los bits se parten en una parte entera y una parte fraccionaria con un número fijo de bits para cada una. Por ejemplo, en un formato <code>Q8.8</code> con 16 bits, 8 bits son para la parte entera (con signo) y 8 para la fraccionaria; el valor real de un entero <code>N</code> almacenado es <code>N / 2^8 = N / 256</code>.</p>
+<ul>
+<li><strong>Resolución:</strong> el paso más pequeño representable es <code>2^-8 = 1/256 ≈ 0.0039</code>. Todos los valores son múltiplos exactos de ese paso.</li>
+<li><strong>Rango:</strong> con 8 bits enteros con signo, de -128 a 127.996; los valores muy grandes se desbordan y los muy pequeños se redondean a cero.</li>
+<li><strong>Operaciones:</strong> sumar y restar es sumar los enteros; multiplicar dos <code>Q8.8</code> exige desplazar el resultado 8 bits a la derecha para volver a la escala, y dividir desplaza a la izquierda. Cada operación puede perder bits y hay que decidir redondeo y saturación.</li>
+</ul>
+<p>El punto fijo es habitual en <strong>DSP</strong>, audio, control de motores y microcontroladores sin unidad de punto flotante: es predecible, rápido y no tiene sorpresas como <code>0.1 + 0.2 ≠ 0.3</code>. Su costo es que el programador debe vigilar el rango y la escala de cada variable. El punto flotante, en cambio, da un rango dinámico gigantesco con precisión relativa casi constante, a cambio de errores de redondeo variables y de un formato más complejo. Elegir entre ambos es un compromiso de ingeniería, no una cuestión de cuál es «mejor».</p>
+<h2 id="numeros-decimales-y-redondeo">Números decimales y redondeo</h2>
+<p>Los números de punto flotante, como <code>float</code> en Python, guardan una aproximación con un número fijo de bits significativos. El problema no es que estén «mal calculados», sino que muchos decimales exactos en base 10 no tienen representación finita en base 2. <code>0.1</code> es el caso clásico:</p>
+<pre><code class="language-python">print(0.1 + 0.2)          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)   # False</code></pre>
+<p>La comparación directa falla porque ninguno de los dos lados es exactamente tres décimos. Para comparar floats se usa una tolerancia:</p>
+<pre><code class="language-python">def casi_iguales(a, b, epsilon=1e-9):
+    return abs(a - b) &lt; epsilon</code></pre>
+<p>Para dinero conviene trabajar con <strong>centavos como enteros</strong> (por ejemplo, <code>1990</code> centavos en vez de <code>19.90</code> pesos) o con un tipo decimal exacto, y redondear solo al presentar. Así evitas que una suma de precios muestre <code>$19.899999999999999</code>. La ficha de <a href="razones-y-fracciones-equivalentes.html" class="enlace">Razones y fracciones equivalentes</a> ya mostró que distintas representaciones pueden expresar el mismo valor; aquí ves la otra cara: una representación finita del mundo real siempre tiene límites.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Creer que un byte es siempre un carácter.</strong> En UTF-8 un carácter puede ocupar de 1 a 4 bytes.</li>
+<li><strong>Comparar floats con <code>==</code>.</strong> Usa una tolerancia o compara enteros en centavos.</li>
+<li><strong>Suponer que los enteros no tienen límite en todos los lenguajes.</strong> En C, Java o Rust el tamaño depende del tipo.</li>
+<li><strong>Abrir un archivo con la codificación equivocada.</strong> Un texto puede verse roto sin que el archivo esté corrupto.</li>
+<li><strong>Confundir base con valor.</strong> <code>10</code> en binario vale 2, no 10.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Convierte 45 a binario y a hexadecimal. Comprueba con <code>bin(45)</code> y <code>hex(45)</code> en Python. Resultado esperado: <code>101101</code> y <code>2D</code>.</li>
+<li>¿Cuántos valores distintos pueden guardarse en 1 byte? ¿Y en 4 bytes? Explica con la fórmula <code>2^n</code>. Resultado: 256 y <code>2^32 = 4 294 967 296</code>.</li>
+<li>Ejecuta <code>0.1 + 0.2 == 0.3</code> y explica en dos oraciones por qué da ese resultado. Después escribe una función que compare con tolerancia y pruébala con <code>0.1 + 0.2</code> y <code>0.3</code>.</li>
+<li>Calcula en Python <code>len(&quot;ñ&quot;)</code> y <code>len(&quot;ñ&quot;.encode(&quot;utf-8&quot;))</code>. ¿Por qué no coinciden?</li>
+<li>Si cada píxel RGB ocupa 3 bytes, ¿cuántos bytes ocupa una imagen de 640 × 480 sin comprimir? ¿Por qué un JPEG del mismo tamaño puede pesar mucho menos?</li>
+</ol>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué <code>0.5</code> sí se representa exacto en binario y <code>0.1</code> no?</li>
+<li>¿Qué ganarías y qué perderías si todos los archivos de texto de tu sistema usaran UTF-32 en lugar de UTF-8?</li>
+<li>¿Qué tipo de archivo se puede comprimir sin pérdida y cuál no? Busca un ejemplo y explica por qué.</li>
+</ul>
+<p>Para seguir con el Nivel 1, continúa por <a href="algoritmos-y-pseudocodigo.html" class="enlace">Algoritmos y pseudocódigo</a>.</p>
+<p>¿Quieres practicar este tema? En <a href="https://datherx.github.io/codice/" class="enlace" rel="noopener noreferrer">DatherX Códice</a> puedes resolver los ejercicios 1 y 2 de Representación de datos (Informática, Nivel 1).</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Cubre la representación a nivel introductorio; el punto fijo se explica como alternativa, pero no se enseña el formato IEEE 754 bit a bit ni aritmética binaria avanzada.</li><li>Las imágenes y el sonido se presentan como ejemplos; no es un curso de formatos multimedia.</li><li>Los ejemplos usan enteros y flotantes de Python. Otros lenguajes usan tamaños fijos distintos y pueden desbordarse antes.</li><li>UTF-8 es una convención entre varias; no todos los sistemas, archivos antiguos o protocolos usan la misma codificación.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber sumar, restar, multiplicar y dividir números enteros y decimales</li><li>No hace falta experiencia previa programando; los ejemplos en Python se pueden leer aunque todavía no lo domines</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li aria-current="step"><strong>Representación de datos: bits, bytes, texto y errores de redondeo</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Toda la información en una computadora se reduce a bits, cada uno con valor 0 o 1</li><li>Ocho bits forman un byte y un byte puede representar 256 valores distintos</li><li>El mismo patrón de bits significa cosas diferentes según la codificación y el tipo de dato</li><li>Los enteros tienen límites de tamaño y los números decimales de punto flotante tienen error de redondeo</li><li>Texto e imágenes necesitan convenciones y compresión; ninguna representación es neutral</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Matthews, Newhall y Webb — Dive into Systems, capítulo 4 «Binary and Data Representation» — <a class="enlace" href="https://diveintosystems.org/book/C4-Binary/index.html" rel="noopener noreferrer">https://diveintosystems.org/book/C4-Binary/index.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Binary Numbers and Bases» — <a class="enlace" href="https://diveintosystems.org/book/C4-Binary/bases.html" rel="noopener noreferrer">https://diveintosystems.org/book/C4-Binary/bases.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Floating-Point Representation» — <a class="enlace" href="https://diveintosystems.org/book/C4-Binary/floating_point.html" rel="noopener noreferrer">https://diveintosystems.org/book/C4-Binary/floating_point.html</a></li><li>Python Software Foundation — «Aritmética de punto flotante: problemas y limitaciones» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/floatingpoint.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/floatingpoint.html</a></li><li>IETF (2003) — RFC 3629: UTF-8, a transformation format of ISO 10646 — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc3629" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc3629</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="privacidad-tecnologia-y-libertades-civiles.html">Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-logica-digital.html">Práctica — tablas de verdad, compuertas y un sumador binario</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="representacion-de-datos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

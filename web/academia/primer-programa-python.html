@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tu primer programa en Python: variables, tipos y errores — DatherX Academia</title>
+<meta name="description" content="Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/primer-programa-python.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/primer-programa-python.html">
+<meta property="og:title" content="Tu primer programa en Python: variables, tipos y errores — DatherX Academia">
+<meta property="og:description" content="Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tu primer programa en Python: variables, tipos y errores — DatherX Academia">
+<meta name="twitter:description" content="Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Variables, tipos, entrada/salida y lectura de errores</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Tu primer programa en Python: variables, tipos y errores</h1>
+    <p class="entrada">Cómo ejecutar Python, guardar valores en variables, pedir datos, mostrar resultados y leer un mensaje de error para encontrar la línea que falló.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Variables, tipos, entrada/salida y lectura de errores</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-28</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 5 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/primer-programa-python.md" rel="noopener noreferrer">academy/fichas/disciplinas/primer-programa-python.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/primer-programa-python.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#como-ejecutar-python">Cómo ejecutar Python</a></li><li><a href="#variables-y-tipos">Variables y tipos</a></li><li><a href="#operaciones-y-texto">Operaciones y texto</a></li><li><a href="#entrada-y-salida">Entrada y salida</a></li><li><a href="#un-programa-completo">Un programa completo</a></li><li><a href="#leer-un-mensaje-de-error">Leer un mensaje de error</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás escribir un programa corto en Python que pida datos, los convierta al tipo correcto, haga una operación y muestre un resultado con formato. También podrás leer un error y localizar la línea que lo causó.</p>
+<h2 id="como-ejecutar-python">Cómo ejecutar Python</h2>
+<p>Puedes trabajar de dos formas:</p>
+<ul>
+<li><strong>Intérprete interactivo:</strong> escribes <code>python3</code> en la terminal y pruebas instrucciones una por una. Sales con <code>exit()</code> o <code>Ctrl+D</code>.</li>
+<li><strong>Archivo de script:</strong> guardas las instrucciones en un archivo con extensión <code>.py</code>, por ejemplo <code>convertir.py</code>, y lo ejecutas con <code>python3 convertir.py</code>.</li>
+</ul>
+<p>Comprueba la versión antes de empezar:</p>
+<pre><code class="language-sh">python3 --version</code></pre>
+<p>Si el comando no existe o la versión es muy antigua, instala Python 3 en tu máquina virtual o contenedor de práctica. Los ejercicios de esta ficha se pueden hacer dentro de una VM o contenedor desechable; no necesitas modificar tu sistema principal.</p>
+<h2 id="variables-y-tipos">Variables y tipos</h2>
+<p>Una <strong>variable</strong> es un nombre que apunta a un valor. En Python se crea al asignarle un valor con <code>=</code>; no hace falta declarar el tipo. Los tipos básicos que usarás ahora son:</p>
+<div class="tabla-env"><table><thead><tr><th>Tipo</th><th>Ejemplos</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>19</code>, <code>-4</code>, <code>0</code></td><td>números enteros</td></tr><tr><td><code>float</code></td><td><code>1.68</code>, <code>-0.5</code>, <code>3.0</code></td><td>números con parte decimal</td></tr><tr><td><code>str</code></td><td><code>&quot;Ana&quot;</code>, <code>&#x27;hola&#x27;</code>, <code>&quot;&quot;</code></td><td>texto</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>verdadero o falso</td></tr><tr><td><code>None</code></td><td><code>None</code></td><td>ausencia de valor</td></tr></tbody></table></div>
+<pre><code class="language-python">nombre = &quot;Ana&quot;
+edad = 19
+estatura = 1.68
+estudiante = True
+
+print(nombre, edad, estatura, estudiante)
+print(type(edad))       # &lt;class &#x27;int&#x27;&gt;
+print(type(estatura))   # &lt;class &#x27;float&#x27;&gt;</code></pre>
+<p>Los nombres de variables distinguen mayúsculas y minúsculas: <code>Nombre</code> y <code>nombre</code> son diferentes. Por convención en Python se usa <code>snake_case</code> en minúsculas: <code>precio_total</code>, <code>nombre_cliente</code>. Los comentarios empiezan con <code>#</code> y no se ejecutan.</p>
+<h2 id="operaciones-y-texto">Operaciones y texto</h2>
+<p>Los operadores aritméticos principales son:</p>
+<div class="tabla-env"><table><thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>suma</td><td><code>7 + 2</code></td><td><code>9</code></td></tr><tr><td><code>-</code></td><td>resta</td><td><code>7 - 2</code></td><td><code>5</code></td></tr><tr><td><code>*</code></td><td>multiplicación</td><td><code>7 * 2</code></td><td><code>14</code></td></tr><tr><td><code>/</code></td><td>división</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr><tr><td><code>//</code></td><td>división entera</td><td><code>7 // 2</code></td><td><code>3</code></td></tr><tr><td><code>%</code></td><td>residuo</td><td><code>7 % 2</code></td><td><code>1</code></td></tr><tr><td><code>**</code></td><td>potencia</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr></tbody></table></div>
+<p>Fíjate en que <code>/</code> siempre devuelve un número decimal, aunque el resultado sea exacto: <code>6 / 2</code> es <code>3.0</code>. Si necesitas el residuo de una división, <code>%</code> es más claro que intentar deducirlo con decimales.</p>
+<p>Para unir texto y valores se usan <strong>f-strings</strong>: una cadena con <code>f</code> delante y expresiones entre llaves. También puedes formatear decimales:</p>
+<pre><code class="language-python">precio = 19.9
+cantidad = 3
+total = precio * cantidad
+print(f&quot;{cantidad} artículos cuestan ${total:.2f}&quot;)
+# 3 artículos cuestan $59.70</code></pre>
+<p><code>:.2f</code> significa «muestra el número con dos cifras decimales». El redondeo de presentación no cambia el valor guardado en la variable.</p>
+<h2 id="entrada-y-salida">Entrada y salida</h2>
+<p><code>print()</code> muestra datos en pantalla. <code>input()</code> pide texto al usuario y <strong>siempre devuelve una cadena</strong>, aunque la persona escriba un número. Por eso hay que convertir:</p>
+<pre><code class="language-python">nombre = input(&quot;¿Cómo te llamas? &quot;).strip()
+edad = int(input(&quot;¿Cuántos años tienes? &quot;))
+print(f&quot;Hola, {nombre}. Dentro de un año tendrás {edad + 1}.&quot;)</code></pre>
+<p><code>strip()</code> quita espacios al inicio y al final. <code>int()</code> convierte una cadena a entero; si el texto no es un número entero válido, el programa se detiene con <code>ValueError</code>. Para decimales usa <code>float(...)</code>. Ten cuidado con el separador decimal: en Python se escribe con punto (<code>3.5</code>); <code>float(&quot;3,5&quot;)</code> falla.</p>
+<h2 id="un-programa-completo">Un programa completo</h2>
+<p>Guarda esto como <code>convertir.py</code> y ejecútalo en tu entorno de práctica:</p>
+<pre><code class="language-python">celsius = float(input(&quot;Temperatura en °C: &quot;))
+fahrenheit = celsius * 9 / 5 + 32
+print(f&quot;{celsius:.1f} °C equivalen a {fahrenheit:.1f} °F&quot;)</code></pre>
+<p>Prueba con <code>25</code>: la salida debe ser <code>25.0 °C equivalen a 77.0 °F</code>. Prueba con <code>-40</code>: debe dar <code>-40.0 °C equivalen a -40.0 °F</code>. Prueba con <code>0</code>: <code>32.0 °F</code>. Si escribes <code>abc</code>, el programa falla con <code>ValueError</code>; en la siguiente ficha aprenderás a validar la entrada para que no se caiga.</p>
+<h2 id="leer-un-mensaje-de-error">Leer un mensaje de error</h2>
+<p>Cuando algo falla, Python muestra un <strong>traceback</strong>. Léelo de abajo hacia arriba:</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;convertir.py&quot;, line 1, in &lt;module&gt;
+    celsius = float(input(&quot;Temperatura en °C: &quot;))
+ValueError: could not convert string to float: &#x27;abc&#x27;</code></pre>
+<p>La última línea dice el tipo de error y el problema. Las líneas anteriores indican el archivo y el número de línea. En este caso, <code>ValueError</code> avisa que <code>abc</code> no se puede convertir a <code>float</code>.</p>
+<p>Errores comunes al empezar:</p>
+<div class="tabla-env"><table><thead><tr><th>Error</th><th>Causa típica</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>falta un paréntesis, una comilla o dos puntos</td></tr><tr><td><code>NameError</code></td><td>usaste un nombre que no existe, por una errata</td></tr><tr><td><code>TypeError</code></td><td>mezclaste tipos incompatibles, como texto y número</td></tr><tr><td><code>ValueError</code></td><td>el tipo es correcto pero el valor no se puede convertir</td></tr><tr><td><code>ZeroDivisionError</code></td><td>dividiste entre cero</td></tr><tr><td><code>IndentationError</code></td><td>la indentación no corresponde a ningún bloque</td></tr></tbody></table></div>
+<p>No borres el error completo: lo necesitas para encontrar la línea. Cambia una cosa a la vez y vuelve a ejecutar.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Olvidar convertir <code>input()</code>.</strong> <code>edad + 1</code> falla si <code>edad</code> sigue siendo texto.</li>
+<li><strong>Usar coma decimal.</strong> <code>float(&quot;3,14&quot;)</code> produce <code>ValueError</code>; escribe <code>3.14</code>.</li>
+<li><strong>Confundir <code>=</code> con <code>==</code>.</strong> <code>=</code> asigna; <code>==</code> compara.</li>
+<li><strong>Usar el nombre de una función como variable.</strong> Evita llamar <code>print</code> o <code>input</code> a tus variables.</li>
+<li><strong>Escribir mal un nombre.</strong> Python distingue mayúsculas y minúsculas; <code>Edad</code> y <code>edad</code> no son lo mismo.</li>
+<li><strong>Suponer que <code>round</code> cambia la variable.</strong> <code>round(x, 2)</code> devuelve un valor nuevo; no modifica <code>x</code> por sí solo.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Predice la salida de <code>print(7 / 2)</code>, <code>print(7 // 2)</code>, <code>print(7 % 2)</code> y <code>print(2 ** 3)</code>. Compruébalo en el intérprete. Resultados esperados: <code>3.5</code>, <code>3</code>, <code>1</code>, <code>8</code>.</li>
+<li>Escribe un programa que pida tres calificaciones con <code>float(input(...))</code> y muestre su promedio con dos decimales. Pruébalo con <code>8</code>, <code>9</code> y <code>10</code>: debe mostrar <code>9.00</code>. Prueba también con <code>7.5</code>, <code>8.25</code> y <code>9.0</code>: debe mostrar <code>8.25</code>.</li>
+<li>Corrige este programa para que funcione cuando el usuario escribe <code>20</code>:</li>
+</ol>
+<pre><code class="language-python">   edad = input(&quot;Edad: &quot;)
+   print(&quot;El año que viene tendrás&quot;, edad + 1)</code></pre>
+<p>Explica qué error aparecía y por qué.</p>
+<ol>
+<li>Provoca a propósito un <code>NameError</code> y un <code>ValueError</code>. Copia las últimas líneas de cada traceback y subraya dónde está el nombre mal escrito o el valor que no se pudo convertir.</li>
+</ol>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué <code>input()</code> devuelve texto en lugar de adivinar el tipo?</li>
+<li>¿Qué diferencia hay entre <code>float(&quot;3.0&quot;)</code> y <code>int(&quot;3.0&quot;)</code>? ¿Por qué uno funciona y el otro no?</li>
+<li>¿Qué ventaja tiene un f-string frente a unir cadenas con <code>+</code>?</li>
+</ul>
+<p>Continúa con <a href="control-de-flujo.html" class="enlace">Control de flujo</a> para que tu programa tome decisiones y repita pasos.</p>
+<p>¿Quieres practicar este tema? En <a href="https://datherx.github.io/codice/" class="enlace" rel="noopener noreferrer">DatherX Códice</a> puedes resolver los ejercicios 5, 6 y 7 de Tu primer programa en Python (Informática, Nivel 1).</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Usa Python 3 y cubre solo lo necesario para empezar; no instala Python ni configura editores o entornos virtuales.</li><li>No es una referencia completa de tipos ni de operadores. Los detalles se consultan en la documentación oficial.</li><li>El texto exacto de un error cambia con la versión de Python y del sistema; lo importante es el tipo de error y la línea.</li><li>Los ejemplos no cubren manejo de excepciones; eso aparece en Control de flujo y se amplía en el Nivel 2.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Algoritmos y pseudocódigo</li><li>Conocer la idea de bit, byte y tipo de dato de Representación de datos</li><li>Tener un editor de texto y una terminal en tu entorno de práctica</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li aria-current="step"><strong>Tu primer programa en Python: variables, tipos y errores</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un programa es una secuencia de instrucciones que la computadora ejecuta en orden</li><li>Las variables tienen un nombre y un tipo; el tipo determina qué operaciones aceptan</li><li>input siempre devuelve texto, así que hay que convertirlo antes de operar</li><li>Leer un traceback de abajo hacia arriba ahorra tiempo para encontrar un error</li><li>Los errores son información sobre el programa, no un veredicto sobre ti</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Python Software Foundation — «El tutorial de Python: Introducción informal a Python» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/introduction.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/introduction.html</a></li><li>Python Software Foundation — «Usar el intérprete de Python» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/interpreter.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/interpreter.html</a></li><li>Python Software Foundation — «Errores y excepciones» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/errors.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/errors.html</a></li><li>Harvard University — CS50&#x27;s Introduction to Programming with Python — <a class="enlace" href="https://cs50.harvard.edu/python/" rel="noopener noreferrer">https://cs50.harvard.edu/python/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Amplía</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-complejidad.html">Práctica — búsqueda lineal y binaria: contar y medir</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="primer-programa-python">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

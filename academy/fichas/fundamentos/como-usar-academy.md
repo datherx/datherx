@@ -50,7 +50,6 @@ Academia se organiza en seis entradas principales y varias páginas de apoyo. To
 - **Prácticas (`practicas.html`):** prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.
 - **Laboratorios (`laboratorios.html`):** portada de **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, en <https://datherx.github.io/codice/>.
 - **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON, que incluye también el avance de Códice si existe.
-- **Arquitectura (`arquitectura.html`):** qué existe de verdad, cómo se prueba y qué limitaciones quedan.
 - **Cambios curados (`cambios.html`):** hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.
 
 Las direcciones antiguas de Explorar, Wiki, Genealogía, Conexiones y Línea temporal se conservan solo como avisos con enlace, porque esas tareas ahora viven en Inicio, Aprender, Investigar y Cambios curados. Los datos públicos del catálogo siguen en `catalogo.json`, `grafo.json`, `rutas.json`, `indice.json` y `experiencias.json`.

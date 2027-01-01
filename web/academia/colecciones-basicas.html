@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Colecciones básicas: listas, tuplas, diccionarios y conjuntos — DatherX Academia</title>
+<meta name="description" content="Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/colecciones-basicas.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/colecciones-basicas.html">
+<meta property="og:title" content="Colecciones básicas: listas, tuplas, diccionarios y conjuntos — DatherX Academia">
+<meta property="og:description" content="Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colecciones básicas: listas, tuplas, diccionarios y conjuntos — DatherX Academia">
+<meta name="twitter:description" content="Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Listas, tuplas, diccionarios, conjuntos y recorridos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Colecciones básicas: listas, tuplas, diccionarios y conjuntos</h1>
+    <p class="entrada">Cómo guardar varios valores en una lista, una tupla, un diccionario o un conjunto, cuándo elegir cada uno y qué errores aparecen al recorrerlos o copiarlos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Listas, tuplas, diccionarios, conjuntos y recorridos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 8 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/colecciones-basicas.md" rel="noopener noreferrer">academy/fichas/disciplinas/colecciones-basicas.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/colecciones-basicas.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#como-elegir-una-coleccion">Cómo elegir una colección</a></li><li><a href="#listas">Listas</a></li><li><a href="#alias-y-copia">Alias y copia</a></li><li><a href="#tuplas">Tuplas</a></li><li><a href="#diccionarios">Diccionarios</a></li><li><a href="#conjuntos">Conjuntos</a></li><li><a href="#cadenas-procesar-texto">Cadenas: procesar texto</a></li><li><a href="#combinar-con-funciones">Combinar con funciones</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás crear y recorrer listas, tuplas, diccionarios y conjuntos, elegir la colección adecuada para un problema sencillo, explicar la diferencia entre copiar y compartir una lista, y evitar los errores más comunes al modificarlas o buscarlas.</p>
+<h2 id="como-elegir-una-coleccion">Cómo elegir una colección</h2>
+<div class="tabla-env"><table><thead><tr><th>Colección</th><th>Orden</th><th>¿Permite cambios?</th><th>¿Duplicados?</th><th>Uso típico</th></tr></thead><tbody><tr><td><code>list</code></td><td>sí, por índice</td><td>sí</td><td>sí</td><td>secuencia de datos que crece o cambia</td></tr><tr><td><code>tuple</code></td><td>sí, por índice</td><td>no</td><td>sí</td><td>registro fijo de valores que no cambia</td></tr><tr><td><code>dict</code></td><td>orden de inserción</td><td>sí</td><td>claves únicas</td><td>asociar un nombre con un valor</td></tr><tr><td><code>set</code></td><td>no garantizado</td><td>sí</td><td>no</td><td>saber si algo ya apareció o comparar grupos</td></tr></tbody></table></div>
+<p>Ninguna es «la mejor»: depende de si necesitas posición, búsqueda por clave, evitar duplicados o inmutabilidad.</p>
+<h2 id="listas">Listas</h2>
+<p>Una lista se escribe con corchetes y guarda elementos en un orden. Cada elemento tiene un índice que empieza en 0.</p>
+<pre><code class="language-python">numeros = [10, 20, 30, 40, 50]
+print(numeros[0])     # 10
+print(numeros[-1])    # 50
+print(numeros[1:4])   # [20, 30, 40]
+print(len(numeros))   # 5
+
+numeros.append(60)         # agrega al final
+numeros[0] = 15            # cambia el primer elemento
+ultimo = numeros.pop()     # quita y devuelve el último
+numeros.sort()             # ordena la lista original
+print(numeros)             # [15, 20, 30, 40, 50]</code></pre>
+<p>Los <strong>cortes</strong> o <em>slices</em> <code>[inicio:fin]</code> incluyen el inicio y excluyen el fin. <code>numeros[:3]</code> toma los primeros tres y <code>numeros[2:]</code> toma desde el índice 2 hasta el final.</p>
+<p><code>sort()</code> modifica la lista y devuelve <code>None</code>; <code>sorted(numeros)</code> devuelve una lista nueva ordenada sin tocar la original. Confundirlos es un error clásico:</p>
+<pre><code class="language-python">resultado = numeros.sort()
+print(resultado)   # None</code></pre>
+<h2 id="alias-y-copia">Alias y copia</h2>
+<p>Asignar una lista a otra variable no la copia: ambas apuntan a la <strong>misma</strong> lista.</p>
+<pre><code class="language-python">a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)        # [1, 2, 3, 4]
+
+c = a.copy()
+c.append(5)
+print(a)        # [1, 2, 3, 4]
+print(c)        # [1, 2, 3, 4, 5]</code></pre>
+<p>Si quieres una lista independiente, usa <code>a.copy()</code> o <code>list(a)</code>. Esto importa cuando pasas listas a funciones: si llenas un resultado dentro de la lista que recibiste, estás modificando la original.</p>
+<p>No modifiques una lista mientras la recorres: si eliminas elementos, el índice avanza y puedes saltarte el siguiente. Es más seguro construir una lista nueva con los elementos que quieres conservar.</p>
+<h2 id="tuplas">Tuplas</h2>
+<p>Una tupla es una secuencia ordenada que no se puede modificar. Se escribe con paréntesis (aunque los paréntesis a veces se omiten) y sirve para valores que van juntos y no deben cambiar.</p>
+<pre><code class="language-python">punto = (2, 3)
+x, y = punto
+print(x, y)      # 2 3
+
+un_solo_elemento = (5,)
+print(type(un_solo_elemento))  # &lt;class &#x27;tuple&#x27;&gt;</code></pre>
+<p>La coma de <code>(5,)</code> es necesaria; <code>(5)</code> es solo el número 5 entre paréntesis. Como las tuplas son inmutables, también sirven como claves de diccionario.</p>
+<h2 id="diccionarios">Diccionarios</h2>
+<p>Un diccionario asocia <strong>claves</strong> con <strong>valores</strong>. Las claves no se repiten; en Python 3.7 o posterior, el diccionario conserva el orden en que se insertaron.</p>
+<pre><code class="language-python">edades = {&quot;Ana&quot;: 19, &quot;Luis&quot;: 21}
+print(edades[&quot;Ana&quot;])          # 19
+print(edades.get(&quot;Marta&quot;))    # None
+print(edades.get(&quot;Marta&quot;, 0)) # 0
+edades[&quot;Marta&quot;] = 18          # agrega una nueva clave
+
+for nombre, edad in edades.items():
+    print(f&quot;{nombre}: {edad}&quot;)</code></pre>
+<p>Si usas <code>edades[&quot;Marta&quot;]</code> cuando la clave no existe, obtienes <code>KeyError</code>. Cuando la clave puede faltar, <code>.get(clave, valor_por_defecto)</code> es más seguro. Las claves deben ser de un tipo inmutable como <code>str</code>, <code>int</code> o una tupla; una lista no sirve como clave.</p>
+<p>Un uso muy común es contar frecuencias:</p>
+<pre><code class="language-python">texto = &quot;banana&quot;
+frecuencias = {}
+for letra in texto:
+    frecuencias[letra] = frecuencias.get(letra, 0) + 1
+print(frecuencias)   # {&#x27;b&#x27;: 1, &#x27;a&#x27;: 3, &#x27;n&#x27;: 2}</code></pre>
+<h2 id="conjuntos">Conjuntos</h2>
+<p>Un conjunto guarda elementos únicos sin orden garantizado. Se crea con <code>set()</code> o con llaves con elementos; cuidado: <code>{}</code> crea un diccionario vacío, no un conjunto vacío.</p>
+<pre><code class="language-python">a = {1, 2, 3}
+b = {3, 4}
+print(sorted(a | b))   # [1, 2, 3, 4]  unión
+print(sorted(a &amp; b))   # [3]           intersección
+print(sorted(a - b))   # [1, 2]        diferencia
+
+print(len(set([&quot;manzana&quot;, &quot;pera&quot;, &quot;manzana&quot;])))  # 2
+print(3 in a)          # True</code></pre>
+<p>El conjunto vacío se escribe <code>set()</code>. Un conjunto no permite índice; si necesitas orden, conviértelo con <code>sorted(...)</code> o <code>list(...)</code>.</p>
+<h2 id="cadenas-procesar-texto">Cadenas: procesar texto</h2>
+<p>Una cadena (<code>str</code>) es una <strong>secuencia inmutable</strong> de caracteres Unicode. Se puede indexar y recorrer como una lista, pero no modificar en su lugar: <code>texto[0] = &quot;X&quot;</code> falla; se crea una cadena nueva con métodos o concatenación.</p>
+<pre><code class="language-python">frase = &quot;  Hola, mundo. Hola, Python.  &quot;
+limpia = frase.strip().lower()
+print(limpia)                       # &quot;hola, mundo. hola, python.&quot;
+print(limpia.split())               # [&#x27;hola,&#x27;, &#x27;mundo.&#x27;, &#x27;hola,&#x27;, &#x27;python.&#x27;]
+print(limpia.replace(&quot;hola&quot;, &quot;adiós&quot;))
+print(&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))    # &quot;a-b-c&quot;
+print(limpia.startswith(&quot;hola&quot;))    # True
+print(limpia.find(&quot;python&quot;))        # posición de la subcadena o -1
+print(limpia.count(&quot;hola&quot;))         # 2</code></pre>
+<p>Operaciones habituales con texto:</p>
+<ul>
+<li><strong>Limpieza:</strong> <code>strip()</code>, <code>lstrip()</code>, <code>rstrip()</code> quitan espacios o caracteres indicados; <code>lower()</code>/<code>upper()</code> normalizan mayúsculas; <code>casefold()</code> es más agresivo para comparar sin distinguir mayúsculas en varios idiomas.</li>
+<li><strong>División y unión:</strong> <code>split(sep)</code> separa; sin argumento parte por cualquier espacio y elimina vacíos; <code>splitlines()</code> separa por saltos de línea; <code>join(iterable)</code> une con un separador, más eficiente que concatenar en un ciclo.</li>
+<li><strong>Búsqueda y reemplazo:</strong> <code>in</code>, <code>find()</code>, <code>index()</code>, <code>startswith()</code>, <code>endswith()</code>, <code>replace()</code>, <code>count()</code>. Para patrones complejos se usa el módulo <code>re</code> (expresiones regulares), que conviene reservar para cuando los métodos simples no bastan.</li>
+<li><strong>Formato:</strong> f-strings (<code>f&quot;{nombre}: {nota:.1f}&quot;</code>) y <code>str.format()</code>; para tablas simples <code>ljust</code>, <code>rjust</code> y <code>center</code> alinean texto.</li>
+<li><strong>Unicode:</strong> <code>len(&quot;ñ&quot;)</code> cuenta caracteres, no bytes; al leer archivos hay que indicar <code>encoding=&quot;utf-8&quot;</code> y al comparar textos de usuarios conviene normalizar (<code>unicodedata.normalize(&quot;NFC&quot;, texto)</code>) porque una <code>ñ</code> puede estar compuesta por dos code points. <a href="representacion-de-datos.html" class="enlace">Representación de datos</a> explica la diferencia entre caracteres y bytes.</li>
+</ul>
+<p>Un ejemplo integrado: contar palabras de un texto y mostrar las más frecuentes.</p>
+<pre><code class="language-python">from collections import Counter
+
+def palabras_frecuentes(texto, n=3):
+    palabras = texto.lower().split()
+    palabras = [p.strip(&quot;.,;:¡!¿?()\&quot;&#x27;&quot;) for p in palabras if p.strip(&quot;.,;:¡!¿?()\&quot;&#x27;&quot;)]
+    return Counter(palabras).most_common(n)
+
+print(palabras_frecuentes(&quot;Hola, mundo. Hola, Python. Adiós, mundo.&quot;))
+# [(&#x27;hola&#x27;, 2), (&#x27;mundo&#x27;, 2), (&#x27;python&#x27;, 1)]</code></pre>
+<p><code>Counter</code> es un diccionario especializado; también se puede resolver con un <code>dict</code> normal y un ciclo. Ten cuidado con <code>split()</code> sobre textos enormes: crea una lista de todas las palabras en memoria; para archivos grandes se procesa línea por línea. El <strong>procesamiento de cadenas</strong> aparece en validación de formularios, análisis de registros, plantillas, limpieza de datos y compiladores (el análisis léxico es, en parte, recorrer y cortar cadenas con reglas). <a href="practica-automatizacion-shell.html" class="enlace">Práctica — automatización con shell</a> muestra cómo herramientas de terminal (<code>cut</code>, <code>awk</code>, <code>sed</code>) procesan texto sin escribir un programa completo.</p>
+<h2 id="combinar-con-funciones">Combinar con funciones</h2>
+<p>Las colecciones se llevan bien con funciones que reciben una secuencia y devuelven un resultado:</p>
+<pre><code class="language-python">def contar_pares(numeros):
+    pares = 0
+    for n in numeros:
+        if n % 2 == 0:
+            pares += 1
+    return pares
+
+def promedio(numeros):
+    if not numeros:
+        return None
+    return sum(numeros) / len(numeros)
+
+print(contar_pares([1, 2, 4, 7, 8]))   # 3
+print(promedio([9, 7, 8]))             # 8.0
+print(promedio([]))                    # None</code></pre>
+<p><code>sum</code> y <code>len</code> son funciones incorporadas que ya trabajan con secuencias. El caso de la lista vacía en <code>promedio</code> evita una división entre cero.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Índice fuera de rango.</strong> <code>IndexError: list index out of range</code> aparece si pides una posición que no existe.</li>
+<li><strong>Creer que los cortes incluyen el final.</strong> <code>[1:4]</code> toma los índices 1, 2 y 3.</li>
+<li><strong>Guardar el resultado de <code>sort()</code>.</strong> Devuelve <code>None</code>; la lista ya quedó ordenada en su lugar.</li>
+<li><strong>Compartir una lista sin querer.</strong> <code>b = a</code> crea un alias; usa <code>.copy()</code> si quieres independencia.</li>
+<li><strong>Modificar una lista mientras la recorres.</strong> Puedes saltarte elementos; crea una nueva.</li>
+<li><strong>Usar <code>{}</code> como conjunto vacío.</strong> Es un diccionario; para conjunto vacío usa <code>set()</code>.</li>
+<li><strong>Buscar una clave inexistente con <code>[]</code>.</strong> Usa <code>.get()</code> si puede faltar.</li>
+<li><strong>Pensar que un conjunto conserva orden.</strong> No lo asumas; usa <code>sorted()</code> cuando necesites un orden estable.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Dada <code>frutas = [&quot;manzana&quot;, &quot;pera&quot;, &quot;manzana&quot;, &quot;uva&quot;]</code>, calcula cuántas frutas distintas hay y cuántas veces aparece cada una. Resultados esperados: 3 distintas; <code>manzana</code> 2, <code>pera</code> 1, <code>uva</code> 1.</li>
+<li>Con <code>numeros = [10, 20, 30, 40, 50]</code>, predice <code>numeros[:2]</code>, <code>numeros[3:]</code> y <code>numeros[-1]</code>. Resultados: <code>[10, 20]</code>, <code>[40, 50]</code>, <code>50</code>.</li>
+<li>Escribe <code>promedio(numeros)</code> como en el ejemplo y pruébala con <code>[]</code>, <code>[5]</code> y <code>[9, 7, 8]</code>. Resultados: <code>None</code>, <code>5.0</code>, <code>8.0</code>.</li>
+<li>Predice la salida:</li>
+</ol>
+<pre><code class="language-python">   a = [1, 2]
+   b = a
+   b.append(3)
+   c = a.copy()
+   c.append(4)
+   print(a, c)</code></pre>
+<p>Resultado esperado: <code>[1, 2, 3] [1, 2, 3, 4]</code>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cuándo usarías una tupla en lugar de una lista?</li>
+<li>¿Por qué un diccionario encuentra una clave rápido aunque tenga muchas entradas? (Lo verás con tablas hash en el Nivel 2.)</li>
+<li>¿Cómo contarías las palabras de un texto usando un diccionario? Inténtalo; lo necesitarás en el proyecto de Nivel 1.</li>
+</ul>
+<p>Continúa con <a href="terminal-y-archivos.html" class="enlace">Terminal y archivos</a> o practica con <a href="practica-primer-programa.html" class="enlace">la práctica del primer programa</a>.</p>
+<p>¿Quieres practicar este tema? En <a href="https://datherx.github.io/codice/" class="enlace" rel="noopener noreferrer">DatherX Códice</a> puedes resolver los ejercicios 14, 15 y 16 de Colecciones básicas (Informática, Nivel 1).</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Cubre lo básico de list, tuple, dict y set en Python; no es un análisis de complejidad ni de tablas hash internas.</li><li>No cubre clases propias, colecciones ordenadas especializadas ni comprehensions como tema central.</li><li>Python es un lenguaje con colecciones muy flexibles; otros lenguajes exigen declarar tipos y tamaños.</li><li>Los ejemplos usan datos pequeños para concentrarse en la lógica.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber escribir funciones y ciclos for y while</li><li>Entender variables, tipos y listas por índice a nivel introductorio</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li aria-current="step"><strong>Colecciones básicas: listas, tuplas, diccionarios y conjuntos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Las colecciones agrupan varios valores en una sola variable</li><li>Lista y tupla conservan orden; el diccionario asocia claves con valores; el conjunto evita duplicados</li><li>Los métodos de lista modifican la lista; algunas operaciones devuelven una nueva</li><li>Asignar una lista a otra variable copia la referencia, no los elementos</li><li>Recorrer una colección con ciclos permite calcular resúmenes y frecuencias</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Python Software Foundation — «Estructuras de datos» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/datastructures.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/datastructures.html</a></li><li>Python Software Foundation — «Tipos incorporados: list, tuple, dict, set» — <a class="enlace" href="https://docs.python.org/es/3/builtins/stdtypes.html" rel="noopener noreferrer">https://docs.python.org/es/3/builtins/stdtypes.html</a></li><li>Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/index.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/index.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="busqueda-y-ordenamiento.html">Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="colecciones-basicas">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Listas, pilas y colas: tipos abstractos de datos — DatherX Academia</title>
+<meta name="description" content="Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/listas-pilas-y-colas.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/listas-pilas-y-colas.html">
+<meta property="og:title" content="Listas, pilas y colas: tipos abstractos de datos — DatherX Academia">
+<meta property="og:description" content="Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Listas, pilas y colas: tipos abstractos de datos — DatherX Academia">
+<meta name="twitter:description" content="Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Tipos abstractos de dato, pila LIFO, cola FIFO y sus aplicaciones</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Listas, pilas y colas: tipos abstractos de datos</h1>
+    <p class="entrada">Qué es un tipo abstracto de datos, cómo funcionan una pila y una cola, por qué list.pop(0) es caro y cómo usar deque, con ejemplos de paréntesis equilibrados y turnos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Tipos abstractos de dato, pila LIFO, cola FIFO y sus aplicaciones</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/listas-pilas-y-colas.md" rel="noopener noreferrer">academy/fichas/disciplinas/listas-pilas-y-colas.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/listas-pilas-y-colas.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#tipo-abstracto-de-datos">Tipo abstracto de datos</a></li><li><a href="#pila-lifo">Pila: LIFO</a></li><li><a href="#cola-fifo">Cola: FIFO</a></li><li><a href="#pilas-y-colas-en-otros-problemas">Pilas y colas en otros problemas</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás distinguir un tipo abstracto de datos de su implementación, usar una pila para resolver un problema LIFO y una cola para uno FIFO, elegir <code>deque</code> cuando necesitas eficiencia en los extremos y explicar por qué quitar el primer elemento de una lista puede ser costoso.</p>
+<h2 id="tipo-abstracto-de-datos">Tipo abstracto de datos</h2>
+<p>Un <strong>tipo abstracto de datos (TAD)</strong> describe qué operaciones ofrece una estructura y qué significa cada una, sin fijar cómo se guarda por dentro. Por ejemplo, una pila promete:</p>
+<ul>
+<li><code>apilar(x)</code>: agregar un elemento arriba.</li>
+<li><code>desapilar()</code>: quitar y devolver el elemento de arriba.</li>
+<li><code>cima()</code> / <code>peek()</code>: mirar el elemento de arriba sin quitarlo.</li>
+<li><code>esta_vacia()</code>: indicar si no hay elementos.</li>
+</ul>
+<p>Puedes implementar una pila con una lista de Python, con una lista enlazada o con un arreglo de tamaño fijo. El <strong>contrato</strong> (lo que el usuario observa) es el mismo; cambian el costo y los detalles. Esta separación entre interfaz e implementación es la base para elegir estructuras en <a href="complejidad-algoritmica.html" class="enlace">Complejidad algorítmica</a>.</p>
+<h2 id="pila-lifo">Pila: LIFO</h2>
+<p>Una <strong>pila</strong> (<em>stack</em>) sigue el orden <strong>LIFO</strong>: <em>Last In, First Out</em>. El último elemento que entra es el primero que sale. Piensa en una pila de platos: solo puedes tomar el de arriba.</p>
+<p>En Python, una lista sirve directamente como pila si usas el final:</p>
+<pre><code class="language-python">pila = []
+pila.append(&quot;a&quot;)      # apilar
+pila.append(&quot;b&quot;)
+pila.append(&quot;c&quot;)
+print(pila[-1])       # c: cima sin quitar
+print(pila.pop())     # c
+print(pila.pop())     # b
+print(pila)           # [&#x27;a&#x27;]
+print(len(pila))      # 1</code></pre>
+<p><code>append()</code> y <code>pop()</code> sin argumentos trabajan al final de la lista y cuestan <code>O(1)</code> amortizado: el costo de una operación individual puede variar cuando la lista crece, pero el promedio por operación es constante.</p>
+<p>Las pilas aparecen en muchos lugares:</p>
+<ul>
+<li><strong>Deshacer:</strong> guardas acciones y las deshaces en orden inverso.</li>
+<li><strong>Pila de llamadas:</strong> cada función activa se apila y se desapila al terminar, como viste en <a href="recursion.html" class="enlace">Recursión</a>.</li>
+<li><strong>Paréntesis equilibrados:</strong> los cierres deben coincidir con el último abierto.</li>
+<li><strong>Recorrido en profundidad (DFS):</strong> se puede implementar con una pila.</li>
+</ul>
+<h3 id="ejemplo-trabajado-parentesis-equilibrados">Ejemplo trabajado: paréntesis equilibrados</h3>
+<p>Queremos comprobar si los símbolos <code>()</code>, <code>[]</code> y <code>{}</code> están bien balanceados en un texto. Al encontrar una apertura la apilamos; al encontrar un cierre, debe coincidir con la última apertura pendiente.</p>
+<pre><code class="language-python">def equilibrar_simbolos(texto):
+    pares = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    pila = []
+    for caracter in texto:
+        if caracter in &quot;([{&quot;:
+            pila.append(caracter)
+        elif caracter in pares:
+            if not pila or pila.pop() != pares[caracter]:
+                return False
+    return not pila
+
+casos = [&quot;({[]})&quot;, &quot;(]&quot;, &quot;([)]&quot;, &quot;((()))&quot;, &quot;&quot;]
+for caso in casos:
+    print(repr(caso), equilibrar_simbolos(caso))</code></pre>
+<p>Salida:</p>
+<pre><code class="language-text">&#x27;({[]})&#x27; True
+&#x27;(]&#x27; False
+&#x27;([)]&#x27; False
+&#x27;((()))&#x27; True
+&#x27;&#x27; True</code></pre>
+<p>El costo es <code>O(n)</code> en tiempo y <code>O(n)</code> en el peor caso por la pila. La función ignora los caracteres que no son paréntesis, corchetes o llaves; si quieres validar otros símbolos, tendrías que agregarlos al contrato.</p>
+<h2 id="cola-fifo">Cola: FIFO</h2>
+<p>Una <strong>cola</strong> (<em>queue</em>) sigue el orden <strong>FIFO</strong>: <em>First In, First Out</em>. El primero que llega es el primero que sale, como una fila para pasar a una ventanilla. Operaciones típicas:</p>
+<ul>
+<li><code>encolar(x)</code> / <code>enqueue</code>: agregar al final.</li>
+<li><code>desencolar()</code> / <code>dequeue</code>: quitar y devolver el primero.</li>
+<li><code>frente()</code> / <code>front</code>: mirar el primero sin quitarlo.</li>
+<li><code>esta_vacia()</code>: indicar si está vacía.</li>
+</ul>
+<h3 id="el-error-comun-list-pop-0">El error común: <code>list.pop(0)</code></h3>
+<p>Podrías intentar una cola con una lista y <code>lista.pop(0)</code>. Funciona, pero <code>pop(0)</code> tiene que recorrer todos los elementos para moverlos un lugar a la izquierda: cuesta <code>O(n)</code>.</p>
+<pre><code class="language-python">from collections import deque
+
+cola = list(range(5))
+print(cola.pop(0))   # 0; internamente mueve los demás elementos
+print(cola)          # [1, 2, 3, 4]</code></pre>
+<p>Con <code>collections.deque</code>, quitar por la izquierda cuesta <code>O(1)</code> amortizado:</p>
+<pre><code class="language-python">from collections import deque
+
+cola = deque([&quot;Ana&quot;, &quot;Luis&quot;, &quot;Marta&quot;])
+print(cola.popleft())   # Ana
+print(cola.popleft())   # Luis
+print(cola.popleft())   # Marta
+print(bool(cola))       # False</code></pre>
+<p><code>deque</code> significa <em>double-ended queue</em>: permite insertar y quitar por ambos extremos con costo constante amortizado. En una cola FIFO normalmente usas <code>append()</code> para entrar y <code>popleft()</code> para salir. No uses <code>pop(0)</code> en listas dentro de bucles grandes si puedes usar <code>deque</code>.</p>
+<h3 id="ejemplo-trabajado-turnos-con-rondas">Ejemplo trabajado: turnos con rondas</h3>
+<p>Supongamos que Ana tiene 2 turnos pendientes, Luis 1 y Marta 3. En cada vuelta se atiende un turno de la persona al frente; si le quedan turnos, vuelve al final de la cola.</p>
+<pre><code class="language-python">from collections import deque
+
+cola = deque([(&quot;Ana&quot;, 2), (&quot;Luis&quot;, 1), (&quot;Marta&quot;, 3)])
+turnos = []
+while cola:
+    nombre, restantes = cola.popleft()
+    turnos.append(nombre)
+    if restantes &gt; 1:
+        cola.append((nombre, restantes - 1))
+print(turnos)</code></pre>
+<p>Salida:</p>
+<pre><code class="language-text">[&#x27;Ana&#x27;, &#x27;Luis&#x27;, &#x27;Marta&#x27;, &#x27;Ana&#x27;, &#x27;Marta&#x27;, &#x27;Marta&#x27;]</code></pre>
+<p>Cada persona se encola de nuevo al final hasta agotar sus turnos. El costo es proporcional al número total de turnos atendidos.</p>
+<h2 id="pilas-y-colas-en-otros-problemas">Pilas y colas en otros problemas</h2>
+<div class="tabla-env"><table><thead><tr><th>Estructura</th><th>Orden</th><th>Operación clave</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Pila</td><td>LIFO</td><td><code>append</code> / <code>pop</code> al final</td><td>deshacer, paréntesis, DFS</td></tr><tr><td>Cola</td><td>FIFO</td><td><code>append</code> + <code>popleft</code> en <code>deque</code></td><td>turnos, impresión, BFS</td></tr><tr><td>Lista</td><td>por índice</td><td><code>lista[i]</code></td><td>secuencias que se consultan por posición</td></tr><tr><td>Conjunto</td><td>sin orden garantizado</td><td><code>in</code> / <code>add</code></td><td>evitar duplicados y comprobar pertenencia</td></tr><tr><td>Diccionario</td><td>por clave</td><td><code>d[clave]</code></td><td>asociar un identificador con un valor</td></tr></tbody></table></div>
+<p>Los recorridos de árboles y grafos usan estas estructuras: BFS usa una cola y DFS usa una pila o recursión. Lo verás en <a href="arboles-y-grafos.html" class="enlace">Árboles y grafos</a>. Si quieres implementar tus propias versiones y probarlas, haz <a href="practica-estructuras.html" class="enlace">Práctica — estructuras</a>.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Quitar el primer elemento de una lista en un ciclo.</strong> <code>while cola: x = cola.pop(0)</code> es <code>O(n²)</code> si la cola tiene <code>n</code> elementos. Usa <code>deque.popleft()</code>.</li>
+<li><strong>Confundir la cima con el fondo.</strong> En una pila solo debes leer o quitar el último elemento; acceder a <code>pila[0]</code> no es una operación de pila.</li>
+<li><strong>Olvidar comprobar si está vacía.</strong> <code>pop()</code> o <code>popleft()</code> sobre una estructura vacía lanza <code>IndexError</code>; decide si tu contrato devuelve un valor especial o lanza una excepción y pruébalo.</li>
+<li><strong>Usar una lista como cola sin pensar en el costo.</strong> Para pocos elementos funciona; el problema aparece con miles de extracciones.</li>
+<li><strong>Creer que <code>deque</code> es una lista.</strong> No admite cortes arbitrarios como una lista y el acceso por índice en el centro es más lento; úsala para lo que fue diseñada.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta el validador de paréntesis con <code>&quot;({[]})&quot;</code>, <code>&quot;(]&quot;</code>, <code>&quot;([)]&quot;</code> y <code>&quot;((()))&quot;</code>. Debes obtener <code>True</code>, <code>False</code>, <code>False</code>, <code>True</code>.</li>
+<li>Escribe una pila con una lista y prueba el orden LIFO con <code>apilar(&quot;a&quot;)</code>, <code>apilar(&quot;b&quot;)</code>, <code>desapilar()</code>. Debe devolver <code>&quot;b&quot;</code> antes que <code>&quot;a&quot;</code>.</li>
+<li>Simula una cola de tres nombres con <code>deque</code> y comprueba que salen en el orden en que entraron.</li>
+<li>Explica con tus palabras por qué <code>pop(0)</code> cuesta <code>O(n)</code> y <code>popleft()</code> cuesta <code>O(1)</code> amortizado.</li>
+<li>Modifica el ejemplo de turnos para que cada persona tenga una cantidad inicial distinta y verifica el orden de salida a mano.</li>
+</ol>
+<p>Continúa con <a href="arboles-y-grafos.html" class="enlace">Árboles y grafos</a> y <a href="tablas-hash.html" class="enlace">Tablas hash</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un sistema operativo usa colas para atender procesos y una pila para las llamadas de funciones?</li>
+<li>¿Qué operación extra necesitarías para convertir una cola en una cola con prioridad?</li>
+<li>¿Cómo cambiaría el validador de paréntesis si además quisieras aceptar etiquetas HTML?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Cubre pila y cola con implementaciones en Python; no implementa listas enlazadas completas ni analiza el costo amortizado con demostración formal.</li><li>`collections.deque` está implementada en C y tiene su propio comportamiento; aquí se usa como caja confiable, no se reproduce su código interno.</li><li>No cubre colas con prioridad, colas dobles completas ni estructuras concurrentes.</li><li>Los ejemplos usan datos pequeños y no representan cargas reales de servidores o sistemas operativos.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Manejar listas, tuplas y diccionarios en Python</li><li>Escribir funciones y ciclos</li><li>Entender la noción de complejidad O(1) y O(n)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li aria-current="step"><strong>Listas, pilas y colas: tipos abstractos de datos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un tipo abstracto de datos define operaciones y significado, no una implementación única</li><li>Una pila es LIFO: el último que entra es el primero que sale</li><li>Una cola es FIFO: el primero que entra es el primero que sale</li><li>Las operaciones al final de una lista de Python son O(1) amortizado; quitar el primer elemento es O(n)</li><li>collections.deque ofrece operaciones eficientes en ambos extremos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/index.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/index.html</a></li><li>Pat Morin — Open Data Structures (edición Python) — <a class="enlace" href="https://opendatastructures.org/" rel="noopener noreferrer">https://opendatastructures.org/</a></li><li>Python Software Foundation — «collections — Container datatypes» — <a class="enlace" href="https://docs.python.org/es/3/library/collections.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/collections.html</a></li><li>Python Software Foundation — «5. Estructuras de datos» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/datastructures.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/datastructures.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Development Fundamentals — <a class="enlace" href="https://csed.acm.org/software-development-fundamentals/" rel="noopener noreferrer">https://csed.acm.org/software-development-fundamentals/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="estructuras-de-datos-avanzadas.html">Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="listas-pilas-y-colas">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

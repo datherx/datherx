@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje — DatherX Academia</title>
+<meta name="description" content="Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/memoria-virtual-y-sistemas-de-archivos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/memoria-virtual-y-sistemas-de-archivos.html">
+<meta property="og:title" content="Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje — DatherX Academia">
+<meta property="og:description" content="Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje — DatherX Academia">
+<meta name="twitter:description" content="Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Paginación, inodos, permisos y montaje de sistemas de archivos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</h1>
+    <p class="entrada">Cómo cada proceso ve un espacio de direcciones propio mediante páginas y memoria virtual, cómo un sistema de archivos organiza nombres, inodos y bloques, y cómo los permisos y el montaje controlan el acceso a los datos.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Paginación, inodos, permisos y montaje de sistemas de archivos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 11 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/memoria-virtual-y-sistemas-de-archivos.md" rel="noopener noreferrer">academy/fichas/disciplinas/memoria-virtual-y-sistemas-de-archivos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/memoria-virtual-y-sistemas-de-archivos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#memoria-virtual">Memoria virtual</a></li><li><a href="#sistemas-de-archivos-nombres-inodos-y-bloques">Sistemas de archivos: nombres, inodos y bloques</a></li><li><a href="#permisos-y-mascara-umask">Permisos y máscara umask</a></li><li><a href="#sistemas-de-archivos-modernos-journaling-volumenes-y-proteccion">Sistemas de archivos modernos: journaling, volúmenes y protección</a></li><li><a href="#proteccion-de-memoria-aslr-nx-dep-y-canarios">Protección de memoria: ASLR, NX/DEP y canarios</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar cómo un proceso usa direcciones virtuales que el hardware traduce a memoria física, por qué existen los fallos de página, cómo se relacionan nombres de archivo, inodos y bloques, cómo se calculan permisos con <code>chmod</code> y <code>umask</code>, y cómo montar y desmontar un sistema de archivos dentro de una VM.</p>
+<h2 id="memoria-virtual">Memoria virtual</h2>
+<p>Un proceso no debería poder leer ni escribir la memoria de otro, y tampoco debería necesitar saber cuánta RAM libre hay para arrancar. La <strong>memoria virtual</strong> resuelve ambos problemas: cada proceso ve un espacio de direcciones propio, continuo para él, dividido en <strong>páginas</strong> de tamaño fijo (en Linux x86-64 suelen ser de 4 KiB; consulta <code>getconf PAGESIZE</code>).</p>
+<p>La memoria física también se divide en <strong>marcos</strong> del mismo tamaño. La CPU incluye una unidad de gestión de memoria (MMU) que traduce cada dirección virtual a una dirección física consultando la <strong>tabla de páginas</strong> del proceso. Si la página no está presente en memoria, se produce un <strong>fallo de página</strong> y el sistema operativo decide si la carga desde disco, la obtiene de <strong>swap</strong> o detiene el proceso por acceso inválido.</p>
+<p>Beneficios principales:</p>
+<ul>
+<li><strong>Aislamiento:</strong> un proceso no puede acceder a direcciones de otro sin permiso del núcleo.</li>
+<li><strong>Protección:</strong> cada página tiene permisos (lectura, escritura, ejecución); el hardware comprueba esos bits en cada acceso.</li>
+<li><strong>Facilidad de programación:</strong> el proceso usa direcciones propias sin conocer la ubicación física.</li>
+<li><strong>Uso eficiente de RAM:</strong> las páginas se cargan bajo demanda y se pueden compartir páginas de solo lectura, como bibliotecas o código.</li>
+</ul>
+<p>Puedes ver el mapa de memoria de un proceso en Linux con:</p>
+<pre><code class="language-sh">cat /proc/self/maps | head</code></pre>
+<p>Las direcciones concretas cambian en cada ejecución, pero verás varias regiones: código, datos, pila, bibliotecas compartidas y áreas anónimas. Otra herramienta útil es <code>ps</code>:</p>
+<pre><code class="language-sh">ps -o pid,vsz,rss,comm -p $$</code></pre>
+<p><code>VSZ</code> es el tamaño de memoria virtual reservada (en KiB) y <code>RSS</code> es la memoria física residente. Que <code>VSZ</code> sea grande no significa que el proceso esté ocupando esa RAM: muchas páginas pueden no haberse tocado todavía. Si un proceso reserva 500 MB y solo usa 10 MB, su RSS será cercano a 10 MB.</p>
+<h3 id="pila-monticulo-y-mmap">Pila, montículo y mmap</h3>
+<p>Dentro del espacio de direcciones virtual hay zonas con propósitos distintos: la <strong>pila</strong> crece y decrece con las llamadas a funciones; el <strong>montículo</strong> guarda memoria dinámica reservada con <code>malloc</code>/<code>free</code>; el código y los datos globales ocupan sus propias regiones. La llamada al sistema <code>mmap</code> puede mapear archivos o memoria anónima en el espacio del proceso, y es una base de bibliotecas y cargadores dinámicos. No necesitas programar <code>mmap</code> para esta ficha, solo reconocer que la memoria de un proceso es un mapa administrado por el núcleo.</p>
+<h2 id="sistemas-de-archivos-nombres-inodos-y-bloques">Sistemas de archivos: nombres, inodos y bloques</h2>
+<p>Un usuario ve un árbol de directorios con nombres como <code>/etc/hostname</code> o <code>~/Documentos/nota.txt</code>. Por debajo, el sistema de archivos organiza los datos en bloques y mantiene metadatos. En ext4, la idea central es el <strong>inodo</strong>: una estructura que describe un archivo (tipo, permisos, propietario, tamaño, fechas, enlaces y punteros a sus bloques de datos). El nombre no es el archivo: las entradas del directorio asocian un nombre con un número de inodo.</p>
+<p>Puedes observarlo en Linux:</p>
+<pre><code class="language-sh">stat -c &#x27;%i %F %a %h %n&#x27; archivo.txt</code></pre>
+<p>La salida tendrá el número de inodo (<code>%i</code>), el tipo, los permisos en octal, el número de enlaces (<code>%h</code>) y el nombre. Si creas un <strong>enlace duro</strong> con <code>ln archivo.txt copia.txt</code>, ambos nombres apuntan al mismo inodo y al borrar uno el otro sigue existiendo. Un <strong>enlace simbólico</strong> (<code>ln -s archivo.txt atajo.txt</code>) es un archivo distinto cuyo contenido es la ruta destino: si borras el original, el enlace queda roto.</p>
+<p>Una consecuencia importante: si un proceso tiene un archivo abierto y otro proceso borra el nombre, los datos siguen ocupando espacio hasta que el proceso cierra el descriptor. El sistema de archivos reduce el contador de enlaces del inodo, pero no libera los bloques mientras siga abierto.</p>
+<h3 id="montaje">Montaje</h3>
+<p>En UNIX todo el árbol de directorios es uno solo: no hay letras de unidad como <code>C:\</code>. Un <strong>punto de montaje</strong> es un directorio donde se conecta un sistema de archivos. El sistema de archivos raíz se monta en <code>/</code> al arrancar, y otros discos o particiones se montan en carpetas como <code>/home</code>, <code>/media</code> o <code>/mnt</code>. El archivo <code>/etc/fstab</code> describe montajes que se realizan al inicio; <code>findmnt /</code> o <code>lsblk -f</code> muestran el estado actual.</p>
+<p>Para practicar sin tocar el sistema anfitrión, hazlo dentro de una VM desechable que tenga <code>e2fsprogs</code> y <code>sudo</code>. Crea una imagen pequeña, dale formato ext4 y móntala:</p>
+<pre><code class="language-sh">mkdir -p /tmp/practica-fs
+cd /tmp/practica-fs
+truncate -s 32M disco.img
+mkfs.ext4 -q disco.img
+mkdir punto
+sudo mount -o loop disco.img punto
+sudo chown &quot;$USER&quot;:&quot;$USER&quot; punto
+df -h punto</code></pre>
+<p>Copia un archivo pequeño a <code>punto/</code>, mira su inodo con <code>stat</code>, desmonta y vuelve a montar:</p>
+<pre><code class="language-sh">echo &quot;hola sistema de archivos&quot; &gt; punto/nota.txt
+stat -c &#x27;%i %a %n&#x27; punto/nota.txt
+sync
+sudo umount punto
+sudo mount -o loop disco.img punto
+cat punto/nota.txt
+sudo umount punto</code></pre>
+<p>La salida de <code>stat</code> y <code>df</code> depende de tu VM; lo importante es que el archivo persiste en la imagen y que <code>umount</code> libera el punto de montaje. Si <code>umount</code> dice que el dispositivo está ocupado, revisa si tienes el directorio como directorio actual o algún archivo abierto dentro. Al terminar la práctica, sal de la carpeta y borra solo tus archivos temporales si ya guardaste evidencias.</p>
+<h2 id="permisos-y-mascara-umask">Permisos y máscara umask</h2>
+<p>Cada archivo tiene bits de permiso para tres categorías:</p>
+<ul>
+<li><strong>Propietario (usuario)</strong></li>
+<li><strong>Grupo</strong></li>
+<li><strong>Otros</strong></li>
+</ul>
+<p>Y tres permisos por categoría:</p>
+<div class="tabla-env"><table><thead><tr><th>Permiso</th><th>Sobre archivo</th><th>Sobre directorio</th></tr></thead><tbody><tr><td><code>r</code> (4)</td><td>Leer contenido</td><td>Listar nombres</td></tr><tr><td><code>w</code> (2)</td><td>Modificar contenido</td><td>Crear, borrar o renombrar entradas</td></tr><tr><td><code>x</code> (1)</td><td>Ejecutar (si es ejecutable o binario)</td><td>Entrar y recorrer la ruta</td></tr></tbody></table></div>
+<p>Por eso un archivo ejecutable se ve como <code>rwxr-xr-x</code> (755) y una carpeta privada como <code>rwx------</code> (700). Los bits se representan en octal: <code>r=4</code>, <code>w=2</code>, <code>x=1</code>; el primer dígito es propietario, el segundo grupo y el tercero otros.</p>
+<p><code>chmod 600 archivo</code> deja lectura y escritura solo al propietario; <code>chmod 640 archivo</code> añade lectura al grupo; <code>chmod 700 carpeta</code> permite que solo el propietario la recorra. Los bits especiales (<code>setuid</code>, <code>setgid</code>, <code>sticky</code>) se usan para casos concretos y tienen implicaciones de seguridad que se estudian en <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a>.</p>
+<p>La <strong>máscara <code>umask</code></strong> indica qué bits se quitan a los archivos nuevos. Una máscara <code>027</code> quita escritura al grupo y todos los permisos a otros: los archivos nacen con modo <code>666 &amp; ~027 = 640</code> y los directorios con <code>777 &amp; ~027 = 750</code>. Comprueba el efecto en una carpeta temporal:</p>
+<pre><code class="language-sh">mkdir -p /tmp/practica-permisos &amp;&amp; cd /tmp/practica-permisos
+( umask 027; : &gt; privado.txt; mkdir carpeta )
+stat -c &#x27;%a %n&#x27; privado.txt carpeta</code></pre>
+<p>La salida esperada es:</p>
+<pre><code class="language-text">640 privado.txt
+750 carpeta</code></pre>
+<p>Los paréntesis ejecutan la máscara en una subshell, así no cambias la <code>umask</code> de tu terminal. El propietario normalmente puede leer y escribir cualquier archivo aunque los permisos no lo permitan; el superusuario <code>root</code> puede saltarse las comprobaciones de lectura y escritura, pero necesita permiso de ejecución para ejecutar un archivo. Por eso trabajar como <code>root</code> es peligroso: un error afecta a todo el sistema.</p>
+<h3 id="diagnostico-rapido-de-permisos">Diagnóstico rápido de permisos</h3>
+<p>Si un script no se ejecuta, comprueba al menos: existe el archivo, tiene bit <code>x</code>, la ruta completa tiene permisos <code>x</code> en todos los directorios y el intérprete de la primera línea (<code>#!/bin/sh</code>, <code>#!/usr/bin/env python3</code>) existe. Si un archivo no se puede abrir, mira <code>ls -l</code>, <code>stat</code> y si el sistema de archivos está montado como solo lectura.</p>
+<h2 id="sistemas-de-archivos-modernos-journaling-volumenes-y-proteccion">Sistemas de archivos modernos: journaling, volúmenes y protección</h2>
+<p>Si se corta la energía mientras se actualiza un inodo y un bloque de datos, el sistema de archivos puede quedar inconsistente. Los sistemas <strong>con journaling</strong> (ext3/ext4, XFS, NTFS) escriben primero en un <strong>diario</strong> (<em>journal</em>) la intención de los cambios y después los aplican; tras una caída, el sistema reproduce o descarta las transacciones pendientes y vuelve a un estado consistente. Los modos de journaling de ext4 (<code>data=journal</code>, <code>data=ordered</code>, <code>data=writeback</code>) difieren en qué se registra: el más seguro registra datos y metadatos, el más rápido solo metadatos. Los sistemas <strong>copy-on-write</strong> (Btrfs, ZFS) nunca sobrescriben bloques en uso: escriben datos nuevos y actualizan la raíz con una transacción atómica, lo que facilita instantáneas y verificaciones de integridad.</p>
+<p>Los <strong>volúmenes lógicos</strong> (LVM en Linux) separan discos físicos de volúmenes lógicos: se agrupan dispositivos en un <em>volume group</em> y se crean <em>logical volumes</em> que se pueden redimensionar, crear instantáneas o combinar con RAID por software. La <strong>cuota</strong> de disco limita cuánto puede ocupar un usuario o grupo, y el sistema de archivos virtual <code>/proc</code>, <code>/sys</code> y <code>tmpfs</code> muestra que «archivo» es una abstracción que también sirve para exponer información del núcleo o memoria RAM. Los <strong>sistemas de archivos en red</strong> (NFS, SMB) y distribuidos (HDFS, Ceph) llevan la abstracción más allá de una máquina; <a href="computacion-distribuida-y-nube.html" class="enlace">Computación distribuida y nube</a> los sitúa en su contexto.</p>
+<h2 id="proteccion-de-memoria-aslr-nx-dep-y-canarios">Protección de memoria: ASLR, NX/DEP y canarios</h2>
+<p>La memoria virtual no solo aísla procesos; también permite aplicar protecciones contra explotación de errores:</p>
+<ul>
+<li><strong>Páginas no ejecutables (NX/DEP):</strong> el hardware permite marcar páginas de datos, pila y montículo como no ejecutables; un ataque que inyecta código en la pila y salta a él falla. En Linux se combina con <code>readelf -l</code>/<code>GNU_STACK</code> y la tecnología NX del procesador.</li>
+<li>**ASLR (<em>Address Space Layout Randomization</em>):** aleatoriza las direcciones base del ejecutable, la pila, el montículo y las bibliotecas en cada ejecución; complica los ataques que necesitan direcciones conocidas. Es una mitigación probabilística, no una garantía absoluta.</li>
+<li>**Canarios de pila (<em>stack canaries</em>):** el compilador coloca un valor aleatorio antes de la dirección de retorno; si un desbordamiento lo sobrescribe, el programa aborta antes de volver. <code>-fstack-protector-strong</code> lo activa en GCC/Clang.</li>
+<li><strong>Marcado W^X y separación de código/datos:</strong> regiones que no son a la vez escribibles y ejecutables, junto con la aleatorización de la pila y el aislamiento de espacios de direcciones (KPTI), endurecen el sistema.</li>
+</ul>
+<p>Estas mitigaciones elevan el costo de un ataque, pero no arreglan el error de programación: la causa raíz sigue siendo un desbordamiento o un uso después de liberar memoria. <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> explica cómo se combinan con validación de entradas, mínimo privilegio y lenguajes con seguridad de memoria.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Confundir memoria virtual con memoria física.</strong> Reservar un arreglo grande no implica usar RAM hasta que se escribe; RSS mide lo residente, VSZ lo virtual.</li>
+<li><strong>Creer que un archivo es su nombre.</strong> El nombre es una entrada de directorio que apunta a un inodo; dos nombres pueden apuntar al mismo inodo y un enlace simbólico es otro archivo.</li>
+<li><strong>Pensar que borrar un archivo libera el espacio al instante.</strong> Si otro proceso lo tiene abierto, el espacio se libera cuando se cierra el último descriptor.</li>
+<li><strong>Usar <code>chmod 777</code> para resolver un error.</strong> Da escritura a todos y suele crear un riesgo de seguridad; asigna el mínimo necesario (<code>600</code>, <code>640</code>, <code>700</code>, <code>750</code>).</li>
+<li><strong>Olvidar el bit <code>x</code> en directorios.</strong> Sin permiso de recorrido, aunque el archivo tenga permisos, no se puede llegar a él.</li>
+<li><strong>Confundir <code>chmod</code> con <code>umask</code>.</strong> <code>chmod</code> cambia permisos existentes; <code>umask</code> solo afecta a los archivos nuevos del proceso actual.</li>
+<li><strong>Montar imágenes o discos en el sistema anfitrión durante ejercicios.</strong> Hazlo solo en la VM desechable y desmonta antes de apagarla.</li>
+<li><strong>Desmontar con archivos abiertos.</strong> <code>umount</code> falla para evitar corrupción; cierra procesos y sal de la carpeta antes de desmontar.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta la prueba de <code>umask 027</code> en una carpeta temporal. Comprueba que <code>privado.txt</code> tiene modo <code>640</code> y <code>carpeta</code> modo <code>750</code>. Explica qué bits quitó la máscara.</li>
+<li>Crea un archivo, mira su inodo con <code>stat -c &#x27;%i&#x27;</code>, crea un enlace duro y un enlace simbólico y compara <code>stat</code> de los tres. ¿Qué comparten y qué no?</li>
+<li>En tu VM, crea la imagen ext4 de 32 MB, monta, guarda una nota, desmonta y vuelve a montar. Comprueba que la nota sigue ahí y desmonta al final.</li>
+<li>Ejecuta <code>ps -o pid,vsz,rss,comm -p $$</code> y explica por qué <code>VSZ</code> suele ser varias veces mayor que <code>RSS</code>.</li>
+<li>Si un archivo tiene permisos <code>640</code> y pertenece a <code>ana:staff</code>, ¿puede leerlo <code>luis</code>, miembro del grupo <code>staff</code>? Respuesta esperada: sí, porque el grupo tiene lectura (<code>r--</code> en el segundo dígito); no puede escribirlo porque el grupo no tiene <code>w</code>.</li>
+<li>¿Qué pasa si un proceso escribe en una página de solo lectura o en una dirección no mapeada? Respuesta esperada: el hardware genera una falta o protección de página; el núcleo normalmente envía una señal y el proceso termina por violación de segmento.</li>
+</ol>
+<p>Los permisos y el aislamiento se usan en <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> y en <a href="practica-servicio-local.html" class="enlace">Práctica — servicio local</a>. El arranque del sistema y el montaje de la raíz se explican en <a href="arranque-de-un-sistema.html" class="enlace">Arranque de un sistema</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué las páginas de una biblioteca compartida pueden estar presentes una sola vez en memoria física mientras varios procesos las usan?</li>
+<li>¿Qué ventaja tiene copy-on-write en <code>fork</code> y cuándo se rompe el ahorro?</li>
+<li>¿Cómo afectaría a la fragmentación usar páginas de distinto tamaño?</li>
+<li>¿Qué información de un inodo se modifica al renombrar un archivo dentro del mismo sistema de archivos y qué ocurre si se mueve a otro sistema de archivos?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>El montaje con imagen loop se practica solo en una VM o contenedor desechable; no montes imágenes ni cambies montajes en el sistema anfitrión.</li><li>Se describe ext4 como ejemplo concreto; otros sistemas de archivos (FAT, NTFS, Btrfs, XFS) tienen estructuras distintas.</li><li>No se cubren RAID, cifrado de disco completo ni depuración de sistemas de archivos dañados; RAID y replicación se amplían en Fiabilidad y tolerancia a fallos.</li><li>La traducción de direcciones se explica de forma conceptual; no se implementa un simulador de tablas de páginas ni se estudian TLB avanzados.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender procesos y llamadas al sistema</li><li>Saber qué es una dirección de memoria y un puntero</li><li>Usar rutas, archivos y comandos básicos de terminal</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li aria-current="step"><strong>Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La memoria virtual da a cada proceso direcciones propias que se traducen a marcos de memoria física</li><li>Las páginas se cargan bajo demanda; un fallo de página puede traer datos del almacenamiento o de swap</li><li>Un sistema de archivos relaciona directorios con inodos que describen datos y metadatos</li><li>Los permisos rwx y la máscara umask controlan lectura, escritura y recorrido de directorios</li><li>Montar un sistema de archivos es conectarlo en un punto de un único árbol de directorios</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «The Abstraction: Address Spaces» — <a class="enlace" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf" rel="noopener noreferrer">https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf</a></li><li>Remzi Arpaci-Dusseau y Andrea Arpaci-Dusseau — OSTEP, «Files and Directories» — <a class="enlace" href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf" rel="noopener noreferrer">https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf</a></li><li>Dive into Systems — «The Operating System» (memoria virtual y archivos) — <a class="enlace" href="https://diveintosystems.org/book/C13-OS/index.html" rel="noopener noreferrer">https://diveintosystems.org/book/C13-OS/index.html</a></li><li>Dive into Systems — «Virtual Memory» — <a class="enlace" href="https://diveintosystems.org/book/C13-OS/vm.html" rel="noopener noreferrer">https://diveintosystems.org/book/C13-OS/vm.html</a></li><li>Dive into Systems — «File Systems» — <a class="enlace" href="https://diveintosystems.org/book/C13-OS/filesys.html" rel="noopener noreferrer">https://diveintosystems.org/book/C13-OS/filesys.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Systems Fundamentals — <a class="enlace" href="https://csed.acm.org/knowledge-area-subcommittees/systems-fundamentals" rel="noopener noreferrer">https://csed.acm.org/knowledge-area-subcommittees/systems-fundamentals</a></li><li>Linux Kernel Documentation — «ext4 Data Structures and Algorithms» — <a class="enlace" href="https://www.kernel.org/doc/html/latest/filesystems/ext4/index.html" rel="noopener noreferrer">https://www.kernel.org/doc/html/latest/filesystems/ext4/index.html</a></li><li>Linux man-pages — inode(7) — <a class="enlace" href="https://man7.org/linux/man-pages/man7/inode.7.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man7/inode.7.html</a></li><li>Linux man-pages — chmod(1) — <a class="enlace" href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man1/chmod.1.html</a></li><li>Linux man-pages — fstab(5) — <a class="enlace" href="https://man7.org/linux/man-pages/man5/fstab.5.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man5/fstab.5.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="entrada-salida-y-buses.html">Entrada/salida, buses e interrupciones: cómo habla la computadora con el mundo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="memoria-virtual-y-sistemas-de-archivos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

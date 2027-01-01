@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — circuito en serie y en paralelo — DatherX Academia</title>
+<meta name="description" content="Armar y analizar circuitos en serie y en paralelo con una simulación (y opcionalmente con pilas de 1.5 V), medir o calcular corriente, voltaje y potencia, y explicar por qué las conexiones domésticas usan paralelo.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/practica-circuito-serie-paralelo.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/practica-circuito-serie-paralelo.html">
+<meta property="og:title" content="Práctica — circuito en serie y en paralelo — DatherX Academia">
+<meta property="og:description" content="Armar y analizar circuitos en serie y en paralelo con una simulación (y opcionalmente con pilas de 1.5 V), medir o calcular corriente, voltaje y potencia, y explicar por qué las conexiones domésticas usan paralelo.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — circuito en serie y en paralelo — DatherX Academia">
+<meta name="twitter:description" content="Armar y analizar circuitos en serie y en paralelo con una simulación (y opcionalmente con pilas de 1.5 V), medir o calcular corriente, voltaje y potencia, y explicar por qué las conexiones domésticas usan paralelo.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-fisica">Física</a> / Corriente, voltaje, resistencia y potencia en circuitos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-fisica">Física</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — circuito en serie y en paralelo</h1>
+    <p class="entrada">Armar y analizar circuitos en serie y en paralelo con una simulación (y opcionalmente con pilas de 1.5 V), medir o calcular corriente, voltaje y potencia, y explicar por qué las conexiones domésticas usan paralelo.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Corriente, voltaje, resistencia y potencia en circuitos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-circuito-serie-paralelo.md" rel="noopener noreferrer">academy/fichas/practicas/practica-circuito-serie-paralelo.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-circuito-serie-paralelo.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-hacer">Qué vas a hacer</a></li><li><a href="#materiales-y-seguridad">Materiales y seguridad</a></li><li><a href="#paso-a-paso">Paso a paso</a></li><li><a href="#tabla-de-registro">Tabla de registro</a></li><li><a href="#ejemplo-guiado-con-datos-inventados">Ejemplo guiado con datos inventados</a></li><li><a href="#criterios-de-autoevaluacion">Criterios de autoevaluación</a></li><li><a href="#limites-de-esta-practica">Límites de esta práctica</a></li></ol></nav>
+      <h2 id="que-vas-a-hacer">Qué vas a hacer</h2>
+<p>Vas a comparar un circuito en serie con uno en paralelo usando la misma pila y resistencias equivalentes. Primero predecirás qué pasará, luego lo comprobarás en la simulación o con componentes de bajo voltaje y finalmente explicarás la diferencia con cálculos de corriente, voltaje y potencia.</p>
+<h2 id="materiales-y-seguridad">Materiales y seguridad</h2>
+<p><strong>Opción A (recomendada, sin riesgo eléctrico):</strong> una computadora o tableta con la simulación «Circuit Construction Kit: DC» de PhET, ya sea en línea o descargada por tu docente. Cuaderno, calculadora.</p>
+<p><strong>Opción B (con supervisión de un adulto):</strong></p>
+<ul>
+<li>2 pilas AA de 1.5 V en portapilas (máximo 3 V en total).</li>
+<li>2 o 3 bombillas pequeñas con portalámparas para bajo voltaje y cables con pinzas de cocodrilo aisladas.</li>
+<li>Resistores de bajo valor (por ejemplo, 100 Ω) si el docente los proporciona.</li>
+<li><strong>Nunca</strong> uses la corriente de pared (120/220 V), fuentes de computadora abiertas, baterías de celular o de auto, ni cables pelados sin aislamiento.</li>
+</ul>
+<p><strong>Riesgo bajo.</strong> No cortocircuites las pilas uniendo sus polos con un cable; no dejes el circuito conectado más de lo necesario. Si un cable o componente se calienta, desconecta de inmediato.</p>
+<h2 id="paso-a-paso">Paso a paso</h2>
+<h3 id="1-predice-antes-de-armar">1. Predice antes de armar</h3>
+<p>Dibuja dos circuitos con una pila de 6 V y dos resistencias, <code>R₁ = 100 Ω</code> y <code>R₂ = 200 Ω</code>:</p>
+<ul>
+<li>Circuito A: ambas en serie.</li>
+<li>Circuito B: ambas en paralelo.</li>
+</ul>
+<p>Sin calcular todavía, escribe tu predicción: ¿en cuál circula más corriente total? ¿en cuál se ve más brillante una bombilla conectada en la rama de 100 Ω? ¿por qué?</p>
+<h3 id="2-calcula-valores-esperados">2. Calcula valores esperados</h3>
+<p>Completa la tabla usando la ley de Ohm y las fórmulas de resistencia equivalente:</p>
+<div class="tabla-env"><table><thead><tr><th>Magnitud</th><th>Circuito A (serie)</th><th>Circuito B (paralelo)</th></tr></thead><tbody><tr><td>Resistencia equivalente (Ω)</td><td></td><td></td></tr><tr><td>Corriente total con 6 V (A)</td><td></td><td></td></tr><tr><td>Voltaje en R₁ (V)</td><td></td><td></td></tr><tr><td>Voltaje en R₂ (V)</td><td></td><td></td></tr><tr><td>Corriente en R₁ (A)</td><td></td><td></td></tr><tr><td>Corriente en R₂ (A)</td><td></td><td></td></tr><tr><td>Potencia total (W)</td><td></td><td></td></tr></tbody></table></div>
+<p>Comprueba que la potencia total coincide con <code>V · I_total</code>.</p>
+<h3 id="3-arma-y-mide">3. Arma y mide</h3>
+<p>En la simulación (o con componentes):</p>
+<ol>
+<li>Construye el circuito en serie con una pila de 6 V y las dos resistencias.</li>
+<li>Conecta el amperímetro en serie para medir la corriente total y el voltímetro en paralelo a través de cada resistencia.</li>
+<li>Anota los valores medidos.</li>
+<li>Repite con el circuito en paralelo.</li>
+<li>Si usas bombillas físicas, observa su brillo y explica a qué se debe la diferencia.</li>
+</ol>
+<p>No conectes el amperímetro en paralelo con la pila ni el voltímetro en serie: el primero puede provocar un cortocircuito y el segundo mide mal.</p>
+<h3 id="4-compara-y-explica">4. Compara y explica</h3>
+<p>Responde:</p>
+<ol>
+<li>¿Los valores medidos se parecen a los calculados? Si hay diferencia, ¿a qué puede deberse (tolerancia de resistencias, resistencia interna de la pila, cables)?</li>
+<li>¿Por qué en paralelo la resistencia equivalente es menor que la menor de las resistencias?</li>
+<li>En una casa, ¿por qué los focos están en paralelo y no en serie? ¿Qué pasaría si se fundiera uno en serie?</li>
+<li>Calcula cuánta energía consume en 2 horas un foco de 60 W conectado a 120 V idealmente (en kWh).</li>
+<li>Si la pila pudiera entregar como máximo 0.5 A, ¿qué circuito exigiría más corriente y qué riesgo tendría?</li>
+</ol>
+<h2 id="tabla-de-registro">Tabla de registro</h2>
+<div class="tabla-env"><table><thead><tr><th>Circuito</th><th>R_eq medida/calculada (Ω)</th><th>I total (A)</th><th>V en R₁ (V)</th><th>V en R₂ (V)</th><th>P total (W)</th><th>Observaciones</th></tr></thead><tbody><tr><td>Serie</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Paralelo</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h2 id="ejemplo-guiado-con-datos-inventados">Ejemplo guiado con datos inventados</h2>
+<p>Para 6 V, <code>R₁ = 100 Ω</code>, <code>R₂ = 200 Ω</code>:</p>
+<ul>
+<li>Serie: <code>R_eq = 300 Ω</code>; <code>I = 6/300 = 0.02 A</code>; <code>V₁ = 0.02×100 = 2 V</code>; <code>V₂ = 0.02×200 = 4 V</code>; <code>P = 6×0.02 = 0.12 W</code>.</li>
+<li>Paralelo: <code>R_eq = (100×200)/(100+200) ≈ 66.7 Ω</code>; <code>I_total = 6/66.7 ≈ 0.09 A</code>; cada rama recibe 6 V: <code>I₁ = 0.06 A</code>, <code>I₂ = 0.03 A</code>; <code>P ≈ 0.54 W</code>.</li>
+</ul>
+<p>El paralelo consume más potencia con la misma pila porque ofrece menos resistencia total. En una instalación real eso importa: demasiados aparatos en paralelo pueden exceder la capacidad del circuito y disparar el interruptor.</p>
+<h2 id="criterios-de-autoevaluacion">Criterios de autoevaluación</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Logrado</th><th>Por mejorar</th></tr></thead><tbody><tr><td>Predije antes de calcular y comparé con el resultado</td><td></td><td></td></tr><tr><td>Calculé resistencia equivalente y corrientes correctamente</td><td></td><td></td></tr><tr><td>Usé el amperímetro en serie y el voltímetro en paralelo</td><td></td><td></td></tr><tr><td>Registré datos y expliqué diferencias entre calculado y medido</td><td></td><td></td></tr><tr><td>Explico por qué las casas usan conexión en paralelo</td><td></td><td></td></tr><tr><td>Respeté las reglas de seguridad y no usé corriente de pared</td><td></td><td></td></tr></tbody></table></div>
+<h2 id="limites-de-esta-practica">Límites de esta práctica</h2>
+<ul>
+<li>No mide resistencia interna de pilas, temperatura de resistencias ni efectos de corriente alterna.</li>
+<li>Los cálculos suponen resistencias óhmicas constantes y conexiones ideales.</li>
+<li>Si no tienes acceso a la simulación ni a materiales, puedes hacer solo los cálculos y dibujos; la parte experimental es una comprobación adicional, no un requisito para comprender el concepto.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="electricidad-magnetismo-y-circuitos.html">Electricidad, magnetismo y circuitos: cargas, corriente y energía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-fisica">Más artículos de Física</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>La práctica se hace con una simulación o, como máximo, con pilas de 1.5 V y componentes de bajo voltaje. Nunca uses tomacorrientes, instalaciones de pared ni baterías de alto voltaje.</li><li>Es un ejercicio introductorio con resistencias ideales; no reemplaza el análisis de circuitos con capacitores, inductores o corriente alterna.</li><li>Si usas componentes físicos, un cortocircuito puede calentar cables o dañar la pila; verifica conexiones antes de energizar y no dejes el circuito conectado sin supervisión.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Conocer voltaje, corriente, resistencia y ley de Ohm</li><li>Manejar operaciones con decimales</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>En serie la corriente es la misma; en paralelo el voltaje es el mismo</li><li>La resistencia equivalente depende de la conexión</li><li>La potencia disipada se calcula con P = V I = I² R</li><li>Los circuitos reales tienen límites de corriente y calentamiento</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «College Physics 2e» (2022) — «20.1 Current» — <a class="enlace" href="https://openstax.org/books/college-physics-2e/pages/20-1-current" rel="noopener noreferrer">https://openstax.org/books/college-physics-2e/pages/20-1-current</a></li><li>OpenStax — «College Physics 2e» (2022) — «20.4 Electric Power and Energy» — <a class="enlace" href="https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy" rel="noopener noreferrer">https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy</a></li><li>OpenStax — «College Physics 2e» (2022) — «21.1 Resistors in Series and Parallel» — <a class="enlace" href="https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel" rel="noopener noreferrer">https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel</a></li><li>PhET Interactive Simulations — «Circuit Construction Kit: DC» — <a class="enlace" href="https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc" rel="noopener noreferrer">https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="electricidad-magnetismo-y-circuitos.html">Electricidad, magnetismo y circuitos: cargas, corriente y energía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-densidad-con-agua.html">Práctica — medir densidad con agua y una balanza de cocina</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="electricidad-magnetismo-y-circuitos.html">Electricidad, magnetismo y circuitos: cargas, corriente y energía</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-circuito-serie-paralelo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

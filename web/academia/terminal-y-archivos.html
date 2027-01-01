@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Terminal y archivos: rutas, permisos y flujos estándar — DatherX Academia</title>
+<meta name="description" content="Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/terminal-y-archivos.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/terminal-y-archivos.html">
+<meta property="og:title" content="Terminal y archivos: rutas, permisos y flujos estándar — DatherX Academia">
+<meta property="og:description" content="Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terminal y archivos: rutas, permisos y flujos estándar — DatherX Academia">
+<meta name="twitter:description" content="Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Rutas, comandos de archivos, permisos, redirección y tuberías</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Terminal y archivos: rutas, permisos y flujos estándar</h1>
+    <p class="entrada">Cómo moverte por el sistema de archivos, crear y borrar archivos con cuidado, entender los permisos y combinar comandos con redirecciones y tuberías dentro de un entorno de práctica.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Rutas, comandos de archivos, permisos, redirección y tuberías</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 7 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/terminal-y-archivos.md" rel="noopener noreferrer">academy/fichas/disciplinas/terminal-y-archivos.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/terminal-y-archivos.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#la-terminal-y-el-directorio-actual">La terminal y el directorio actual</a></li><li><a href="#rutas-absolutas-y-relativas">Rutas absolutas y relativas</a></li><li><a href="#crear-ver-copiar-y-mover">Crear, ver, copiar y mover</a></li><li><a href="#borrar-sin-sustos">Borrar sin sustos</a></li><li><a href="#permisos">Permisos</a></li><li><a href="#flujos-estandar-y-redireccion">Flujos estándar y redirección</a></li><li><a href="#tuberias">Tuberías</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#nivel-de-riesgo-y-limites">Nivel de riesgo y límites</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás orientarte por el sistema de archivos con rutas claras, crear una carpeta de trabajo aislada, copiar y mover archivos, borrar de forma segura, explicar qué significa un permiso como <code>rwxr-xr-x</code>, redirigir la salida y encadenar comandos con tuberías.</p>
+<h2 id="la-terminal-y-el-directorio-actual">La terminal y el directorio actual</h2>
+<p>La <strong>terminal</strong> abre una sesión con un shell, normalmente Bash en Linux. El shell lee comandos, los ejecuta y muestra el resultado. El símbolo <code>$</code> al inicio de la línea es el prompt; no se escribe.</p>
+<p>Cuando abres una terminal estás parado en un <strong>directorio actual</strong>. Los comandos que usan rutas relativas se interpretan desde ahí.</p>
+<pre><code class="language-sh">pwd        # muestra el directorio actual
+whoami     # muestra tu usuario
+ls         # lista el contenido del directorio actual</code></pre>
+<p><code>pwd</code> significa <em>print working directory</em>. Si ejecutas <code>ls -la</code>, ves también archivos ocultos que empiezan con punto y más detalles como permisos, dueño, tamaño y fecha.</p>
+<h2 id="rutas-absolutas-y-relativas">Rutas absolutas y relativas</h2>
+<p>El sistema de archivos forma un árbol que empieza en la raíz <code>/</code>. Una <strong>ruta absoluta</strong> empieza con <code>/</code>, por ejemplo <code>/usr/bin/python3</code>. Una <strong>ruta relativa</strong> se interpreta desde el directorio actual, por ejemplo <code>notas/tarea.txt</code>.</p>
+<div class="tabla-env"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody><tr><td><code>.</code></td><td>el directorio actual</td></tr><tr><td><code>..</code></td><td>el directorio padre</td></tr><tr><td><code>~</code></td><td>tu directorio personal</td></tr><tr><td><code>/</code></td><td>la raíz del sistema</td></tr></tbody></table></div>
+<p>Prueba a moverte:</p>
+<pre><code class="language-sh">cd ~          # vuelve a tu directorio personal
+cd ..         # sube un nivel
+cd -          # vuelve al directorio anterior</code></pre>
+<p>En una VM o contenedor de práctica, crea una zona de trabajo temporal:</p>
+<pre><code class="language-sh">mkdir -p /tmp/practica-terminal
+cd /tmp/practica-terminal
+pwd</code></pre>
+<p><code>mkdir -p</code> crea la carpeta y, si hace falta, sus directorios intermedios; no falla si ya existe. Trabajar en <code>/tmp</code> o en una VM evita tocar tus documentos reales.</p>
+<h2 id="crear-ver-copiar-y-mover">Crear, ver, copiar y mover</h2>
+<pre><code class="language-sh">mkdir -p notas/borradores
+printf &#x27;Primera línea\nSegunda línea\n&#x27; &gt; notas/nota.txt
+cp notas/nota.txt notas/borradores/copia.txt
+mv notas/borradores/copia.txt notas/copia.txt
+cat notas/nota.txt</code></pre>
+<ul>
+<li><code>&gt;</code> crea el archivo o <strong>sobrescribe</strong> su contenido. Si te equivocas de archivo, el contenido anterior se pierde.</li>
+<li><code>&gt;&gt;</code> agrega al final sin borrar lo anterior.</li>
+<li><code>cp origen destino</code> copia; <code>mv origen destino</code> mueve o renombra.</li>
+<li><code>cat</code> muestra el contenido de un archivo corto. Para archivos largos usa <code>less archivo</code> (sales con <code>q</code>).</li>
+</ul>
+<p>Otros comandos útiles:</p>
+<pre><code class="language-sh">head -n 3 archivo.txt     # primeras 3 líneas
+tail -n 3 archivo.txt     # últimas 3 líneas
+wc -l archivo.txt         # cuenta líneas
+wc -w archivo.txt         # cuenta palabras
+wc -c archivo.txt         # cuenta bytes
+sort archivo.txt          # ordena líneas
+grep &quot;texto&quot; archivo.txt  # busca líneas que contienen texto</code></pre>
+<p><code>wc -l</code>, <code>-w</code> y <code>-c</code> cuentan líneas, palabras y bytes respectivamente. Con un archivo que contiene <code>Hola mundo\nPython es claro\n</code>, <code>wc -l</code> da 2, <code>wc -w</code> da 5 y <code>wc -c</code> da 27. Recuerda que en UTF-8 un carácter como <code>ñ</code> puede ocupar más de un byte.</p>
+<h2 id="borrar-sin-sustos">Borrar sin sustos</h2>
+<p><code>rm</code> borra archivos y <code>rm -r</code> borra carpetas con su contenido. No hay papelera cuando usas <code>rm</code> desde la terminal: lo que borras desaparece. Por eso hay que revisar la ruta antes de ejecutarlo.</p>
+<pre><code class="language-sh">touch temporal.txt        # crea un archivo vacío
+ls temporal.txt
+rm temporal.txt</code></pre>
+<p>Antes de borrar una carpeta temporal, comprueba que la variable apunta a donde crees:</p>
+<pre><code class="language-sh">cd /tmp/practica-terminal
+pwd
+rm -r notas</code></pre>
+<p>Nunca ejecutes <code>rm -rf /</code> ni borres rutas que no hayas verificado. Un espacio de más puede cambiar el significado de un comando; entrecomilla las rutas con espacios: <code>rm &quot;mi archivo.txt&quot;</code>.</p>
+<h2 id="permisos">Permisos</h2>
+<p>Cada archivo tiene permisos de lectura (<code>r</code>), escritura (<code>w</code>) y ejecución (<code>x</code>) para tres grupos: dueño, grupo y otros. <code>ls -l</code> muestra algo como:</p>
+<pre><code>-rw-r--r-- 1 ana estudiantes 128 dic 22 10:00 nota.txt
+-rwx------ 1 ana estudiantes  20 dic 22 10:05 saludo.sh</code></pre>
+<p>El primer bloque <code>-rw-r--r--</code> tiene un carácter para el tipo (<code>-</code> archivo, <code>d</code> directorio) y nueve para permisos. Se leen en grupos de tres:</p>
+<ul>
+<li><code>rwx</code> para el dueño.</li>
+<li><code>r-x</code> para el grupo.</li>
+<li><code>r-x</code> para los demás.</li>
+</ul>
+<p><code>chmod</code> cambia permisos con notación simbólica u octal. En notación octal, cada grupo suma valores: lectura = 4, escritura = 2, ejecución = 1. Por eso <code>700</code> significa <code>rwx------</code> y <code>644</code> significa <code>rw-r--r--</code>.</p>
+<pre><code class="language-sh">printf &#x27;#!/bin/sh\necho hola\n&#x27; &gt; saludo.sh
+chmod 700 saludo.sh
+./saludo.sh
+chmod 644 saludo.sh
+./saludo.sh   # falla con Permission denied</code></pre>
+<p>Un script necesita permiso de ejecución para correr directamente como <code>./saludo.sh</code>. También puedes ejecutarlo con <code>sh saludo.sh</code> sin dárselo. No uses <code>chmod 777</code> por comodidad: da escritura y ejecución a todo el mundo y es una mala práctica.</p>
+<h2 id="flujos-estandar-y-redireccion">Flujos estándar y redirección</h2>
+<p>Cada proceso tiene tres flujos numerados:</p>
+<div class="tabla-env"><table><thead><tr><th>Número</th><th>Flujo</th><th>Uso</th></tr></thead><tbody><tr><td>0</td><td>entrada estándar (<code>stdin</code>)</td><td>datos que recibe, normalmente del teclado</td></tr><tr><td>1</td><td>salida estándar (<code>stdout</code>)</td><td>resultado normal</td></tr><tr><td>2</td><td>error estándar (<code>stderr</code>)</td><td>mensajes de error</td></tr></tbody></table></div>
+<p>La redirección cambia el destino de esos flujos:</p>
+<pre><code class="language-sh">ls notas/no-existe.txt &gt; salida.txt 2&gt; errores.txt
+echo &quot;código de salida: $?&quot;
+wc -c salida.txt      # 0 bytes: el error no se escribió aquí
+wc -l errores.txt     # 1 línea: aquí sí está el error</code></pre>
+<ul>
+<li><code>&gt;</code> y <code>&gt;&gt;</code> redirigen la salida estándar.</li>
+<li><code>2&gt;</code> redirige solo los errores.</li>
+<li><code>&lt;</code> manda un archivo a la entrada estándar.</li>
+<li><code>2&gt;&amp;1</code> junta los errores con la salida estándar.</li>
+</ul>
+<p><code>$?</code> guarda el código de salida del último comando: <code>0</code> suele significar éxito y distinto de cero un error. Con <code>&amp;&amp;</code> ejecutas el siguiente comando solo si el anterior salió bien; con <code>||</code> lo ejecutas solo si falló.</p>
+<h2 id="tuberias">Tuberías</h2>
+<p>Una <strong>tubería</strong> (<code>|</code>) conecta la salida de un comando con la entrada del siguiente:</p>
+<pre><code class="language-sh">printf &#x27;banana\nmanzana\npera\n&#x27; &gt; frutas.txt
+sort frutas.txt | head -n 2
+grep &quot;a&quot; frutas.txt | wc -l</code></pre>
+<p>La primera línea muestra las dos primeras frutas ordenadas (<code>banana</code> y <code>manzana</code>). La segunda cuenta cuántas líneas contienen la letra <code>a</code>. Cada comando hace una cosa y los encadenas; esa es una de las ideas más potentes del shell.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Usar <code>&gt;</code> en un archivo importante.</strong> Sobrescribe sin avisar. Para agregar usa <code>&gt;&gt;</code> o primero prueba con <code>cat</code> o <code>echo</code>.</li>
+<li><strong>Cambiar de directorio sin darse cuenta.</strong> Usa <code>pwd</code> antes de operar con rutas relativas.</li>
+<li><strong>Rutas con espacios sin comillas.</strong> Escribe <code>&quot;mis notas/nota.txt&quot;</code> o valora el riesgo de un espacio suelto.</li>
+<li><strong>Borrar con una variable vacía.</strong> Si <code>${carpeta}</code> no existe y escribes <code>rm -r &quot;$carpeta&quot;/</code>, puedes apuntar a otro sitio; verifica antes de borrar.</li>
+<li><strong>Confundir permisos con contraseñas.</strong> Que un archivo sea ilegible para otros no lo cifra; los permisos controlan acceso dentro del sistema.</li>
+<li><strong>Suponer que la salida y los errores van al mismo sitio.</strong> Si quieres guardar ambos, redirige los dos flujos explícitamente.</li>
+<li><strong>Escribir en el sistema real lo que era una prueba.</strong> Usa una carpeta temporal o una VM.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Crea <code>/tmp/practica-terminal</code>, entra, crea <code>notas/borradores</code>, escribe una nota con <code>printf</code>, cópiala a <code>borradores/copia.txt</code> y muévela a <code>notas/copia.txt</code>. Comprueba con <code>ls -l notas</code>.</li>
+<li>Ejecuta <code>ls notas/no-existe.txt &gt; salida.txt 2&gt; errores.txt || true</code>. Verifica con <code>wc -c salida.txt</code> y <code>wc -l errores.txt</code> que la salida está vacía y el error no. Explica por qué.</li>
+<li>Crea un script <code>saludo.sh</code> con <code>chmod 700</code>, ejecútalo como <code>./saludo.sh</code>, luego cambia a <code>chmod 644</code> y comprueba que ya no se ejecuta directamente. Explica qué permiso le faltó.</li>
+<li>Con un archivo de cinco frutas, escribe una tubería que muestre solo las que empiezan con <code>m</code>, ordenadas y sin repetir. Pista: <code>grep</code>, <code>sort</code>, <code>uniq</code>.</li>
+<li>Antes de borrar una carpeta temporal, verifica su ruta con <code>pwd</code> y <code>ls</code>. Si no es la ruta de práctica, no borres nada.</li>
+</ol>
+<h2 id="nivel-de-riesgo-y-limites">Nivel de riesgo y límites</h2>
+<p>Riesgo bajo si se usa una VM, contenedor o carpeta temporal propia. No requiere permisos de administrador y no debe ejecutarse en directorios personales con datos reales. La práctica completa con registro está en <a href="practica-terminal-segura.html" class="enlace">Práctica — sesión segura en la terminal</a>. Si quieres repasar el aislamiento antes, lee <a href="laboratorio-aislado-verificacion.html" class="enlace">Laboratorio aislado</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un archivo ejecutable necesita el bit <code>x</code> para correr como programa y no para leerse con <code>cat</code>?</li>
+<li>¿Qué diferencia hay entre <code>&gt;</code> y <code>&gt;&gt;</code> cuando el archivo ya existe?</li>
+<li>¿Cómo encadenarías comandos para saber cuántas líneas de un archivo no contienen cierta palabra?</li>
+</ul>
+<p>Continúa con <a href="control-de-versiones.html" class="enlace">Control de versiones</a> para guardar el historial de tus cambios.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Se enfoca en Linux con shell Bash o compatible; otros sistemas usan rutas, permisos y comandos distintos.</li><li>No cubre administración del sistema, instalación de paquetes, usuarios, servicios ni endurecimiento de seguridad.</li><li>Los ejemplos se hacen en una carpeta temporal de práctica, no en archivos personales ni en el sistema real.</li><li>Los permisos UNIX son más amplios que lo visto aquí: no cubre ACL, atributos extendidos ni SELinux/AppArmor.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Tener acceso a una terminal Linux en una máquina virtual, contenedor o sesión en vivo desechable</li><li>No se requiere experiencia previa con la línea de comandos</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li aria-current="step"><strong>Terminal y archivos: rutas, permisos y flujos estándar</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El sistema de archivos es un árbol que cuelga de la raíz /</li><li>Una ruta absoluta empieza en /; una relativa se interpreta desde el directorio actual</li><li>Cada archivo pertenece a un usuario y un grupo, y tiene permisos de lectura, escritura y ejecución</li><li>Los flujos estándar permiten separar salida normal, errores y entrada</li><li>Las tuberías conectan la salida de un comando con la entrada de otro</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT — The Missing Semester of Your CS Education 2020: «Course overview + the shell» — <a class="enlace" href="https://missing.csail.mit.edu/2020/course-shell/" rel="noopener noreferrer">https://missing.csail.mit.edu/2020/course-shell/</a></li><li>MIT — The Missing Semester of Your CS Education 2020: «Command-line environment» — <a class="enlace" href="https://missing.csail.mit.edu/2020/command-line/" rel="noopener noreferrer">https://missing.csail.mit.edu/2020/command-line/</a></li><li>Matthews, Newhall y Webb — Dive into Systems, Apéndice 2 «Using Unix» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/index.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/index.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Command Line Basics» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/cmdln_basics.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/cmdln_basics.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «I/O Redirection» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/ioredirect.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/ioredirect.html</a></li><li>GNU Project — GNU Coreutils Manual: «wc: Print newline, word, and byte counts» — <a class="enlace" href="https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html" rel="noopener noreferrer">https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html</a></li><li>GNU Project — GNU Coreutils Manual: «File permissions» — <a class="enlace" href="https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html" rel="noopener noreferrer">https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arranque-de-un-sistema.html">Arranque de un sistema: firmware, GRUB, kernel, initramfs y systemd</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-automatizacion-shell.html">Práctica — automatizar tareas y procesar texto con shell</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="terminal-y-archivos">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

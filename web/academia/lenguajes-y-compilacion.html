@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lenguajes y compilación: intérpretes, tokens, AST y enlace — DatherX Academia</title>
+<meta name="description" content="Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/lenguajes-y-compilacion.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/lenguajes-y-compilacion.html">
+<meta property="og:title" content="Lenguajes y compilación: intérpretes, tokens, AST y enlace — DatherX Academia">
+<meta property="og:description" content="Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lenguajes y compilación: intérpretes, tokens, AST y enlace — DatherX Academia">
+<meta name="twitter:description" content="Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Análisis léxico, árbol sintáctico, intérpretes, bytecode y compilación en C</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Lenguajes y compilación: intérpretes, tokens, AST y enlace</h1>
+    <p class="entrada">Cómo se transforma texto fuente en tokens y un árbol sintáctico, cómo lo ejecutan un intérprete o una máquina de bytecode, y cómo un compilador de C recorre preprocesado, ensamblado, objetos y enlace para producir un ejecutable.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Análisis léxico, árbol sintáctico, intérpretes, bytecode y compilación en C</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 11 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/lenguajes-y-compilacion.md" rel="noopener noreferrer">academy/fichas/disciplinas/lenguajes-y-compilacion.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/lenguajes-y-compilacion.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#del-texto-a-la-estructura">Del texto a la estructura</a></li><li><a href="#analisis-semantico-y-errores-de-sintaxis">Análisis semántico y errores de sintaxis</a></li><li><a href="#interpretacion-bytecode-y-compilacion">Interpretación, bytecode y compilación</a></li><li><a href="#la-cadena-de-compilacion-en-c">La cadena de compilación en C</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás describir las etapas que van del texto fuente a la ejecución, obtener e interpretar los tokens y el árbol sintáctico de una expresión en Python, y ejecutar el flujo de compilación de C con <code>gcc</code> separando preprocesado, ensamblador, objeto y enlace. También podrás distinguir un error de compilación de uno de enlace y de uno en tiempo de ejecución.</p>
+<h2 id="del-texto-a-la-estructura">Del texto a la estructura</h2>
+<p>Un lenguaje de programación es una notación con reglas. Para que una máquina o un intérprete la ejecute, primero hay que entender su estructura. El proceso clásico tiene estas etapas:</p>
+<pre><code class="language-text">Texto fuente
+   ↓  análisis léxico (lexer)       → tokens
+   ↓  análisis sintáctico (parser)  → AST (árbol sintáctico)
+   ↓  análisis semántico            → resolución de nombres y tipos
+   ↓
+Intérprete que recorre el AST  o  bytecode  o  código máquina</code></pre>
+<p>Un <strong>token</strong> es la unidad mínima con significado: un número, un nombre, un operador, un paréntesis. El <strong>lexer</strong> (o scanner) recorre el texto y produce una secuencia de tokens; por ejemplo, en <code>total = 2 + 3 * 4</code> reconoce <code>total</code> como nombre, <code>=</code> como operador, <code>2</code>, <code>3</code> y <code>4</code> como números y <code>+</code>, <code>*</code> como operadores. Los espacios y comentarios suelen descartarse en esta etapa.</p>
+<p>En Python puedes ver los tokens con la biblioteca estándar:</p>
+<pre><code class="language-python">import io
+import tokenize
+
+codigo = &quot;total = 2 + 3 * 4\n&quot;
+for tok in tokenize.generate_tokens(io.StringIO(codigo).readline):
+    if tok.type in (tokenize.NUMBER, tokenize.OP, tokenize.NAME):
+        print(tokenize.tok_name[tok.type], repr(tok.string))</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">NAME &#x27;total&#x27;
+OP &#x27;=&#x27;
+NUMBER &#x27;2&#x27;
+OP &#x27;+&#x27;
+NUMBER &#x27;3&#x27;
+OP &#x27;*&#x27;
+NUMBER &#x27;4&#x27;</code></pre>
+<p>El <strong>parser</strong> (o analizador sintáctico) toma esa secuencia y construye un <strong>árbol sintáctico abstracto (AST)</strong> según la gramática del lenguaje. El árbol de la misma expresión se puede obtener con:</p>
+<pre><code class="language-python">import ast
+
+arbol = ast.parse(&quot;x = 2 + 3 * 4&quot;)
+print(ast.dump(arbol, indent=2))</code></pre>
+<p>En Python 3.14 la salida tiene esta forma:</p>
+<pre><code class="language-text">Module(
+  body=[
+    Assign(
+      targets=[
+        Name(id=&#x27;x&#x27;, ctx=Store())],
+      value=BinOp(
+        left=Constant(value=2),
+        op=Add(),
+        right=BinOp(
+          left=Constant(value=3),
+          op=Mult(),
+          right=Constant(value=4))))])</code></pre>
+<p>La estructura revela la precedencia: la multiplicación <code>3 * 4</code> es el hijo derecho de la suma <code>2 + ...</code>, no al revés. Si el lenguaje no tuviera precedencia, el árbol sería ambiguo y cada implementación podría evaluar distinto. Los paréntesis <code>2 + (3 * 4)</code> no cambian el árbol, pero <code>(2 + 3) * 4</code> sí lo cambiaría colocando la suma como operando izquierdo de la multiplicación. El formato exacto de <code>ast.dump</code> puede variar ligeramente entre versiones de Python; lo importante es la jerarquía <code>Module → Assign → BinOp</code>.</p>
+<h3 id="ambiguedad-notacion-bnf-y-arboles-de-parseo">Ambigüedad, notación BNF y árboles de parseo</h3>
+<p>Una gramática es <strong>ambigua</strong> si una misma cadena tiene más de un árbol de derivación posible. La gramática clásica de expresiones <code>E → E + E | E * E | id</code> genera <code>1 + 2 * 3</code> de dos formas: <code>(1 + 2) * 3</code> o <code>1 + (2 * 3)</code>. Sin una regla que fije <strong>precedencia</strong> (la multiplicación agrupa más fuerte) y <strong>asociatividad</strong> (la suma y resta se asocian por la izquierda), el significado no está definido. Se reescribe con niveles: <code>Expr → Expr + Term | Term</code>, <code>Term → Term * Factor | Factor</code>, <code>Factor → id | ( Expr )</code>. Otro caso famoso es el <strong>else colgado</strong> en <code>if a if b s1 else s2</code>: la gramática no dice si el <code>else</code> pertenece al <code>if</code> interno o al externo; los lenguajes lo resuelven asociándolo al <code>if</code> más cercano.</p>
+<p>La <strong>notación BNF</strong> (Backus-Naur) describe gramáticas con reglas <code>no terminal ::= secuencia</code>; EBNF añade repeticiones <code>{}</code> y opciones <code>[]</code>. Un <strong>árbol de parseo</strong> (o árbol de derivación) muestra cada aplicación de regla, incluidos los no terminales intermedios; el <strong>árbol de sintaxis abstracta (AST)</strong> elimina esos nodos auxiliares y guarda solo la estructura semántica: para <code>1 + 2 * 3</code>, un AST con precedencia tiene <code>+</code> en la raíz con hijos <code>1</code> y <code>*</code>, y este con hijos <code>2</code> y <code>3</code>. Los generadores de analizadores (Yacc/Bison, ANTLR, PLY) convierten una gramática en un parser; si detectan conflictos (shift/reduce o reduce/reduce) avisan de ambigüedades. <a href="modelos-formales-de-computo.html" class="enlace">Modelos formales de cómputo</a> presenta autómatas de pila y gramáticas libres de contexto.</p>
+<h2 id="analisis-semantico-y-errores-de-sintaxis">Análisis semántico y errores de sintaxis</h2>
+<p>Un lexer detecta caracteres inválidos o tokens mal formados; un parser detecta errores de gramática, como un paréntesis sin cerrar. Después viene el <strong>análisis semántico</strong>: comprobar que las variables existen, que los tipos son compatibles, que una función se llama con la cantidad correcta de argumentos y que no hay declaraciones duplicadas. En Python, parte de estas comprobaciones sucede en tiempo de ejecución; en C, muchas se detectan al compilar.</p>
+<p>Un error de sintaxis (<code>SyntaxError</code> en Python o un error del parser de GCC) impide construir el AST o el código. Un error de tipo o de nombre en C (por ejemplo, usar una variable no declarada) suele ser error de compilación. Un acceso fuera de un arreglo en C puede compilar sin avisar y fallar en ejecución: eso es <strong>comportamiento no definido</strong>, no un error de sintaxis.</p>
+<h2 id="interpretacion-bytecode-y-compilacion">Interpretación, bytecode y compilación</h2>
+<p>Un <strong>intérprete</strong> recorre el AST o una representación interna y ejecuta las operaciones. Un <strong>compilador</strong> traduce el programa a otro lenguaje, a menudo instrucciones de máquina. La frontera es difusa: CPython compila el código Python a <strong>bytecode</strong> (instrucciones para una máquina virtual) y luego interpreta ese bytecode. Puedes verlo con:</p>
+<pre><code class="language-sh">python3 -m dis - &lt;&lt;&#x27;PY&#x27;
+x = 2 + 3 * 4
+PY</code></pre>
+<p>La salida muestra opcodes como <code>LOAD_CONST</code>, <code>BINARY_OP</code>, <code>STORE_NAME</code> y otros; los nombres y detalles cambian entre versiones de Python, por eso no conviene memorizarlos. Lo importante es que el archivo <code>.py</code> se analiza, se compila a bytecode y se ejecuta en la máquina virtual de CPython. Los archivos <code>.pyc</code> de <code>__pycache__</code> guardan ese bytecode compilado para no repetir el trabajo.</p>
+<p>Las ventajas de cada enfoque dependen del objetivo:</p>
+<ul>
+<li><strong>Intérprete:</strong> portabilidad y ciclo de edición rápido; suele ser más lento para cálculo puro.</li>
+<li><strong>Compilador a código máquina:</strong> mayor rendimiento potencial y detección temprana de errores; el binario depende de la arquitectura y del sistema.</li>
+<li><strong>Bytecode + máquina virtual:</strong> equilibrio entre portabilidad y velocidad; ejemplos: CPython, Java, C# o Lua.</li>
+</ul>
+<h3 id="compilacion-jit-y-ejecucion-hibrida">Compilación JIT y ejecución híbrida</h3>
+<p>Un compilador <strong>JIT</strong> (<em>Just-In-Time</em>) traduce código a instrucciones de máquina <strong>durante la ejecución</strong>, cuando ya sabe qué funciones se usan y con qué tipos de datos. Ventajas: arranque rápido si se pospone la compilación, optimizaciones guiadas por el perfil real (desenrollado de bucles, sustitución de llamadas, tipos estables) y portabilidad del bytecode. Costos: el propio compilador consume tiempo y memoria, y el comportamiento puede volverse impredecible.</p>
+<p>Ejemplos: la JVM de Java compila métodos calientes a código nativo con C1/C2 y puede <strong>desoptimizar</strong> si cambian las suposiciones; V8 (JavaScript) interpreta y compila en niveles (Ignition/Sparkplug/Maglev/TurboFan); PyPy implementa Python con un JIT que acelera bucles; los navegadores compilan WebAssembly con JIT o intérpretes. Existen JIT <strong>basados en trazas</strong> (registran bucles calientes) y <strong>por método</strong>. El JIT es una tercera vía frente a la compilación anticipada (AOT) y la interpretación pura, y explica por qué un mismo programa puede ir lento los primeros milisegundos y luego acelerar.</p>
+<h2 id="la-cadena-de-compilacion-en-c">La cadena de compilación en C</h2>
+<p>En C, <code>gcc</code> no hace todo de una sola vez aunque lo parezca. Puedes separar las etapas con un archivo <code>mini.c</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+static int doble(int x) {
+    return x * 2;
+}
+
+int main(void) {
+    printf(&quot;%d\n&quot;, doble(21));
+    return 0;
+}</code></pre>
+<p>Ejecuta las etapas por separado:</p>
+<pre><code class="language-sh">gcc -std=c11 -Wall -Wextra -Werror -E mini.c -o mini.i
+gcc -std=c11 -Wall -Wextra -Werror -S mini.c -o mini.s
+gcc -std=c11 -Wall -Wextra -Werror -c mini.c -o mini.o
+gcc mini.o -o mini
+./mini</code></pre>
+<p>Al ejecutar <code>./mini</code> se imprime <code>42</code>. Cada archivo intermedio tiene un papel:</p>
+<div class="tabla-env"><table><thead><tr><th>Archivo</th><th>Etapa</th><th>Qué contiene</th></tr></thead><tbody><tr><td><code>mini.i</code></td><td>Preprocesado (<code>-E</code>)</td><td>C con <code>#include</code> y macros ya expandidos; es texto muy largo</td></tr><tr><td><code>mini.s</code></td><td>Compilación (<code>-S</code>)</td><td>Ensamblador legible para la arquitectura destino</td></tr><tr><td><code>mini.o</code></td><td>Ensamblado (<code>-c</code>)</td><td>Archivo objeto con código máquina, datos y tabla de símbolos</td></tr><tr><td><code>mini</code></td><td>Enlace</td><td>Ejecutable final con el código y las bibliotecas necesarias</td></tr></tbody></table></div>
+<p>Puedes inspeccionar los símbolos del objeto y del ejecutable:</p>
+<pre><code class="language-sh">nm mini.o | grep -E &#x27;doble|main&#x27;</code></pre>
+<p>Una salida típica es:</p>
+<pre><code class="language-text">0000000000000000 t doble
+000000000000000e T main</code></pre>
+<p>Las direcciones cambian, pero las letras indican algo importante: <code>t</code> minúscula es un símbolo local (porque <code>doble</code> es <code>static</code>), <code>T</code> mayúscula es un símbolo global presente en el objeto. <code>main</code> queda sin resolver hasta el enlace, cuando se une con la biblioteca estándar de C que aporta <code>printf</code> y el código de inicio del proceso. Si falta una función, el enlace falla con <code>undefined reference</code>; si defines la misma función global en dos archivos y los enlazas juntos, obtienes un error de definición múltiple. Con <code>file mini.o</code> y <code>file mini</code> verás la diferencia entre un archivo objeto «relocatable» y un ejecutable enlazado.</p>
+<h3 id="preprocesador-cabeceras-y-errores">Preprocesador, cabeceras y errores</h3>
+<p>La línea <code>#include &lt;stdio.h&gt;</code> no es una importación de un módulo: el <strong>preprocesador</strong> copia el contenido del archivo de cabecera en el punto donde aparece la directiva, junto con las macros que encuentre. Por eso <code>mini.i</code> es enorme aunque <code>mini.c</code> tenga diez líneas. Los errores de cabecera no encontrada (<code>No such file or directory</code>) ocurren antes de compilar; los errores de sintaxis de C en la fase de compilación; los de símbolos en el enlace (<code>undefined reference</code>, <code>multiple definition</code>); y los de lógica o memoria al ejecutar.</p>
+<p>Opciones útiles de GCC:</p>
+<ul>
+<li><code>-Wall -Wextra -Werror</code>: activan avisos importantes y convierten cualquier aviso en error para no ignorarlos.</li>
+<li><code>-g</code>: incluye información de depuración para usar con <code>gdb</code>.</li>
+<li><code>-O0</code>, <code>-O2</code>: control de optimización; como se vio en <a href="arquitectura-de-computadoras.html" class="enlace">Arquitectura de computadoras</a>, cambian el código generado.</li>
+<li><code>-lm</code>: enlaza la biblioteca matemática cuando usas funciones como <code>sqrt</code> o <code>sin</code> (el orden de las opciones puede importar en enlazadores clásicos).</li>
+<li><code>-I</code> y <code>-L</code>: añaden directorios de cabeceras y bibliotecas.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Confundir error de compilación con error de enlace.</strong> Un paréntesis mal cerrado es de sintaxis; una función declarada pero nunca definida es de enlace.</li>
+<li><strong>Creer que <code>#include</code> enlaza código.</strong> La cabecera aporta declaraciones, macros y tipos; la implementación suele estar en una biblioteca que se enlaza al final.</li>
+<li><strong>Olvidar la guarda <code>if __name__ == &quot;__main__&quot;:</code> al usar multiprocessing o scripts importables.</strong> Se relaciona con <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a>.</li>
+<li><strong>Ignorar avisos de GCC.</strong> Un aviso de variable no inicializada o de formato incorrecto puede ser un error latente; usa <code>-Wall -Wextra</code> y entiende cada aviso.</li>
+<li><strong>Suponer que un programa que compila no tiene errores.</strong> En C la comprobación de límites es mínima; un acceso fuera de rango o un puntero colgante compilan sin problema.</li>
+<li><strong>Memorizar el AST o el bytecode de una versión.</strong> Cambian con el lenguaje; entiende la estructura y consulta la documentación de tu instalación.</li>
+<li><strong>Declarar variables globales en cabeceras incluidas por varios archivos.</strong> Puede provocar definiciones múltiples al enlazar; usa <code>static</code>, <code>extern</code> y una sola definición o <code>inline</code> con criterio.</li>
+<li><strong>Confundir <code>-c</code> con <code>-S</code>.</strong> <code>-c</code> genera un objeto binario <code>.o</code>; <code>-S</code> genera ensamblador legible <code>.s</code>.</li>
+<li><strong>Usar el mismo nombre de archivo de salida que uno de entrada.</strong> Puedes sobrescribir el fuente; sé explícito con <code>-o</code>.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta el ejemplo de <code>tokenize</code> y anota los tokens de <code>total = 2 + 3 * 4</code>. Debe haber un token por cada palabra, número y operador de la lista: <code>total</code>, <code>=</code>, <code>2</code>, <code>+</code>, <code>3</code>, <code>*</code>, <code>4</code>.</li>
+<li>Ejecuta <code>ast.dump(ast.parse(&quot;x = 2 + 3 * 4&quot;))</code> y comprueba que la raíz del valor es <code>BinOp</code> con <code>op=Add()</code> y que su hijo derecho es <code>BinOp</code> con <code>op=Mult()</code>. ¿Cómo cambia el árbol con <code>(2 + 3) * 4</code>? Respuesta esperada: ahora <code>Mult</code> es la operación exterior y <code>Add</code> queda a la izquierda.</li>
+<li>Ejecuta el flujo de <code>mini.c</code> con <code>-E</code>, <code>-S</code>, <code>-c</code> y enlace. Comprueba que <code>./mini</code> imprime <code>42</code> y que <code>nm mini.o | grep doble</code> muestra un símbolo local <code>t</code>.</li>
+<li>Quita <code>static</code> de <code>doble</code> y repite <code>nm mini.o</code>. ¿Qué letra aparece ahora? Respuesta esperada: <code>T</code> mayúscula, porque el símbolo pasa a ser global.</li>
+<li>Divide el ejemplo en dos archivos, uno con <code>doble</code> y otro con <code>main</code>, y enlázalos juntos. Después quita la implementación de <code>doble</code> y observa el error de enlace: debe contener <code>undefined reference</code>.</li>
+<li>Escribe un programa C con una variable no inicializada y un formato <code>%d</code> para un <code>float</code>, compílalo con <code>-Wall -Wextra -Werror</code>. ¿Qué pasa? Respuesta esperada: GCC lo rechaza por avisos convertidos en error; sin <code>-Werror</code> avisaría pero generaría el binario.</li>
+</ol>
+<p>Practica el diagnóstico de errores y la organización de archivos en <a href="practica-terminal-segura.html" class="enlace">Práctica — terminal segura</a> y en el <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, donde el código debe pasar pruebas automáticas. Para el papel de la CPU y la memoria en la ejecución, revisa <a href="arquitectura-de-computadoras.html" class="enlace">Arquitectura de computadoras</a> y <a href="sistemas-operativos-procesos.html" class="enlace">Sistemas operativos: procesos y llamadas al sistema</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre compilar a bytecode y compilar a código máquina nativo en cuanto a portabilidad y velocidad?</li>
+<li>¿Cómo se representa una expresión aritmética como árbol y cómo se evaluaría con recursión?</li>
+<li>¿Qué hace el enlazador con las bibliotecas compartidas y en qué se diferencia de una biblioteca estática?</li>
+<li>¿Por qué un lenguaje con tipado estático detecta algunos errores antes de ejecutar, y qué tipo de errores no detecta?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>No se implementa un compilador completo ni un lenguaje nuevo; se estudian las etapas con ejemplos pequeños de Python y C.</li><li>No se cubren optimización avanzada, análisis estático formal, sistemas de tipos avanzados ni generación de código para múltiples arquitecturas; la ambigüedad, los árboles de parseo y la compilación JIT se presentan con ejemplos.</li><li>Los ejemplos de C usan GCC y Linux x86-64; otros compiladores (Clang, MSVC) y sistemas (Windows, macOS) generan objetos y símbolos con formatos distintos.</li><li>El desensamblado de bytecode de Python cambia entre versiones; se explica el concepto y se enlaza la documentación en lugar de memorizar opcodes.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Saber programar funciones y estructuras básicas en Python y C</li><li>Entender la memoria, los punteros y la pila de llamadas</li><li>Distinguir paradigmas imperativo, orientado a objetos y funcional a nivel introductorio</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li aria-current="step"><strong>Lenguajes y compilación: intérpretes, tokens, AST y enlace</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El código fuente pasa por análisis léxico, sintáctico y semántico antes de ejecutarse o generarse</li><li>Los tokens son unidades mínimas con tipo y valor; el parser construye un árbol sintáctico según la gramática</li><li>Un intérprete recorre el árbol o bytecode; un compilador traduce a otro lenguaje o a código máquina</li><li>En C, gcc ejecuta preprocesado, compilación, ensamblado y enlace produciendo archivos intermedios y símbolos</li><li>Los errores de compilación, enlace y ejecución ocurren en etapas distintas y se diagnostican de forma diferente</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Robert Nystrom — Crafting Interpreters — <a class="enlace" href="https://craftinginterpreters.com/" rel="noopener noreferrer">https://craftinginterpreters.com/</a></li><li>Robert Nystrom — Crafting Interpreters, «Scanning» — <a class="enlace" href="https://craftinginterpreters.com/scanning.html" rel="noopener noreferrer">https://craftinginterpreters.com/scanning.html</a></li><li>Robert Nystrom — Crafting Interpreters, «Parsing Expressions» — <a class="enlace" href="https://craftinginterpreters.com/parsing-expressions.html" rel="noopener noreferrer">https://craftinginterpreters.com/parsing-expressions.html</a></li><li>Robert Nystrom — Crafting Interpreters, «Evaluating Expressions» — <a class="enlace" href="https://craftinginterpreters.com/evaluating-expressions.html" rel="noopener noreferrer">https://craftinginterpreters.com/evaluating-expressions.html</a></li><li>Python Software Foundation — «dis — Disassembler for Python bytecode» — <a class="enlace" href="https://docs.python.org/es/3/library/dis.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/dis.html</a></li><li>Python Software Foundation — «ast — Abstract syntax trees» — <a class="enlace" href="https://docs.python.org/es/3/library/ast.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/ast.html</a></li><li>Python Software Foundation — «Análisis léxico» — <a class="enlace" href="https://docs.python.org/es/3/reference/lexical_analysis.html" rel="noopener noreferrer">https://docs.python.org/es/3/reference/lexical_analysis.html</a></li><li>GCC — «Overall Options» — <a class="enlace" href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html" rel="noopener noreferrer">https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html</a></li><li>GCC — «Preprocessor Options» — <a class="enlace" href="https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html" rel="noopener noreferrer">https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html</a></li><li>GCC — «Link Options» — <a class="enlace" href="https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html" rel="noopener noreferrer">https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html</a></li><li>Linux man-pages — ld(1) — <a class="enlace" href="https://man7.org/linux/man-pages/man1/ld.1.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man1/ld.1.html</a></li><li>Linux man-pages — nm(1) — <a class="enlace" href="https://man7.org/linux/man-pages/man1/nm.1.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man1/nm.1.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Foundations of Programming Languages — <a class="enlace" href="https://csed.acm.org/programming-languages/" rel="noopener noreferrer">https://csed.acm.org/programming-languages/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="logica-formal-y-validez.html">Lógica formal y validez: proposiciones, conectivas y deducción</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-del-conocimiento-y-razonamiento.html">Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="lenguajes-y-compilacion">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

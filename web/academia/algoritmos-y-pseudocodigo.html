@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Algoritmos y pseudocódigo: resolver el problema antes de programar — DatherX Academia</title>
+<meta name="description" content="Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/algoritmos-y-pseudocodigo.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/algoritmos-y-pseudocodigo.html">
+<meta property="og:title" content="Algoritmos y pseudocódigo: resolver el problema antes de programar — DatherX Academia">
+<meta property="og:description" content="Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Algoritmos y pseudocódigo: resolver el problema antes de programar — DatherX Academia">
+<meta name="twitter:description" content="Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Secuencia, decisión, iteración y costo</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Algoritmos y pseudocódigo: resolver el problema antes de programar</h1>
+    <p class="entrada">Qué es un algoritmo, cómo describirlo con pseudocódigo y cómo comprobarlo con ejemplos y casos límite antes de escribir código.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Secuencia, decisión, iteración y costo</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-28</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 5 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/algoritmos-y-pseudocodigo.md" rel="noopener noreferrer">academy/fichas/disciplinas/algoritmos-y-pseudocodigo.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/algoritmos-y-pseudocodigo.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#que-es-un-algoritmo">Qué es un algoritmo</a></li><li><a href="#pseudocodigo">Pseudocódigo</a></li><li><a href="#las-tres-estructuras-basicas">Las tres estructuras básicas</a></li><li><a href="#un-algoritmo-completo-el-maximo-de-una-lista">Un algoritmo completo: el máximo de una lista</a></li><li><a href="#trazar-a-mano">Trazar a mano</a></li><li><a href="#costo-contar-operaciones-sin-formulas-todavia">Costo: contar operaciones sin fórmulas todavía</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás escribir el pseudocódigo de un algoritmo sencillo, justificar por qué resuelve el problema, trazar su ejecución con datos concretos y detectar casos límite antes de pasar a Python.</p>
+<h2 id="que-es-un-algoritmo">Qué es un algoritmo</h2>
+<p>Un <strong>algoritmo</strong> es una secuencia finita de pasos ordenados que, dada una entrada válida, produce una salida correcta en tiempo finito. Esa definición trae cuatro exigencias:</p>
+<ol>
+<li><strong>Finitud:</strong> tarde o temprano termina.</li>
+<li><strong>Precisión:</strong> cada paso es inequívoco.</li>
+<li><strong>Entrada y salida:</strong> se sabe qué recibe y qué debe devolver.</li>
+<li><strong>Generalidad:</strong> resuelve una clase de problemas, no solo un caso particular.</li>
+</ol>
+<p>Una receta de cocina se parece a un algoritmo, pero no siempre cumple las cuatro. «Sazona hasta que sepa bien» no es inequívoco. «Busca el nombre en una lista» sí se puede precisar paso a paso.</p>
+<h2 id="pseudocodigo">Pseudocódigo</h2>
+<p>El <strong>pseudocódigo</strong> es una forma de escribir un algoritmo con la lógica clara y sin preocuparse por puntos y comas ni por el nombre exacto de las funciones de un lenguaje. No hay un estándar obligatorio; en esta ficha usamos una convención:</p>
+<pre><code>ALGORITMO nombre(entradas)
+  instrucción
+  SI condición ENTONCES
+    instrucción
+  FIN SI
+  MIENTRAS condición HACER
+    instrucción
+  FIN MIENTRAS
+  DEVOLVER valor
+FIN ALGORITMO</code></pre>
+<p>La flecha <code>←</code> significa «guarda este valor en la variable». <code>←</code> no es código Python; es solo notación para razonar.</p>
+<h2 id="las-tres-estructuras-basicas">Las tres estructuras básicas</h2>
+<p>Cualquier algoritmo se puede construir combinando tres formas de control:</p>
+<ul>
+<li><strong>Secuencia:</strong> hacer una cosa y luego la siguiente.</li>
+<li><strong>Decisión:</strong> si se cumple una condición, hacer una cosa; si no, hacer otra.</li>
+<li><strong>Iteración:</strong> repetir un bloque mientras se cumpla una condición, o para cada elemento de una colección.</li>
+</ul>
+<p>Ejemplo de secuencia:</p>
+<pre><code>grados_c ← leer(&quot;Temperatura en Celsius&quot;)
+grados_f ← grados_c * 9 / 5 + 32
+escribir(&quot;Resultado:&quot;, grados_f)</code></pre>
+<p>Ejemplo de decisión:</p>
+<pre><code>SI edad &gt;= 18 ENTONCES
+  escribir(&quot;Mayor de edad&quot;)
+SINO
+  escribir(&quot;Menor de edad&quot;)
+FIN SI</code></pre>
+<p>Ejemplo de iteración:</p>
+<pre><code>total ← 0
+PARA cada número en [1, 2, 3, 4] HACER
+  total ← total + número
+FIN PARA
+escribir(total)   // 10</code></pre>
+<h2 id="un-algoritmo-completo-el-maximo-de-una-lista">Un algoritmo completo: el máximo de una lista</h2>
+<p>Problema: dada una lista no vacía de números, devolver el mayor. Antes de escribir pasos, define el contrato: recibe una lista de números, devuelve un número que pertenece a la lista y es mayor o igual que todos los demás.</p>
+<pre><code>ALGORITMO maximo(lista)
+  SI lista está vacía ENTONCES
+    error &quot;La lista no puede estar vacía&quot;
+  FIN SI
+
+  mayor ← lista[0]
+  PARA cada x en el resto de la lista HACER
+    SI x &gt; mayor ENTONCES
+      mayor ← x
+    FIN SI
+  FIN PARA
+
+  DEVOLVER mayor
+FIN ALGORITMO</code></pre>
+<p>¿Por qué inicializar <code>mayor</code> con el primer elemento y no con 0? Porque si todos los números fueran negativos, 0 nunca sería reemplazado y el resultado sería incorrecto. Ese es un caso límite que se descubre pensando antes de programar.</p>
+<h2 id="trazar-a-mano">Trazar a mano</h2>
+<p>Trazar es seguir el algoritmo con datos concretos y anotar cómo cambian las variables. Con la lista <code>[4, 9, 2]</code>:</p>
+<div class="tabla-env"><table><thead><tr><th>Paso</th><th>x</th><th>mayor antes</th><th>¿x &gt; mayor?</th><th>mayor después</th></tr></thead><tbody><tr><td>Inicio</td><td>—</td><td>—</td><td>—</td><td>4</td></tr><tr><td>1</td><td>9</td><td>4</td><td>sí</td><td>9</td></tr><tr><td>2</td><td>2</td><td>9</td><td>no</td><td>9</td></tr></tbody></table></div>
+<p>Resultado: 9. Prueba también con <code>[7]</code>, <code>[-5, -2, -9]</code> y <code>[3, 3, 3]</code>. Si el algoritmo falla en alguno, el error está en el diseño, no en la computadora.</p>
+<h2 id="costo-contar-operaciones-sin-formulas-todavia">Costo: contar operaciones sin fórmulas todavía</h2>
+<p>Si la lista tiene <code>n</code> elementos, el algoritmo anterior hace aproximadamente <code>n - 1</code> comparaciones. El trabajo crece de forma <strong>lineal</strong> con el tamaño de la entrada: si duplicas la lista, haces el doble de comparaciones.</p>
+<p>Ahora mira este algoritmo para saber si hay duplicados:</p>
+<pre><code>ALGORITMO hay_duplicados(lista)
+  PARA i desde 0 hasta longitud(lista) - 1 HACER
+    PARA j desde i + 1 hasta longitud(lista) - 1 HACER
+      SI lista[i] == lista[j] ENTONCES
+        DEVOLVER verdadero
+      FIN SI
+    FIN PARA
+  FIN PARA
+  DEVOLVER falso
+FIN ALGORITMO</code></pre>
+<p>Compara cada par de elementos. Con <code>n</code> elementos, el número de comparaciones en el peor caso es proporcional a <code>n²</code>: si <code>n = 10</code> son unas 45; si <code>n = 1000</code> son unas 499 500. Eso es crecimiento <strong>cuadrático</strong>. Se puede resolver mejor, pero eso requiere estructuras que verás en el Nivel 2; por ahora basta con notar que dos algoritmos correctos pueden costar muy distinto.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Inicializar con un valor arbitrario.</strong> Si buscas el máximo de números que pueden ser negativos, empezar en 0 es un error.</li>
+<li><strong>Olvidar casos límite:</strong> lista vacía, un solo elemento, elementos repetidos, todos negativos, cero.</li>
+<li><strong>Confundir <code>&gt;</code> con <code>&gt;=</code>.</strong> A veces da igual y a veces no; pregúntate si quieres conservar la primera o la última aparición.</li>
+<li><strong>Ciclos que no terminan.</strong> Si dentro de un <code>MIENTRAS</code> no cambia nada que afecte la condición, el ciclo puede ser infinito.</li>
+<li><strong>Pasos ambiguos.</strong> «Ordena la lista» sin decir cómo no sirve si el objetivo es entender el algoritmo; usa una operación ya definida o escribe los pasos.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Escribe el pseudocódigo de un algoritmo que reciba una lista de números y devuelva su promedio, con un error explícito si la lista está vacía. Pista: primero suma y cuenta.</li>
+<li>Traza a mano <code>maximo([-3, -7, -1])</code>. ¿Qué valor toma <code>mayor</code> en cada paso? Resultado final esperado: <code>-1</code>.</li>
+<li>Escribe un algoritmo que cuente cuántos números pares hay en una lista. Cuenta sus operaciones para una lista de 10 elementos. Solución esperada: recorre la lista una vez y hace una comprobación por elemento.</li>
+<li>Encuentra un caso con el que falle este algoritmo para calcular el promedio: <code>promedio ← suma / cantidad</code>, donde <code>cantidad</code> empieza en 0 y se cuenta después de dividir. Explica el error.</li>
+</ol>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un algoritmo puede ser correcto y aun así ser demasiado lento para usarse?</li>
+<li>¿Qué diferencia hay entre un algoritmo y un programa?</li>
+<li>¿Cómo comprobarías que un algoritmo funciona para <em>todos</em> los casos y no solo para los que probaste?</li>
+</ul>
+<p>Continúa con <a href="primer-programa-python.html" class="enlace">Tu primer programa en Python</a> para convertir estas ideas en código ejecutable.</p>
+<p>¿Quieres practicar este tema? En <a href="https://datherx.github.io/codice/" class="enlace" rel="noopener noreferrer">DatherX Códice</a> puedes resolver los ejercicios 3 y 4 de Algoritmos y pseudocódigo (Informática, Nivel 1).</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>El pseudocódigo no tiene una sintaxis única; aquí se usa una convención legible con palabras en español.</li><li>El costo se presenta de forma intuitiva contando operaciones. La notación Big-O y su análisis formal llegan en el Nivel 2.</li><li>Un algoritmo correcto para un ejemplo no es automáticamente correcto para todos los casos; esta ficha enseña a buscar contraejemplos, no a demostrar teoremas.</li><li>Los problemas de esta ficha son pequeños; no es un curso de diseño de algoritmos avanzados.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Operaciones aritméticas básicas con números enteros y decimales</li><li>No hace falta saber programar</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li aria-current="step"><strong>Algoritmos y pseudocódigo: resolver el problema antes de programar</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un algoritmo es una secuencia finita y ordenada de pasos que resuelve una clase de problemas</li><li>Secuencia, decisión e iteración son las tres estructuras básicas para describir pasos</li><li>El pseudocódigo prioriza la lógica sobre la sintaxis de un lenguaje</li><li>Probar con ejemplos, trazar a mano y buscar casos límite atrapa errores antes de programar</li><li>Contar operaciones permite comparar soluciones sin todavía usar notación formal</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Algorithmic Foundations — <a class="enlace" href="https://csed.acm.org/algorithms-and-complexity/" rel="noopener noreferrer">https://csed.acm.org/algorithms-and-complexity/</a></li><li>Miller y Ranum — Problem Solving with Algorithms and Data Structures using Python (Runestone Academy) — <a class="enlace" href="https://runestone.academy/ns/books/published/pythonds/index.html" rel="noopener noreferrer">https://runestone.academy/ns/books/published/pythonds/index.html</a></li><li>MDN Web Docs — «Algorithm» (Glosario) — <a class="enlace" href="https://developer.mozilla.org/es/docs/Glossary/Algorithm" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Glossary/Algorithm</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="modelos-formales-de-computo.html">Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="algoritmos-y-pseudocodigo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

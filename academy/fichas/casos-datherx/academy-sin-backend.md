@@ -54,7 +54,7 @@ En lugar de construir una plataforma grande, se eligió una cadena sencilla:
 |---|---|---|
 | Contenido | Markdown con metadatos en `academy/fichas/` | Editar HTML a mano y perder la fuente |
 | Generación | `tools/genera-academy.py`, solo librería estándar de Python | Dependencias, servidores y bases de datos |
-| Presentación | HTML y CSS estáticos en `web/academy/` | Depender de JavaScript para leer |
+| Presentación | HTML y CSS estáticos en `web/academia/` | Depender de JavaScript para leer |
 | Mejora | JavaScript opcional para filtros, copiar y cuaderno local | Funciones que se rompen sin conexión |
 | Publicación | GitHub Pages sobre archivos ya generados | Un backend que haya que operar |
 
@@ -76,7 +76,7 @@ Ese modo no escribe nada: compara lo que debería generarse con lo que está gua
 - Que los commits citados en los casos existan de verdad en el historial.
 - Que las conexiones entre fichas apunten a slugs existentes.
 - Que no haya rutas personales, tokens ni contraseñas.
-- Que no queden páginas HTML huérfanas en `web/academy/`.
+- Que no queden páginas HTML huérfanas en `web/academia/`.
 
 La primera publicación llevó seis fichas. Esta es la séptima. El flujo de GitHub Actions `academy-check` repite la validación cuando cambian las fichas, el generador o el HTML de Academia, con el historial completo del repositorio para poder comprobar los commits citados.
 

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — sesión segura en la terminal — DatherX Academia</title>
+<meta name="description" content="Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/practica-terminal-segura.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/practica-terminal-segura.html">
+<meta property="og:title" content="Práctica — sesión segura en la terminal — DatherX Academia">
+<meta property="og:description" content="Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — sesión segura en la terminal — DatherX Academia">
+<meta name="twitter:description" content="Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Archivos, permisos, redirección, tuberías y limpieza en carpeta temporal</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — sesión segura en la terminal</h1>
+    <p class="entrada">Sesión guiada en una carpeta temporal para crear, copiar, mover y borrar archivos, comprobar permisos, separar errores de salida y encadenar comandos con tuberías sin tocar archivos personales.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Archivos, permisos, redirección, tuberías y limpieza en carpeta temporal</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-terminal-segura.md" rel="noopener noreferrer">academy/fichas/practicas/practica-terminal-segura.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-terminal-segura.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-practicar">Qué vas a practicar</a></li><li><a href="#materiales-y-nivel-de-riesgo">Materiales y nivel de riesgo</a></li><li><a href="#preparar-la-carpeta-aislada">Preparar la carpeta aislada</a></li><li><a href="#parte-1-crear-copiar-y-mover">Parte 1: crear, copiar y mover</a></li><li><a href="#parte-2-separar-salida-y-errores">Parte 2: separar salida y errores</a></li><li><a href="#parte-3-tuberias">Parte 3: tuberías</a></li><li><a href="#parte-4-permisos-y-script">Parte 4: permisos y script</a></li><li><a href="#parte-5-limpieza-verificada">Parte 5: limpieza verificada</a></li><li><a href="#evidencia-y-autoevaluacion">Evidencia y autoevaluación</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-vas-a-practicar">Qué vas a practicar</h2>
+<p>Vas a recorrer una sesión corta de terminal dentro de una carpeta temporal propia: crear un árbol de notas, copiar y mover archivos, provocar un error controlado, encadenar tuberías, probar permisos de un script y limpiar de forma verificada. El objetivo es que cada comando tenga una razón y que nunca borres algo sin comprobar antes la ruta.</p>
+<p>Esta práctica aplica <a href="terminal-y-archivos.html" class="enlace">Terminal y archivos</a> y se apoya en el aislamiento de <a href="laboratorio-aislado-verificacion.html" class="enlace">Laboratorio aislado</a>.</p>
+<h2 id="materiales-y-nivel-de-riesgo">Materiales y nivel de riesgo</h2>
+<ul>
+<li>Una VM, un contenedor o una terminal Linux desechable. También sirve una carpeta temporal en tu equipo, pero la VM es más segura para experimentar.</li>
+<li>Un editor de texto no es obligatorio: todo se puede escribir con <code>printf</code>.</li>
+<li><strong>Nivel de riesgo: bajo</strong>, siempre que trabajes en <code>/tmp/practica-terminal-&lt;tu-id&gt;</code> y no uses <code>sudo</code>.</li>
+<li>No uses archivos personales, fotos, documentos ni configuraciones del sistema. No ejecutes los comandos en <code>~</code> ni en <code>/</code>.</li>
+</ul>
+<h2 id="preparar-la-carpeta-aislada">Preparar la carpeta aislada</h2>
+<p>Abre una terminal y escribe:</p>
+<pre><code class="language-sh">taller=&quot;/tmp/practica-terminal-$(id -u)&quot;
+printf &#x27;Carpeta de práctica: %s\n&#x27; &quot;$taller&quot;
+mkdir -p &quot;$taller&quot;
+cd &quot;$taller&quot;
+pwd</code></pre>
+<p><code>pwd</code> debe mostrar una ruta que empiece con <code>/tmp/practica-terminal-</code>. Si no es así, detente y revisa antes de seguir. Comprueba que la variable no está vacía:</p>
+<pre><code class="language-sh">[ -n &quot;$taller&quot; ] &amp;&amp; echo &quot;Variable OK&quot;</code></pre>
+<h2 id="parte-1-crear-copiar-y-mover">Parte 1: crear, copiar y mover</h2>
+<ol>
+<li>Crea la estructura de notas y escribe un archivo de dos líneas:</li>
+</ol>
+<pre><code class="language-sh">mkdir -p notas/borradores proyectos
+printf &#x27;linea uno\nlinea dos\n&#x27; &gt; notas/nota.txt
+wc -l notas/nota.txt</code></pre>
+<p>El resultado debe ser <code>2 notas/nota.txt</code>.</p>
+<ol>
+<li>Copia el archivo a <code>borradores</code> y luego muévelo a <code>notas</code>:</li>
+</ol>
+<pre><code class="language-sh">cp notas/nota.txt notas/borradores/copia.txt
+mv notas/borradores/copia.txt notas/copia.txt
+ls -l notas</code></pre>
+<p>Deben aparecer <code>nota.txt</code>, <code>copia.txt</code> y la carpeta <code>borradores</code>. El archivo ya no está en <code>borradores</code>: lo moviste. Comprueba con <code>ls notas/borradores</code> que está vacía.</p>
+<ol>
+<li>Muestra el contenido con <code>cat notas/nota.txt</code> y comprueba que ambas líneas siguen ahí.</li>
+</ol>
+<h2 id="parte-2-separar-salida-y-errores">Parte 2: separar salida y errores</h2>
+<ol>
+<li>Provoca un error controlado intentando listar un archivo que no existe:</li>
+</ol>
+<pre><code class="language-sh">ls notas/no-existe.txt &gt; salida.txt 2&gt; errores.txt
+echo &quot;código de salida: $?&quot;</code></pre>
+<ol>
+<li>Comprueba dónde quedó cada cosa:</li>
+</ol>
+<pre><code class="language-sh">wc -c salida.txt
+wc -l errores.txt
+cat errores.txt</code></pre>
+<p>Resultado esperado: <code>salida.txt</code> pesa 0 bytes y <code>errores.txt</code> tiene 1 línea con el aviso de que el archivo no existe. El código de salida es distinto de 0 (normalmente 2). Eso demuestra que el error no se mezcló con la salida normal.</p>
+<ol>
+<li>Prueba una redirección de entrada y una de agregar:</li>
+</ol>
+<pre><code class="language-sh">printf &#x27;linea tres\n&#x27; &gt;&gt; notas/nota.txt
+wc -l notas/nota.txt
+wc -l &lt; notas/nota.txt</code></pre>
+<p>Ambos deben mostrar 3. <code>&gt;&gt;</code> agregó sin borrar lo anterior; <code>&lt;</code> mandó el archivo como entrada estándar de <code>wc</code>. Piensa qué habría pasado si usaras <code>&gt;</code> en lugar de <code>&gt;&gt;</code>.</p>
+<h2 id="parte-3-tuberias">Parte 3: tuberías</h2>
+<p>Crea una lista de frutas y responde las preguntas con tuberías de una línea:</p>
+<pre><code class="language-sh">printf &#x27;banana\nmanzana\npera\nmanzana\n&#x27; &gt; frutas.txt</code></pre>
+<ol>
+<li>Muestra las dos primeras frutas ordenadas alfabéticamente:</li>
+</ol>
+<pre><code class="language-sh">   sort frutas.txt | head -n 2</code></pre>
+<p>Debe mostrar <code>banana</code> y <code>manzana</code>.</p>
+<ol>
+<li>Cuenta cuántas frutas distintas hay:</li>
+</ol>
+<pre><code class="language-sh">   sort frutas.txt | uniq | wc -l</code></pre>
+<p>Resultado esperado: 3.</p>
+<ol>
+<li>Encuentra la fruta que más aparece y cuántas veces:</li>
+</ol>
+<pre><code class="language-sh">   sort frutas.txt | uniq -c | sort -nr | head -n 1</code></pre>
+<p>Debe mostrar <code>2 manzana</code>.</p>
+<ol>
+<li>Cuenta cuántas líneas empiezan con <code>m</code>:</li>
+</ol>
+<pre><code class="language-sh">   grep &#x27;^m&#x27; frutas.txt | wc -l</code></pre>
+<p>Resultado esperado: 2.</p>
+<p>Anota qué hace cada comando de la tubería. Si quitas un tramo, ¿el resultado cambia?</p>
+<h2 id="parte-4-permisos-y-script">Parte 4: permisos y script</h2>
+<ol>
+<li>Crea un script pequeño y dale permisos solo para el dueño:</li>
+</ol>
+<pre><code class="language-sh">printf &#x27;#!/bin/sh\necho &quot;Hola desde el script&quot;\n&#x27; &gt; saludo.sh
+chmod 700 saludo.sh
+ls -l saludo.sh
+./saludo.sh &gt; hola.txt
+cat hola.txt</code></pre>
+<p><code>ls -l</code> debe mostrar permisos que empiezan con <code>-rwx------</code>. El script imprime <code>Hola desde el script</code> y esa salida se guarda en <code>hola.txt</code>.</p>
+<ol>
+<li>Quita permisos de ejecución y comprueba que falla:</li>
+</ol>
+<pre><code class="language-sh">chmod 644 saludo.sh
+ls -l saludo.sh
+./saludo.sh 2&gt; permiso.txt
+echo &quot;código: $?&quot;
+cat permiso.txt</code></pre>
+<p>Los permisos ahora son <code>-rw-r--r--</code>; el código de salida es distinto de 0 (normalmente 126) y <code>permiso.txt</code> contiene un aviso de permiso denegado. Explica por qué antes funcionaba y ahora no.</p>
+<ol>
+<li>Restaura el permiso de ejecución y confirma que vuelve a funcionar:</li>
+</ol>
+<pre><code class="language-sh">chmod 700 saludo.sh
+./saludo.sh</code></pre>
+<h2 id="parte-5-limpieza-verificada">Parte 5: limpieza verificada</h2>
+<p>Antes de borrar, comprueba dónde estás y qué carpeta vas a eliminar:</p>
+<pre><code class="language-sh">cd /tmp
+printf &#x27;Se borrará: %s\n&#x27; &quot;$taller&quot;</code></pre>
+<p>La ruta impresa debe empezar con <code>/tmp/practica-terminal-</code>. Si está vacía o es otra, <strong>no borres nada</strong>. Si es correcta, usa esta comprobación:</p>
+<pre><code class="language-sh">case &quot;$taller&quot; in
+  /tmp/practica-terminal-[0-9]*) rm -r -- &quot;$taller&quot; ;;
+  *) echo &quot;Ruta inesperada; no se borra nada.&quot; ;;
+esac
+[ -d &quot;$taller&quot; ] &amp;&amp; echo &quot;Aún existe&quot; || echo &quot;Limpieza OK&quot;</code></pre>
+<p>Debe aparecer <code>Limpieza OK</code>. El patrón <code>case</code> evita borrar si la variable se vació o apunta a otro sitio. En una terminal real no hay papelera: la verificación es parte de la práctica.</p>
+<h2 id="evidencia-y-autoevaluacion">Evidencia y autoevaluación</h2>
+<p>Guarda una salida o captura de cada parte y completa una tabla como esta:</p>
+<div class="tabla-env"><table><thead><tr><th>Parte</th><th>Evidencia</th><th>¿Coincidió con lo esperado?</th></tr></thead><tbody><tr><td>1. Archivos</td><td>salida de <code>ls -l notas</code></td><td></td></tr><tr><td>2. Flujos</td><td><code>wc -c salida.txt</code>, <code>wc -l errores.txt</code></td><td></td></tr><tr><td>3. Tuberías</td><td>4 salidas de las tuberías</td><td></td></tr><tr><td>4. Permisos</td><td><code>ls -l saludo.sh</code>, <code>hola.txt</code>, <code>permiso.txt</code></td><td></td></tr><tr><td>5. Limpieza</td><td>salida de la comprobación final</td><td></td></tr></tbody></table></div>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td>Creaste y moviste archivos sin salir de la carpeta temporal</td><td>20</td></tr><tr><td>Separaste salida y errores y explicaste por qué</td><td>20</td></tr><tr><td>Cuatro tuberías correctas con explicación breve</td><td>25</td></tr><tr><td>Permisos <code>700</code> y <code>644</code> comprobados y explicados</td><td>20</td></tr><tr><td>Limpieza verificada y evidencia completa</td><td>15</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>Aprueba con 70 o más y con la limpieza confirmada. Puedes registrar tus observaciones en <a href="practicas.html" class="enlace">Prácticas</a>.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Trabajar en <code>~</code> o en <code>/</code>.</strong> Usa solo la carpeta temporal; si <code>pwd</code> no empieza con <code>/tmp/practica-terminal-</code>, detente.</li>
+<li><strong>Borrar antes de comprobar.</strong> Revisa <code>pwd</code>, la variable y el patrón antes de <code>rm -r</code>.</li>
+<li><strong>Olvidar las comillas en <code>&quot;$taller&quot;</code>.</strong> Si la ruta tuviera espacios o la variable estuviera vacía, el comando cambiaría de significado.</li>
+<li><strong>Pensar que <code>2&gt;</code> guarda también la salida normal.</strong> <code>2&gt;</code> redirige solo errores; la salida normal sigue en la terminal si no la rediriges.</li>
+<li><strong>Confundir <code>&gt;</code> con <code>&gt;&gt;</code>.</strong> <code>&gt;</code> sobrescribe; <code>&gt;&gt;</code> agrega.</li>
+<li><strong>Usar <code>chmod 777</code> para «arreglar» permisos.</strong> Es innecesariamente inseguro; aquí usamos <code>700</code> y <code>644</code>.</li>
+<li><strong>Creer que borrar con <code>rm</code> es reversible.</strong> No hay papelera ni <code>deshacer</code> en la terminal.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué otro comando usarías para ver las últimas líneas de <code>notas/nota.txt</code>?</li>
+<li>¿Por qué <code>wc -l &lt; archivo</code> no muestra el nombre del archivo y <code>wc -l archivo</code> sí?</li>
+<li>¿Qué diferencia hay entre <code>chmod 600</code>, <code>644</code> y <code>700</code> para un archivo que solo tú debes leer?</li>
+<li>¿Cómo comprobarías que una tubería no está ocultando un error del primer comando?</li>
+</ul>
+<p>Cuando termines, puedes avanzar a <a href="control-de-versiones.html" class="enlace">Control de versiones</a> o aplicar lo aprendido en el <a href="proyecto-nivel-1.html" class="enlace">Proyecto de Nivel 1</a>.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Práctica de bajo riesgo: se hace en una carpeta temporal nueva y no usa sudo, datos personales ni archivos del sistema.</li><li>No cubre administración de usuarios, paquetes, servicios, cortafuegos ni endurecimiento de seguridad.</li><li>Los códigos de salida y mensajes exactos pueden variar ligeramente entre distribuciones y versiones de coreutils.</li><li>No sustituye una sesión de laboratorio supervisada ni enseña a recuperar archivos borrados (en la terminal no hay papelera).</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Terminal y archivos</li><li>Tener acceso a una terminal Linux en una VM, contenedor o sesión en vivo desechable</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li aria-current="step"><strong>Práctica — sesión segura en la terminal</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una carpeta temporal aislada evita dañar archivos reales durante el aprendizaje</li><li>Las rutas se verifican antes de copiar, mover o borrar</li><li>Los permisos se leen en grupos de dueño, grupo y otros</li><li>La salida estándar y el error estándar son flujos distintos</li><li>Las tuberías combinan comandos pequeños para resolver una tarea</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT — The Missing Semester of Your CS Education 2020: «Course overview + the shell» — <a class="enlace" href="https://missing.csail.mit.edu/2020/course-shell/" rel="noopener noreferrer">https://missing.csail.mit.edu/2020/course-shell/</a></li><li>MIT — The Missing Semester of Your CS Education 2020: «Command-line environment» — <a class="enlace" href="https://missing.csail.mit.edu/2020/command-line/" rel="noopener noreferrer">https://missing.csail.mit.edu/2020/command-line/</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Command Line Basics» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/cmdln_basics.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/cmdln_basics.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «I/O Redirection» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/ioredirect.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/ioredirect.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Pipes» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/pipe.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/pipe.html</a></li><li>Matthews, Newhall y Webb — Dive into Systems, «Viewing and Changing File Permissions» — <a class="enlace" href="https://diveintosystems.org/book/Appendix2/chmod.html" rel="noopener noreferrer">https://diveintosystems.org/book/Appendix2/chmod.html</a></li><li>GNU Project — GNU Coreutils Manual: «wc: Print newline, word, and byte counts» — <a class="enlace" href="https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html" rel="noopener noreferrer">https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="laboratorio-aislado-verificacion.html">Práctica aislada: probar una hipótesis sin tocar tu sistema real</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-automatizacion-shell.html">Práctica — automatizar tareas y procesar texto con shell</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-terminal-segura">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

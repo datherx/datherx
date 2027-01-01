@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Programación paralela y distribuida: tareas, mensajes y fallos — DatherX Academia</title>
+<meta name="description" content="Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/programacion-paralela.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/programacion-paralela.html">
+<meta property="og:title" content="Programación paralela y distribuida: tareas, mensajes y fallos — DatherX Academia">
+<meta property="og:description" content="Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Programación paralela y distribuida: tareas, mensajes y fallos — DatherX Academia">
+<meta name="twitter:description" content="Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Dependencias, DAG de tareas, modelos de paralelismo, consistencia y tolerancia a fallos</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Programación paralela y distribuida: tareas, mensajes y fallos</h1>
+    <p class="entrada">Cómo se descompone un programa para ejecutar varias partes a la vez, qué modelos existen (memoria compartida, paso de mensajes, futuros y actores), por qué la consistencia y la tolerancia a fallos no aparecen solas y cómo se mide el rendimiento.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Dependencias, DAG de tareas, modelos de paralelismo, consistencia y tolerancia a fallos</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 8 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/programacion-paralela.md" rel="noopener noreferrer">academy/fichas/disciplinas/programacion-paralela.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/programacion-paralela.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#por-que-cuesta-paralelizar">Por qué cuesta paralelizar</a></li><li><a href="#modelos-de-comunicacion">Modelos de comunicación</a></li><li><a href="#consistencia-y-coordinacion">Consistencia y coordinación</a></li><li><a href="#por-que-la-tolerancia-a-fallos-no-surge-sola">Por qué la tolerancia a fallos no surge sola</a></li><li><a href="#como-se-mide-el-rendimiento">Cómo se mide el rendimiento</a></li><li><a href="#heterogeneidad-memoria-y-coordinacion-fina">Heterogeneidad, memoria y coordinación fina</a></li><li><a href="#conexion-con-otras-fichas">Conexión con otras fichas</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="por-que-cuesta-paralelizar">Por qué cuesta paralelizar</h2>
+<p>Tener varios núcleos no hace que un programa vaya automáticamente más rápido. Hay que <strong>encontrar trabajo independiente</strong> y ejecutarlo a la vez sin violar las dependencias. Si una tarea necesita el resultado de otra, debe esperar. El <strong>grafo dirigido acíclico (DAG) de tareas</strong> representa eso: cada nodo es una tarea y cada flecha indica «debe terminar antes de». El camino más largo del DAG marca el tiempo mínimo posible aunque tengas infinitos procesadores.</p>
+<p>Por ejemplo, para preparar un informe se pueden leer tres archivos en paralelo, pero el resumen solo se puede escribir cuando los tres terminaron. Paralelismo de <strong>datos</strong> reparte la misma operación sobre muchos elementos (procesar mil imágenes); paralelismo de <strong>tareas</strong> reparte operaciones distintas (leer, comprimir, enviar). Los dos se combinan.</p>
+<h2 id="modelos-de-comunicacion">Modelos de comunicación</h2>
+<p>En <strong>memoria compartida</strong>, varios hilos o procesos leen y escriben el mismo espacio de direcciones. Es cómodo, pero exige sincronización: candados, variables atómicas, barreras. Los hilos de Python comparten memoria, aunque el intérprete (GIL) limita la ejecución paralela de código Python puro; los procesos evitan esa limitación a cambio de comunicar datos por colas o tuberías.</p>
+<p>En <strong>paso de mensajes</strong>, cada proceso tiene su propia memoria y se comunica enviando mensajes: sockets, colas, RPC, MPI. Es el modelo natural en clústeres y sistemas distribuidos. Obliga a serializar datos, pensar en latencias, pérdidas y reintentos, pero evita muchas condiciones de carrera porque nadie escribe en la memoria del otro sin permiso.</p>
+<div class="tabla-env"><table><thead><tr><th>Modelo</th><th>Comunicación</th><th>Ventaja</th><th>Reto</th></tr></thead><tbody><tr><td>Memoria compartida (hilos)</td><td>Variables compartidas</td><td>Rápido y sencillo localmente</td><td>Candados y condiciones de carrera</td></tr><tr><td>Futuros y promesas</td><td>Resultado diferido</td><td>Componer tareas asíncronas</td><td>Comprender orden real de ejecución</td></tr><tr><td>Actores</td><td>Mensajes a buzones</td><td>Aislamiento por actor</td><td>Diseñar protocolos y supervisión</td></tr><tr><td>Paso de mensajes (MPI/RPC)</td><td>Envío explícito</td><td>Escala a clústeres</td><td>Serialización, red y fallos</td></tr></tbody></table></div>
+<h2 id="consistencia-y-coordinacion">Consistencia y coordinación</h2>
+<p>La <strong>consistencia secuencial</strong> es la idea de que el resultado de una ejecución concurrente se ve como si las operaciones se hubieran ejecutado en algún orden, una tras otra. No sale gratis: requiere sincronizar accesos. Sin candados, dos hilos que suman a la vez pueden perder actualizaciones; con granularidad demasiado gruesa, el programa se vuelve casi secuencial.</p>
+<p>Las <strong>barreras</strong> obligan a que todos los hilos lleguen a un punto antes de seguir; el patrón <strong>productor-consumidor</strong> usa colas para desacoplar ritmos; las operaciones <strong>atómicas</strong> evitan carreras en contadores simples; los <strong>futuros</strong> representan un valor que estará disponible después; los <strong>actores</strong> procesan mensajes de uno en uno y se supervisan entre sí. Cada mecanismo tiene un costo, y el diseño consiste en elegir el más simple que garantice lo necesario.</p>
+<h2 id="por-que-la-tolerancia-a-fallos-no-surge-sola">Por qué la tolerancia a fallos no surge sola</h2>
+<p>Un programa secuencial que falla se detiene y ya. Un sistema paralelo o distribuido puede fallar en una parte mientras otras siguen: un nodo se cae, un mensaje se pierde, un disco devuelve un error. Para sobrevivir hacen falta <strong>réplicas</strong>, <strong>checkpoints</strong>, <strong>reintentos con idempotencia</strong>, <strong>detección de fallos</strong> y protocolos de consenso. Nada de eso aparece por usar hilos o sockets: es diseño explícito.</p>
+<p>Tampoco la consistencia entre réplicas es automática. Si un cliente escribe en una réplica y otro lee de otra, puede ver datos viejos. Los sistemas reales eligen entre consistencia fuerte (más coordinación) y consistencia eventual (más disponibilidad), según el problema. <a href="fiabilidad-y-tolerancia-a-fallos.html" class="enlace">Fiabilidad y tolerancia a fallos</a> desarrolla el tema.</p>
+<h2 id="como-se-mide-el-rendimiento">Cómo se mide el rendimiento</h2>
+<p>El <strong>speedup</strong> es el tiempo secuencial dividido por el tiempo paralelo; la <strong>eficiencia</strong> divide el speedup entre el número de procesadores. La <strong>ley de Amdahl</strong> recuerda que si una fracción del trabajo es inevitablemente secuencial, el speedup máximo está acotado por ella. La <strong>ley de Gustafson</strong> matiza: en problemas grandes, el trabajo paralelo crece con el tamaño y el límite se relaja.</p>
+<p>Además del speedup importan la latencia, el uso de memoria, el consumo energético y el costo de comunicación. Un programa que escala bien en 4 núcleos puede empeorar en 32 por contención o por datos que no caben en caché. Medir antes y después, con cargas realistas, es parte del oficio.</p>
+<h2 id="heterogeneidad-memoria-y-coordinacion-fina">Heterogeneidad, memoria y coordinación fina</h2>
+<p>En un sistema real los participantes no son idénticos: núcleos de distinta velocidad, aceleradores, nodos con más o menos memoria, redes con latencias variadas. La <strong>heterogeneidad</strong> obliga a repartir el trabajo según capacidad y a prever que la tarea más lenta determine el tiempo total (<strong>straggler</strong>). Estrategias: dividir en más tareas pequeñas, robar trabajo (<em>work stealing</em>), replicar tareas lentas o usar colas dinámicas en lugar de asignación fija.</p>
+<p>La <strong>coherencia de memoria</strong> es más débil de lo que suele suponerse. En un programa con varios hilos, cada CPU puede reordenar o almacenar en búfer sus escrituras; sin barreras o invalidaciones, un hilo puede ver valores viejos aunque otro ya los escribió. Los modelos de memoria (secuencial consistente, TSO, relajado) definen qué reordenamientos se permiten; las operaciones atómicas con orden (<code>acquire</code>/<code>release</code>, <code>seq_cst</code>) establecen las garantías mínimas. En sistemas distribuidos de <strong>almacenes de datos</strong> (bases replicadas, cachés, almacenes clave-valor) la coherencia de caché y la consistencia de réplicas se vuelven un problema de protocolo: quién puede leer, qué versión ve cada cliente y cómo se resuelven escrituras concurrentes.</p>
+<h3 id="coordinacion-sondeo-reintentos-y-flujos-reactivos">Coordinación: sondeo, reintentos y flujos reactivos</h3>
+<ul>
+<li>**Sondeo (<em>polling</em>) frente a notificación:** preguntar cada cierto tiempo si hay trabajo es simple pero gasta CPU y añade latencia; las colas con bloqueo o notificación despiertan al consumidor cuando hay datos. En redes y sistemas distribuidos se combina: sondeos con espera creciente.</li>
+<li><strong>Reintentos con retroceso exponencial y jitter:</strong> si una operación falla por congestión o fallo transitorio, reintentar de inmediato empeora el problema. Se espera un tiempo que crece exponencialmente (1 s, 2 s, 4 s…) con un componente aleatorio para que muchos clientes no reintenten a la vez. Los reintentos deben ser <strong>idempotentes</strong> o acompañarse de claves de deduplicación; si no, una transferencia bancaria puede ejecutarse dos veces. Hay que fijar un máximo de intentos y distinguir errores transitorios de permanentes.</li>
+<li><strong>Circuit breaker y timeouts:</strong> si un servicio dependiente no responde, cortar las llamadas durante un tiempo evita agotar hilos y propagar la caída. Todo llamado de red necesita timeout; esperar indefinidamente es un interbloqueo disfrazado.</li>
+<li><strong>Construcciones reactivas:</strong> futuros, promesas, <code>async</code>/<code>await</code>, flujos observables y actores permiten expresar dependencias sin bloquear hilos. Un flujo reactivo con contrapresión (<em>backpressure</em>) regula la velocidad del productor según el consumidor; sin ella, un productor rápido desborda la memoria del consumidor lento. Los actores y las colas de mensajes acotan la concurrencia por diseño.</li>
+</ul>
+<h3 id="map-reduce-rpc-y-aceleradores">Map/reduce, RPC y aceleradores</h3>
+<ul>
+<li><strong>Map/reduce:</strong> el modelo divide el problema en dos fases. <em>Map</em> procesa cada elemento y emite pares clave-valor; <em>Reduce</em> agrupa por clave y combina los valores. El sistema se encarga de particionar, ordenar, distribuir y tolerar fallos de tareas. Ejemplos: contar palabras por documento, calcular promedios por categoría, construir índices invertidos. No todo problema encaja: los algoritmos iterativos (aprendizaje automático, grafos) se benefician de otros modelos (BSP, grafos, memoria compartida distribuida). <a href="computacion-distribuida-y-nube.html" class="enlace">Computación distribuida y nube</a> describe su implementación y límites.</li>
+<li>**RPC (<em>Remote Procedure Call</em>):** permite invocar una función en otra máquina como si fuera local. gRPC y JSON-RPC usan HTTP/2 o conexiones propias y serializan con Protocol Buffers o JSON. Detrás de la apariencia local hay latencia, fallos parciales, duplicados y versiones de interfaz: un RPC puede fallar después de ejecutarse en el servidor sin que el cliente reciba la respuesta. Por eso los contratos llevan ID de solicitud, timeouts, reintentos idempotentes y compatibilidad hacia atrás.</li>
+<li><strong>GPU, SIMD y clústeres:</strong> SIMD y las GPU aplican la misma operación a muchos datos en paralelo (procesamiento de imágenes, álgebra lineal, entrenamiento de modelos); un clúster combina nodos completos comunicados por red con MPI, almacenamiento compartido o colas de trabajo. La nube ofrece clústeres y aceleradores bajo demanda, con el costo de transferir datos y de coordinarlos. Elegir el acelerador depende de la regularidad del paralelismo, la memoria disponible y la latencia de comunicación.</li>
+</ul>
+<h3 id="evaluacion-formal-seguridad-y-progreso">Evaluación formal: seguridad y progreso</h3>
+<p>Además del speedup, en sistemas concurrentes se razona sobre dos propiedades:</p>
+<ul>
+<li>**Seguridad (<em>safety</em>):** «nunca ocurre algo malo». Ejemplos: nunca hay dos hilos a la vez en la sección crítica; el saldo nunca queda negativo; nunca se lee una versión parcialmente escrita. Las invariantes y los candados se diseñan para garantizarla.</li>
+<li>**Progreso (<em>liveness</em>):** «tarde o temprano ocurre algo bueno». Ejemplos: toda petición eventualmente recibe respuesta; un hilo que espera el candado finalmente lo obtiene (sin inanición); el sistema no se queda bloqueado. Los interbloqueos violan el progreso; los bloqueos con justicia (<em>fairness</em>) evitan que un hilo espere para siempre.</li>
+</ul>
+<p>Un sistema puede cumplir una y violar la otra: un programa que no entra nunca a la sección crítica es seguro pero no progresa; uno que entra siempre sin candado es progreso pero inseguro. <strong>Lógica temporal</strong> (LTL, CTL) formaliza estas propiedades con operadores como <code>G</code> (siempre), <code>F</code> (algún día) y <code>X</code> (siguiente) para verificar diseños; los system builders desarrollan además un <strong>método de diseño</strong> explícito (requisitos, invariantes, modelo de fallos, elección de mecanismos, verificación y medición) que luego conecta con <a href="fiabilidad-y-tolerancia-a-fallos.html" class="enlace">Fiabilidad y tolerancia a fallos</a>.</p>
+<h2 id="conexion-con-otras-fichas">Conexión con otras fichas</h2>
+<p><a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a> introduce hilos, regiones críticas e interbloqueos. <a href="sistemas-operativos-procesos.html" class="enlace">Sistemas operativos: procesos</a> explica cómo el sistema planifica y aísla la ejecución. La <a href="practica-paralelismo-con-hilos.html" class="enlace">Práctica — paralelismo con hilos</a> muestra condiciones de carrera, candados y productor-consumidor con código ejecutable.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No es un manual de MPI, OpenMP, CUDA ni programación de sistemas distribuidos reales.</li>
+<li>No demuestra teoremas de consenso ni desarrolla modelos formales de consistencia.</li>
+<li>No cubre ajuste de rendimiento a bajo nivel (afinidad, NUMA, vectorización).</li>
+<li>No trata seguridad de sistemas distribuidos ni tolerancia a ataques bizantinos.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué dos tareas que se ejecutan «a la vez» pueden tardar más que secuencialmente?</li>
+<li>¿Qué diferencia hay entre un hilo y un actor en cuanto a quién puede modificar los datos?</li>
+<li>Si el 20 % de un programa es secuencial, ¿qué speedup máximo se obtiene con muchos núcleos?</li>
+<li>¿Por qué duplicar servidores no basta sin replicar también los datos?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-paralelismo-con-hilos.html">Práctica — condiciones de carrera, candados e hilos en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual; no enseña a programar con MPI, CUDA ni OpenMP en profundidad, aunque muestra cómo se piensan RPC, map/reduce y la ejecución en GPU o clúster.</li><li>No cubre modelos formales de consistencia débil ni algoritmos de consenso en detalle.</li><li>Las leyes de Amdahl y Gustafson se explican como intuición, sin desarrollos algebraicos.</li><li>El rendimiento energético se toca en Rendimiento y evaluación de sistemas y Computación sostenible; los sistemas distribuidos a escala industrial se amplían en Computación distribuida y nube.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Concurrencia y paralelismo</li><li>Saber qué es un proceso y un hilo</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li aria-current="step"><strong>Programación paralela y distribuida: tareas, mensajes y fallos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Paralelizar exige identificar dependencias entre tareas y respetarlas</li><li>El DAG de tareas describe qué puede ejecutarse a la vez y qué debe esperar</li><li>Memoria compartida y paso de mensajes resuelven la comunicación con costos distintos</li><li>La consistencia y la tolerancia a fallos son propiedades de diseño, no efectos automáticos</li><li>El rendimiento se evalúa con speedup, eficiencia y leyes de Amdahl y Gustafson</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT OpenCourseWare — «6.172 Performance Engineering of Software Systems» — <a class="enlace" href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/</a></li><li>Carnegie Mellon University — «15-418 Parallel Computer Architecture and Programming» — <a class="enlace" href="https://www.cs.cmu.edu/~418/" rel="noopener noreferrer">https://www.cs.cmu.edu/~418/</a></li><li>Lawrence Livermore National Laboratory — «OpenMP Tutorials» — <a class="enlace" href="https://hpc-tutorials.llnl.gov/openmp/" rel="noopener noreferrer">https://hpc-tutorials.llnl.gov/openmp/</a></li><li>Python Software Foundation — «threading — Thread-based parallelism» — <a class="enlace" href="https://docs.python.org/es/3/library/threading.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/threading.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-paralelismo-con-hilos.html">Práctica — condiciones de carrera, candados e hilos en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-paralelismo-con-hilos.html">Práctica — condiciones de carrera, candados e hilos en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="algebra-lineal-para-computacion.html">Álgebra lineal para computación: vectores, matrices y transformaciones</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="programacion-paralela">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

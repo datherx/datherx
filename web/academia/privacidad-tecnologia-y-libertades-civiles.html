@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales — DatherX Academia</title>
+<meta name="description" content="Por qué la privacidad es una libertad civil y no solo un ajuste de configuración, cómo se anonimizan datos (k-anonimato, privacidad diferencial), qué protege realmente el cifrado de extremo a extremo y qué queda expuesto en los metadatos, y cómo analizar vigilancia, biometría, redes sociales y derechos digitales con criterio técnico y legal.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/privacidad-tecnologia-y-libertades-civiles.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/privacidad-tecnologia-y-libertades-civiles.html">
+<meta property="og:title" content="Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales — DatherX Academia">
+<meta property="og:description" content="Por qué la privacidad es una libertad civil y no solo un ajuste de configuración, cómo se anonimizan datos (k-anonimato, privacidad diferencial), qué protege realmente el cifrado de extremo a extremo y qué queda expuesto en los metadatos, y cómo analizar vigilancia, biometría, redes sociales y derechos digitales con criterio técnico y legal.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales — DatherX Academia">
+<meta name="twitter:description" content="Por qué la privacidad es una libertad civil y no solo un ajuste de configuración, cómo se anonimizan datos (k-anonimato, privacidad diferencial), qué protege realmente el cifrado de extremo a extremo y qué queda expuesto en los metadatos, y cómo analizar vigilancia, biometría, redes sociales y derechos digitales con criterio técnico y legal.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Privacidad contextual, anonimización y privacidad diferencial, cifrado de extremo a extremo, biometría, vigilancia, derechos digitales y bienestar</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</h1>
+    <p class="entrada">Por qué la privacidad es una libertad civil y no solo un ajuste de configuración, cómo se anonimizan datos (k-anonimato, privacidad diferencial), qué protege realmente el cifrado de extremo a extremo y qué queda expuesto en los metadatos, y cómo analizar vigilancia, biometría, redes sociales y derechos digitales con criterio técnico y legal.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Privacidad contextual, anonimización y privacidad diferencial, cifrado de extremo a extremo, biometría, vigilancia, derechos digitales y bienestar</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/privacidad-tecnologia-y-libertades-civiles.md" rel="noopener noreferrer">academy/fichas/disciplinas/privacidad-tecnologia-y-libertades-civiles.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/privacidad-tecnologia-y-libertades-civiles.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#privacidad-no-es-lo-mismo-que-seguridad">Privacidad no es lo mismo que seguridad</a></li><li><a href="#datos-personales-y-su-ciclo-de-vida">Datos personales y su ciclo de vida</a></li><li><a href="#anonimizacion-k-anonimato-y-privacidad-diferencial">Anonimización, k-anonimato y privacidad diferencial</a></li><li><a href="#cifrado-de-extremo-a-extremo-y-metadatos">Cifrado de extremo a extremo y metadatos</a></li><li><a href="#biometria-vigilancia-y-vida-civica">Biometría, vigilancia y vida cívica</a></li><li><a href="#derechos-digitales-y-marcos-legales">Derechos digitales y marcos legales</a></li><li><a href="#bienestar-digital-y-sostenibilidad">Bienestar digital y sostenibilidad</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="privacidad-no-es-lo-mismo-que-seguridad">Privacidad no es lo mismo que seguridad</h2>
+<p>En <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> se distinguió proteger los datos frente a atacantes de proteger a las personas frente al mal uso de sus datos. La <strong>privacidad</strong> es el derecho y la práctica de controlar cómo se recogen, usan, comparten y conservan los datos personales. La <strong>protección de datos</strong> es el conjunto de reglas y garantías legales y técnicas que hacen efectiva esa privacidad. La <strong>seguridad</strong> (cifrado, control de accesos) es una herramienta para lograrla, pero un sistema puede ser técnicamente seguro para el proveedor y aun así recopilar y vender datos sin consentimiento.</p>
+<p>El artículo 12 de la Declaración Universal de Derechos Humanos establece que nadie será objeto de injerencias arbitrarias en su vida privada, familia, domicilio o correspondencia. En el entorno digital, la privacidad protege también la <strong>libertad de pensamiento, expresión y asociación</strong>: sin privacidad en las comunicaciones, la gente puede autocensurarse. Por eso se habla de <strong>libertades civiles</strong>.</p>
+<p><strong>Privacidad contextual</strong> (Helen Nissenbaum): la información fluye de forma aceptable según el contexto y las normas sociales. Dar tu dirección a una tienda para una entrega es razonable; que esa tienda la comparta con anunciantes o la use para perfilar tu salud no lo es. La privacidad no es solo «secreto», sino <strong>flujo adecuado de información</strong>.</p>
+<h2 id="datos-personales-y-su-ciclo-de-vida">Datos personales y su ciclo de vida</h2>
+<p>Un <strong>dato personal</strong> identifica o hace identificable a una persona. Puede ser <strong>directo</strong> (nombre, CURP, correo, teléfono) o <strong>indirecto</strong> (dirección IP, identificador de dispositivo, ubicación, historial de compras). Los <strong>datos sensibles</strong> (salud, origen étnico, religión, orientación sexual, biometría, datos financieros) tienen protección reforzada.</p>
+<p>Como se vio en <a href="datos-y-ciclo-de-vida.html" class="enlace">Datos y ciclo de vida</a>, los datos atraviesan captura, almacenamiento, procesamiento, intercambio, archivo y eliminación. Los principios técnicos y legales que limitan ese ciclo:</p>
+<ul>
+<li><strong>Minimización:</strong> recoger solo lo necesario para una finalidad concreta.</li>
+<li><strong>Limitación de finalidad:</strong> usar los datos solo para aquello para lo que se obtuvieron.</li>
+<li><strong>Limitación de conservación:</strong> borrar cuando la finalidad se cumple o cuando ya no son necesarios.</li>
+<li><strong>Exactitud:</strong> corregir datos erróneos; el derecho de rectificación.</li>
+<li><strong>Seguridad y responsabilidad proactiva:</strong> medidas técnicas y organizativas y capacidad de demostrar cumplimiento.</li>
+</ul>
+<h2 id="anonimizacion-k-anonimato-y-privacidad-diferencial">Anonimización, k-anonimato y privacidad diferencial</h2>
+<p><strong>Anonimizar</strong> es procesar datos para que no permitan identificar a una persona. Quitar el nombre no basta: una tabla con código postal, fecha de nacimiento y sexo suele reidentificar a muchas personas. Investigadores históricos demostraron reidentificaciones cruzando bases de datos públicas; el caso de la exgobernadora de Massachusetts por suscripciones de salud es un ejemplo clásico.</p>
+<ul>
+<li><strong>k-anonimato:</strong> cada combinación de atributos cuasi-identificadores aparece en al menos <code>k</code> registros, de modo que un individuo se confunde con <code>k-1</code> personas. Rompe el enlace directo, pero no protege contra ataques de homogeneidad (todos los de un grupo comparten el mismo valor sensible) ni de diferencia (comparar dos tablas casi iguales).</li>
+<li><strong>Generalización y supresión:</strong> convertir edades exactas en rangos, redondear códigos postales o borrar columnas. Se pierde utilidad a cambio de privacidad.</li>
+<li><strong>Agregación:</strong> publicar solo sumas o promedios con un mínimo de individuos por grupo.</li>
+<li><strong>Privacidad diferencial:</strong> garantiza formalmente que la presencia o ausencia de un individuo cambie la probabilidad de cualquier resultado de una consulta en un factor acotado por <code>e^ε</code>. Se logra añadiendo ruido controlado (mecanismo de Laplace o gaussiano) o mediante respuesta aleatorizada en encuestas. <code>ε</code> pequeño significa más privacidad y menos precisión; se debe llevar un <strong>presupuesto de privacidad</strong> acumulado entre consultas. Es la base de estadísticas oficiales y funciones de sistemas operativos y teclados.</li>
+<li><strong>Datos sintéticos:</strong> generan registros artificiales con propiedades estadísticas similares; útiles para pruebas, pero no garantizan privacidad automáticamente, porque un modelo puede memorizar datos de entrenamiento.</li>
+</ul>
+<p>Regla práctica: define tu <strong>modelo de adversario</strong> (¿quién quiere identificar a quién y con qué información auxiliar?) y evalúa el riesgo de reidentificación con datos reales antes de publicar. No hay anonimato absoluto; hay riesgo gestionado.</p>
+<h2 id="cifrado-de-extremo-a-extremo-y-metadatos">Cifrado de extremo a extremo y metadatos</h2>
+<p>El <strong>cifrado de extremo a extremo (E2EE)</strong> garantiza que solo emisor y receptor puedan leer el contenido. La aplicación intermediaria no tiene las claves y no puede descifrar aunque quiera. Es distinto de <strong>TLS</strong> (HTTPS): TLS cifra el tramo entre cliente y servidor, pero el servidor ve el contenido en claro. En un mensajero con E2EE, ni el servidor de mensajería lee los mensajes.</p>
+<p>Cómo funciona a grandes rasgos (por ejemplo, en los protocolos usados por Signal y WhatsApp):</p>
+<ul>
+<li>Cada dispositivo tiene pares de claves de larga duración y claves efímeras.</li>
+<li>Un intercambio de claves (como X3DH) deriva un secreto compartido a partir de claves públicas del destinatario; el <strong>doble ratchet</strong> rota claves por cada mensaje para dar <strong>forward secrecy</strong> (si se compromete una clave, los mensajes pasados siguen seguros) y <em>post-compromise security</em> (el sistema se recupera tras compromiso).</li>
+<li>La verificación de identidad (comparar números de seguridad o códigos QR) evita ataques de intermediario.</li>
+</ul>
+<p>Lo que E2EE <strong>no</strong> protege:</p>
+<ul>
+<li><strong>Metadatos:</strong> el servidor sabe quién habla con quién, cuándo, desde qué IP y con qué frecuencia; los metadatos pueden ser muy reveladores.</li>
+<li><strong>Copias de seguridad:</strong> si se respalda en la nube sin cifrado de extremo a extremo, el respaldo puede leerse.</li>
+<li><strong>Contenido en los extremos:</strong> notificaciones, capturas de pantalla, malware o un dispositivo desbloqueado exponen los mensajes.</li>
+<li><strong>Grupos y funciones:</strong> cifrar grupos o adjuntos grandes tiene costos y a veces se degrada (por ejemplo, servidores que guardan de forma no cifrada ciertos metadatos).</li>
+</ul>
+<p>La **confianza cero (<em>zero trust</em>)** encaja aquí: no confiar en la red ni en el servidor por defecto; verificar identidades y permisos continuamente.</p>
+<h2 id="biometria-vigilancia-y-vida-civica">Biometría, vigilancia y vida cívica</h2>
+<p>La <strong>biometría</strong> usa rasgos físicos o conductuales (huella, reconocimiento facial, iris, voz, forma de caminar) para identificar o verificar a una persona. Ventaja: cómoda, difícil de olvidar. Riesgos: no se puede cambiar como una contraseña; una base filtrada de plantillas biométricas deja a las personas expuestas de por vida; los errores (falsos positivos y negativos) no se reparten igual (sesgos por tono de piel, género o edad si los datos de entrenamiento no son diversos). El <strong>reconocimiento facial masivo</strong> en espacios públicos plantea preguntas de proporcionalidad, consentimiento y vigilancia; su uso legal varía por país y requiere evaluación de impacto.</p>
+<p>La <strong>vigilancia</strong> puede ser masiva (recopilar todos los datos) o dirigida (contra una persona con orden). Aunque «no tengas nada que esconder», la vigilancia produce <strong>efecto enfriador</strong>: la gente evita buscar ciertos temas, asistir a protestas o consultar servicios de salud. Los <strong>programas de espionaje</strong> y la compraventa de datos por intermediarios (<em>data brokers</em>) amplían el alcance sin control ciudadano.</p>
+<p><strong>Redes sociales y vida cívica:</strong> las plataformas permiten organizarse, denunciar y acceder a información, pero también moderan contenido con reglas opacas, amplifican desinformación y diseñan algoritmos de recomendación para maximizar tiempo de uso. La <strong>economía de la atención</strong> y los <strong>patrones oscuros</strong> afectan el bienestar individual y colectivo. Soluciones técnicas (cifrado, seudonimización, controles de permiso) deben acompañarse de transparencia, rendición de cuentas, alfabetización mediática y marcos legales.</p>
+<h2 id="derechos-digitales-y-marcos-legales">Derechos digitales y marcos legales</h2>
+<p>El derecho internacional y las legislaciones nacionales reconocen protección de datos personales, acceso a la información, privacidad de las comunicaciones y libertad de expresión. Ejemplos de marcos:</p>
+<ul>
+<li><strong>Unión Europea — RGPD (GDPR):</strong> principios de licitud, minimización, limitación de finalidad, exactitud, limitación del plazo y responsabilidad proactiva; derechos de acceso, rectificación, supresión («derecho al olvido» con matices), portabilidad y oposición; obligación de notificar brechas y evaluaciones de impacto.</li>
+<li><strong>México — LFPDPPP:</strong> obligaciones de los responsables del tratamiento de datos personales, aviso de privacidad, derechos ARCO (acceso, rectificación, cancelación y oposición), medidas de seguridad y autoridad garante (INAI). <a href="delitos-informaticos-y-marco-legal.html" class="enlace">Delitos informáticos y marco legal</a> revisa el marco penal y el Convenio de Budapest.</li>
+<li><strong>Estados Unidos:</strong> enfoque sectorial (leyes de salud, finanzas, niños) y leyes estatales de privacidad.</li>
+<li><strong>Estándares técnicos:</strong> los <em>Privacy Principles</em> del W3C y marcos como el NIST Privacy Framework ayudan a traducir principios legales a prácticas de ingeniería.</li>
+</ul>
+<p>Principios de <strong>privacidad desde el diseño</strong> y por defecto: minimizar, proteger datos personales con seudonimización o cifrado, dar visibilidad y control, no asumir consentimiento, y considerar toda la vida del dato. El <strong>consentimiento</strong> es necesario en muchos casos, pero debe ser informado, específico y fácil de retirar; cuando hay una relación de poder o datos sensibles, no basta como única base.</p>
+<h2 id="bienestar-digital-y-sostenibilidad">Bienestar digital y sostenibilidad</h2>
+<p>El diseño técnico influye en el bienestar: notificaciones agresivas, recompensas variables intermitentes, rachas y autoplay mantienen la atención en beneficio del negocio. El <strong>bienestar digital</strong> propone alternativas: límites de uso, notificaciones agrupadas, diseño ético, transparencia sobre el tiempo en pantalla y datos minimizados. La sostenibilidad también es un asunto de privacidad-eficiencia: recoger menos datos reduce el consumo de almacenamiento y cómputo.</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Explica la diferencia entre anonimizar y seudonimizar con un ejemplo de una tabla de estudiantes. Respuesta esperada: seudonimizar reemplaza el nombre por un código reversible con llave; anonimizar elimina o generaliza atributos para que no se pueda reidentificar, aunque hay que considerar cuasi-identificadores.</li>
+<li>Un sistema publica el número de personas con cierta enfermedad por código postal y grupo de edad. ¿Qué riesgo ves y cómo lo mitigarías? Respuesta esperada: en zonas pequeñas se identifica a individuos; aplicar k-anonimato/agregación o privacidad diferencial y suprimir celdas pequeñas.</li>
+<li>¿Qué protege TLS y qué protege E2EE? Respuesta esperada: TLS protege el tramo cliente-servidor; E2EE impide que el servidor de mensajería lea el contenido.</li>
+<li>Menciona tres metadatos que expone un servicio de mensajería con E2EE. Respuesta esperada: quién habla con quién, hora y frecuencia, dirección IP o tamaño de los mensajes.</li>
+<li>Un sistema decide contratar o no a alguien con reconocimiento facial. Enumera tres preguntas éticas y técnicas antes de aceptarlo. Respuesta esperada: precisión y sesgos por grupos, proporcionalidad/consentimiento y vía de recurso, seguridad de las plantillas y base legal.</li>
+<li>¿Por qué el «derecho al olvido» tiene límites? Respuesta esperada: entra en conflicto con libertad de información, interés público y archivo histórico; los tribunales ponderan caso por caso.</li>
+<li>Aplica el principio de minimización a una app de una cafetería que solo quiere un programa de lealtad. ¿Qué datos pedirías y cuáles no? Respuesta esperada: un identificador de lealtad o correo si se necesita; no ubicación, contactos ni fecha de nacimiento.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No sustituye asesoría jurídica ni una evaluación de impacto de privacidad formal.</li>
+<li>No enseña a implementar privacidad diferencial ni protocolos E2EE desde cero.</li>
+<li>No cubre a fondo vigilancia estatal, análisis forense ni ciberseguridad de redes; se mencionan límites.</li>
+<li>Los marcos legales cambian; no debe usarse como guía de cumplimiento sin verificar la norma vigente.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cuándo el consentimiento individual no es suficiente para proteger la privacidad?</li>
+<li>¿Qué datos cederías a una red social y cuáles te parecería inaceptable que se recojan aunque estén cifrados?</li>
+<li>¿Qué impacto tiene el cifrado de extremo a extremo en la moderación de contenido y en la investigación criminal?</li>
+<li>¿Cómo podría una ciudad usar datos de movilidad sin convertirlos en vigilancia?</li>
+<li>¿Qué responsabilidad tienen las personas que diseñan software sobre el tiempo de pantalla de sus usuarios?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="delitos-informaticos-y-marco-legal.html">Delitos informáticos, políticas y marco legal</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual y ética; no sustituye asesoría legal ni una auditoría de cumplimiento.</li><li>No enseña a implementar criptografía de extremo a extremo ni privacidad diferencial desde cero; solo explica las garantías y sus límites.</li><li>Los marcos legales se mencionan de forma general y pueden variar por país y fecha; verifica la norma vigente antes de decidir.</li><li>No cubre a fondo técnicas de anonimización avanzadas como privacidad diferencial local en producción ni pruebas formales de privacidad.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Seguridad en sistemas y Datos y ciclo de vida</li><li>Conocer conceptos básicos de redes, bases de datos y cifrado</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li aria-current="step"><strong>Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La privacidad es el control sobre cómo se recogen y usan datos personales y el derecho a la intimidad, no el ocultamiento de delitos</li><li>Anonimizar no es quitar el nombre: la reidentificación por combinación de atributos es frecuente</li><li>La privacidad diferencial agrega ruido calibrado para limitar la inferencia sobre individuos</li><li>El cifrado de extremo a extremo protege contenido y claves, pero los metadatos siguen siendo visibles para el intermediario</li><li>La vigilancia, la biometría y el diseño adictivo afectan libertades civiles y el bienestar; exigen límites técnicos y legales</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Electronic Frontier Foundation — «Privacy» — <a class="enlace" href="https://www.eff.org/issues/privacy" rel="noopener noreferrer">https://www.eff.org/issues/privacy</a></li><li>NIST — «Privacy Framework» — <a class="enlace" href="https://www.nist.gov/privacy-framework" rel="noopener noreferrer">https://www.nist.gov/privacy-framework</a></li><li>W3C — «Privacy Principles» — <a class="enlace" href="https://www.w3.org/TR/privacy-principles/" rel="noopener noreferrer">https://www.w3.org/TR/privacy-principles/</a></li><li>Signal — «Signal Protocol» — <a class="enlace" href="https://signal.org/docs/" rel="noopener noreferrer">https://signal.org/docs/</a></li><li>Google — «Differential Privacy» — <a class="enlace" href="https://github.com/google/differential-privacy" rel="noopener noreferrer">https://github.com/google/differential-privacy</a></li><li>Naciones Unidas — «Declaración Universal de Derechos Humanos» — <a class="enlace" href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" rel="noopener noreferrer">https://www.un.org/en/about-us/universal-declaration-of-human-rights</a></li><li>Nissenbaum, «Privacy in Context» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="delitos-informaticos-y-marco-legal.html">Delitos informáticos, políticas y marco legal</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-criptografia-modular.html">Práctica — aritmética modular, Diffie-Hellman y RSA de juguete</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-de-la-investigacion-y-datos.html">Ética de la investigación y datos: honestidad, consentimiento y privacidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="privacidad-tecnologia-y-libertades-civiles">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

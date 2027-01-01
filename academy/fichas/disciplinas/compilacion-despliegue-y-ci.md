@@ -80,7 +80,7 @@ Una construcción es **reproducible** cuando, partiendo de las mismas fuentes y 
 - **Fijar el entorno:** versión de Python y del sistema operativo en la documentación y en el CI.
 - **Evitar rutas y fechas incrustadas:** muchas herramientas incluyen la marca de tiempo o la ruta absoluta en los paquetes; algunas aceptan `SOURCE_DATE_EPOCH` o banderas para fijarlas.
 - **Ordenar entradas:** al empaquetar un directorio, un orden no determinista cambia el hash del archivo comprimido.
-- **Separar lo generado de lo fuente:** no editar a mano `web/academy/*.html` si se regenera desde Markdown; se cambia la fuente y se reconstruye.
+- **Separar lo generado de lo fuente:** no editar a mano `web/academia/*.html` si se regenera desde Markdown; se cambia la fuente y se reconstruye.
 - **Registrar el proceso:** un `Makefile`, un script o un workflow que ejecuta todos los pasos, sin instrucciones sueltas en la cabeza de alguien.
 
 El proyecto **Reproducible Builds** documenta técnicas y herramientas; para proyectos pequeños basta empezar por fijar versiones, tener un comando único de construcción y probar que dos ejecuciones seguidas dan el mismo hash del artefacto.
@@ -244,7 +244,7 @@ Los archivos de CI son código que se ejecuta con los permisos del repositorio. 
 6. **Publicación:** se publica el artefacto en el destino, se comprueba con hashes y una prueba de humo (abrir la portada, pedir `/salud`, verificar un enlace).
 7. **Reversión si falla:** se vuelve a la etiqueta anterior o al commit previo y se comprueba de nuevo.
 
-Este flujo se aplica a [DatherX Academia](arquitectura.html): el sitio se genera desde Markdown, se valida con `genera-academy.py --check` y `valida-web.py`, y solo con autorización se publica; después se comparan hashes entre lo local y lo servido. El [Proyecto integrador de Informática](proyecto-integrador-informatica.html) te pide algo equivalente a pequeña escala.
+Este flujo se aplica a DatherX Academia: el sitio se genera desde Markdown, se valida con `genera-academy.py --check` y `valida-web.py`, y solo con autorización se publica; después se comparan hashes entre lo local y lo servido. El [Proyecto integrador de Informática](proyecto-integrador-informatica.html) te pide algo equivalente a pequeña escala.
 
 ## Errores frecuentes
 

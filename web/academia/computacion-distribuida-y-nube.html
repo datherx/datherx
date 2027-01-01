@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde — DatherX Academia</title>
+<meta name="description" content="Qué cambia cuando un programa corre en varias máquinas que fallan y se comunican por red, cómo se modelan fallos y consistencia con CAP, qué son RPC y almacenes distribuidos, cómo MapReduce procesa datos en paralelo, y cómo se organizan la nube, los contenedores, el borde y las redes P2P.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/computacion-distribuida-y-nube.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/computacion-distribuida-y-nube.html">
+<meta property="og:title" content="Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde — DatherX Academia">
+<meta property="og:description" content="Qué cambia cuando un programa corre en varias máquinas que fallan y se comunican por red, cómo se modelan fallos y consistencia con CAP, qué son RPC y almacenes distribuidos, cómo MapReduce procesa datos en paralelo, y cómo se organizan la nube, los contenedores, el borde y las redes P2P.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde — DatherX Academia">
+<meta name="twitter:description" content="Qué cambia cuando un programa corre en varias máquinas que fallan y se comunican por red, cómo se modelan fallos y consistencia con CAP, qué son RPC y almacenes distribuidos, cómo MapReduce procesa datos en paralelo, y cómo se organizan la nube, los contenedores, el borde y las redes P2P.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Sistemas distribuidos, modelos de consistencia, almacenes de datos, MapReduce, nube, contenedores, edge/fog y P2P</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</h1>
+    <p class="entrada">Qué cambia cuando un programa corre en varias máquinas que fallan y se comunican por red, cómo se modelan fallos y consistencia con CAP, qué son RPC y almacenes distribuidos, cómo MapReduce procesa datos en paralelo, y cómo se organizan la nube, los contenedores, el borde y las redes P2P.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Sistemas distribuidos, modelos de consistencia, almacenes de datos, MapReduce, nube, contenedores, edge/fog y P2P</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/computacion-distribuida-y-nube.md" rel="noopener noreferrer">academy/fichas/disciplinas/computacion-distribuida-y-nube.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/computacion-distribuida-y-nube.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-cambia-cuando-hay-varias-maquinas">Qué cambia cuando hay varias máquinas</a></li><li><a href="#modelos-de-fallo-y-comunicacion">Modelos de fallo y comunicación</a></li><li><a href="#consistencia-replicacion-y-cap">Consistencia, replicación y CAP</a></li><li><a href="#almacenes-de-datos-y-mapreduce">Almacenes de datos y MapReduce</a></li><li><a href="#nube-contenedores-y-orquestacion">Nube, contenedores y orquestación</a></li><li><a href="#borde-niebla-y-p2p">Borde, niebla y P2P</a></li><li><a href="#diversidad-de-demandas">Diversidad de demandas</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-cambia-cuando-hay-varias-maquinas">Qué cambia cuando hay varias máquinas</h2>
+<p>Un programa en una sola computadora asume que la memoria es compartida, que las llamadas terminan y que si el proceso muere todo muere junto. En un <strong>sistema distribuido</strong> varias máquinas coordinan trabajo mediante una red, y esas suposiciones se rompen:</p>
+<ul>
+<li><strong>Fallos parciales:</strong> un nodo se cae mientras otro sigue funcionando; el cliente no sabe si su petición se procesó antes de la caída.</li>
+<li><strong>Latencia no despreciable:</strong> una llamada de red tarda milisegundos o segundos, frente a nanosegundos de la memoria local.</li>
+<li><strong>Particiones:</strong> la red se corta entre grupos de nodos y cada lado debe decidir cómo seguir.</li>
+<li><strong>Sin reloj global confiable:</strong> los relojes se desfasan; ordenar eventos requiere relojes lógicos o sincronización con límites.</li>
+<li><strong>Heterogeneidad:</strong> nodos con distintos sistemas operativos, arquitecturas (x86_64, ARM), GPUs y versiones de software.</li>
+</ul>
+<p>Estas características aparecen en bases de datos replicadas, servicios web, sistemas de mensajería, almacenamiento en la nube, CDN y sistemas P2P. <a href="programacion-paralela.html" class="enlace">Programación paralela</a> trató el paralelismo dentro de una máquina; <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a> explicó candados e interbloqueos; esta ficha añade la coordinación entre máquinas.</p>
+<h2 id="modelos-de-fallo-y-comunicacion">Modelos de fallo y comunicación</h2>
+<p>Los fallos se clasifican según lo que el sistema no puede distinguir:</p>
+<ul>
+<li><strong>Parada o crash:</strong> un nodo deja de responder. Es el modelo más común para diseñar consenso.</li>
+<li><strong>Omisión:</strong> se pierden o retrasan mensajes.</li>
+<li><strong>Byzantino:</strong> un nodo malicioso o defectuoso envía mensajes contradictorios; se estudia en blockchain y en sistemas tolerantes a intrusiones.</li>
+<li><strong>Partición de red:</strong> dos conjuntos de nodos no pueden comunicarse temporalmente.</li>
+</ul>
+<p>La comunicación entre procesos usa <strong>sockets</strong> (TCP/UDP), <strong>paso de mensajes</strong> con colas o brokers, o <strong>RPC</strong> (<em>Remote Procedure Call</em>), que envuelve la petición en un mensaje, la envía por la red y devuelve el resultado como si fuera una llamada local. <strong>gRPC</strong> usa HTTP/2 y Protocol Buffers para definir contratos y serializar de forma eficiente; <strong>REST</strong> sobre HTTP es otra interfaz muy común. La serialización (JSON, Protobuf, AVRO) tiene costo y debe versionarse: un cliente viejo puede enviar campos que el servidor nuevo no entiende.</p>
+<p>Cuidados del RPC: las llamadas <strong>pueden fallar a medias</strong> (timeout sin saber si se ejecutó), los reintentos pueden duplicar una operación si no es idempotente, y una cadena de llamadas sincronas acumula latencia. Los <strong>reintentos con retroceso exponencial</strong> y <em>jitter</em> evitan tormentas de peticiones cuando un servicio se recupera; la idempotencia y los identificadores de petición permiten reintentar con seguridad.</p>
+<h2 id="consistencia-replicacion-y-cap">Consistencia, replicación y CAP</h2>
+<p><strong>Replicación:</strong> mantener copias de los datos en varios nodos para tolerar fallos y acercar lecturas. Puede ser <strong>primario-respaldo</strong> (un líder acepta escrituras y propaga) o <strong>multi-líder</strong>. En un sistema con quórum, una escritura espera <code>W</code> confirmaciones y una lectura consulta <code>R</code> réplicas; si <code>R + W &gt; N</code> (número de réplicas), lectura y escritura al menos se solapan.</p>
+<p><strong>Teorema CAP (Brewer, formalizado por Gilbert y Lynch):</strong> ante una <strong>partición de red</strong>, un sistema distribuido no puede garantizar a la vez <strong>consistencia</strong> (toda lectura ve la última escritura, en el sentido de linealizabilidad) y <strong>disponibilidad</strong> (toda petición a un nodo sano recibe respuesta). Debe elegir. Si no hay partición, se habla de <strong>PACELC</strong>: además de C frente a A ante partición (P), hay compromiso entre latencia (L) y consistencia (C). Ejemplos: una base bancaria prefiere consistencia y rechaza operaciones durante una partición; una red social prefiere disponibilidad y muestra datos que pueden estar desactualizados.</p>
+<p><strong>Modelos de consistencia</strong>, de más fuerte a más débil:</p>
+<div class="tabla-env"><table><thead><tr><th>Modelo</th><th>Garantía intuitiva</th></tr></thead><tbody><tr><td>Linealizable</td><td>Cada operación parece ocurrir en un instante entre su inicio y su fin, en un orden global</td></tr><tr><td>Secuencial</td><td>Todos ven el mismo orden de operaciones, no necesariamente en tiempo real</td></tr><tr><td>Causal</td><td>Operaciones relacionadas causalmente se ven en orden; las concurrentes pueden diferir</td></tr><tr><td>De lectura monotónica</td><td>Una vez que veo un valor, no veo uno más viejo</td></tr><tr><td>Eventual</td><td>Si dejan de haber escrituras, todas las réplicas acaban convergiendo</td></tr></tbody></table></div>
+<p>El <strong>consenso</strong> (Raft, Paxos) permite que un conjunto de nodos acuerde un valor pese a fallos de crash, eligiendo un líder y replicando un registro. Es la base de sistemas como etcd o ZooKeeper. No entraremos en su demostración, pero la intuición clave es que tolera <code>f</code> fallos con <code>2f + 1</code> nodos y requiere quórum.</p>
+<h2 id="almacenes-de-datos-y-mapreduce">Almacenes de datos y MapReduce</h2>
+<p>Las bases <strong>relacionales distribuidas</strong> ofrecen SQL y transacciones ACID con replicación; sistemas NoSQL suelen relajar el esquema o la consistencia para escalar horizontalmente:</p>
+<ul>
+<li><strong>Clave-valor:</strong> diccionario distribuido (Redis, DynamoDB, Etcd). Simple, rápido, ideal para caché y sesiones.</li>
+<li><strong>Documental:</strong> documentos JSON con consultas por campo (MongoDB, CouchDB).</li>
+<li><strong>Columnar:</strong> filas dispersas por familia de columnas (Cassandra, HBase); buen rendimiento en escritura masiva.</li>
+<li><strong>Grafos:</strong> nodos y aristas para redes sociales o recomendaciones (Neo4j).</li>
+<li><strong>Objetos:</strong> blobs inmutables con URL (S3 y compatibles); base de lagos de datos y respaldos.</li>
+</ul>
+<p><strong>Particionado (sharding)</strong> reparte datos por clave (hash) o por rango; el <strong>rebalanceo</strong> mueve particiones cuando se añaden nodos. La elección de la clave afecta el rendimiento y los puntos calientes: si todos los usuarios van a la misma partición, no hay paralelismo.</p>
+<p><strong>MapReduce</strong> es un modelo de procesamiento por lotes en paralelo: <em>map</em> transforma cada registro en pares clave-valor; <em>shuffle</em> agrupa por clave; <em>reduce</em> agrega los valores de cada clave. Contar palabras en un corpus grande es su ejemplo canónico: cada archivo se mapea a <code>(palabra, 1)</code> y el reductor suma. Su valor es que oculta distribución, reintentos y fallos de nodos; su límite es la latencia para trabajos iterativos (machine learning) y el exceso de disco. Apache Spark generaliza el modelo con datos en memoria y DAG de etapas. <strong>Hadoop</strong> y <strong>Spark</strong> son las implementaciones históricas más conocidas.</p>
+<h2 id="nube-contenedores-y-orquestacion">Nube, contenedores y orquestación</h2>
+<p><strong>Computación en la nube</strong> alquila recursos computacionales bajo demanda y se paga por uso. Modelos de servicio:</p>
+<ul>
+<li><strong>IaaS:</strong> máquinas virtuales, discos y redes (AWS EC2, Google Compute Engine, Azure Virtual Machines).</li>
+<li><strong>PaaS:</strong> plataforma administrada para desplegar apps (App Engine, Heroku).</li>
+<li><strong>FaaS / serverless:</strong> funciones que se ejecutan por evento sin gestionar servidores (AWS Lambda, Cloud Functions).</li>
+<li><strong>SaaS:</strong> aplicaciones completas por suscripción (correo, suites de oficina).</li>
+</ul>
+<p>La nube se organiza en <strong>regiones</strong> (ubicaciones geográficas) y <strong>zonas de disponibilidad</strong> (centros de datos aislados dentro de una región). <strong>Elasticidad</strong> permite escalar hacia arriba y abajo automáticamente; <strong>virtualización</strong> con hipervisores aísla máquinas en un mismo servidor físico, y los <strong>contenedores</strong> (Docker, OCI) empaquetan aplicación y dependencias usando aislamiento del kernel. <strong>Kubernetes</strong> orquesta contenedores: declara el estado deseado (número de réplicas, servicios, volúmenes), y el controlador lo reconcilia. <strong>Infraestructura como código</strong> (Terraform, Ansible) describe y versiona la infraestructura.</p>
+<p>Riesgos: dependencia de proveedor (<em>vendor lock-in</em>), costo impredecible si no se vigila, configuración expuesta por error (buckets públicos, puertos abiertos), falta de presupuesto de salida de datos y responsabilidad compartida: el proveedor asegura la infraestructura, el cliente los datos, accesos y aplicaciones.</p>
+<h2 id="borde-niebla-y-p2p">Borde, niebla y P2P</h2>
+<p><strong>Edge computing</strong> (y su antecesor <em>fog</em>): procesar cerca de donde se generan los datos (sensores, teléfonos, routers, CDN) para reducir latencia y tráfico. Un coche que frena necesita decidir en milisegundos; mandar el video a un centro de datos lejano no basta. Las <strong>CDN</strong> (redes de distribución de contenido) cachean contenido en puntos de presencia cercanos al usuario. Edge añade restricciones de seguridad física, actualizaciones remotas y cómputo limitado, y conecta con <a href="sistemas-moviles-embebidos-y-robotica.html" class="enlace">Sistemas móviles, embebidos y robótica</a>.</p>
+<p><strong>Redes P2P (peer-to-peer):</strong> nodos iguales comparten recursos sin servidor central. <strong>BitTorrent</strong> divide archivos en piezas y las intercambia entre pares; las <strong>DHT</strong> (tablas hash distribuidas, como Kademlia) asignan claves a nodos para localizar datos sin coordinador. Las blockchains son redes P2P con consenso bizantino y registros replicados. Ventajas: escalabilidad y resistencia a censura; retos: descubrimiento, incentivos, seguridad, anonimato y legalidad del contenido.</p>
+<h2 id="diversidad-de-demandas">Diversidad de demandas</h2>
+<p>Una aplicación distribuida no tiene un único requisito: pregúntate qué necesita cada operación.</p>
+<div class="tabla-env"><table><thead><tr><th>Demanda</th><th>Ejemplo</th><th>Qué privilegia</th></tr></thead><tbody><tr><td>Latencia baja</td><td>Videojuego en línea, trading</td><td>Cómputo cerca, consistencia fuerte o regional</td></tr><tr><td>Ancho de banda alto</td><td>Video 4K, respaldos</td><td>CDN, compresión, procesamiento por lotes</td></tr><tr><td>Tolerancia a pérdida</td><td>Streaming en vivo</td><td>UDP/QUIC, buffers, reintentos selectivos</td></tr><tr><td>Consistencia fuerte</td><td>Pagos, inventario</td><td>Transacciones, quórum, líder</td></tr><tr><td>Disponibilidad alta</td><td>Red social, catálogo</td><td>Réplicas, consistencia eventual</td></tr></tbody></table></div>
+<p>Un mismo sistema puede combinar estrategias: caché en el borde para lecturas, base transaccional para pagos y procesamiento por lotes para analítica.</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Explica con un ejemplo de tienda en línea qué significa que una red sufrió una partición y el sistema eligió disponibilidad. Respuesta esperada: dos réplicas aceptan compras o cambios de inventario y luego hay que reconciliar; una puede mostrar stock desactualizado.</li>
+<li>¿Por qué una llamada RPC que devuelve timeout no garantiza que la operación no se haya hecho? Respuesta esperada: la petición pudo llegar y ejecutarse antes de que se perdiera la respuesta; hay que consultar estado o usar idempotencia.</li>
+<li>Diseña la clave de particionado de una tabla de pedidos para que las consultas por usuario se dirijan a una sola partición. Respuesta esperada: particionar por <code>usuario_id</code>; el detalle de pedidos de un usuario queda en una partición.</li>
+<li>Escribe el <em>map</em> y <em>reduce</em> para contar cuántas veces aparece cada palabra en un archivo. Respuesta esperada: mapa emite <code>(palabra, 1)</code> por cada aparición; el reductor suma los unos.</li>
+<li>¿Qué diferencia hay entre una máquina virtual y un contenedor? Respuesta esperada: la VM ejecuta un kernel completo virtualizado; el contenedor comparte el kernel del anfitrión y aísla procesos, sistema de archivos y red con namespaces/cgroups.</li>
+<li>Menciona una ventaja y un riesgo de ejecutar una app en la nube. Respuesta esperada: ventaja: escalar bajo demanda y pagar por uso; riesgo: dependencia del proveedor o configuración insegura expuesta a internet.</li>
+<li>¿Por qué un vehículo autónomo puede necesitar cómputo en el borde y no solo en la nube? Respuesta esperada: la latencia de la red y la necesidad de reaccionar en milisegundos aunque se pierda la conexión.</li>
+</ol>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No implementa un servicio distribuido real ni explica paso a paso Raft/Paxos con demostraciones.</li>
+<li>No detalla un proveedor de nube ni costos; los ejemplos son conceptuales.</li>
+<li>No cubre bases de datos NewSQL, transacciones distribuidas con 2PC, CRDT ni service mesh.</li>
+<li>No profundiza en seguridad de contenedores, Kubernetes hardening ni cumplimiento normativo.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué pasaría si tu servicio de pagos usara consistencia eventual?</li>
+<li>¿Cómo decidirías entre una base relacional replicada y una base clave-valor para un carrito de compras?</li>
+<li>¿Qué ventajas y problemas éticos tienen las redes P2P para compartir contenido?</li>
+<li>¿Cómo afecta la ubicación de un centro de datos a la latencia de un usuario en tu país?</li>
+<li>¿Qué estrategia de reintentos usarías para un servicio que se cae con frecuencia?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una panorámica conceptual; no implementa un sistema distribuido completo ni demuestra consenso (Raft/Paxos) con rigor formal.</li><li>No enseña las interfaces de un proveedor de nube concreto ni costos reales; los ejemplos de configuración son mínimos.</li><li>No cubre temas avanzados como transacciones distribuidas en profundidad, CRDT, service mesh ni edge computing de operadores móviles.</li><li>La práctica propuesta es de laboratorio local; no reemplaza desplegar y operar un clúster real.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Redes TCP/IP, Programación paralela y Sistemas operativos: procesos</li><li>Saber qué es un socket, un proceso y un hilo</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li aria-current="step"><strong>Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un sistema distribuido coordina varios nodos por red; la latencia, las particiones y los fallos parciales son normales</li><li>CAP y PACELC resumen compromisos entre consistencia, disponibilidad y latencia ante particiones</li><li>RPC y gRPC hacen que una llamada remota parezca local, pero los fallos y la serialización siguen presentes</li><li>Los almacenes distribuidos replican y particionan datos; la consistencia varía de linealizable a eventual</li><li>La nube ofrece recursos virtualizados y elásticos; edge y fog acercan cómputo a la fuente de datos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>MIT OpenCourseWare — «6.824 Distributed Computer Systems Engineering» — <a class="enlace" href="https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/</a></li><li>Cloudflare Learning Center — «What is the cloud?» — <a class="enlace" href="https://www.cloudflare.com/learning/cloud/what-is-the-cloud/" rel="noopener noreferrer">https://www.cloudflare.com/learning/cloud/what-is-the-cloud/</a></li><li>AWS — «What is cloud computing?» — <a class="enlace" href="https://aws.amazon.com/what-is-cloud-computing/" rel="noopener noreferrer">https://aws.amazon.com/what-is-cloud-computing/</a></li><li>Google Research — «MapReduce: Simplified Data Processing on Large Clusters» — <a class="enlace" href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/" rel="noopener noreferrer">https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/</a></li><li>gRPC — «Introduction to gRPC» — <a class="enlace" href="https://grpc.io/docs/what-is-grpc/introduction/" rel="noopener noreferrer">https://grpc.io/docs/what-is-grpc/introduction/</a></li><li>Kubernetes — «Overview» — <a class="enlace" href="https://kubernetes.io/docs/concepts/overview/" rel="noopener noreferrer">https://kubernetes.io/docs/concepts/overview/</a></li><li>Kleppmann, «Designing Data-Intensive Applications» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="bases-de-datos-relacionales.html">Bases de datos relacionales: modelado, SQL, transacciones e índices</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="fiabilidad-y-tolerancia-a-fallos.html">Fiabilidad y tolerancia a fallos: cuando algo va a fallar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="memoria-virtual-y-sistemas-de-archivos.html">Memoria virtual y sistemas de archivos: páginas, inodos, permisos y montaje</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="etica-licencias-y-profesion.html">Ética, licencias y profesión: responsabilidad, privacidad y propiedad intelectual</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="computacion-distribuida-y-nube">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

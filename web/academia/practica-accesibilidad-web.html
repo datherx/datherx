@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — página de inscripción accesible y auditoría WCAG — DatherX Academia</title>
+<meta name="description" content="Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/practica-accesibilidad-web.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/practica-accesibilidad-web.html">
+<meta property="og:title" content="Práctica — página de inscripción accesible y auditoría WCAG — DatherX Academia">
+<meta property="og:description" content="Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — página de inscripción accesible y auditoría WCAG — DatherX Academia">
+<meta name="twitter:description" content="Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / HTML semántico, formulario accesible, contraste WCAG, teclado, reflujo y auditoría con evidencia</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — página de inscripción accesible y auditoría WCAG</h1>
+    <p class="entrada">Práctica guiada para construir una página estática de inscripción a un taller con estructura semántica, formulario etiquetado, errores en texto, foco visible y contraste medido, y para auditarla con validador HTML, cálculo de contraste, revisión de teclado, zoom y herramientas automáticas.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>HTML semántico, formulario accesible, contraste WCAG, teclado, reflujo y auditoría con evidencia</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-22</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 18 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-accesibilidad-web.md" rel="noopener noreferrer">academy/fichas/practicas/practica-accesibilidad-web.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-accesibilidad-web.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-construir">Qué vas a construir</a></li><li><a href="#materiales-y-entorno">Materiales y entorno</a></li><li><a href="#procedimiento">Procedimiento</a></li><li><a href="#evidencia-que-debes-guardar">Evidencia que debes guardar</a></li><li><a href="#como-se-evalua">Cómo se evalúa</a></li><li><a href="#limpieza">Limpieza</a></li><li><a href="#limites-y-honestidad">Límites y honestidad</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="que-vas-a-construir">Qué vas a construir</h2>
+<p>Una página estática de inscripción a un taller de lectura con tres archivos:</p>
+<ul>
+<li><code>inscripcion.html</code>: estructura semántica, encabezados jerárquicos, tabla de talleres con encabezados y formulario con etiquetas visibles.</li>
+<li><code>estilos.css</code>: tema oscuro con contraste medido, foco visible, objetivos táctiles de al menos 44 px y adaptación a pantallas estrechas.</li>
+<li><code>validar.js</code>: validación en el navegador que muestra errores en texto, los asocia a cada campo con <code>aria-describedby</code>, mueve el foco al primer campo inválido y, cuando todo está bien, muestra una confirmación sin enviar datos.</li>
+</ul>
+<p>Después medirás el contraste con un script, validarás el HTML y el JavaScript, recorrerás la página con teclado y zoom, y documentarás una auditoría con evidencia y límites.</p>
+<p>La práctica aplica <a href="hci-y-accesibilidad.html" class="enlace">HCI y accesibilidad</a> y <a href="http-y-web-estatica.html" class="enlace">HTTP y web estática</a>.</p>
+<h2 id="materiales-y-entorno">Materiales y entorno</h2>
+<ul>
+<li>Un navegador actual (Firefox, Chromium o similar) con herramientas de desarrollo.</li>
+<li>Python 3 para el servidor local opcional y el cálculo de contraste.</li>
+<li><code>node</code> y <code>tidy</code> si están disponibles en tu VM o equipo; si no, puedes usar el validador del W3C para el HTML y revisar el JavaScript con la consola del navegador.</li>
+<li><strong>Nivel de riesgo: bajo.</strong> Todo se ejecuta en una carpeta temporal o VM, con datos inventados y sin <code>sudo</code>. La página no tiene backend y no se publica.</li>
+</ul>
+<p>Prepara la carpeta:</p>
+<pre><code class="language-sh">mkdir -p /tmp/practica-accesibilidad-web
+cd /tmp/practica-accesibilidad-web
+pwd</code></pre>
+<p>Si <code>pwd</code> no muestra <code>/tmp/practica-accesibilidad-web</code>, detente y revisa.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="paso-1-escribir-inscripcion-html">Paso 1: escribir inscripcion.html</h3>
+<p>Crea <code>inscripcion.html</code> con el siguiente contenido. Fíjate en el enlace para saltar al contenido, el idioma declarado, el único <code>&lt;h1&gt;</code>, las etiquetas asociadas con <code>for</code>, los campos obligatorios indicados con texto además del asterisco oculto a lectores (<code>aria-hidden</code>), el <code>fieldset</code> con <code>legend</code>, y la tabla con <code>caption</code> y <code>scope</code>.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Inscripción al taller de lectura — Práctica de accesibilidad&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;saltar&quot; href=&quot;#contenido&quot;&gt;Saltar al contenido&lt;/a&gt;
+
+  &lt;header&gt;
+    &lt;p&gt;Práctica de accesibilidad web&lt;/p&gt;
+    &lt;p&gt;Página local de ejemplo con datos inventados; no envía información a ningún servidor.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main id=&quot;contenido&quot;&gt;
+    &lt;h1&gt;Inscripción al taller de lectura&lt;/h1&gt;
+    &lt;p&gt;Completa el formulario para reservar un lugar en uno de los talleres de ejemplo. Los campos marcados como obligatorios deben llenarse.&lt;/p&gt;
+
+    &lt;section class=&quot;tarjeta&quot; aria-labelledby=&quot;titulo-talleres&quot;&gt;
+      &lt;h2 id=&quot;titulo-talleres&quot;&gt;Talleres disponibles&lt;/h2&gt;
+      &lt;div class=&quot;tabla-envoltura&quot; role=&quot;region&quot; aria-label=&quot;Tabla de talleres disponibles, desplazable horizontalmente&quot; tabindex=&quot;0&quot;&gt;
+        &lt;table&gt;
+          &lt;caption&gt;Horarios y cupo de los talleres de lectura&lt;/caption&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot;&gt;Taller&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Día&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Hora&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Cupo&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;Cuento breve&lt;/th&gt;
+              &lt;td&gt;Martes&lt;/td&gt;
+              &lt;td&gt;17:00&lt;/td&gt;
+              &lt;td&gt;12 personas&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;Poesía en voz alta&lt;/th&gt;
+              &lt;td&gt;Jueves&lt;/td&gt;
+              &lt;td&gt;18:00&lt;/td&gt;
+              &lt;td&gt;10 personas&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;Club de novela&lt;/th&gt;
+              &lt;td&gt;Sábado&lt;/td&gt;
+              &lt;td&gt;10:00&lt;/td&gt;
+              &lt;td&gt;15 personas&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;tarjeta&quot; aria-labelledby=&quot;titulo-formulario&quot;&gt;
+      &lt;h2 id=&quot;titulo-formulario&quot;&gt;Formulario de inscripción&lt;/h2&gt;
+
+      &lt;div id=&quot;resumen-errores&quot; role=&quot;alert&quot; tabindex=&quot;-1&quot; hidden&gt;
+        &lt;strong&gt;Revisa los siguientes campos:&lt;/strong&gt;
+        &lt;ul id=&quot;lista-errores&quot;&gt;&lt;/ul&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;confirmacion&quot; role=&quot;status&quot; tabindex=&quot;-1&quot; hidden&gt;&lt;/div&gt;
+
+      &lt;noscript&gt;
+        &lt;p class=&quot;mensaje-error&quot;&gt;Este ejemplo necesita JavaScript para validar y mostrar los errores; no envía datos a ningún servidor.&lt;/p&gt;
+      &lt;/noscript&gt;
+
+      &lt;form id=&quot;formulario&quot; action=&quot;#contenido&quot; method=&quot;get&quot; novalidate&gt;
+        &lt;div class=&quot;campo&quot;&gt;
+          &lt;label for=&quot;nombre&quot;&gt;Nombre completo &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;span class=&quot;ayuda&quot; id=&quot;ayuda-nombre&quot;&gt;Escribe un nombre inventado de al menos 2 caracteres.&lt;/span&gt;
+          &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot; autocomplete=&quot;name&quot; required minlength=&quot;2&quot; aria-describedby=&quot;ayuda-nombre error-nombre&quot;&gt;
+          &lt;span class=&quot;mensaje-error&quot; id=&quot;error-nombre&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;campo&quot;&gt;
+          &lt;label for=&quot;correo&quot;&gt;Correo electrónico &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;span class=&quot;ayuda&quot; id=&quot;ayuda-correo&quot;&gt;Usa un correo inventado, por ejemplo ana@example.invalid.&lt;/span&gt;
+          &lt;input type=&quot;email&quot; id=&quot;correo&quot; name=&quot;correo&quot; autocomplete=&quot;email&quot; required aria-describedby=&quot;ayuda-correo error-correo&quot;&gt;
+          &lt;span class=&quot;mensaje-error&quot; id=&quot;error-correo&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;campo&quot;&gt;
+          &lt;label for=&quot;taller&quot;&gt;Taller &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;select id=&quot;taller&quot; name=&quot;taller&quot; required aria-describedby=&quot;error-taller&quot;&gt;
+            &lt;option value=&quot;&quot;&gt;Elige un taller&lt;/option&gt;
+            &lt;option value=&quot;cuento&quot;&gt;Cuento breve&lt;/option&gt;
+            &lt;option value=&quot;poesia&quot;&gt;Poesía en voz alta&lt;/option&gt;
+            &lt;option value=&quot;novela&quot;&gt;Club de novela&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;span class=&quot;mensaje-error&quot; id=&quot;error-taller&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;fieldset aria-describedby=&quot;error-modalidad&quot;&gt;
+          &lt;legend&gt;Modalidad &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/legend&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;modalidad&quot; value=&quot;presencial&quot;&gt; Presencial en la biblioteca&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;modalidad&quot; value=&quot;linea&quot;&gt; En línea&lt;/label&gt;
+          &lt;span class=&quot;mensaje-error&quot; id=&quot;error-modalidad&quot;&gt;&lt;/span&gt;
+        &lt;/fieldset&gt;
+
+        &lt;div class=&quot;campo&quot;&gt;
+          &lt;label&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;acepto&quot; name=&quot;acepto&quot; required aria-describedby=&quot;error-acepto&quot;&gt;
+            Acepto el aviso de privacidad de esta práctica (los datos no se envían ni se guardan).
+          &lt;/label&gt;
+          &lt;span class=&quot;mensaje-error&quot; id=&quot;error-acepto&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Enviar inscripción&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Página de práctica: los datos son inventados y el formulario no se conecta a ningún servicio.&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src=&quot;validar.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Notas de accesibilidad del marcado:</p>
+<ul>
+<li>El formulario lleva <code>novalidate</code> para que la validación y los mensajes los controle nuestro JavaScript; los atributos <code>required</code>, <code>type=&quot;email&quot;</code> y <code>minlength</code> siguen presentes y el script consulta <code>checkValidity()</code>. Sin JavaScript, el <code>&lt;noscript&gt;</code> avisa que el ejemplo no validará; la página no envía datos de todos modos.</li>
+<li>Los mensajes de error son elementos con texto, no solo un borde de color. <code>role=&quot;alert&quot;</code> anuncia el resumen cuando aparece; <code>role=&quot;status&quot;</code> anuncia la confirmación.</li>
+<li>El <code>fieldset</code> con <code>legend</code> agrupa los dos botones de radio para que el lector de pantalla anuncie «Modalidad» al recorrerlos.</li>
+<li>La tabla usa <code>scope=&quot;col&quot;</code> y <code>scope=&quot;row&quot;</code>; el contenedor desplazable tiene <code>tabindex=&quot;0&quot;</code> y un nombre accesible para que también se pueda recorrer con teclado.</li>
+</ul>
+<h3 id="paso-2-escribir-estilos-css">Paso 2: escribir estilos.css</h3>
+<p>Crea <code>estilos.css</code>. Los colores están elegidos para superar el contraste AA; más adelante lo medirás con un script.</p>
+<pre><code class="language-css">:root {
+  color-scheme: dark;
+  --fondo: #0b0b0c;
+  --tarjeta: #15151a;
+  --texto: #f2f0eb;
+  --secundario: #c7c7ce;
+  --acento: #e0bc48;
+  --boton: #c9a227;
+  --error: #ff9b91;
+  --borde: #8a8a96;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif;
+  line-height: 1.6;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--boton);
+  color: var(--fondo);
+  font-weight: 700;
+  z-index: 10;
+}
+
+.saltar:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+header, main, footer {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+header {
+  border-bottom: 1px solid #2a2a33;
+}
+
+header p {
+  color: var(--secundario);
+  margin: 0.25rem 0 0;
+}
+
+h1, h2 {
+  line-height: 1.25;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid #2a2a33;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.tabla-envoltura {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 30rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.75rem;
+}
+
+th, td {
+  border: 1px solid #3a3a45;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+thead th {
+  background: #202027;
+}
+
+a {
+  color: var(--acento);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.tabla-envoltura:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.campo {
+  margin: 0 0 1.25rem;
+}
+
+label, legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.ayuda {
+  display: block;
+  color: var(--secundario);
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+input[type=&quot;text&quot;],
+input[type=&quot;email&quot;],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 2px solid var(--borde);
+  border-radius: 0.4rem;
+}
+
+fieldset {
+  min-width: 0;
+  border: 1px solid #3a3a45;
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  min-height: 44px;
+  margin: 0;
+}
+
+input[type=&quot;radio&quot;],
+input[type=&quot;checkbox&quot;] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--boton);
+  flex: 0 0 auto;
+}
+
+input[aria-invalid=&quot;true&quot;],
+select[aria-invalid=&quot;true&quot;] {
+  border-color: var(--error);
+}
+
+.mensaje-error {
+  display: block;
+  color: var(--error);
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.mensaje-error:empty {
+  display: none;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--fondo);
+  background: var(--boton);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+#resumen-errores {
+  border: 2px solid var(--error);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+  color: var(--error);
+}
+
+#resumen-errores ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+#confirmacion {
+  border: 2px solid var(--acento);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+footer {
+  border-top: 1px solid #2a2a33;
+  color: var(--secundario);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button, input, select {
+    transition: background-color 120ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre>
+<p>Decisiones que conviene entender: <code>:focus-visible</code> con contorno de 3 px en lugar de quitar el foco; <code>min-height: 44px</code> en campos y botones; <code>min-width: 0</code> en el <code>fieldset</code> para que no desborde en pantallas estrechas; la tabla puede desplazarse dentro de su contenedor, pero el resto del contenido refluye; las transiciones se desactivan si el sistema pide reducir movimiento.</p>
+<h3 id="paso-3-escribir-validar-js">Paso 3: escribir validar.js</h3>
+<p>Crea <code>validar.js</code>. El script evita enviar el formulario, valida los campos, escribe los errores con <code>textContent</code> (sin insertar HTML del usuario) y mueve el foco.</p>
+<pre><code class="language-js">const formulario = document.getElementById(&quot;formulario&quot;);
+const resumen = document.getElementById(&quot;resumen-errores&quot;);
+const listaErrores = document.getElementById(&quot;lista-errores&quot;);
+const confirmacion = document.getElementById(&quot;confirmacion&quot;);
+
+const campos = [
+  { id: &quot;nombre&quot;, error: &quot;error-nombre&quot;, mensaje: &quot;Escribe tu nombre (al menos 2 caracteres).&quot; },
+  { id: &quot;correo&quot;, error: &quot;error-correo&quot;, mensaje: &quot;Escribe un correo válido, por ejemplo ana@example.invalid.&quot; },
+  { id: &quot;taller&quot;, error: &quot;error-taller&quot;, mensaje: &quot;Elige un taller de la lista.&quot; },
+];
+
+function radioSeleccionado() {
+  return formulario.querySelector(&#x27;input[name=&quot;modalidad&quot;]:checked&#x27;);
+}
+
+function validarModalidad() {
+  return radioSeleccionado() !== null;
+}
+
+function limpiarErrores() {
+  for (const campo of campos) {
+    const input = document.getElementById(campo.id);
+    document.getElementById(campo.error).textContent = &quot;&quot;;
+    input.removeAttribute(&quot;aria-invalid&quot;);
+  }
+  document.getElementById(&quot;error-modalidad&quot;).textContent = &quot;&quot;;
+  document.querySelector(&#x27;input[name=&quot;modalidad&quot;]&#x27;).closest(&quot;fieldset&quot;).removeAttribute(&quot;aria-invalid&quot;);
+  document.getElementById(&quot;error-acepto&quot;).textContent = &quot;&quot;;
+  document.getElementById(&quot;acepto&quot;).removeAttribute(&quot;aria-invalid&quot;);
+  listaErrores.textContent = &quot;&quot;;
+  resumen.hidden = true;
+}
+
+function validar() {
+  const problemas = [];
+  limpiarErrores();
+
+  for (const campo of campos) {
+    const input = document.getElementById(campo.id);
+    if (!input.checkValidity()) {
+      document.getElementById(campo.error).textContent = campo.mensaje;
+      input.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+      problemas.push({ campo: input, mensaje: campo.mensaje });
+    }
+  }
+
+  const fieldsetModalidad = document.querySelector(&#x27;input[name=&quot;modalidad&quot;]&#x27;).closest(&quot;fieldset&quot;);
+  if (!validarModalidad()) {
+    const mensaje = &quot;Elige una modalidad: presencial o en línea.&quot;;
+    document.getElementById(&quot;error-modalidad&quot;).textContent = mensaje;
+    fieldsetModalidad.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+    problemas.push({ campo: formulario.querySelector(&#x27;input[name=&quot;modalidad&quot;]&#x27;), mensaje });
+  }
+
+  const acepto = document.getElementById(&quot;acepto&quot;);
+  if (!acepto.checked) {
+    const mensaje = &quot;Marca la casilla para confirmar que aceptas el aviso.&quot;;
+    document.getElementById(&quot;error-acepto&quot;).textContent = mensaje;
+    acepto.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+    problemas.push({ campo: acepto, mensaje });
+  }
+
+  return problemas;
+}
+
+formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  evento.preventDefault();
+  confirmacion.hidden = true;
+  confirmacion.textContent = &quot;&quot;;
+
+  const problemas = validar();
+  if (problemas.length &gt; 0) {
+    for (const problema of problemas) {
+      const item = document.createElement(&quot;li&quot;);
+      item.textContent = problema.mensaje;
+      listaErrores.appendChild(item);
+    }
+    resumen.hidden = false;
+    problemas[0].campo.focus();
+    return;
+  }
+
+  const nombre = document.getElementById(&quot;nombre&quot;).value.trim();
+  const taller = document.getElementById(&quot;taller&quot;).selectedOptions[0].textContent;
+  confirmacion.textContent = `Inscripción de ejemplo confirmada para ${nombre} en el taller «${taller}». No se envió ningún dato.`;
+  confirmacion.hidden = false;
+  confirmacion.focus();
+  formulario.reset();
+});</code></pre>
+<h3 id="paso-4-validar-sintaxis-y-abrir-la-pagina">Paso 4: validar sintaxis y abrir la página</h3>
+<p>Comprueba el JavaScript y el HTML:</p>
+<pre><code class="language-sh">node --check validar.js &amp;&amp; echo &quot;JS OK&quot;
+tidy -qe inscripcion.html</code></pre>
+<p><code>node --check</code> no ejecuta el script, solo revisa la sintaxis. <code>tidy -qe</code> muestra errores y avisos; debe haber <strong>0 líneas con <code>Error:</code></strong> (los avisos por atributos ARIA o etiquetas HTML5 son frecuentes y no son errores de sintaxis; si tu versión marca algo como error, corrígelo). Si no tienes tidy, puedes subir el archivo al <a href="https://validator.w3.org/" class="enlace" rel="noopener noreferrer">validador del W3C</a> o revisar la consola del navegador.</p>
+<p>Sirve la página localmente para que el navegador se comporte como en un sitio real:</p>
+<pre><code class="language-sh">python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+<p>Abre <code>http://127.0.0.1:8000/inscripcion.html</code> en el navegador. Prueba tres situaciones:</p>
+<ol>
+<li>Envía el formulario vacío: debe aparecer el resumen con cinco errores, el foco debe ir a «Nombre completo» y cada campo debe mostrar su mensaje en texto.</li>
+<li>Corrige solo el nombre y envía: el foco debe ir al siguiente campo inválido y el resumen debe listar solo los errores pendientes.</li>
+<li>Llena todo con datos inventados y envía: debe aparecer la confirmación, el foco pasa al mensaje de confirmación y el formulario se limpia; no debe viajar ninguna petición a un servidor externo.</li>
+</ol>
+<p>Detén el servidor con <code>Ctrl+C</code> cuando termines.</p>
+<h3 id="paso-5-medir-el-contraste-con-un-script">Paso 5: medir el contraste con un script</h3>
+<p>Crea <code>contraste.py</code> con la fórmula de luminancia relativa de WCAG y comprueba los pares de colores de tu página:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Calcula la relación de contraste WCAG entre dos colores hexadecimales.&quot;&quot;&quot;
+
+
+def lin(canal):
+    c = canal / 255
+    return c / 12.92 if c &lt;= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def luminancia(hexa):
+    h = hexa.lstrip(&quot;#&quot;)
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def contraste(color_a, color_b):
+    la, lb = luminancia(color_a), luminancia(color_b)
+    claro, oscuro = max(la, lb), min(la, lb)
+    return (claro + 0.05) / (oscuro + 0.05)
+
+
+if __name__ == &quot;__main__&quot;:
+    pares = [
+        (&quot;#F2F0EB&quot;, &quot;#0B0B0C&quot;, &quot;texto sobre fondo&quot;),
+        (&quot;#F2F0EB&quot;, &quot;#15151A&quot;, &quot;texto sobre tarjeta&quot;),
+        (&quot;#C7C7CE&quot;, &quot;#15151A&quot;, &quot;texto secundario sobre tarjeta&quot;),
+        (&quot;#E0BC48&quot;, &quot;#15151A&quot;, &quot;enlace sobre tarjeta&quot;),
+        (&quot;#FF9B91&quot;, &quot;#15151A&quot;, &quot;error sobre tarjeta&quot;),
+        (&quot;#8A8A96&quot;, &quot;#15151A&quot;, &quot;borde de campo sobre tarjeta&quot;),
+        (&quot;#0B0B0C&quot;, &quot;#C9A227&quot;, &quot;texto de botón sobre botón&quot;),
+    ]
+    for frente, fondo, nombre in pares:
+        r = contraste(frente, fondo)
+        minimo = 3.0 if &quot;borde&quot; in nombre else 4.5
+        veredicto = &quot;cumple AA&quot; if r &gt;= minimo else &quot;insuficiente&quot;
+        print(f&quot;{nombre}: {frente} sobre {fondo} = {r:.2f}:1 ({veredicto})&quot;)</code></pre>
+<p>Ejecuta <code>python3 contraste.py</code>. La salida esperada es:</p>
+<pre><code class="language-text">texto sobre fondo: #F2F0EB sobre #0B0B0C = 17.27:1 (cumple AA)
+texto sobre tarjeta: #F2F0EB sobre #15151A = 15.98:1 (cumple AA)
+texto secundario sobre tarjeta: #C7C7CE sobre #15151A = 10.82:1 (cumple AA)
+enlace sobre tarjeta: #E0BC48 sobre #15151A = 9.93:1 (cumple AA)
+error sobre tarjeta: #FF9B91 sobre #15151A = 8.97:1 (cumple AA)
+borde de campo sobre tarjeta: #8A8A96 sobre #15151A = 5.33:1 (cumple AA)
+texto de botón sobre botón: #0B0B0C sobre #C9A227 = 8.13:1 (cumple AA)</code></pre>
+<p>Los criterios aplicados: 4.5:1 para texto normal (1.4.3) y 3:1 para el borde de los campos y el indicador de foco (1.4.11). El borde <code>#8A8A96</code> sobre la tarjeta <code>#15151A</code> da 5.33:1, por encima del mínimo. Si cambias un color, vuelve a ejecutar el script antes de dar por bueno el cambio; también puedes contrastar con el <a href="https://webaim.org/resources/contrastchecker/" class="enlace" rel="noopener noreferrer">Contrast Checker de WebAIM</a>.</p>
+<h3 id="paso-6-revision-manual-de-teclado-zoom-y-reflujo">Paso 6: revisión manual de teclado, zoom y reflujo</h3>
+<p>Haz esta revisión en el navegador y anota lo que observas:</p>
+<ol>
+<li><strong>Teclado:</strong> recorre la página solo con <code>Tab</code> y <code>Shift+Tab</code>. Debe enfocarse primero el enlace «Saltar al contenido», luego el formulario en orden lógico y la tabla desplazable. El foco debe ser siempre visible (contorno dorado). Activa los botones de radio con flechas, la casilla con <code>Espacio</code> y el envío con <code>Enter</code>.</li>
+<li><strong>Errores con teclado:</strong> envía vacío; el foco debe moverse al primer campo inválido y el mensaje de error debe estar asociado (puedes inspeccionar <code>aria-describedby</code> en las herramientas de desarrollo).</li>
+<li><strong>Zoom al 200 %:</strong> en el menú del navegador amplía al 200 % (o usa <code>Ctrl</code> + <code>+</code>). El texto no debe cortarse ni superponerse y debe poder leerse sin desplazamiento horizontal de la página (la tabla puede desplazarse dentro de su contenedor).</li>
+<li><strong>Ventana estrecha:</strong> reduce el ancho a 320 px con las herramientas de desarrollo (modo responsive). El contenido debe refluir sin desplazamiento horizontal general; los botones y campos deben seguir siendo cómodos.</li>
+<li><strong>Movimiento reducido:</strong> activa <code>prefers-reduced-motion</code> en las herramientas del navegador (si están disponibles) o del sistema; las transiciones deben desactivarse.</li>
+<li><strong>Lector de pantalla (si está disponible):</strong> activa el lector de tu sistema (por ejemplo Orca en Linux, NVDA en Windows, VoiceOver en macOS) y recorre la página. Comprueba que se anuncian el idioma, los encabezados, la tabla y las etiquetas de cada campo. Si no tienes lector, indícalo como limitación de tu auditoría; no inventes que lo probaste.</li>
+</ol>
+<h3 id="paso-7-herramientas-automaticas-y-evidencia-de-auditoria">Paso 7: herramientas automáticas y evidencia de auditoría</h3>
+<p>Si puedes instalar extensiones o usar herramientas en línea, ejecuta WAVE o axe sobre la página servida en <code>127.0.0.1</code> (no envíes datos personales a servicios externos). Anota cuántos errores y alertas reporta y revisa cada uno: algunas alertas son avisos que requieren revisión humana. Compara lo que detecta la herramienta con lo que encontraste en la revisión manual.</p>
+<p>Escribe un archivo <code>auditoria.md</code> con:</p>
+<ul>
+<li>Fecha y entorno (navegador, sistema, herramientas y versiones).</li>
+<li>Resultado de <code>node --check</code>, <code>tidy -qe</code> y <code>contraste.py</code>.</li>
+<li>Tabla de comprobaciones manuales: teclado, foco, zoom 200 %, 320 px, movimiento reducido, lector de pantalla (o por qué no se probó).</li>
+<li>Qué detectó WAVE/axe o por qué no se usó.</li>
+<li>Al menos dos problemas que hayas encontrado o mejorado y cómo los corregiste.</li>
+<li>Límites de tu auditoría: qué no probaste y qué haría falta para una evaluación completa.</li>
+</ul>
+<h2 id="evidencia-que-debes-guardar">Evidencia que debes guardar</h2>
+<ol>
+<li>Los cuatro archivos: <code>inscripcion.html</code>, <code>estilos.css</code>, <code>validar.js</code> y <code>contraste.py</code>.</li>
+<li>La salida de <code>node --check validar.js &amp;&amp; echo &quot;JS OK&quot;</code> y de <code>tidy -qe inscripcion.html</code> sin líneas <code>Error:</code>.</li>
+<li>La salida de <code>python3 contraste.py</code> con todos los pares en «cumple AA».</li>
+<li>Capturas o descripción de los tres estados del formulario: vacío con errores, error parcial y confirmación sin envío.</li>
+<li>La salida de la revisión manual de teclado, zoom y 320 px, y el resultado de WAVE/axe si lo usaste.</li>
+<li><code>auditoria.md</code> con evidencia y límites honestos.</li>
+</ol>
+<p>Puedes guardar tu registro en <a href="practicas.html" class="enlace">Prácticas</a> o en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a>; esos datos quedan solo en tu navegador.</p>
+<h2 id="como-se-evalua">Cómo se evalúa</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td>HTML semántico: idioma, un <code>h1</code>, encabezados jerárquicos, tabla con <code>caption</code> y <code>scope</code>, regiones y enlace de salto</td><td>15</td></tr><tr><td>Formulario accesible: etiquetas visibles asociadas, <code>fieldset</code>/<code>legend</code>, obligatoriedad en texto, errores textuales asociados y foco al primer error</td><td>25</td></tr><tr><td>Contraste medido con script: texto ≥ 4.5:1 y componentes/foco ≥ 3:1, con salida guardada</td><td>15</td></tr><tr><td>Teclado, foco visible, zoom 200 %, reflujo a 320 px y objetivos táctiles de 44 px</td><td>15</td></tr><tr><td>Validación automática (<code>node --check</code>, <code>tidy</code> 0 errores, WAVE/axe o justificación) y tres estados del formulario comprobados</td><td>15</td></tr><tr><td><code>auditoria.md</code> con evidencia real, al menos dos mejoras y límites honestos</td><td>10</td></tr><tr><td>No se envían datos, no se usan datos reales y se declara lo que no se pudo probar</td><td>5</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>La rúbrica es de autoevaluación; se considera lograda con 70 o más puntos y las comprobaciones automáticas en verde. Si no puedes marcar un criterio con evidencia, no te des los puntos.</p>
+<h2 id="limpieza">Limpieza</h2>
+<p>Detén el servidor local si sigue corriendo y borra solo tu carpeta temporal tras comprobar la ruta:</p>
+<pre><code class="language-sh">cd /tmp
+pwd
+ls -d /tmp/practica-accesibilidad-web
+rm -rf /tmp/practica-accesibilidad-web
+[ -d /tmp/practica-accesibilidad-web ] &amp;&amp; echo &quot;Aún existe&quot; || echo &quot;Limpieza OK&quot;</code></pre>
+<p>Si usaste una VM desechable, puedes apagarla. No borres nada fuera de la carpeta de práctica.</p>
+<h2 id="limites-y-honestidad">Límites y honestidad</h2>
+<ul>
+<li>Esta práctica evalúa una página estática pequeña; no cubre aplicaciones dinámicas completas, video, audio, PDF, autenticación ni flujos de pago.</li>
+<li>Pasar <code>tidy</code>, el script de contraste y una extensión automática <strong>no</strong> demuestra conformidad con WCAG: hay criterios que requieren revisión humana y pruebas con personas con discapacidad.</li>
+<li>La auditoría que escribas es una evaluación de aprendizaje, no una certificación legal ni profesional. Si el sitio fuera para una institución o servicio público, haría falta una evaluación completa y asesoría sobre las obligaciones legales aplicables.</li>
+<li>Los ejemplos se probaron en Firefox headless: al enviar vacío aparecen cinco errores y el foco va a «Nombre completo»; con un solo error de correo el foco va al correo; con datos válidos se muestra la confirmación sin enviar nada. La prueba con lector de pantalla, zoom y 320 px depende de tu navegador y debe hacerla cada estudiante.</li>
+<li>Si usas ayuda de otra persona o de una herramienta de IA, decláralo y asegúrate de poder explicar cada decisión de accesibilidad.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cómo probarías el formulario con una persona que usa lector de pantalla y qué observarías?</li>
+<li>¿Qué mensaje de error darías al campo «correo» si el valor está vacío frente a si tiene formato inválido?</li>
+<li>¿Qué cambiarías en la página para que funcione sin JavaScript y siga siendo comprensible?</li>
+<li>¿Cómo se aplica el criterio de contraste no textual a los botones de radio y a la casilla de verificación?</li>
+<li>¿Qué diferencia hay entre una auditoría de accesibilidad, una prueba de usabilidad y una certificación legal?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Práctica de bajo riesgo: la página es local, usa datos inventados y no envía información a ningún servidor ni servicio externo.</li><li>La auditoría guiada no certifica conformidad legal con WCAG ni sustituye una evaluación completa con personas con discapacidad.</li><li>Las herramientas automáticas como WAVE, axe o el validador del W3C detectan solo una parte de los problemas; si no puedes instalar extensiones, usa la revisión manual y documenta la limitación.</li><li>El ejemplo se validó con tidy (0 errores), node --check y una prueba en Firefox headless; la revisión con lector de pantalla y a 320 px depende de tu entorno y debes hacerla tú.</li><li>La rúbrica es de autoevaluación; no es una calificación oficial ni sustituye revisión por una persona competente.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído HCI y accesibilidad y HTTP y web estática</li><li>Saber editar HTML, CSS y JavaScript básicos</li><li>Tener un navegador actual, Python 3, Node si está disponible y tidy (o el validador del W3C en línea)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><a class="enlace" href="redes-tcp-ip.html">Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</a></li><li><a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li aria-current="step"><strong>Práctica — página de inscripción accesible y auditoría WCAG</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El HTML semántico da estructura y roles que las tecnologías de apoyo pueden interpretar</li><li>Cada campo de formulario necesita una etiqueta visible asociada y errores descritos con texto</li><li>El contraste mínimo AA es 4.5:1 para texto normal y 3:1 para componentes e indicadores de foco</li><li>Todo control debe funcionar con teclado, con foco visible y orden lógico</li><li>El diseño debe refluir sin desplazamiento horizontal a 320 px y soportar zoom del 200 %</li><li>Las herramientas automáticas detectan parte de los problemas; la revisión manual y con personas es necesaria</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Human-Computer Interaction — <a class="enlace" href="https://csed.acm.org/human-computer-interaction/" rel="noopener noreferrer">https://csed.acm.org/human-computer-interaction/</a></li><li>W3C — «Web Content Accessibility Guidelines (WCAG) 2.2» — <a class="enlace" href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a></li><li>W3C — «WCAG 2.2 Quick Reference» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/quickref/</a></li><li>W3C — «Understanding Contrast (Minimum)» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html</a></li><li>W3C — «Understanding Non-text Contrast» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html</a></li><li>W3C — «Understanding Reflow» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/reflow.html</a></li><li>W3C — «Understanding Target Size (Minimum)» — <a class="enlace" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html</a></li><li>W3C — «Forms Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/forms/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/forms/</a></li><li>W3C — «Tables Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/tables/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/tables/</a></li><li>W3C — «Page Structure Tutorial» — <a class="enlace" href="https://www.w3.org/WAI/tutorials/page-structure/" rel="noopener noreferrer">https://www.w3.org/WAI/tutorials/page-structure/</a></li><li>W3C — «Evaluating Web Accessibility Overview» — <a class="enlace" href="https://www.w3.org/WAI/test-evaluate/" rel="noopener noreferrer">https://www.w3.org/WAI/test-evaluate/</a></li><li>W3C — «How People with Disabilities Use the Web» — <a class="enlace" href="https://www.w3.org/WAI/people-use-web/" rel="noopener noreferrer">https://www.w3.org/WAI/people-use-web/</a></li><li>MDN Web Docs — «Accesibilidad» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/Accessibility" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/Accessibility</a></li><li>MDN Web Docs — «&lt;label&gt;» — <a class="enlace" href="https://developer.mozilla.org/es/docs/Web/HTML/Element/label" rel="noopener noreferrer">https://developer.mozilla.org/es/docs/Web/HTML/Element/label</a></li><li>MDN Web Docs — «prefers-reduced-motion» — <a class="enlace" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></li><li>WebAIM — «Contrast Checker» — <a class="enlace" href="https://webaim.org/resources/contrastchecker/" rel="noopener noreferrer">https://webaim.org/resources/contrastchecker/</a></li><li>WebAIM — «WAVE Web Accessibility Evaluation Tool» — <a class="enlace" href="https://wave.webaim.org/" rel="noopener noreferrer">https://wave.webaim.org/</a></li><li>Deque — «axe: Accessibility Testing Tools and Software» — <a class="enlace" href="https://www.deque.com/axe/" rel="noopener noreferrer">https://www.deque.com/axe/</a></li><li>W3C — «The W3C Markup Validation Service» — <a class="enlace" href="https://validator.w3.org/" rel="noopener noreferrer">https://validator.w3.org/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="graficos-e-interaccion.html">Gráficos e interacción: raster, vector, canvas, animación y rendimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="hci-y-accesibilidad.html">HCI y accesibilidad: usabilidad, WCAG y diseño centrado en personas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-accesibilidad-web">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

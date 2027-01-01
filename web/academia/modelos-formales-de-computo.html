@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing — DatherX Academia</title>
+<meta name="description" content="Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/modelos-formales-de-computo.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/modelos-formales-de-computo.html">
+<meta property="og:title" content="Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing — DatherX Academia">
+<meta property="og:description" content="Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing — DatherX Academia">
+<meta name="twitter:description" content="Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Autómatas, lenguajes formales, gramáticas, máquinas de Turing y decidibilidad</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</h1>
+    <p class="entrada">Qué es un modelo de cómputo, cómo los autómatas, las expresiones regulares, las gramáticas y las máquinas de Turing describen qué se puede calcular, y por qué hay problemas que ningún programa puede resolver siempre.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Autómatas, lenguajes formales, gramáticas, máquinas de Turing y decidibilidad</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 9 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/modelos-formales-de-computo.md" rel="noopener noreferrer">academy/fichas/disciplinas/modelos-formales-de-computo.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/modelos-formales-de-computo.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#para-que-sirve-un-modelo-de-computo">Para qué sirve un modelo de cómputo</a></li><li><a href="#alfabetos-cadenas-y-lenguajes">Alfabetos, cadenas y lenguajes</a></li><li><a href="#automatas-finitos-y-expresiones-regulares">Autómatas finitos y expresiones regulares</a></li><li><a href="#gramaticas-y-la-jerarquia-de-chomsky">Gramáticas y la jerarquía de Chomsky</a></li><li><a href="#no-determinismo">No determinismo</a></li><li><a href="#automatas-de-pila-y-lenguajes-libres-de-contexto">Autómatas de pila y lenguajes libres de contexto</a></li><li><a href="#el-pumping-lemma">El pumping lemma</a></li><li><a href="#donde-encaja">Dónde encaja</a></li><li><a href="#maquinas-de-turing-y-los-limites-del-calculo">Máquinas de Turing y los límites del cálculo</a></li><li><a href="#invariantes-formales-y-por-que-importan">Invariantes formales y por qué importan</a></li><li><a href="#conexion-con-otras-fichas">Conexión con otras fichas</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="para-que-sirve-un-modelo-de-computo">Para qué sirve un modelo de cómputo</h2>
+<p>Un programa en Python corre en una máquina física, pero el <strong>poder</strong> del programa —qué puede calcular y qué no— no depende de la marca de la computadora. Los modelos formales de cómputo son máquinas imaginarias muy simples, con reglas exactas, que permiten estudiar qué es calculable y con qué recursos. Suena abstracto, pero gracias a ellos existen los lenguajes de programación, los analizadores sintácticos y las herramientas que detectan expresiones regulares y gramáticas.</p>
+<p>La pregunta que guía el área es: <strong>¿qué pueden hacer las máquinas de cómputo y qué no pueden hacer nunca?</strong> La respuesta es sorprendente: hay tantos problemas como para los que hay algoritmos, y muchos más para los que no los habrá jamás.</p>
+<h2 id="alfabetos-cadenas-y-lenguajes">Alfabetos, cadenas y lenguajes</h2>
+<p>Un <strong>alfabeto</strong> es un conjunto finito de símbolos, por ejemplo {0, 1} o {a, b, c}. Una <strong>cadena</strong> es una secuencia finita de símbolos; la cadena vacía se escribe ε. Un <strong>lenguaje</strong> es un conjunto de cadenas. Casi todo lo que hacemos con texto, números o programas se puede ver como un lenguaje: los enteros válidos, las direcciones de correo, los programas que no tienen errores de sintaxis, los programas infinitos.</p>
+<h2 id="automatas-finitos-y-expresiones-regulares">Autómatas finitos y expresiones regulares</h2>
+<p>Un <strong>autómata finito determinista (AFD)</strong> tiene un número finito de estados, una lectura de izquierda a derecha de la cadena y transiciones para cada símbolo. Al terminar, acepta si está en un estado de aceptación. Es la máquina que hay detrás de «¿esta cadena termina en 01?» o «¿este texto tiene un número par de unos?».</p>
+<p>Un <strong>autómata finito no determinista (AFN)</strong> permite varias transiciones para el mismo símbolo. Aunque parezca más poderoso, ambos reconocen exactamente los mismos lenguajes: los <strong>regulares</strong>. Las <strong>expresiones regulares</strong> son una notación compacta para esos lenguajes (<code>[a-z]+@[a-z]+\.[a-z]{2,}</code>), y por eso los motores de búsqueda, los validadores y los editores las usan. La equivalencia se traduce en algoritmos: convertir una expresión regular a un AFN, luego a un AFD, minimizarlo.</p>
+<div class="tabla-env"><table><thead><tr><th>Modelo</th><th>Memoria</th><th>Qué reconoce</th><th>Uso típico</th></tr></thead><tbody><tr><td>Autómata finito</td><td>Finita (estados)</td><td>Lenguajes regulares</td><td>Validar formatos, buscar patrones</td></tr><tr><td>Autómata de pila</td><td>Pila</td><td>Lenguajes libres de contexto</td><td>Analizar expresiones y estructuras anidadas</td></tr><tr><td>Máquina de Turing</td><td>Cinta ilimitada</td><td>Lenguajes recursivamente enumerables</td><td>Definir qué es calculable</td></tr></tbody></table></div>
+<h2 id="gramaticas-y-la-jerarquia-de-chomsky">Gramáticas y la jerarquía de Chomsky</h2>
+<p>Una <strong>gramática</strong> es un conjunto de reglas que dicen cómo sustituir símbolos por cadenas. En la <strong>forma normal de Backus-Naur (BNF)</strong> se escribe la sintaxis de un lenguaje de programación:</p>
+<pre><code class="language-text">expr  ::= termino ((&quot;+&quot; | &quot;-&quot;) termino)*
+termino ::= factor ((&quot;*&quot; | &quot;/&quot;) factor)*
+factor  ::= numero | &quot;(&quot; expr &quot;)&quot;</code></pre>
+<p>La <strong>jerarquía de Chomsky</strong> clasifica gramáticas según el modelo necesario para reconocer su lenguaje: regulares (tipo 3, autómatas finitos), libres de contexto (tipo 2, autómatas de pila), sensibles al contexto (tipo 1) y sin restricciones (tipo 0, máquinas de Turing). Los compiladores usan gramáticas libres de contexto para analizar la sintaxis y construyen un árbol de derivación; los analizadores léxicos suelen usar autómatas finitos.</p>
+<h2 id="no-determinismo">No determinismo</h2>
+<p>Un autómata o una máquina pueden ser <strong>deterministas</strong> (una sola transición posible para cada estado y símbolo) o <strong>no deterministas</strong> (varias alternativas). Un AFN acepta si <strong>existe</strong> algún camino que consume toda la entrada y termina en aceptación. Aunque parezca más poderoso, un AFN se puede convertir en un AFD con la <strong>construcción de subconjuntos</strong>: los estados del AFD son conjuntos de estados del AFN. El precio es que el número de estados puede pasar de <code>n</code> a <code>2ⁿ</code>, pero el poder de reconocimiento es el mismo.</p>
+<p>En las máquinas de Turing, el no determinismo significa que en cada paso puede haber varias configuraciones siguientes; la máquina acepta si alguna rama acepta. Tampoco aumenta el conjunto de problemas decidibles: una máquina determinista puede simular la no determinista explorando el árbol de configuraciones (con costo exponencial). Lo que sí cambia es <strong>cómo se mide el tiempo</strong>: la clase <strong>NP</strong> se define con máquinas de Turing no deterministas que deciden en tiempo polinomial, equivalente a «verificable en tiempo polinomial». El no determinismo modela la idea de adivinar una solución y comprobarla.</p>
+<h2 id="automatas-de-pila-y-lenguajes-libres-de-contexto">Autómatas de pila y lenguajes libres de contexto</h2>
+<p>Un <strong>autómata de pila (PDA)</strong> es como un autómata finito con una <strong>pila</strong> de memoria ilimitada LIFO (último en entrar, primero en salir). En cada paso lee un símbolo, cambia de estado y puede apilar o desapilar. No puede leer directamente del fondo o del medio: solo la cima. Los PDA (<strong>no deterministas</strong>) reconocen exactamente los <strong>lenguajes libres de contexto</strong>, los mismos que generan las gramáticas libres de contexto.</p>
+<p>Ejemplo clásico: <code>L = {0ⁿ1ⁿ | n ≥ 0}</code> (tantos ceros como unos). Un PDA lo reconoce así: por cada <code>0</code> apila un símbolo; al ver el primer <code>1</code> empieza a desapilar; si la pila se vacía justo al terminar la entrada, acepta. Un autómata finito no puede hacerlo porque necesita recordar cuántos ceros vio, y no tiene memoria ilimitada. La correspondencia con gramáticas se ve en la gramática <code>S → 0S1 | ε</code>, que genera esas cadenas; los árboles de derivación son su estructura sintáctica.</p>
+<p>Aplicaciones directas: los <strong>analizadores sintácticos</strong> de compiladores usan gramáticas libres de contexto (y PDA) para validar el anidamiento de paréntesis, bloques, expresiones y lenguajes. Los formatos como JSON o XML tienen gramáticas de este tipo; validar si un archivo está bien formado es reconocer un lenguaje libre de contexto. Los PDA deterministas reconocen una subclase (lenguajes deterministas libres de contexto) suficiente para la mayoría de lenguajes de programación; los no deterministas son más generales y por eso los generadores de analizadores usan algoritmos como Earley o CYK, mientras que los analizadores LL y LR restringen la gramática.</p>
+<h2 id="el-pumping-lemma">El pumping lemma</h2>
+<p>Para demostrar que un lenguaje <strong>no</strong> es regular se usa el <strong>pumping lemma (lema de bombeo)</strong>. Si <code>L</code> es regular, existe una constante <code>p</code> (dependiente de <code>L</code>) tal que toda cadena <code>w ∈ L</code> con <code>|w| ≥ p</code> se puede escribir como <code>w = xyz</code> cumpliendo:</p>
+<ol>
+<li><code>|xy| ≤ p</code> y <code>|y| ≥ 1</code> (el segmento que se repite no está vacío y aparece cerca del inicio);</li>
+<li>para todo <code>i ≥ 0</code>, la cadena <code>x yⁱ z</code> también pertenece a <code>L</code>.</li>
+</ol>
+<p>La intuición: el AFD tiene <code>p</code> estados, así que cualquier cadena de longitud <code>p</code> o más debe repetir un estado; el tramo entre la primera y la segunda visita se puede repetir o quitar sin salir del lenguaje.</p>
+<p><strong>Ejemplo de demostración por contradicción:</strong> supongamos que <code>L = {0ⁿ1ⁿ | n ≥ 0}</code> fuera regular y sea <code>p</code> su constante. Tomamos <code>w = 0^p 1^p</code>, que pertenece a <code>L</code> y tiene longitud <code>2p ≥ p</code>. El lema dice que <code>w = xyz</code> con <code>|xy| ≤ p</code> y <code>|y| ≥ 1</code>. Como los primeros <code>p</code> símbolos son ceros, <code>y</code> está formado solo por ceros: <code>y = 0^k</code>, <code>k ≥ 1</code>. Al bombear con <code>i = 2</code> obtenemos <code>x y² z = 0^(p+k) 1^p</code>, que tiene más ceros que unos y no pertenece a <code>L</code>. Contradicción. Por tanto <code>L</code> no es regular.</p>
+<p>Cuidados: el pumping lemma es una condición <strong>necesaria</strong>, no suficiente; que un lenguaje lo cumpla no demuestra que sea regular. La versión para lenguajes libres de contexto es más elaborada: <code>w = uvwxy</code> con <code>|vwx| ≤ p</code>, <code>|vx| ≥ 1</code> y <code>u vⁱ w xⁱ y ∈ L</code>; sirve, por ejemplo, para demostrar que <code>{aⁿbⁿcⁿ | n ≥ 0}</code> no es libre de contexto.</p>
+<h2 id="donde-encaja">Dónde encaja</h2>
+<p>Estos modelos son la base de <a href="lenguajes-y-compilacion.html" class="enlace">Lenguajes y compilación</a> (léxico con autómatas, sintaxis con gramáticas y PDA), de <a href="complejidad-computacional-p-np.html" class="enlace">Complejidad computacional</a> (P, NP y el no determinismo) y de <a href="matematica-discreta-demostraciones-y-conteo.html" class="enlace">Matemática discreta</a> (diagonalización y cardinalidad).</p>
+<h2 id="maquinas-de-turing-y-los-limites-del-calculo">Máquinas de Turing y los límites del cálculo</h2>
+<p>Alan Turing propuso en 1936 una máquina con una cinta infinita, una cabeza que lee y escribe y una tabla finita de reglas. Aunque parezca humilde, puede simular cualquier computadora actual: la <strong>máquina universal</strong> toma como entrada la descripción de otra máquina y su cinta, y ejecuta su comportamiento. Esta idea es el fundamento teórico de los lenguajes interpretados y de los sistemas operativos.</p>
+<p>De aquí salen dos resultados centrales:</p>
+<ul>
+<li><strong>No todo es decidible.</strong> El problema de la parada pregunta si un programa termina con una entrada dada. Turing demostró que no existe una máquina de Turing que lo decida siempre. Tampoco existe un algoritmo general que determine si dos programas hacen lo mismo, ni que verifique cualquier propiedad semántica no trivial.</li>
+<li><strong>La tesis de Church-Turing.</strong> Los modelos razonables de cálculo (máquinas de Turing, cálculo lambda, funciones recursivas, lenguajes de programación) tienen el mismo poder expresivo. Cuando se habla de «computable» se piensa en una máquina de Turing.</li>
+</ul>
+<p>Esto no detiene la ingeniería: los problemas concretos se acotan con restricciones, se usan aproximaciones, timeouts y verificadores parciales. Pero sí explica por qué las herramientas de análisis no pueden probar de todo.</p>
+<h2 id="invariantes-formales-y-por-que-importan">Invariantes formales y por qué importan</h2>
+<p>Un <strong>invariante</strong> es una propiedad que se conserva en cada paso de un procedimiento. En algoritmos, un invariante de ciclo justifica por qué el resultado final es correcto: por ejemplo, que la parte izquierda de un arreglo ya está ordenada y contiene los elementos menores. La misma idea aparece en los modelos formales: un autómata nunca sale de cierto conjunto de estados alcanzables, y una máquina de Turing puede conservar la propiedad de que la cinta en cierto punto es una configuración válida.</p>
+<p>Aprender a pensar con invariantes ayuda a escribir código más seguro y a entender las pruebas de correctitud. No es un adorno matemático: es la diferencia entre «creo que funciona» y «puedo explicar por qué funciona».</p>
+<h2 id="conexion-con-otras-fichas">Conexión con otras fichas</h2>
+<p><a href="lenguajes-y-compilacion.html" class="enlace">Lenguajes y compilación</a> lleva estos modelos al proceso real de traducir código. <a href="complejidad-algoritmica.html" class="enlace">Complejidad algorítmica</a> añade los recursos (tiempo y memoria) que aquí no se miden. <a href="representacion-del-conocimiento-y-razonamiento.html" class="enlace">Representación del conocimiento y razonamiento</a> usa la lógica como otro formalismo para describir y deducir.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No es un curso completo de teoría de autómatas ni de teoría de la computabilidad; las demostraciones completas de equivalencias y minimización requieren desarrollo.</li>
+<li>No cubre lenguajes sensibles al contexto ni la jerarquía con detalle, ni máquinas de Turing no deterministas o cuánticas.</li>
+<li>No trata la complejidad computacional (P, NP, NP-completos), que pertenece a otra ficha.</li>
+<li>No enseña a construir analizadores sintácticos reales, solo la idea de gramática y de árbol de derivación.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué una expresión regular no puede reconocer correctamente paréntesis balanceados de cualquier profundidad?</li>
+<li>¿Cómo se relaciona una máquina de Turing con una computadora que tiene memoria finita?</li>
+<li>Si el problema de la parada es indecidible, ¿por qué los programadores pueden detectar que un bucle infinito concreto no termina?</li>
+<li>¿Qué es más fuerte: una gramática libre de contexto o una expresión regular? Da un ejemplo.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="representacion-del-conocimiento-y-razonamiento.html">Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual; el pumping lemma se demuestra con un ejemplo y no se cubren todas las técnicas de demostración ni la minimización de autómatas paso a paso.</li><li>No cubre máquinas de Turing cuánticas, autómatas de pila deterministas frente a no deterministas con detalle formal ni la equivalencia completa de gramáticas.</li><li>No trata complejidad de circuitos, lógica temporal ni semántica formal de lenguajes; P y NP se desarrollan en Complejidad computacional.</li><li>Las afirmaciones sobre decidibilidad se presentan sin la construcción completa de la máquina universal.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Complejidad algorítmica</li><li>Conocer la idea de algoritmo y de lenguaje de programación</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li aria-current="step"><strong>Modelos formales de cómputo: autómatas, gramáticas y máquinas de Turing</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un modelo de cómputo es una definición precisa de qué pasos puede dar una máquina</li><li>Los autómatas finitos reconocen lenguajes regulares descritos por expresiones regulares</li><li>Las gramáticas generan lenguajes y se clasifican en la jerarquía de Chomsky</li><li>La máquina de Turing captura la noción intuitiva de procedimiento efectivo</li><li>Hay problemas indecidibles: no existe un algoritmo que siempre termine con la respuesta correcta</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Stanford Encyclopedia of Philosophy — «Turing Machines» — <a class="enlace" href="https://plato.stanford.edu/entries/turing-machine/" rel="noopener noreferrer">https://plato.stanford.edu/entries/turing-machine/</a></li><li>Stanford Encyclopedia of Philosophy — «Computability and Complexity» — <a class="enlace" href="https://plato.stanford.edu/entries/computability/" rel="noopener noreferrer">https://plato.stanford.edu/entries/computability/</a></li><li>MIT OpenCourseWare — «6.045J Automata, Computability and Complexity» — <a class="enlace" href="https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/</a></li><li>Sipser, «Introduction to the Theory of Computation» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-del-conocimiento-y-razonamiento.html">Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="circuitos-secuenciales-y-diseno-digital.html">Circuitos secuenciales y diseño digital: relojes, flip-flops, máquinas de estados y minimización</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-logica-digital.html">Práctica — tablas de verdad, compuertas y un sumador binario</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-del-conocimiento-y-razonamiento.html">Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="modelos-formales-de-computo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

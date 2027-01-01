@@ -5,10 +5,13 @@ Uso:
     tools/sincroniza-academy-iso.py          copia web/ al staging de la ISO
     tools/sincroniza-academy-iso.py --check  comprueba que el staging esté al día
 
-Copia web/academy, web/assets, web/index.html y las sumas SHA-256 a
+Copia web/academia, web/assets, web/index.html y las sumas SHA-256 a
 distro/config/includes.chroot/usr/share/datherx/web/ para que el lanzador
 del menú abra la biblioteca completa sin internet, conservando las rutas
-relativas (../assets, ../index.html) que usa el sitio.
+relativas (../assets, ../index.html) que usa el sitio. En el árbol de la ISO
+la carpeta se llama academy/ para conservar el lanzador Aprende ya publicado;
+se añade un alias academia -> academy para que los enlaces del index raíz
+también funcionen sin conexión.
 """
 from __future__ import annotations
 
@@ -21,7 +24,16 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "web"
 DESTINO = RAIZ / "distro" / "config" / "includes.chroot" / "usr" / "share" / "datherx" / "web"
-ELEMENTOS = ("academy", "assets", "index.html")
+ELEMENTOS = ("academia", "assets", "index.html")
+ALIAS = "academia"
+ALIAS_DESTINO = "academy"
+
+
+def nombre_destino(origen: Path) -> str:
+    """En la ISO la carpeta de Academia conserva el nombre histórico academy."""
+    return "academy" if origen == ORIGEN / "academia" else origen.name
+
+
 PATRONES = ("SHA256SUMS-*.txt",)
 
 
@@ -65,16 +77,18 @@ def main() -> int:
             print(f"ERROR: falta {origen.relative_to(RAIZ)} (¿faltó generar Academia?)", file=sys.stderr)
             return 1
 
-    indice = ORIGEN / "academy" / "index.html"
+    indice = ORIGEN / "academia" / "index.html"
     if "DatherX Academia" not in indice.read_text(encoding="utf-8"):
-        print("ERROR: web/academy/index.html no parece la portada de Academia", file=sys.stderr)
+        print("ERROR: web/academia/index.html no parece la portada de Academia", file=sys.stderr)
         return 1
 
     if args.check:
         problemas: list[str] = []
         for origen in copias:
-            nombre = origen.name
-            problemas.extend(comparar(origen, DESTINO / nombre))
+            problemas.extend(comparar(origen, DESTINO / nombre_destino(origen)))
+        alias = DESTINO / ALIAS
+        if not alias.is_symlink() or alias.readlink() != Path(ALIAS_DESTINO):
+            problemas.append(f"falta alias {alias} -> {ALIAS_DESTINO}")
         if problemas:
             for p in problemas[:20]:
                 print(f"DESACTUALIZADO: {p}", file=sys.stderr)
@@ -101,13 +115,14 @@ def main() -> int:
         shutil.rmtree(DESTINO)
     DESTINO.mkdir(parents=True)
     for origen in copias:
-        destino = DESTINO / origen.name
+        destino = DESTINO / nombre_destino(origen)
         if origen.is_dir():
             shutil.copytree(origen, destino)
         else:
             shutil.copy2(origen, destino)
+    (DESTINO / ALIAS).symlink_to(ALIAS_DESTINO)
 
-    archivos = [p for p in DESTINO.rglob("*") if p.is_file()]
+    archivos = [p for p in DESTINO.rglob("*") if p.is_file() and not p.is_symlink()]
     bytes_totales = sum(p.stat().st_size for p in archivos)
     print(
         f"Academia para la ISO: {len(archivos)} archivos, "

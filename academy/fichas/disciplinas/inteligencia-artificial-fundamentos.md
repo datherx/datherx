@@ -219,7 +219,7 @@ Los modelos de lenguaje grandes generan texto prediciendo la siguiente pieza (to
 - **Privacidad:** no introduzcas datos personales, secretos ni material confidencial en servicios externos sin autorización y sin conocer cómo se usan y retienen las conversaciones.
 - **Autoría y responsabilidad:** si usas IA para escribir código o un texto, decláralo y asegúrate de poder explicar y sostener lo entregado.
 
-En esta misma Academia, la IA es **opcional**: un proveedor externo solo puede proponer un borrador en estado `propuesta` tras el consentimiento y nunca valida afirmaciones. El flujo está documentado en [Arquitectura](arquitectura.html). Es un ejemplo del principio: la IA puede ayudar a redactar o generar ideas, pero la verificación, la decisión y la responsabilidad son humanas.
+En esta misma Academia, la IA es **opcional**: un proveedor externo solo puede proponer un borrador en estado `propuesta` tras el consentimiento y nunca valida afirmaciones. El flujo está disponible en [Investigar](investigar.html#mesa-investigacion). Es un ejemplo del principio: la IA puede ayudar a redactar o generar ideas, pero la verificación, la decisión y la responsabilidad son humanas.
 
 ### Del modelo simple a las redes neuronales
 

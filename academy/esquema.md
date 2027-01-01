@@ -1,10 +1,10 @@
 # Esquema de artículos de DatherX Academia
 
 La especificación maestra de diseño vive en `academy/vision.md` como documento
-interno (ya no se publica como página del sitio). La arquitectura real, las
-pruebas y las limitaciones están en `academy/arquitectura.md`
-(`arquitectura.html`). No edites el HTML generado a mano: cambia el Markdown y
-ejecuta `tools/genera-academy.py`.
+interno (ya no se publica como página del sitio). La documentación de
+mantenimiento está en `academy/arquitectura.md`, también interna y sin página
+pública. No edites el HTML generado a mano: cambia el Markdown y ejecuta
+`tools/genera-academy.py`.
 
 Cada artículo es un archivo Markdown (`.md`) dentro de `academy/fichas/`.
 Empieza con un bloque de metadatos entre líneas `---` (formato clave-valor sencillo;
@@ -89,7 +89,7 @@ actualizar enlaces y relaciones.
 
 ## Datos derivados
 
-El generador produce estos archivos en `web/academy/`; no se editan a mano:
+El generador produce estos archivos en `web/academia/` y las redirecciones de la ruta antigua en `web/academy/`; no se editan a mano:
 
 | Archivo | Contenido |
 |---|---|
@@ -110,7 +110,6 @@ Además de una página por artículo, el generador crea:
 - `practicas.html`: catálogo de prácticas guiadas, cuaderno local de prácticas y reglas de seguridad.
 - `laboratorios.html`: portada de DatherX Códice ya publicado, con enlace a <https://datherx.github.io/codice/> y explicación de su alcance; sexta entrada del menú principal desde el 2026-12-27.
 - `mi-aprendizaje.html`: mochila local única (progreso, investigaciones, prácticas, rutas, notas, borradores y, si existe, avance de Códice en `datherx_codice_v1`) y respaldo general v2 compatible con v1.
-- `arquitectura.html`: arquitectura, pruebas, etapas y limitaciones.
 - `cambios.html`: hitos curados del sitio con fecha.
 - Stubs `noindex` fuera del sitemap para URLs retiradas: `explorar.html`, `wiki.html`, `genealogia.html`, `conexiones.html` y `linea-temporal.html`, cada uno con enlace visible a su destino.
 
@@ -149,6 +148,6 @@ python3 tools/genera-academy.py --check
 python3 tools/valida-web.py
 
 # 5. Si hay cambios de JavaScript o HTML
-node --check web/academy/academy.js
-tidy -qe web/academy/*.html
+node --check web/academia/academy.js
+tidy -qe web/academia/*.html
 ```

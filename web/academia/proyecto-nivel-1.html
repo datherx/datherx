@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Proyecto de Nivel 1 — contador de texto por línea de comandos — DatherX Academia</title>
+<meta name="description" content="Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/proyecto-nivel-1.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/proyecto-nivel-1.html">
+<meta property="og:title" content="Proyecto de Nivel 1 — contador de texto por línea de comandos — DatherX Academia">
+<meta property="og:description" content="Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proyecto de Nivel 1 — contador de texto por línea de comandos — DatherX Academia">
+<meta name="twitter:description" content="Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Proyecto integrador: programa en Python, pruebas, README e historial Git</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Proyecto de Nivel 1 — contador de texto por línea de comandos</h1>
+    <p class="entrada">Proyecto integrador del Nivel 1 para construir en una VM una herramienta de línea de comandos que cuenta líneas, palabras, caracteres y bytes de un archivo UTF-8, con pruebas automáticas, README e historial en Git.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Proyecto integrador: programa en Python, pruebas, README e historial Git</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-28</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 8 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/proyecto-nivel-1.md" rel="noopener noreferrer">academy/fichas/practicas/proyecto-nivel-1.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/proyecto-nivel-1.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#el-proyecto">El proyecto</a></li><li><a href="#materiales-y-entorno">Materiales y entorno</a></li><li><a href="#requisitos-funcionales">Requisitos funcionales</a></li><li><a href="#entregables">Entregables</a></li><li><a href="#fases-de-trabajo">Fases de trabajo</a></li><li><a href="#rubrica-de-autoevaluacion">Rúbrica de autoevaluación</a></li><li><a href="#definicion-de-terminado">Definición de terminado</a></li><li><a href="#como-guardar-y-limpiar">Cómo guardar y limpiar</a></li><li><a href="#limites-y-honestidad">Límites y honestidad</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="el-proyecto">El proyecto</h2>
+<p>Construir <code>contador.py</code>, una herramienta de línea de comandos en Python que lea un archivo de texto UTF-8 y muestre cuántas líneas, palabras, caracteres y bytes tiene, además de la palabra más frecuente. El proyecto integra el Nivel 1 completo: funciones, colecciones, validación, terminal, pruebas, documentación y Git local.</p>
+<p>No es solo «que el programa funcione una vez». La entrega debe demostrar que funciona con casos normales y límite, que los errores se explican sin tracebacks crípticos y que otra persona puede entender y ejecutar el proyecto siguiendo el README.</p>
+<h2 id="materiales-y-entorno">Materiales y entorno</h2>
+<ul>
+<li>Una VM o contenedor desechable con Python 3 y Git instalados.</li>
+<li>Una terminal y un editor de texto.</li>
+<li>Archivos de prueba inventados: <code>ejemplo.txt</code>, <code>vacio.txt</code> y casos límite que tú crees.</li>
+<li><strong>Nivel de riesgo: bajo.</strong> Trabaja en una carpeta temporal o en la VM, sin <code>sudo</code>, sin datos personales y sin subir nada a un remoto.</li>
+</ul>
+<p>Prepara el espacio:</p>
+<pre><code class="language-sh">python3 --version
+git --version
+mkdir -p /tmp/proyecto-nivel1
+cd /tmp/proyecto-nivel1
+git init -b main
+git config user.name &quot;Estudiante Prueba&quot;
+git config user.email &quot;estudiante@example.invalid&quot;</code></pre>
+<p>Recuerda que la configuración de identidad de ejemplo es inventada y local al repositorio si usas <code>git config</code> sin <code>--global</code>. No publiques el repositorio.</p>
+<h2 id="requisitos-funcionales">Requisitos funcionales</h2>
+<h3 id="interfaz-de-linea-de-comandos">Interfaz de línea de comandos</h3>
+<pre><code class="language-sh">python3 contador.py ARCHIVO</code></pre>
+<ul>
+<li>Si no se pasa exactamente un archivo (cero o más de uno), imprime <code>Uso: python3 contador.py ARCHIVO</code> en <strong>error estándar</strong> y termina con código <code>2</code>.</li>
+<li>Si el archivo no existe, imprime un error claro en error estándar y termina con código <code>1</code>, sin traceback.</li>
+<li>Si el archivo no es UTF-8 válido, imprime un error claro en error estándar y termina con código <code>1</code>.</li>
+<li>Si todo sale bien, imprime los resultados en salida estándar y termina con código <code>0</code>.</li>
+</ul>
+<h3 id="contrato-de-las-funciones">Contrato de las funciones</h3>
+<p>El módulo <code>contador.py</code> debe definir y poder importarse sin ejecutar el programa:</p>
+<div class="tabla-env"><table><thead><tr><th>Función</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>limpiar_palabra(palabra)</code></td><td>quita de los extremos los signos <code>.,;:!?¡¿()[]{}&quot;&#x27;«»</code> y convierte a minúsculas con <code>casefold()</code></td></tr><tr><td><code>contar(texto)</code></td><td>devuelve un diccionario con las claves <code>lineas</code>, <code>palabras</code>, <code>caracteres</code>, <code>bytes</code> y <code>frecuencias</code></td></tr><tr><td><code>palabra_mas_frecuente(frecuencias)</code></td><td>devuelve la palabra con mayor conteo; si hay empate, la alfabéticamente menor; si no hay palabras, <code>None</code></td></tr><tr><td><code>main()</code></td><td>maneja argumentos, lee el archivo, llama a las funciones e imprime el reporte</td></tr></tbody></table></div>
+<p>Reglas de conteo:</p>
+<ul>
+<li><strong>Líneas:</strong> resultado de <code>len(texto.splitlines())</code>. Un archivo vacío tiene 0 líneas; un archivo con una línea terminada en salto de línea tiene 1 línea.</li>
+<li><strong>Palabras:</strong> resultado de <code>len(texto.split())</code>: cualquier secuencia de espacios, tabuladores o saltos de línea separa palabras.</li>
+<li><strong>Caracteres:</strong> <code>len(texto)</code>, contando puntos de código, no bytes.</li>
+<li><strong>Bytes:</strong> <code>len(texto.encode(&quot;utf-8&quot;))</code>.</li>
+<li><strong>Frecuencias:</strong> por cada palabra separada por espacios, se normaliza con <code>limpiar_palabra</code>; si queda vacía se ignora; las demás se cuentan en un diccionario. La palabra más frecuente se elige con mayor conteo y, en empate, orden alfabético.</li>
+</ul>
+<h3 id="formato-de-salida">Formato de salida</h3>
+<p>Para un archivo <code>ejemplo.txt</code> con exactamente este contenido:</p>
+<pre><code>Hola, mundo.
+Hola otra vez, mundo.</code></pre>
+<p>el resultado debe ser:</p>
+<pre><code>Líneas: 2
+Palabras: 6
+Caracteres: 35
+Bytes: 35
+Palabra más frecuente: hola (2)</code></pre>
+<p>Para <code>vacio.txt</code> sin contenido:</p>
+<pre><code>Líneas: 0
+Palabras: 0
+Caracteres: 0
+Bytes: 0
+Palabra más frecuente: (ninguna)</code></pre>
+<p>Verifica los números: hay 6 palabras separadas por espacios, 35 caracteres y 35 bytes porque todos los caracteres del ejemplo ocupan un byte. Si el archivo tuviera <code>ñandú</code> sin salto de línea, tendría 5 caracteres y 7 bytes.</p>
+<h2 id="entregables">Entregables</h2>
+<ol>
+<li><code>contador.py</code> con la implementación y la guarda <code>if __name__ == &quot;__main__&quot;:</code>.</li>
+<li><code>pruebas_contador.py</code> con al menos 8 pruebas automáticas: las 5 de funciones de abajo y al menos 3 de línea de comandos con <code>subprocess.run</code> (caso exitoso, archivo inexistente y uso incorrecto).</li>
+<li><code>ejemplo.txt</code> y <code>vacio.txt</code> con el contenido indicado.</li>
+<li><code>README.md</code> que explique qué hace, requisitos, cómo ejecutarlo, un ejemplo real de salida, cómo correr las pruebas y qué límites tiene.</li>
+<li>Repositorio Git local con al menos 6 commits significativos, un <code>.gitignore</code> y una rama de mejora fusionada en <code>main</code>.</li>
+<li><code>entrega.md</code> con la evidencia: salida de las pruebas, tres ejecuciones de consola, autoevaluación con la rúbrica y un párrafo sobre el error más útil que encontraste.</li>
+</ol>
+<h2 id="fases-de-trabajo">Fases de trabajo</h2>
+<h3 id="fase-1-ejemplos-y-pruebas-primero">Fase 1: ejemplos y pruebas primero</h3>
+<p>Crea <code>ejemplo.txt</code>, <code>vacio.txt</code> y <code>pruebas_contador.py</code> con estas pruebas base:</p>
+<pre><code class="language-python">from contador import contar, palabra_mas_frecuente, limpiar_palabra
+
+assert limpiar_palabra(&quot;¡Hola!&quot;) == &quot;hola&quot;
+assert contar(&quot;&quot;) == {&quot;lineas&quot;: 0, &quot;palabras&quot;: 0, &quot;caracteres&quot;: 0, &quot;bytes&quot;: 0, &quot;frecuencias&quot;: {}}
+datos = contar(&quot;Hola, mundo.\nHola otra vez, mundo.\n&quot;)
+assert datos[&quot;lineas&quot;] == 2
+assert datos[&quot;palabras&quot;] == 6
+assert datos[&quot;caracteres&quot;] == 35
+assert datos[&quot;bytes&quot;] == 35
+assert palabra_mas_frecuente(datos[&quot;frecuencias&quot;]) == &quot;hola&quot;
+assert contar(&quot;ñandú&quot;)[&quot;caracteres&quot;] == 5
+assert contar(&quot;ñandú&quot;)[&quot;bytes&quot;] == 7
+assert palabra_mas_frecuente({&quot;b&quot;: 1, &quot;a&quot;: 1}) == &quot;a&quot;
+assert palabra_mas_frecuente({}) is None
+print(&quot;Pruebas de funciones: OK&quot;)</code></pre>
+<p>Al inicio fallarán porque el módulo no existe. Eso es normal: primero defines qué debe pasar. Haz un commit inicial con los archivos de ejemplo o con la especificación en <code>README.md</code>.</p>
+<h3 id="fase-2-funciones-de-conteo">Fase 2: funciones de conteo</h3>
+<p>Implementa <code>limpiar_palabra</code>, <code>contar</code> y <code>palabra_mas_frecuente</code>. Ejecuta las pruebas con:</p>
+<pre><code class="language-sh">python3 pruebas_contador.py</code></pre>
+<p>Corrige hasta que imprima <code>Pruebas de funciones: OK</code>. Haz commits pequeños: uno por función o por corrección, con mensajes que expliquen el cambio.</p>
+<h3 id="fase-3-interfaz-de-linea-de-comandos">Fase 3: interfaz de línea de comandos</h3>
+<p>Implementa <code>main()</code> con <code>sys.argv</code>. Revisa que <code>python3 contador.py</code> sin argumentos muestre el uso por error estándar y devuelva 2; que un archivo inexistente devuelva 1; y que el caso exitoso devuelva 0. Comprueba los códigos con <code>echo &quot;código: $?&quot;</code> o desde Python con <code>subprocess.run</code>.</p>
+<p>Prueba también un archivo que no sea UTF-8. Puedes crear uno con bytes inválidos y comprobar que se informa el error en lugar de mostrar un traceback.</p>
+<h3 id="fase-4-pruebas-de-linea-de-comandos-y-casos-limite">Fase 4: pruebas de línea de comandos y casos límite</h3>
+<p>Agrega al menos tres pruebas que ejecuten el programa como lo haría una persona. Por ejemplo, para el caso exitoso:</p>
+<pre><code class="language-python">import subprocess
+import sys
+
+resultado = subprocess.run(
+    [sys.executable, &quot;contador.py&quot;, &quot;ejemplo.txt&quot;],
+    capture_output=True,
+    text=True,
+    check=False,
+)
+assert resultado.returncode == 0
+assert &quot;Líneas: 2&quot; in resultado.stdout
+assert &quot;Palabra más frecuente: hola (2)&quot; in resultado.stdout
+assert resultado.stderr == &quot;&quot;</code></pre>
+<p>Añade las de archivo inexistente (código 1 y mensaje en <code>stderr</code>) y uso incorrecto (código 2 y mensaje en <code>stderr</code>). Prueba además estos casos límite y anótalos:</p>
+<div class="tabla-env"><table><thead><tr><th>Caso</th><th>Qué comprobar</th></tr></thead><tbody><tr><td>Archivo vacío</td><td>0 líneas, 0 palabras, 0 caracteres, 0 bytes, <code>(ninguna)</code></td></tr><tr><td>Solo un salto de línea</td><td>1 línea, 0 palabras, 1 carácter, 1 byte, <code>(ninguna)</code></td></tr><tr><td>Texto con <code>ñ</code>, <code>á</code> o emoji</td><td>caracteres distinto de bytes; ambos correctos</td></tr><tr><td>Varias palabras empatadas</td><td>gana la alfabéticamente menor</td></tr><tr><td>Argumentos de más</td><td>código 2 y uso por <code>stderr</code></td></tr><tr><td>Archivo inexistente</td><td>código 1 y mensaje claro por <code>stderr</code></td></tr></tbody></table></div>
+<h3 id="fase-5-rama-readme-y-cierre">Fase 5: rama, README y cierre</h3>
+<ol>
+<li>Crea una rama <code>mejora</code>, por ejemplo para manejar el caso de un directorio pasado como argumento con un mensaje claro y una prueba. Haz el cambio, pasa las pruebas, confirma y fusiona en <code>main</code> con <code>git merge mejora</code>. No borres la rama hasta que confirmes que la fusión quedó bien.</li>
+<li>Escribe el <code>README.md</code> con secciones claras y un ejemplo de ejecución real, no inventado.</li>
+<li>Crea un <code>.gitignore</code> para archivos temporales y <code>__pycache__/</code>:</li>
+</ol>
+<pre><code class="language-gitignore">   __pycache__/
+   *.pyc
+   *.tmp</code></pre>
+<ol>
+<li>Revisa <code>git status</code> y <code>git log --oneline --graph --decorate</code>. No debe haber archivos basura ni credenciales.</li>
+<li>Completa <code>entrega.md</code>, ejecuta una última vez todas las pruebas y guarda las salidas.</li>
+</ol>
+<h2 id="rubrica-de-autoevaluacion">Rúbrica de autoevaluación</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Puntos</th></tr></thead><tbody><tr><td>Funcionalidad: conteos, formato y casos límite correctos</td><td>30</td></tr><tr><td>Pruebas automáticas: funciones y línea de comandos, todas pasan</td><td>20</td></tr><tr><td>Manejo de errores y códigos de salida (0, 1 y 2)</td><td>15</td></tr><tr><td>Código legible: funciones separadas, nombres claros, sin <code>input()</code> en la lógica</td><td>10</td></tr><tr><td>README y <code>entrega.md</code> completos y honestos</td><td>10</td></tr><tr><td>Git: al menos 6 commits significativos, rama fusionada y <code>.gitignore</code></td><td>15</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>Se considera terminado con 70 o más puntos, todas las pruebas automáticas en verde y la limpieza verificada. Si no puedes marcar un criterio con evidencia, no te des los puntos; anota qué falta.</p>
+<h2 id="definicion-de-terminado">Definición de terminado</h2>
+<ul>
+<li>[ ] <code>python3 pruebas_contador.py</code> pasa completo en la VM.</li>
+<li>[ ] Los tres códigos de salida (0, 1 y 2) se comprobaron a mano y con pruebas.</li>
+<li>[ ] Los casos límite de la tabla tienen evidencia.</li>
+<li>[ ] El README permite a otra persona ejecutar el proyecto sin preguntarte.</li>
+<li>[ ] Hay al menos 6 commits con mensajes claros y una rama fusionada.</li>
+<li>[ ] <code>git status</code> está limpio o solo muestra archivos temporales ignorados.</li>
+<li>[ ] No se usaron datos reales ni se publicó nada en internet.</li>
+<li>[ ] La autoevaluación tiene evidencia y reconoce lo que falta.</li>
+</ul>
+<h2 id="como-guardar-y-limpiar">Cómo guardar y limpiar</h2>
+<p>Conserva el proyecto dentro de la VM o copia la carpeta a tu espacio de trabajo si quieres seguir mejorándolo; no lo dejes mezclado con archivos del sistema. Si trabajaste en <code>/tmp/proyecto-nivel1</code>, comprueba la ruta antes de borrar:</p>
+<pre><code class="language-sh">cd /tmp
+pwd
+ls -d /tmp/proyecto-nivel1</code></pre>
+<p>Solo si la ruta es exactamente esa y ya guardaste tus evidencias, puedes eliminarla con <code>rm -r /tmp/proyecto-nivel1</code>. Si tienes dudas, no borres.</p>
+<h2 id="limites-y-honestidad">Límites y honestidad</h2>
+<ul>
+<li>Este proyecto demuestra una base de programación, terminal, pruebas y Git; no demuestra por sí solo nivel profesional ni sustituye una revisión competente.</li>
+<li>La rúbrica es de autoevaluación. Todavía no hay revisión externa ni prueba con estudiantes; queda pendiente y se declara.</li>
+<li>El programa no es un sustituto de <code>wc</code> ni una herramienta de producción: no maneja archivos enormes ni codificaciones distintas de UTF-8.</li>
+<li>Si usas ayuda de otra persona o de una herramienta, decláralo en <code>entrega.md</code> y asegúrate de poder explicar cada línea que entregas.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Cómo cambiarías el programa para contar palabras sin distinguir mayúsculas también en los conteos por palabra?</li>
+<li>¿Qué opción agregarías para mostrar las tres palabras más frecuentes?</li>
+<li>¿Cómo manejarías un archivo enorme sin cargarlo completo en memoria?</li>
+<li>¿Qué otra prueba de línea de comandos agregarías y por qué?</li>
+</ul>
+<p>Al terminar, actualiza tu avance en <a href="mi-aprendizaje.html" class="enlace">Mi aprendizaje</a> y revisa el mapa de <a href="informatica-mapa.html" class="enlace">Informática</a> para saber qué sigue en el Nivel 2 y en los niveles posteriores. Si quieres calentar antes con ejercicios cortos, abre <a href="https://datherx.github.io/codice/" class="enlace" rel="noopener noreferrer">DatherX Códice</a>.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Aplicación de</span> <a href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Proyecto de bajo riesgo: se hace en una VM, contenedor o carpeta temporal con archivos inventados. No toca archivos personales ni datos reales y no requiere publicar en internet.</li><li>Es un ejercicio de Nivel 1; no cubre expresiones regulares avanzadas, archivos gigantes, binarios, codificaciones distintas de UTF-8 ni rendimiento.</li><li>La autoevaluación con rúbrica no es una calificación oficial ni certifica competencia profesional; requiere revisión por una persona competente y todavía no se ha aplicado a estudiantes.</li><li>La herramienta cuenta según reglas explícitas; no pretende sustituir a `wc` ni a editores profesionales.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Funciones y modularidad, Colecciones básicas, Terminal y archivos y Control de versiones</li><li>Haber completado las prácticas de primer programa y de terminal segura, o demostrar lo equivalente</li><li>Tener Python 3 y Git en una VM o contenedor de práctica</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li aria-current="step"><strong>Proyecto de Nivel 1 — contador de texto por línea de comandos</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Un proyecto completo une requisitos, código legible, pruebas, documentación y control de versiones</li><li>Las funciones puras de conteo se pueden probar sin pedir datos por teclado</li><li>Una interfaz de línea de comandos debe definir entradas, salidas, errores y códigos de salida</li><li>Los casos límite se documentan y se prueban, no se dejan al azar</li><li>El historial de Git y el README son evidencia del proceso, no adornos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Python Software Foundation — «El tutorial de Python: Entrada y salida» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/inputoutput.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/inputoutput.html</a></li><li>Python Software Foundation — «El tutorial de Python: Módulos» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/modules.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/modules.html</a></li><li>Python Software Foundation — «Errores y excepciones» — <a class="enlace" href="https://docs.python.org/es/3/tutorial/errors.html" rel="noopener noreferrer">https://docs.python.org/es/3/tutorial/errors.html</a></li><li>Python Software Foundation — «unittest: Unit testing framework» — <a class="enlace" href="https://docs.python.org/es/3/library/unittest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/unittest.html</a></li><li>Chacon y Straub — Pro Git (2.ª edición), «Fundamentos de Git: Guardando cambios en el Repositorio» — <a class="enlace" href="https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio" rel="noopener noreferrer">https://git-scm.com/book/es/v2/Fundamentos-de-Git-Guardando-cambios-en-el-Repositorio</a></li><li>Chacon y Straub — Pro Git (2.ª edición), «Ramificaciones en Git: Flujos de Trabajo Ramificados» — <a class="enlace" href="https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados" rel="noopener noreferrer">https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Flujos-de-Trabajo-Ramificados</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="dos-versiones-mismo-archivo.html">Dos versiones tocan el mismo archivo: el mapa del sitio que perdió quince páginas</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="pruebas-de-software.html">Pruebas de software: unitarias, integración, regresión y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-primer-programa.html">Práctica — calculadora de presupuesto con validación y pruebas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-terminal-segura.html">Práctica — sesión segura en la terminal</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="proyecto-nivel-1">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

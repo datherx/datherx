@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Pruebas de software: unitarias, integración, regresión y límites — DatherX Academia</title>
+<meta name="description" content="Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/pruebas-de-software.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/pruebas-de-software.html">
+<meta property="og:title" content="Pruebas de software: unitarias, integración, regresión y límites — DatherX Academia">
+<meta property="og:description" content="Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pruebas de software: unitarias, integración, regresión y límites — DatherX Academia">
+<meta name="twitter:description" content="Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Pruebas unitarias, integración, regresión, cobertura y propiedades</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Pruebas de software: unitarias, integración, regresión y límites</h1>
+    <p class="entrada">Cómo diseñar y escribir pruebas que detecten errores de verdad, distinguir pruebas unitarias de integración y regresión, usar casos límite y particiones de equivalencia, interpretar la cobertura sin engañarse y reconocer lo que las pruebas no pueden demostrar.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Pruebas unitarias, integración, regresión, cobertura y propiedades</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 15 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/pruebas-de-software.md" rel="noopener noreferrer">academy/fichas/disciplinas/pruebas-de-software.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/pruebas-de-software.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#que-es-una-prueba">Qué es una prueba</a></li><li><a href="#verificacion-validacion-y-objetivos-de-prueba">Verificación, validación y objetivos de prueba</a></li><li><a href="#tipos-de-prueba">Tipos de prueba</a></li><li><a href="#diseno-de-casos-particiones-y-fronteras">Diseño de casos: particiones y fronteras</a></li><li><a href="#escribir-y-organizar-pruebas">Escribir y organizar pruebas</a></li><li><a href="#pruebas-de-regresion-y-tdd">Pruebas de regresión y TDD</a></li><li><a href="#cobertura-que-mide-y-que-no">Cobertura: qué mide y qué no</a></li><li><a href="#pruebas-basadas-en-propiedades">Pruebas basadas en propiedades</a></li><li><a href="#integracion-sistema-y-pruebas-fragiles">Integración, sistema y pruebas frágiles</a></li><li><a href="#contratos-precondiciones-e-invariantes">Contratos, precondiciones e invariantes</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás escribir pruebas unitarias y de integración con <code>unittest</code> o <code>pytest</code>, elegir casos normales, límite y de error a partir de particiones de equivalencia, escribir una prueba de regresión antes de corregir un fallo, medir cobertura interpretándola con cuidado y explicar por qué una suite en verde no demuestra que el programa sea correcto.</p>
+<h2 id="que-es-una-prueba">Qué es una prueba</h2>
+<p>Una <strong>prueba</strong> automatizada es código que prepara un estado, ejecuta una acción y compara el resultado con lo que esperabas. Si la comparación falla, la prueba falla. Sirve para cuatro cosas:</p>
+<ol>
+<li><strong>Comprobar</strong> que una función o flujo hace lo que dice su contrato.</li>
+<li><strong>Documentar</strong> con ejemplos ejecutables cómo se usa el código.</li>
+<li><strong>Proteger</strong> el comportamiento existente cuando se cambia algo.</li>
+<li><strong>Diseñar:</strong> escribir la prueba antes que el código ayuda a descubrir interfaces incómodas y casos olvidados.</li>
+</ol>
+<p>Una prueba tiene tres partes, a veces llamadas <em>arrange, act, assert</em>:</p>
+<pre><code class="language-python">def test_promedio_de_tres_notas():
+    notas = [8, 9, 10]              # preparar
+    resultado = promedio(notas)      # actuar
+    assert resultado == 9            # afirmar</code></pre>
+<p>El ejemplo usa <code>assert</code> de estilo <code>pytest</code>. Con <code>unittest</code> sería <code>self.assertEqual(promedio(notas), 9)</code>. Ambos estilos son válidos; elige uno y sé consistente en tu proyecto. Lo importante es que la prueba falle con un mensaje que diga <strong>qué se esperaba</strong> y <strong>qué se obtuvo</strong>.</p>
+<h3 id="lo-que-una-prueba-no-puede-hacer">Lo que una prueba no puede hacer</h3>
+<p>Una suite en verde demuestra que los casos probados pasan en ese entorno. <strong>No</strong> demuestra que no haya errores en casos no probados, ni que el programa cumpla requisitos que nadie escribió, ni que funcione en otro sistema operativo o con datos distintos. Esta limitación no vuelve inútil a las pruebas: cambia qué debemos exigirles. Una buena suite ataca los casos donde es más probable equivocarse: fronteras, entradas inválidas, estados vacíos, concurrencia y los errores que ya ocurrieron.</p>
+<h2 id="verificacion-validacion-y-objetivos-de-prueba">Verificación, validación y objetivos de prueba</h2>
+<p>Dos preguntas distintas se confunden a menudo:</p>
+<ul>
+<li><strong>Verificación:</strong> ¿estamos construyendo el producto <strong>correctamente</strong>? ¿Cumple lo que especificamos, con contratos e invariantes?</li>
+<li><strong>Validación:</strong> ¿estamos construyendo el producto <strong>correcto</strong>? ¿Resuelve la necesidad real de quien lo usa?</li>
+</ul>
+<p>Un sistema puede pasar todas las pruebas unitarias (verificación) y ser inútil si resuelve el problema equivocado (falla de validación). Por eso las pruebas no son solo unitarias: incluyen aceptación con personas usuarias, revisión de requisitos y pruebas de usabilidad.</p>
+<p>Las pruebas buscan objetivos distintos; una suite completa cubre varios:</p>
+<div class="tabla-env"><table><thead><tr><th>Objetivo</th><th>Pregunta que responde</th><th>Cómo se prueba</th></tr></thead><tbody><tr><td>Corrección funcional</td><td>¿Hace lo que dice?</td><td>Casos funcionales, particiones y fronteras</td></tr><tr><td>Usabilidad</td><td>¿Se entiende y se puede usar?</td><td>Pruebas con usuarios, evaluación heurística, accesibilidad</td></tr><tr><td>Confiabilidad</td><td>¿Funciona consistentemente bajo fallos y carga?</td><td>Pruebas de estrés, inyección de fallos, repetición</td></tr><tr><td>Rendimiento</td><td>¿Cumple tiempos y recursos?</td><td>Medir latencia, throughput, memoria con cargas realistas</td></tr><tr><td>Seguridad</td><td>¿Resiste entradas maliciosas y accesos indebidos?</td><td>Pruebas adversariales, revisión de permisos, escaneo de dependencias</td></tr><tr><td>Conformidad</td><td>¿Cumple normas, licencias o regulación?</td><td>Listas de verificación, auditoría, estándares aplicables</td></tr></tbody></table></div>
+<p><strong>DAMP frente a DRY:</strong> DRY («no te repitas») pide evitar duplicación en el código de producción; en las pruebas, en cambio, se recomienda a menudo <strong>DAMP</strong> (<em>Descriptive And Meaningful Phrases</em>): cada prueba debe leerse como una historia y ser independiente aunque repita preparación. Un ayudante claro está bien, pero una prueba con demasiada abstracción compartida se vuelve frágil: si el ayudante cambia, fallan cien pruebas y no sabes por qué. La duplicación en pruebas es aceptable cuando hace que cada caso sea explícito. En producción, en cambio, la duplicación es deuda técnica.</p>
+<h2 id="tipos-de-prueba">Tipos de prueba</h2>
+<p>Las pruebas se clasifican por el <strong>alcance</strong> de lo que ejercitan:</p>
+<div class="tabla-env"><table><thead><tr><th>Tipo</th><th>Qué prueba</th><th>Ejemplo en un servicio local</th><th>Velocidad</th></tr></thead><tbody><tr><td>Unitaria</td><td>Una función, clase o módulo aislado</td><td><code>calcular_total(1000, 3, 10)</code> devuelve 2700</td><td>Muy rápida</td></tr><tr><td>Integración</td><td>Varias piezas reales juntas</td><td>Insertar en SQLite y consultar con el almacén</td><td>Rápida o media</td></tr><tr><td>Sistema o aceptación</td><td>El flujo completo como lo usaría una persona</td><td>Arrancar el servicio, <code>POST /eventos</code>, <code>GET /eventos</code></td><td>Media o lenta</td></tr><tr><td>Regresión</td><td>Repetir una prueba que corresponde a un fallo ya corregido</td><td>Un descuento del 25 % que redondeaba mal vuelve a comprobarse</td><td>Rápida</td></tr></tbody></table></div>
+<p>La <strong>pirámide de pruebas</strong> de Martin Fowler propone muchas unitarias rápidas, algunas de integración y pocas de sistema o interfaz, porque cuestan más de mantener y suelen ser más frágiles. No es una ley: un proyecto pequeño puede tener más integración que unitarias, y está bien, siempre que la suite sea rápida, confiable y cubra las reglas importantes.</p>
+<h3 id="que-aislar-y-que-no">Qué aislar y qué no</h3>
+<p>Las unitarias aíslan la unidad de las dependencias lentas o externas: no llaman a internet, no usan la fecha real del sistema, no abren puertos. Las de integración sí usan base de datos, archivos y sockets locales, normalmente con datos temporales. Si una prueba unitaria necesita media aplicación levantada, probablemente es de integración y conviene llamarla así.</p>
+<h2 id="diseno-de-casos-particiones-y-fronteras">Diseño de casos: particiones y fronteras</h2>
+<p>No puedes probar todas las entradas posibles. Para elegir una muestra útil:</p>
+<ol>
+<li><strong>Particiones de equivalencia:</strong> divide el dominio de entrada en grupos donde el comportamiento debería ser el mismo. Para una cantidad entera entre 1 y 999: <code>{0 o negativa}</code> (inválida), <code>{1..999}</code> (válida), <code>{1000 o mayor}</code> (inválida).</li>
+<li><strong>Valores frontera:</strong> los errores se concentran en los extremos. Prueba 0, 1, 999 y 1000, no solo 500.</li>
+<li><strong>Casos especiales:</strong> cadena vacía, lista vacía, cero, <code>None</code>, mayúsculas y minúsculas, acentos, espacios, valores duplicados, números negativos, tipos incorrectos.</li>
+<li><strong>Errores esperados:</strong> una prueba debe comprobar que la entrada inválida <strong>falla</strong> con la excepción o el código de error correcto, no solo que no explota.</li>
+<li><strong>Secuencias:</strong> en una cola o un carrito importa el orden y los estados intermedios: agregar, agregar, quitar, agregar; cancelar dos veces; reservar el último lugar y luego otro.</li>
+</ol>
+<p>Para la función <code>calcular_total(precio_centavos, cantidad, descuento_pct)</code> de <a href="practica-pruebas-unitarias.html" class="enlace">Práctica — pruebas unitarias</a>, una tabla de casos podría ser:</p>
+<div class="tabla-env"><table><thead><tr><th>Caso</th><th>Entrada</th><th>Esperado</th></tr></thead><tbody><tr><td>Normal sin descuento</td><td><code>(1000, 3, 0)</code></td><td><code>3000</code></td></tr><tr><td>Normal con descuento</td><td><code>(1000, 3, 10)</code></td><td><code>2700</code></td></tr><tr><td>Frontera de descuento</td><td><code>(6, 1, 25)</code></td><td><code>5</code> (4.5 redondea hacia arriba)</td></tr><tr><td>Cantidad mínima</td><td><code>(1000, 1, 0)</code></td><td><code>1000</code></td></tr><tr><td>Cantidad máxima</td><td><code>(1, 999, 0)</code></td><td><code>999</code></td></tr><tr><td>Frontera inválida</td><td><code>(1000, 0, 0)</code></td><td><code>ValueError</code></td></tr><tr><td>Descuento negativo</td><td><code>(1000, 1, -1)</code></td><td><code>ValueError</code></td></tr><tr><td>Tipo booleano</td><td><code>(1000, True, 0)</code></td><td><code>ValueError</code></td></tr></tbody></table></div>
+<p>Fíjate en que un caso de frontera como <code>(6, 1, 25)</code> detecta si alguien usó redondeo bancario (<code>4</code>) en lugar de redondeo hacia arriba (<code>5</code>). Sin ese caso, el error pasa inadvertido.</p>
+<h2 id="escribir-y-organizar-pruebas">Escribir y organizar pruebas</h2>
+<p>Con <code>unittest</code> de la biblioteca estándar, una suite puede verse así:</p>
+<pre><code class="language-python">import unittest
+
+
+def promedio(notas):
+    if not notas:
+        raise ValueError(&quot;la lista no puede estar vacía&quot;)
+    return sum(notas) / len(notas)
+
+
+class TestPromedio(unittest.TestCase):
+    def test_lista_normal(self):
+        self.assertEqual(promedio([8, 9, 10]), 9)
+
+    def test_lista_vacia(self):
+        with self.assertRaises(ValueError):
+            promedio([])
+
+    def test_un_solo_elemento(self):
+        self.assertEqual(promedio([7]), 7)
+
+    def test_varios_casos(self):
+        for notas, esperado in ([[10, 10], 10], [[0, 10], 5], [[5, 5, 5], 5]):
+            with self.subTest(notas=notas):
+                self.assertEqual(promedio(notas), esperado)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre>
+<p>Recomendaciones prácticas:</p>
+<ul>
+<li><strong>Un comportamiento por prueba.</strong> El nombre debe leerse como una frase: <code>test_lista_vacia_lanza_value_error</code>, no <code>test_1</code>.</li>
+<li><strong>Pruebas independientes.</strong> Cualquier prueba debe poder ejecutarse sola y en cualquier orden. No dependas de que otra prueba haya creado un archivo o una variable global.</li>
+<li><strong>Fixtures con limpieza.</strong> Usa <code>tempfile.TemporaryDirectory()</code> o <code>setUp</code>/<code>tearDown</code> para crear y borrar datos de prueba; con <code>pytest</code>, <code>tmp_path</code> y los fixtures hacen lo mismo.</li>
+<li><strong>Sin fechas ni azar sin control.</strong> Si la lógica depende del tiempo, inyecta una fecha o una función de reloj; si usas aleatoriedad, fija la semilla.</li>
+<li><strong>Puertos libres.</strong> En pruebas de red usa el puerto <code>0</code> y lee el puerto real, como en <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, para que dos ejecuciones no choquen.</li>
+<li><strong>Mensajes útiles.</strong> <code>assertEqual(resultado, 2700, &quot;descuento del 10 % sobre 3 unidades&quot;)</code> ayuda cuando la prueba falla dentro de un año.</li>
+</ul>
+<p>En <code>pytest</code>, el mismo ejemplo se ejecuta con <code>pytest -q</code> y los parámetros se expresan con <code>@pytest.mark.parametrize</code>. No necesitas migrar todo: el estilo de <code>unittest</code> es suficiente y está siempre disponible. Lo importante es la calidad de los casos, no la herramienta.</p>
+<h2 id="pruebas-de-regresion-y-tdd">Pruebas de regresión y TDD</h2>
+<p>Una <strong>prueba de regresión</strong> se escribe cuando se encuentra un fallo: primero se reproduce el fallo con una prueba que falla, después se corrige el código hasta que pase. Así el error queda documentado y no puede volver sin que la suite lo note.</p>
+<p>El desarrollo guiado por pruebas (<strong>TDD</strong>) sigue un ciclo corto:</p>
+<ol>
+<li><strong>Rojo:</strong> escribe una prueba para el siguiente comportamiento mínimo y compruébala fallando. Si pasa sin cambiar el código, la prueba no está probando lo que crees.</li>
+<li><strong>Verde:</strong> escribe el código más simple que haga pasar la prueba.</li>
+<li><strong>Refactoriza:</strong> mejora nombres, elimina duplicación y vuelve a ejecutar todas las pruebas.</li>
+</ol>
+<p>TDD no garantiza un buen diseño por sí solo y no siempre es la mejor estrategia (por ejemplo, al explorar una idea desconocida). Pero es una herramienta excelente para interfaces pequeñas y para evitar código que nunca se usa. Si decides no usarlo, al menos escribe pruebas mientras desarrollas, no solo al final.</p>
+<h2 id="cobertura-que-mide-y-que-no">Cobertura: qué mide y qué no</h2>
+<p>La <strong>cobertura de código</strong> mide qué porcentaje de líneas, ramas o funciones ejecutan las pruebas. Herramientas como <code>coverage.py</code> producen un informe:</p>
+<pre><code class="language-text">Name          Stmts   Miss  Cover
+---------------------------------
+descuentos.py    18      1    94%
+---------------------------------</code></pre>
+<p>La cobertura es útil para encontrar <strong>código nunca ejecutado</strong>, como una rama de error olvidada. No mide la calidad de las verificaciones: una prueba sin <code>assert</code> puede dar 100 % de cobertura y no detectar nada. Tampoco dice si faltan casos importantes: una función puede tener 100 % de líneas cubiertas y redondear mal en un único valor frontera.</p>
+<p>Buenas reglas al usar cobertura:</p>
+<ul>
+<li>Úsala como <strong>pista</strong>, no como meta ciega. Un 100 % forzado suele llenar la suite de pruebas inútiles.</li>
+<li>Revisa las líneas no cubiertas y pregúntate si son código muerto, ramas imposibles o casos que sí importan.</li>
+<li>Prioriza la cobertura de las reglas de negocio, validaciones y manejo de errores.</li>
+<li>Si quieres evaluar la fuerza de las pruebas, las <strong>pruebas de mutación</strong> modifican el código deliberadamente (cambiar <code>&gt;</code> por <code>&gt;=</code>, un <code>+</code> por <code>-</code>) y comprueban cuántas mutaciones detecta la suite. Es una técnica más costosa que vale la pena conocer.</li>
+</ul>
+<h2 id="pruebas-basadas-en-propiedades">Pruebas basadas en propiedades</h2>
+<p>En lugar de comprobar ejemplos concretos, una <strong>prueba de propiedad</strong> afirma algo que debe cumplirse para muchas entradas. Por ejemplo:</p>
+<ul>
+<li><code>calcular_total(precio, cantidad, 0) == precio * cantidad</code> para todo entero válido.</li>
+<li>La suma de dos enteros es conmutativa: <code>suma(a, b) == suma(b, a)</code>.</li>
+<li>Ordenar una lista no cambia su longitud ni sus elementos, y el resultado está en orden.</li>
+<li>Serializar y deserializar un objeto devuelve un objeto equivalente.</li>
+</ul>
+<p>La biblioteca <code>Hypothesis</code> genera muchos ejemplos (incluidos casos raros) a partir de estrategias y, cuando falla, simplifica la entrada para mostrar el contraejemplo mínimo. Puedes empezar sin instalar nada usando bucles sobre una lista de casos; si tu proyecto crece, <code>Hypothesis</code> te da más cobertura por menos código. En cualquier caso, una propiedad mal pensada puede ser tan débil como una prueba mal escrita: escribe propiedades que de verdad capturen el contrato.</p>
+<h2 id="integracion-sistema-y-pruebas-fragiles">Integración, sistema y pruebas frágiles</h2>
+<p>Las pruebas de <strong>integración</strong> comprueban que las piezas reales encajan: el dominio con SQLite, el servidor HTTP con el almacén, el script de línea de comandos con los archivos. Las pruebas de <strong>sistema</strong> arrancan el servicio o la aplicación completa y hacen peticiones como lo haría una persona o un cliente. En <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, las pruebas arrancan el servidor en un puerto libre, usan un directorio temporal, lanzan diez peticiones concurrentes y comprueban permisos y la bitácora. Ese tipo de prueba es más lenta, pero detecta fallos que ninguna unitaria vería.</p>
+<p>Cuidados para que no se vuelvan frágiles:</p>
+<ul>
+<li><strong>Tiempos:</strong> no uses esperas fijas largas; espera la condición real (por ejemplo, leer la línea «Servicio en http://...» del proceso) con un límite.</li>
+<li><strong>Recursos compartidos:</strong> cada prueba crea su propio directorio temporal y puerto; borra al terminar aunque falle (<code>try</code>/<code>finally</code> o context managers).</li>
+<li><strong>Dependencia de la red:</strong> no llames a servicios reales en pruebas automáticas. Si necesitas simular una API, usa un doble de prueba local o un servidor falso.</li>
+<li><strong>Pruebas intermitentes (flaky):</strong> una prueba que falla a veces es un problema, no algo normal. Investiga si hay una condición de carrera o una suposición sobre el orden. No la marques como «reintentar hasta que pase» sin entender.</li>
+</ul>
+<h2 id="contratos-precondiciones-e-invariantes">Contratos, precondiciones e invariantes</h2>
+<p>Las pruebas verifican un <strong>contrato</strong>: qué promete una función o módulo a quien lo usa. El contrato tiene tres partes:</p>
+<ul>
+<li><strong>Precondiciones:</strong> lo que quien llama debe garantizar (por ejemplo, <code>promedio(lista)</code> exige una lista no vacía de números). Si no se cumple, el comportamiento puede ser una excepción documentada o un error del llamador. <code>assert</code> sirve para invariantes internas; para validar datos externos conviene lanzar excepciones (por ejemplo <code>ValueError</code>) porque <code>assert</code> se desactiva con <code>-O</code>.</li>
+<li><strong>Postcondiciones:</strong> lo que la función garantiza si se cumplieron las precondiciones (devuelve un número entre 0 y 10, deja el archivo con permisos <code>600</code>, ordena la lista de entrada o devuelve una nueva sin modificar la original).</li>
+<li><strong>Invariantes:</strong> condiciones que se cumplen antes y después de cada operación (el saldo de una cuenta nunca es negativo; la suma de las partes de un presupuesto es el total; el índice de una tabla está ordenado). Se pueden violar temporalmente dentro de una operación, pero no entre llamadas.</li>
+</ul>
+<p>Escribir el contrato explícitamente —en la documentación, en los tipos o en las pruebas— evita ambigüedades y permite probar fronteras. Ejemplos de contratos que conviene declarar en un pequeño sistema:</p>
+<ul>
+<li><code>validar_reserva(fecha_inicio, fecha_fin, cupo)</code>: precondición <code>fecha_inicio &lt;= fecha_fin</code>; postcondición lanza <code>ValueError</code> si el cupo es 0 o las fechas se traslapan; invariante: el cupo nunca queda negativo.</li>
+<li><code>agregar_evento(bitacora, evento)</code>: postcondición el archivo termina con una línea válida y la cadena de hashes sigue verificando; si falla la escritura, la bitácora no queda a medias (atomicidad).</li>
+<li><code>retirar(cuenta, monto)</code>: precondición <code>monto &gt; 0</code> y saldo suficiente; postcondición el saldo se reduce exactamente por <code>monto</code>; invariante la suma de movimientos coincide con el saldo.</li>
+</ul>
+<p>Las <strong>pruebas basadas en contratos</strong> se derivan de estas condiciones: un caso con lista vacía, con fechas invertidas, con monto cero, con cupo al límite. Diseño por contrato (<em>Design by Contract</em>) lleva la idea más lejos: el lenguaje o una biblioteca comprueba pre/postcondiciones en ejecución o en pruebas. En proyectos pequeños basta con documentar el contrato y convertirlo en pruebas; el hábito detecta errores antes de que se conviertan en incidentes.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Escribir pruebas sin afirmaciones.</strong> Ejecutar código y no comprobar nada puede subir la cobertura sin detectar errores.</li>
+<li><strong>Probar solo el caso feliz.</strong> Los fallos viven en las fronteras, los errores de validación y los estados vacíos; si no los pruebas, la suite da una falsa sensación de seguridad.</li>
+<li><strong>Pruebas dependientes del orden o del entorno.</strong> Si una prueba falla cuando se ejecuta sola o en otra máquina, no es confiable; aísla los datos y controla el tiempo y el azar.</li>
+<li><strong>Depender de la fecha real.</strong> Una prueba que asume que hoy es lunes o que el año es 2026 falla mañana; inyecta la fecha o usa valores fijos lejanos.</li>
+<li><strong>Mockear todo.</strong> Si sustituyes todas las piezas reales por dobles, terminas probando el doble y no la integración. Usa dobles para lo lento o externo, y pruebas reales para lo que importa.</li>
+<li><strong>Confiar en el 100 % de cobertura.</strong> Mide ejecución, no corrección; revisa qué casos faltan.</li>
+<li><strong>Probar la implementación en vez del comportamiento.</strong> Si una prueba se rompe cada vez que refactorizas sin cambiar el comportamiento, está acoplada a detalles internos; prueba resultados observables.</li>
+<li><strong>No reproducir los errores con una prueba.</strong> Sin regresión, el mismo fallo reaparece en el siguiente cambio.</li>
+<li><strong>Ignorar las pruebas que fallan.</strong> Una suite que siempre falla o se ignora deja de servir como red de seguridad.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Para una función que recibe una edad entre 0 y 120, escribe al menos cuatro valores frontera y explica por qué. Respuesta esperada: -1, 0, 120 y 121 (o 119/120/121); los extremos y los que están justo fuera son los que detectan condicionales mal escritos.</li>
+<li>Escribe una prueba con <code>unittest</code> para que <code>dividir(10, 0)</code> lance <code>ZeroDivisionError</code> o una excepción propia. Respuesta esperada: usar <code>with self.assertRaises(...)</code>, no atrapar la excepción sin afirmar nada.</li>
+<li>¿Qué diferencia hay entre una prueba unitaria y una de integración en un servicio con SQLite? Respuesta esperada: la unitaria prueba una función aislada del almacén; la de integración usa el almacén real, crea la base y comprueba la transacción.</li>
+<li>Una prueba de <code>calcular_total</code> solo comprueba <code>(1000, 3, 10) == 2700</code>. ¿Qué caso límite le falta para detectar un redondeo incorrecto? Respuesta esperada: un caso con fracción de centavo como <code>(6, 1, 25) == 5</code> que distingue redondeo hacia arriba del bancario.</li>
+<li>Una prueba pasa al ejecutarla sola, pero falla cuando se ejecuta con las demás. Menciona dos causas probables y cómo lo arreglarías. Respuesta esperada: estado compartido (archivo, variable global, base de datos) o dependencia del orden; aislar con directorios temporales, limpiar en <code>tearDown</code> y no asumir orden.</li>
+<li>Explica por qué 100 % de cobertura no garantiza que el software sea correcto. Respuesta esperada: la cobertura solo mide líneas ejecutadas; las afirmaciones pueden estar ausentes o ser débiles y no prueba casos no contemplados.</li>
+</ol>
+<p>Practica lo anterior en <a href="practica-pruebas-unitarias.html" class="enlace">Práctica — pruebas unitarias</a>, donde construirás un módulo con <code>unittest</code>, cobertura y una regla nueva guiada por TDD. Después aplica pruebas al <a href="proyecto-integrador-informatica.html" class="enlace">Proyecto integrador de Informática</a>.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué son las pruebas de mutación y por qué detectan debilidades que la cobertura de líneas no ve?</li>
+<li>¿Cómo probarías una función que depende de la fecha actual sin cambiar el sistema?</li>
+<li>¿Cuándo conviene un mock y cuándo un servidor falso local?</li>
+<li>¿Qué pruebas automatizarías en un pipeline de integración continua y cuáles dejarías para una ejecución manual?</li>
+<li>¿Cómo se prueba la accesibilidad de una página de forma automática y qué sigue quedando fuera?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>No se cubren herramientas comerciales de pruebas, pruebas de carga a gran escala ni automatización de navegador; los objetivos de prueba y los contratos se presentan como criterios y se usan ejemplos con biblioteca estándar.</li><li>Las pruebas demostrarían presencia de errores en los casos probados, no su ausencia: la ficha insiste en ese límite lógico.</li><li>Los ejemplos se ejecutan en una VM, contenedor o carpeta temporal con datos inventados; no usan servicios externos ni datos reales.</li><li>La práctica concreta de pruebas unitarias con cobertura y propiedades está en `practica-pruebas-unitarias`.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Funciones y modularidad y Control de flujo</li><li>Haber leído Paradigmas de programación o haber escrito funciones y clases con pruebas básicas</li><li>Saber usar Git y la terminal</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li aria-current="step"><strong>Pruebas de software: unitarias, integración, regresión y límites</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una prueba compara el resultado observado con el resultado esperado en condiciones controladas</li><li>Las unitarias aíslan una unidad pequeña; las de integración comprueban piezas reales juntas</li><li>Las particiones de equivalencia y los valores frontera cubren más con menos casos</li><li>Las pruebas de regresión impiden que un error ya corregido vuelva</li><li>La cobertura mide líneas ejecutadas, no comportamientos verificados</li><li>Una prueba debe ser determinista, independiente y fallar por la razón correcta</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Software Engineering — <a class="enlace" href="https://csed.acm.org/software-engineering/" rel="noopener noreferrer">https://csed.acm.org/software-engineering/</a></li><li>Python Software Foundation — «unittest — Unit testing framework» — <a class="enlace" href="https://docs.python.org/es/3/library/unittest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/unittest.html</a></li><li>Python Software Foundation — «doctest — Test interactive Python examples» — <a class="enlace" href="https://docs.python.org/es/3/library/doctest.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/doctest.html</a></li><li>pytest — «Documentación de pytest» — <a class="enlace" href="https://docs.pytest.org/en/stable/" rel="noopener noreferrer">https://docs.pytest.org/en/stable/</a></li><li>pytest — «About fixtures» — <a class="enlace" href="https://docs.pytest.org/en/stable/how-to/fixtures.html" rel="noopener noreferrer">https://docs.pytest.org/en/stable/how-to/fixtures.html</a></li><li>Coverage.py — «Coverage.py documentation» — <a class="enlace" href="https://coverage.readthedocs.io/en/latest/" rel="noopener noreferrer">https://coverage.readthedocs.io/en/latest/</a></li><li>Hypothesis — «What is Hypothesis?» — <a class="enlace" href="https://hypothesis.readthedocs.io/en/latest/" rel="noopener noreferrer">https://hypothesis.readthedocs.io/en/latest/</a></li><li>Martin Fowler — «Test Pyramid» — <a class="enlace" href="https://martinfowler.com/bliki/TestPyramid.html" rel="noopener noreferrer">https://martinfowler.com/bliki/TestPyramid.html</a></li><li>Martin Fowler — «Continuous Integration» — <a class="enlace" href="https://martinfowler.com/articles/continuousIntegration.html" rel="noopener noreferrer">https://martinfowler.com/articles/continuousIntegration.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="control-de-versiones.html">Control de versiones con Git: historial, ramas y recuperación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-de-programacion.html">Paradigmas de programación: imperativo, orientado a objetos y funcional</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-1.html">Proyecto de Nivel 1 — contador de texto por línea de comandos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-2.html">Proyecto de Nivel 2 — almacén con tabla hash propia y pila de deshacer</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="diseno-y-evaluacion-de-interaccion.html">Diseño y evaluación de interacción: investigación de usuarios, prototipado y evaluación formativa y sumativa</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="compilacion-despliegue-y-ci.html">Compilación, despliegue y CI: de las fuentes a un artefacto verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="depuracion-y-herramientas-de-desarrollo.html">Depuración y herramientas de desarrollo: IDE, depuradores, bibliotecas, APIs y calidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="ingenieria-de-software.html">Ingeniería de software: requisitos, diseño, ciclos, deuda técnica y mantenimiento</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-integrador-informatica.html">Proyecto integrador de Informática — sistema local completo con calidad verificable</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-pruebas-unitarias.html">Práctica — pruebas unitarias, cobertura y TDD en Python</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="pruebas-de-software">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

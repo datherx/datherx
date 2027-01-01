@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre — DatherX Academia</title>
+<meta name="description" content="Cómo resumir un conjunto de datos sin engañar, cómo se distingue una población de una muestra, qué significa estimar con intervalos de confianza y cómo interpretar una prueba de hipótesis sin caer en errores comunes.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/estadistica-descriptiva-e-inferencial.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/estadistica-descriptiva-e-inferencial.html">
+<meta property="og:title" content="Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre — DatherX Academia">
+<meta property="og:description" content="Cómo resumir un conjunto de datos sin engañar, cómo se distingue una población de una muestra, qué significa estimar con intervalos de confianza y cómo interpretar una prueba de hipótesis sin caer en errores comunes.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre — DatherX Academia">
+<meta name="twitter:description" content="Cómo resumir un conjunto de datos sin engañar, cómo se distingue una población de una muestra, qué significa estimar con intervalos de confianza y cómo interpretar una prueba de hipótesis sin caer en errores comunes.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-matematicas">Matemáticas</a> / Población, muestra, medidas de resumen, estimación, intervalos de confianza y pruebas de hipótesis</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-matematicas">Matemáticas</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</h1>
+    <p class="entrada">Cómo resumir un conjunto de datos sin engañar, cómo se distingue una población de una muestra, qué significa estimar con intervalos de confianza y cómo interpretar una prueba de hipótesis sin caer en errores comunes.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Población, muestra, medidas de resumen, estimación, intervalos de confianza y pruebas de hipótesis</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-29</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/estadistica-descriptiva-e-inferencial.md" rel="noopener noreferrer">academy/fichas/disciplinas/estadistica-descriptiva-e-inferencial.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/estadistica-descriptiva-e-inferencial.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#describir-antes-de-inferir">Describir antes de inferir</a></li><li><a href="#poblacion-muestra-y-muestreo">Población, muestra y muestreo</a></li><li><a href="#medidas-de-tendencia-central-y-dispersion">Medidas de tendencia central y dispersión</a></li><li><a href="#visualizacion-y-resumenes-honestos">Visualización y resúmenes honestos</a></li><li><a href="#estimacion-e-intervalos-de-confianza">Estimación e intervalos de confianza</a></li><li><a href="#pruebas-de-hipotesis-y-p-valor">Pruebas de hipótesis y p-valor</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="describir-antes-de-inferir">Describir antes de inferir</h2>
+<p>La <strong>estadística descriptiva</strong> organiza y resume los datos observados: cuántos hay, cómo se distribuyen, dónde está el centro y cuánto varían. La <strong>estadística inferencial</strong> va más allá: a partir de una <strong>muestra</strong> hace afirmaciones sobre una <strong>población</strong> con un nivel de incertidumbre. La primera es casi siempre un paso previo de la segunda; mirar los datos antes de calcular pruebas evita errores.</p>
+<h2 id="poblacion-muestra-y-muestreo">Población, muestra y muestreo</h2>
+<p>La <strong>población</strong> es el conjunto completo que interesa (todos los estudiantes de una universidad, todas las piezas producidas hoy); la <strong>muestra</strong> es el subconjunto que se mide. Una muestra <strong>representativa</strong> reproduce las características relevantes de la población. El <strong>muestreo aleatorio simple</strong> da a cada miembro la misma probabilidad de ser elegido; el <strong>estratificado</strong> divide en grupos y muestrea dentro de cada uno; el <strong>por conglomerados</strong> elige grupos completos; el <strong>de conveniencia</strong> toma a quien esté disponible y suele ser sesgado.</p>
+<p>Un sesgo de selección no se corrige aumentando el tamaño de la muestra: una encuesta en línea entre seguidores de una cuenta no representa a toda la ciudad, aunque tenga 100 000 respuestas. El <strong>sesgo de no respuesta</strong> y el <strong>sesgo de pregunta</strong> también deforman los resultados.</p>
+<h2 id="medidas-de-tendencia-central-y-dispersion">Medidas de tendencia central y dispersión</h2>
+<p>La <strong>media</strong> suma y divide entre n; la <strong>mediana</strong> es el valor central al ordenar; la <strong>moda</strong> es el valor más frecuente. La media es sensible a valores extremos; la mediana es robusta. Si una empresa reporta «salario promedio» pero hay un director con sueldo enorme, la mediana describe mejor al trabajador típico.</p>
+<p>La <strong>varianza</strong> promedia las desviaciones al cuadrado respecto a la media; la <strong>desviación estándar</strong> es su raíz y queda en las mismas unidades que los datos. Los <strong>cuartiles</strong> dividen los datos en cuatro partes y el <strong>rango intercuartílico</strong> mide la dispersión central. Dos grupos pueden tener la misma media y ser muy distintos: uno con calificaciones 8,8,8 y otro con 10,8,6.</p>
+<div class="tabla-env"><table><thead><tr><th>Medida</th><th>Qué responde</th><th>Sensible a extremos</th></tr></thead><tbody><tr><td>Media</td><td>Centro aritmético</td><td>Sí</td></tr><tr><td>Mediana</td><td>Valor central</td><td>Poco</td></tr><tr><td>Desviación estándar</td><td>Dispersión típica</td><td>Sí</td></tr><tr><td>Rango intercuartílico</td><td>Dispersión del 50 % central</td><td>Poco</td></tr></tbody></table></div>
+<h2 id="visualizacion-y-resumenes-honestos">Visualización y resúmenes honestos</h2>
+<p>Un histograma, un diagrama de caja o un gráfico de dispersión muestran lo que un promedio oculta: distribuciones bimodales, valores atípicos, relaciones no lineales. Un eje vertical truncado puede exagerar diferencias pequeñas; un gráfico de pastel con demasiadas categorías confunde. La regla es simple: el gráfico debe mostrar la variación real y declarar sus escalas.</p>
+<h2 id="estimacion-e-intervalos-de-confianza">Estimación e intervalos de confianza</h2>
+<p>Un <strong>estimador puntual</strong> es un número calculado con la muestra (por ejemplo, la media muestral) que estima un parámetro poblacional. Como la muestra varía, el estimador también varía: su <strong>error estándar</strong> mide esa variabilidad. Un <strong>intervalo de confianza</strong> al 95 % da un rango de valores plausibles para el parámetro, calculado con un método que acierta en el 95 % de las muestras si se repite el procedimiento. No significa que el parámetro tenga 95 % de probabilidad de estar en ese rango concreto: el parámetro es fijo y el intervalo es aleatorio.</p>
+<p>Un intervalo amplio indica poca precisión; reducirlo requiere más datos, menos variabilidad o aceptar menos confianza. El tamaño del efecto —cuánto cambia, no solo si es detectable— suele importar más que la significancia.</p>
+<h2 id="pruebas-de-hipotesis-y-p-valor">Pruebas de hipótesis y p-valor</h2>
+<p>En una prueba de hipótesis se plantea una <strong>hipótesis nula</strong> (por ejemplo, no hay diferencia entre dos tratamientos) y una alternativa. El <strong>p-valor</strong> es la probabilidad de observar un resultado tan extremo o más que el obtenido si la hipótesis nula fuera cierta. Un p-valor pequeño sugiere que los datos serían raros bajo la nula, pero no mide el tamaño del efecto ni la probabilidad de que la hipótesis sea verdadera. El umbral de 0.05 es una convención, no una ley natural.</p>
+<p>Errores frecuentes: comparar muchos grupos y elegir el significativo, confundir significancia estadística con relevancia práctica, y presentar correlación como causalidad. Para afirmar causalidad hace falta un diseño adecuado (experimento aleatorizado, controles, instrumentos) o evidencia convergente. La <strong>replicación</strong> y la transparencia sobre cuántas pruebas se hicieron son parte del método.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No cubre modelos de regresión, ANOVA, series de tiempo ni aprendizaje estadístico.</li>
+<li>No es un manual de software ni de diseño experimental completo.</li>
+<li>No permite auditar por sí sola un estudio publicado: hay que revisar muestreo, mediciones y análisis.</li>
+<li>No sustituye la consulta con una persona especialista en estadística cuando el estudio es complejo.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué un promedio de ingresos puede dar una imagen falsa de la población?</li>
+<li>¿Qué significa exactamente un intervalo de confianza del 95 %?</li>
+<li>Si un estudio no encuentra diferencia significativa, ¿prueba que no hay efecto?</li>
+<li>¿Cómo distinguirías una correlación de una relación causal en un ejemplo cotidiano?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-probabilidad-y-estadistica.html">Práctica — simular azar y resumir datos con Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="metodos-de-investigacion-cuantitativos-y-cualitativos.html">Métodos de investigación cuantitativos y cualitativos: cómo se construye y se juzga la evidencia</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-matematicas">Más artículos de Matemáticas</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción: no cubre ANOVA, regresión múltiple ni series de tiempo.</li><li>No demuestra teoremas de inferencia ni la distribución de los estimadores.</li><li>No enseña a usar R, Python estadístico ni SPSS; los conceptos se pueden aplicar con cualquier herramienta.</li><li>No basta para analizar un estudio real sin revisar su diseño y sus datos.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Probabilidad</li><li>Saber calcular porcentajes y promedios</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><a class="enlace" href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li aria-current="step"><strong>Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La estadística descriptiva resume datos; la inferencial generaliza con incertidumbre</li><li>Una muestra sesgada no se arregla con más datos</li><li>Media, mediana y desviación estándar describen centro y dispersión</li><li>Un intervalo de confianza expresa una gama plausible de valores del parámetro</li><li>El p-valor no es la probabilidad de que la hipótesis sea cierta</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «Introductory Statistics 2e» — <a class="enlace" href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" rel="noopener noreferrer">https://openstax.org/books/introductory-statistics-2e/pages/1-introduction</a></li><li>OpenIntro — «OpenIntro Statistics» — <a class="enlace" href="https://www.openintro.org/book/os/" rel="noopener noreferrer">https://www.openintro.org/book/os/</a></li><li>NIST/SEMATECH — «e-Handbook of Statistical Methods» — <a class="enlace" href="https://www.itl.nist.gov/div898/handbook/" rel="noopener noreferrer">https://www.itl.nist.gov/div898/handbook/</a></li><li>American Statistical Association — «Statement on Statistical Significance and P-Values» — <a class="enlace" href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf" rel="noopener noreferrer">https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-probabilidad-y-estadistica.html">Práctica — simular azar y resumir datos con Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="metodos-de-investigacion-cuantitativos-y-cualitativos.html">Métodos de investigación cuantitativos y cualitativos: cómo se construye y se juzga la evidencia</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="crecimiento-desarrollo-y-desigualdad.html">Crecimiento, desarrollo y desigualdad: medir el bienestar más allá del PIB</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="celula-y-herencia.html">Célula y herencia: cómo la vida se organiza y se transmite</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="metodos-de-investigacion-cuantitativos-y-cualitativos.html">Métodos de investigación cuantitativos y cualitativos: cómo se construye y se juzga la evidencia</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="oferta-demanda-y-mercados.html">Oferta, demanda y mercados: precios, elasticidad y fallas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-sesgos-cognitivos-y-decision.html">Práctica — identificar sesgos cognitivos y mejorar una decisión</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-leer-indicadores-economicos.html">Práctica — leer indicadores económicos con criterio</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-oferta-demanda-con-hoja-de-calculo.html">Práctica — oferta, demanda y equilibrio con hoja de cálculo</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-probabilidad-y-estadistica.html">Práctica — simular azar y resumir datos con Python</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-probabilidad-y-estadistica.html">Práctica — simular azar y resumir datos con Python</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="salud-publica-y-prevencion.html">Salud pública y prevención: cuidar a toda una población</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="estadistica-descriptiva-e-inferencial">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

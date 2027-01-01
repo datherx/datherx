@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados — DatherX Academia</title>
+<meta name="description" content="Qué estructuras de datos resuelven problemas que los arreglos y las listas sencillas no atienden bien, cómo funcionan las listas enlazadas y los montículos, por qué un árbol binario de búsqueda puede degenerar y cómo Dijkstra, Prim y Kruskal encuentran caminos y árboles de costo mínimo en grafos ponderados.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/estructuras-de-datos-avanzadas.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/estructuras-de-datos-avanzadas.html">
+<meta property="og:title" content="Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados — DatherX Academia">
+<meta property="og:description" content="Qué estructuras de datos resuelven problemas que los arreglos y las listas sencillas no atienden bien, cómo funcionan las listas enlazadas y los montículos, por qué un árbol binario de búsqueda puede degenerar y cómo Dijkstra, Prim y Kruskal encuentran caminos y árboles de costo mínimo en grafos ponderados.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados — DatherX Academia">
+<meta name="twitter:description" content="Qué estructuras de datos resuelven problemas que los arreglos y las listas sencillas no atienden bien, cómo funcionan las listas enlazadas y los montículos, por qué un árbol binario de búsqueda puede degenerar y cómo Dijkstra, Prim y Kruskal encuentran caminos y árboles de costo mínimo en grafos ponderados.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Listas enlazadas, colas de prioridad, árboles balanceados, Dijkstra, Prim y Kruskal</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Intermedio</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados</h1>
+    <p class="entrada">Qué estructuras de datos resuelven problemas que los arreglos y las listas sencillas no atienden bien, cómo funcionan las listas enlazadas y los montículos, por qué un árbol binario de búsqueda puede degenerar y cómo Dijkstra, Prim y Kruskal encuentran caminos y árboles de costo mínimo en grafos ponderados.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Listas enlazadas, colas de prioridad, árboles balanceados, Dijkstra, Prim y Kruskal</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 10 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/estructuras-de-datos-avanzadas.md" rel="noopener noreferrer">academy/fichas/disciplinas/estructuras-de-datos-avanzadas.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/estructuras-de-datos-avanzadas.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#por-que-hacen-falta-mas-estructuras">Por qué hacen falta más estructuras</a></li><li><a href="#listas-enlazadas">Listas enlazadas</a></li><li><a href="#cola-de-prioridad-y-monticulos">Cola de prioridad y montículos</a></li><li><a href="#arboles-balanceados-avl-y-rojo-negro">Árboles balanceados: AVL y rojo-negro</a></li><li><a href="#grafos-ponderados-caminos-minimos-con-dijkstra">Grafos ponderados: caminos mínimos con Dijkstra</a></li><li><a href="#arbol-de-expansion-minimo-prim-y-kruskal">Árbol de expansión mínimo: Prim y Kruskal</a></li><li><a href="#como-elegir-y-que-revisar">Cómo elegir y qué revisar</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="por-que-hacen-falta-mas-estructuras">Por qué hacen falta más estructuras</h2>
+<p>En el Nivel 2 se usaron listas, pilas, colas, tablas hash y árboles binarios de búsqueda. Con esas herramientas se resuelven muchos problemas, pero aparecen tres situaciones que exigen algo más:</p>
+<ol>
+<li><strong>Insertar y borrar en medio de una secuencia sin recorrer todo.</strong> Un arreglo obliga a desplazar elementos; una lista enlazada no.</li>
+<li><strong>Atender siempre el elemento de mayor prioridad.</strong> Buscar el máximo en un arreglo cuesta O(n); un montículo lo hace en O(log n).</li>
+<li><strong>Mantener un árbol de búsqueda equilibrado.</strong> Un BST que recibe datos ya ordenados se convierte en una lista de altura n.</li>
+</ol>
+<p>Además, cuando las aristas de un grafo tienen costo (distancia, precio, tiempo), BFS ya no basta: hace falta <strong>Dijkstra</strong> para caminos mínimos y <strong>Prim</strong> o <strong>Kruskal</strong> para el árbol de expansión mínimo. Estas estructuras y algoritmos son la base de routers, mapas, planificadores, compiladores y sistemas de recomendación.</p>
+<h2 id="listas-enlazadas">Listas enlazadas</h2>
+<p>Una <strong>lista enlazada</strong> guarda cada elemento en un nodo con un puntero al siguiente nodo. La lista no necesita un bloque contiguo de memoria y puede crecer o encogerse sin redimensionar un arreglo.</p>
+<div class="tabla-env"><table><thead><tr><th>Variante</th><th>Punteros por nodo</th><th>Ventaja</th><th>Cuidado</th></tr></thead><tbody><tr><td>Simple</td><td><code>siguiente</code></td><td>Inserción al inicio</td><td>Recorrer en un solo sentido</td></tr><tr><td>Doble</td><td><code>siguiente</code> y <code>anterior</code></td><td>Borrar un nodo conocido y recorrer hacia atrás</td><td>Más memoria y más punteros que actualizar</td></tr><tr><td>Circular</td><td>Último apunta al primero</td><td>Turnos y buffers circulares</td><td>Bucles infinitos si se recorre sin control</td></tr></tbody></table></div>
+<p>Operaciones y costo:</p>
+<ul>
+<li><strong>Insertar al inicio:</strong> O(1). <strong>Insertar después de un nodo conocido:</strong> O(1). <strong>Insertar en la posición k:</strong> O(k), porque hay que llegar hasta ahí.</li>
+<li><strong>Buscar por valor:</strong> O(n). <strong>Borrar un nodo conocido:</strong> O(1) en lista doble; en simple hay que encontrar al anterior.</li>
+<li><strong>Acceso por índice:</strong> O(n), a diferencia del arreglo, que es O(1).</li>
+</ul>
+<p>En Python casi siempre se usa <code>list</code> o <code>deque</code> por velocidad y comodidad, pero en C las listas enlazadas manuales son el ejercicio canónico de punteros: cada <code>malloc</code> debe tener su <code>free</code>, y borrar un nodo sin actualizar el puntero del anterior deja memoria huérfana. También aparecen en estructuras internas de kernels y en implementaciones de tablas hash con encadenamiento.</p>
+<pre><code class="language-python">class Nodo:
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
+
+class ListaEnlazada:
+    def __init__(self):
+        self.cabeza = None
+
+    def insertar_inicio(self, valor):
+        self.cabeza = Nodo(valor, self.cabeza)
+
+    def buscar(self, valor):
+        actual = self.cabeza
+        while actual is not None:
+            if actual.valor == valor:
+                return actual
+            actual = actual.siguiente
+        return None
+
+    def a_lista(self):
+        salida, actual = [], self.cabeza
+        while actual is not None:
+            salida.append(actual.valor)
+            actual = actual.siguiente
+        return salida</code></pre>
+<p>Prueba: crea <code>l = ListaEnlazada()</code>, inserta <code>1</code>, <code>2</code>, <code>3</code> al inicio y comprueba que <code>a_lista()</code> devuelve <code>[3, 2, 1]</code>. Después borra manualmente un nodo y explica qué puntero debes actualizar.</p>
+<h2 id="cola-de-prioridad-y-monticulos">Cola de prioridad y montículos</h2>
+<p>Una <strong>cola de prioridad</strong> guarda elementos con una prioridad y permite insertar y extraer el de mayor (o menor) prioridad. Se usa en planificadores de procesos, en el algoritmo de Dijkstra y en simulación de eventos.</p>
+<p>El <strong>montículo binario</strong> (<em>binary heap</em>) es un árbol binario casi completo que cumple una regla:</p>
+<ul>
+<li><strong>Montículo de máximo:</strong> cada padre es mayor o igual que sus hijos; el máximo está en la raíz.</li>
+<li><strong>Montículo de mínimo:</strong> cada padre es menor o igual que sus hijos; el mínimo está en la raíz.</li>
+</ul>
+<p>Se almacena en un arreglo: para el índice <code>i</code>, el padre está en <code>(i - 1) // 2</code> y los hijos en <code>2*i + 1</code> y <code>2*i + 2</code>. No necesita punteros. Operaciones:</p>
+<ul>
+<li><strong>Ver el extremo:</strong> O(1).</li>
+<li><strong>Insertar:</strong> se coloca al final y se sube mientras viole el orden (O(log n)).</li>
+<li><strong>Extraer el extremo:</strong> se mueve el último elemento a la raíz y se baja (O(log n)).</li>
+<li><strong>Construir un montículo desde un arreglo:</strong> O(n) con el algoritmo de <em>heapify</em>.</li>
+</ul>
+<pre><code class="language-python">import heapq
+
+prioridades = []
+heapq.heappush(prioridades, (3, &quot;imprimir informe&quot;))
+heapq.heappush(prioridades, (1, &quot;responder alerta&quot;))
+heapq.heappush(prioridades, (2, &quot;revisar correo&quot;))
+while prioridades:
+    print(heapq.heappop(prioridades))
+# (1, &#x27;responder alerta&#x27;)
+# (2, &#x27;revisar correo&#x27;)
+# (3, &#x27;imprimir informe&#x27;)</code></pre>
+<p><code>heapq</code> implementa un montículo de <strong>mínimo</strong>; para prioridades donde <code>1</code> es más urgente eso es exactamente lo que queremos. El <strong>heapsort</strong> usa un montículo para ordenar en O(n log n) y O(1) de memoria extra. En C o en entrevistas técnicas es común pedir implementar <code>subir</code> y <code>bajar</code> a mano; en código real se usa <code>heapq</code> o la cola de prioridad de la biblioteca estándar.</p>
+<h2 id="arboles-balanceados-avl-y-rojo-negro">Árboles balanceados: AVL y rojo-negro</h2>
+<p>Un <strong>árbol binario de búsqueda (BST)</strong> mantiene la propiedad <code>izquierda &lt; nodo &lt; derecha</code>. Si se insertan 1, 2, 3, 4, 5 en ese orden, el árbol queda una cadena a la derecha: la búsqueda pasa de O(log n) a O(n).</p>
+<p>Un árbol <strong>balanceado</strong> reorganiza las inserciones y eliminaciones para mantener la altura acotada:</p>
+<ul>
+<li><strong>AVL:</strong> en cada nodo, la diferencia de alturas entre subárboles es como mucho 1. Si una inserción rompe la condición, se hacen rotaciones simples o dobles. Las búsquedas son O(log n) y las inserciones/borrados también, con un poco más de trabajo de rotación.</li>
+<li><strong>Rojo-negro:</strong> usa un color por nodo y reglas de color para garantizar altura O(log n) con menos rotaciones en promedio. Es la base de estructuras de bibliotecas como <code>std::map</code> de C++ y de árboles usados en kernels y bases de datos.</li>
+</ul>
+<div class="tabla-env"><table><thead><tr><th>Estructura</th><th>Búsqueda</th><th>Inserción</th><th>Borrado</th><th>Notas</th></tr></thead><tbody><tr><td>Arreglo ordenado</td><td>O(log n)</td><td>O(n)</td><td>O(n)</td><td>Búsqueda binaria rápida</td></tr><tr><td>BST sin balanceo</td><td>O(log n) mejor, O(n) peor</td><td>O(n) peor</td><td>O(n) peor</td><td>Depende del orden de entrada</td></tr><tr><td>AVL</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>Muy estricto en altura</td></tr><tr><td>Rojo-negro</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>Más usado en bibliotecas</td></tr></tbody></table></div>
+<p>Los árboles <strong>B y B+</strong> son primos cercanos que guardan muchos elementos por nodo y se usan en índices de bases de datos y sistemas de archivos; se nombran aquí para que sepas dónde seguir cuando el árbol no cabe en memoria o se guarda en disco.</p>
+<h2 id="grafos-ponderados-caminos-minimos-con-dijkstra">Grafos ponderados: caminos mínimos con Dijkstra</h2>
+<p>En un grafo ponderado cada arista tiene un costo no negativo. <strong>Dijkstra</strong> calcula la distancia mínima desde un origen a todos los nodos:</p>
+<ol>
+<li>Inicializa <code>dist[origen] = 0</code> y el resto en infinito.</li>
+<li>Mete el origen en una cola de prioridad.</li>
+<li>Extrae el nodo con menor distancia tentativa; si ya fue procesado, lo ignora.</li>
+<li>Para cada vecino, si <code>dist[u] + peso(u, v) &lt; dist[v]</code>, actualiza <code>dist[v]</code> y mete <code>(dist[v], v)</code> en la cola.</li>
+<li>Repite hasta vaciar la cola.</li>
+</ol>
+<p>Con un montículo binario, el costo es <strong>O((V + E) log V)</strong> y la memoria es O(V). Con un arreglo simple sin montículo es O(V²), que puede ser aceptable en grafos densos pequeños. Dijkstra <strong>no funciona con pesos negativos</strong>: para eso existen Bellman-Ford o SPFA, y para distancias en pasos sin peso está BFS.</p>
+<pre><code class="language-python">import heapq
+
+def dijkstra(grafo, origen):
+    dist = {origen: 0}
+    previo = {}
+    cola = [(0, origen)]
+    while cola:
+        d, u = heapq.heappop(cola)
+        if d &gt; dist.get(u, float(&quot;inf&quot;)):
+            continue
+        for v, peso in grafo.get(u, []):
+            nueva = d + peso
+            if nueva &lt; dist.get(v, float(&quot;inf&quot;)):
+                dist[v] = nueva
+                previo[v] = u
+                heapq.heappush(cola, (nueva, v))
+    return dist, previo
+
+grafo = {
+    &quot;A&quot;: [(&quot;B&quot;, 4), (&quot;C&quot;, 2)],
+    &quot;B&quot;: [(&quot;D&quot;, 5)],
+    &quot;C&quot;: [(&quot;B&quot;, 1), (&quot;D&quot;, 8)],
+    &quot;D&quot;: [],
+}
+print(dijkstra(grafo, &quot;A&quot;)[0])
+# {&#x27;A&#x27;: 0, &#x27;C&#x27;: 2, &#x27;B&#x27;: 3, &#x27;D&#x27;: 8}</code></pre>
+<p>Observa que la ruta A→C→B cuesta 3, mejor que la arista directa A→B de costo 4. Esa es la diferencia entre un recorrido cualquiera y un camino mínimo.</p>
+<h2 id="arbol-de-expansion-minimo-prim-y-kruskal">Árbol de expansión mínimo: Prim y Kruskal</h2>
+<p>Dado un grafo conexo y ponderado, un <strong>árbol de expansión mínimo (MST)</strong> conecta todos los vértices con V-1 aristas y costo total mínimo. Se usa para diseñar redes de fibra, agrupar datos o aproximar problemas más difíciles.</p>
+<ul>
+<li><strong>Prim:</strong> crece el árbol desde un vértice, eligiendo siempre la arista más barata que cruza del árbol a un vértice nuevo. Con montículo cuesta O(E log V). Se parece a Dijkstra, pero la clave de cada vértice es el costo de la mejor arista que lo conecta al árbol, no la distancia desde el origen.</li>
+<li><strong>Kruskal:</strong> ordena todas las aristas por peso y las agrega si no forman un ciclo, usando un <strong>union-find</strong> para detectar si dos vértices ya están conectados. Cuesta O(E log E) por el ordenamiento. Es muy simple de implementar y funciona bien con grafos dispersos.</li>
+</ul>
+<pre><code class="language-python">def kruskal(nodos, aristas):
+    padre = {n: n for n in nodos}
+    def hallar(x):
+        while padre[x] != x:
+            padre[x] = padre[padre[x]]
+            x = padre[x]
+        return x
+    total, elegidas = 0, []
+    for peso, u, v in sorted(aristas):
+        ru, rv = hallar(u), hallar(v)
+        if ru != rv:
+            padre[ru] = rv
+            total += peso
+            elegidas.append((u, v, peso))
+    return total, elegidas
+
+print(kruskal([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;],
+              [(1, &quot;A&quot;, &quot;B&quot;), (4, &quot;B&quot;, &quot;C&quot;), (2, &quot;A&quot;, &quot;C&quot;)]))
+# (3, [(&#x27;A&#x27;, &#x27;B&#x27;, 1), (&#x27;A&#x27;, &#x27;C&#x27;, 2)])</code></pre>
+<h2 id="como-elegir-y-que-revisar">Cómo elegir y qué revisar</h2>
+<ol>
+<li>¿Necesitas acceso por índice? Usa arreglo o <code>list</code>.</li>
+<li>¿Necesitas insertar/borrar en extremos? Usa <code>deque</code> o lista doble.</li>
+<li>¿Necesitas siempre el mayor o menor? Usa un montículo o <code>heapq</code>.</li>
+<li>¿Necesitas búsqueda ordenada y datos que cambian mucho? Usa un árbol balanceado o una tabla hash si no te importa el orden.</li>
+<li>¿Necesitas caminos mínimos sin pesos negativos? Usa Dijkstra con montículo.</li>
+<li>¿Necesitas conectar todos los nodos con costo mínimo? Usa Prim o Kruskal.</li>
+</ol>
+<p>Errores frecuentes: usar DFS para caminos mínimos con pesos, enjaular una lista enlazada con ciclos, olvidar actualizar la cola de prioridad en Dijkstra (por eso esta versión «perezosa» mete duplicados y descarta los viejos), comparar tuplas sin definir prioridad de desempate o usar <code>list.pop(0)</code> en lugar de <code>deque.popleft()</code> cuando se necesita una cola O(1).</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Inserta 1, 2, 3, 4 y 5 en un BST y dibuja el árbol resultante. ¿Cuál es su altura y cuánto tarda una búsqueda que no encuentra el valor? Respuesta esperada: una cadena de altura 5; la búsqueda recorre 5 nodos, O(n).</li>
+<li>Explica por qué un montículo puede verse como árbol completo y guardarse en un arreglo sin punteros. Respuesta esperada: los hijos de la posición <code>i</code> están en <code>2i+1</code> y <code>2i+2</code>, y todo árbol binario completo cabe compacto.</li>
+<li>Ejecuta el <code>dijkstra</code> del ejemplo y cambia la arista C→B a peso 10. ¿Cambia el camino a D? ¿Por qué? Respuesta esperada: sí; A→C→D cuesta 2+8=10 y A→B→D cuesta 4+5=9, así que gana A→B→D.</li>
+<li>¿Cuál es la diferencia entre Prim y Dijkstra? Respuesta esperada: ambos eligen lo más barato que cruza el corte, pero Prim minimiza el costo de la arista al árbol y Dijkstra minimiza la distancia total desde el origen.</li>
+<li>¿Por qué Kruskal necesita un union-find y no basta un <code>visited</code>? Respuesta esperada: porque hay que evitar ciclos entre componentes ya formadas, no solo evitar visitar dos veces un vértice.</li>
+</ol>
+<p>Practica en <a href="practica-estructuras.html" class="enlace">Práctica — pila, cola y paréntesis equilibrados</a> y, si quieres comparar enfoques, revisa <a href="paradigmas-algoritmicos.html" class="enlace">Paradigmas algorítmicos</a>.</p>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No demuestra las cotas de altura de AVL y rojo-negro ni implementa las rotaciones paso a paso.</li>
+<li>No cubre montículos de Fibonacci, colas de prioridad con aumento de clave, ni Bellman-Ford.</li>
+<li>No trata grafos con pesos negativos, flujo máximo, algoritmos de aproximación ni planificación de rutas con restricciones reales.</li>
+<li>No mide en hardware el efecto de caché de las listas enlazadas frente a los arreglos; eso pertenece a rendimiento de sistemas.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Por qué recorrer una lista enlazada es más lento en la práctica que recorrer un arreglo del mismo tamaño, aunque ambos sean O(n)?</li>
+<li>¿Qué cambia en Dijkstra si en lugar de montículo usas un arreglo y buscas el mínimo linealmente?</li>
+<li>Si un árbol AVL ya garantiza O(log n), ¿por qué existen los árboles rojo-negro y los B+?</li>
+<li>¿Cómo usarías un union-find para detectar si al agregar una arista ya habías conectado dos componentes?</li>
+<li>¿En qué problema de tu vida cotidiana usarías un camino mínimo y en cuál un árbol de expansión mínimo?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="busqueda-y-ordenamiento.html">Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción conceptual y de implementación básica; no demuestra formalmente las rotaciones AVL, las propiedades rojo-negro ni la corrección de Dijkstra.</li><li>No cubre estructuras persistentes, árboles B/B+, montículos de Fibonacci, grafos negativos con Bellman-Ford ni flujo en redes.</li><li>Los ejemplos usan Python estándar y grafos pequeños inventados; en producción conviene apoyarse en bibliotecas probadas.</li><li>No incluye análisis amortizado detallado de union-find ni implementación de colas de prioridad indexadas.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Haber leído Listas, pilas y colas, Árboles y grafos y Tablas hash</li><li>Saber estimar complejidad con Big-O</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><a class="enlace" href="recursion.html">Recursión: funciones que se llaman a sí mismas</a></li><li><a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li aria-current="step"><strong>Estructuras de datos avanzadas: listas enlazadas, montículos, árboles balanceados y grafos ponderados</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Cada estructura de datos intercambia tiempo, memoria y complejidad de implementación</li><li>Las listas enlazadas insertan en O(1) si ya se tiene el nodo, pero no permiten acceso directo por índice</li><li>Un montículo binario implementa una cola de prioridad con inserción y extracción en O(log n)</li><li>Un BST sin balanceo puede degenerar en lista enlazada; AVL y rojo-negro mantienen altura logarítmica</li><li>Dijkstra resuelve caminos mínimos con pesos no negativos; Prim y Kruskal construyen el árbol de expansión mínimo</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>Open Data Structures — «Open Data Structures» — <a class="enlace" href="https://opendatastructures.org/" rel="noopener noreferrer">https://opendatastructures.org/</a></li><li>MIT OpenCourseWare — «6.006 Introduction to Algorithms» — <a class="enlace" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/</a></li><li>cp-algorithms — «Dijkstra&#x27;s algorithm» — <a class="enlace" href="https://cp-algorithms.com/graph/dijkstra.html" rel="noopener noreferrer">https://cp-algorithms.com/graph/dijkstra.html</a></li><li>cp-algorithms — «Minimum Spanning Tree — Kruskal and Prim» — <a class="enlace" href="https://cp-algorithms.com/graph/mst_kruskal.html" rel="noopener noreferrer">https://cp-algorithms.com/graph/mst_kruskal.html</a></li><li>VisuAlgo — «Binary Heap» — <a class="enlace" href="https://visualgo.net/en/heap" rel="noopener noreferrer">https://visualgo.net/en/heap</a></li><li>Cormen, Leiserson, Rivest y Stein, «Introduction to Algorithms» (referencia bibliográfica, sin enlace)</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="listas-pilas-y-colas.html">Listas, pilas y colas: tipos abstractos de datos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="arboles-y-grafos.html">Árboles y grafos: jerarquías, recorridos y representaciones</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="busqueda-y-ordenamiento.html">Búsqueda y ordenamiento: de la búsqueda lineal a merge sort</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-estructuras.html">Práctica — pila, cola y paréntesis equilibrados</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="agentes-y-busqueda-en-ia.html">Agentes y búsqueda en inteligencia artificial: entornos, espacio de estados y A*</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="complejidad-computacional-p-np.html">Complejidad computacional: notación asintótica formal, P, NP y NP-completos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="paradigmas-algoritmicos.html">Paradigmas algorítmicos: voraces, programación dinámica, vuelta atrás y compromisos espacio-tiempo</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="estructuras-de-datos-avanzadas">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

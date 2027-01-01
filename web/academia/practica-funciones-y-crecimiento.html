@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — funciones, crecimiento lineal y exponencial — DatherX Academia</title>
+<meta name="description" content="Construir tablas y gráficas para dos situaciones inventadas (un ahorro con depósito fijo y otro con interés porcentual), calcular tasas de cambio y comparar cuándo conviene cada modelo, con una estimación honesta de errores y límites.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/practica-funciones-y-crecimiento.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/practica-funciones-y-crecimiento.html">
+<meta property="og:title" content="Práctica — funciones, crecimiento lineal y exponencial — DatherX Academia">
+<meta property="og:description" content="Construir tablas y gráficas para dos situaciones inventadas (un ahorro con depósito fijo y otro con interés porcentual), calcular tasas de cambio y comparar cuándo conviene cada modelo, con una estimación honesta de errores y límites.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — funciones, crecimiento lineal y exponencial — DatherX Academia">
+<meta name="twitter:description" content="Construir tablas y gráficas para dos situaciones inventadas (un ahorro con depósito fijo y otro con interés porcentual), calcular tasas de cambio y comparar cuándo conviene cada modelo, con una estimación honesta de errores y límites.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-matematicas">Matemáticas</a> / Tablas, tasas de cambio y comparación de modelos lineal y exponencial</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-matematicas">Matemáticas</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — funciones, crecimiento lineal y exponencial</h1>
+    <p class="entrada">Construir tablas y gráficas para dos situaciones inventadas (un ahorro con depósito fijo y otro con interés porcentual), calcular tasas de cambio y comparar cuándo conviene cada modelo, con una estimación honesta de errores y límites.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Tablas, tasas de cambio y comparación de modelos lineal y exponencial</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-funciones-y-crecimiento.md" rel="noopener noreferrer">academy/fichas/practicas/practica-funciones-y-crecimiento.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-funciones-y-crecimiento.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-hacer">Qué vas a hacer</a></li><li><a href="#materiales-y-seguridad">Materiales y seguridad</a></li><li><a href="#situacion-inventada">Situación inventada</a></li><li><a href="#paso-a-paso">Paso a paso</a></li><li><a href="#ejemplo-parcial-resuelto">Ejemplo parcial (resuelto)</a></li><li><a href="#criterios-de-autoevaluacion">Criterios de autoevaluación</a></li><li><a href="#limites-de-esta-practica">Límites de esta práctica</a></li></ol></nav>
+      <h2 id="que-vas-a-hacer">Qué vas a hacer</h2>
+<p>Vas a comparar dos formas de crecer: <strong>sumar una cantidad fija</strong> y <strong>multiplicar por un porcentaje</strong>. Para eso construirás dos tablas, las graficarás, calcularás tasas de cambio y responderás una pregunta concreta: ¿en qué momento una opción supera a la otra y qué supuestos hay detrás de esa conclusión?</p>
+<h2 id="materiales-y-seguridad">Materiales y seguridad</h2>
+<ul>
+<li>Papel cuadriculado o cuaderno, lápiz, regla y calculadora (o una hoja de cálculo / Python si prefieres).</li>
+<li>No necesitas dinero real ni cuentas bancarias.</li>
+<li><strong>Riesgo bajo.</strong> Si usas una hoja de cálculo, verifica que las fórmulas estén copiadas correctamente antes de confiar en los resultados.</li>
+</ul>
+<h2 id="situacion-inventada">Situación inventada</h2>
+<p>Dos personas empiezan con $1,000 imaginarios:</p>
+<ul>
+<li><strong>Ahorro A (lineal):</strong> cada mes agrega $200 exactos y no recibe intereses.</li>
+<li><strong>Ahorro B (exponencial):</strong> no agrega nada más, pero su saldo crece 10 % cada mes.</li>
+</ul>
+<p>En ambos casos, <code>t</code> es el tiempo en meses y <code>S</code> el saldo en pesos.</p>
+<h2 id="paso-a-paso">Paso a paso</h2>
+<h3 id="1-completa-las-tablas">1. Completa las tablas</h3>
+<p>Calcula el saldo para <code>t = 0, 1, 2, 3, 6, 12</code> meses. Para el ahorro B, multiplica por 1.10 cada mes (no sumes 10 % del valor inicial).</p>
+<div class="tabla-env"><table><thead><tr><th>Meses</th><th>Ahorro A ($)</th><th>Ahorro B ($)</th></tr></thead><tbody><tr><td>0</td><td>1,000</td><td>1,000</td></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>6</td><td></td><td></td></tr><tr><td>12</td><td></td><td></td></tr></tbody></table></div>
+<h3 id="2-calcula-tasas-de-cambio">2. Calcula tasas de cambio</h3>
+<p>Para el ahorro A, calcula la diferencia entre meses consecutivos. Para el ahorro B, calcula el cociente entre meses consecutivos.</p>
+<div class="tabla-env"><table><thead><tr><th>Intervalo</th><th>Cambio en A (diferencia)</th><th>Cambio en B (cociente)</th></tr></thead><tbody><tr><td>0 → 1</td><td></td><td></td></tr><tr><td>1 → 2</td><td></td><td></td></tr><tr><td>2 → 3</td><td></td><td></td></tr></tbody></table></div>
+<p>Responde: ¿qué es constante en cada caso? Escribe las fórmulas <code>A(t) = ...</code> y <code>B(t) = ...</code>.</p>
+<h3 id="3-haz-una-grafica-con-los-ejes-correctos">3. Haz una gráfica con los ejes correctos</h3>
+<p>Dibuja una gráfica de puntos o líneas con:</p>
+<ul>
+<li>eje horizontal: meses (0 a 12, marca cada unidad o cada dos);</li>
+<li>eje vertical: saldo en pesos (empieza en 0, indica la escala);</li>
+<li>dos series distintas (color o símbolo diferente) y una leyenda;</li>
+<li>título que diga qué se compara.</li>
+</ul>
+<p>Si usas una hoja de cálculo, genera una tabla y un gráfico de líneas; revisa que ambas series estén en el mismo eje vertical.</p>
+<h3 id="4-responde-preguntas-con-calculo-y-oracion">4. Responde preguntas con cálculo y oración</h3>
+<ol>
+<li>¿Cuánto vale cada ahorro a los 12 meses?</li>
+<li>¿En qué mes aproximado el ahorro B supera al A? Calcula los valores alrededor de ese mes.</li>
+<li>¿Qué pasa a los 24 meses? Extiende la tabla y discute si tiene sentido suponer que la tasa de 10 % sigue igual durante dos años.</li>
+<li>¿Qué tasa de cambio promedio tiene el ahorro B entre el mes 0 y el 12? ¿Por qué no es constante?</li>
+</ol>
+<h3 id="5-escribe-tu-conclusion">5. Escribe tu conclusión</h3>
+<p>Redacta un párrafo breve con esta estructura:</p>
+<blockquote><p>Con una tasa fija de $200 mensuales, el ahorro A crece de forma <strong>...</strong>; con 10 % mensual, el ahorro B crece de forma <strong>...</strong>. A los 12 meses, la diferencia es <strong>...</strong>. El modelo B supera al A alrededor del mes <strong>...</strong>, pero esta conclusión depende de suponer <strong>...</strong>. Si la tasa cambiara a <strong>...</strong>, el resultado sería <strong>...</strong>.</p></blockquote>
+<h2 id="ejemplo-parcial-resuelto">Ejemplo parcial (resuelto)</h2>
+<div class="tabla-env"><table><thead><tr><th>Mes</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>0</td><td>1000</td><td>1000</td></tr><tr><td>1</td><td>1200</td><td>1100</td></tr><tr><td>2</td><td>1400</td><td>1210</td></tr><tr><td>3</td><td>1600</td><td>1331</td></tr></tbody></table></div>
+<p>A tiene diferencia constante de 200: <code>A(t) = 1000 + 200t</code>. B tiene cociente constante de 1.10: <code>B(t) = 1000 · (1.10)^t</code>. Al mes 2, A todavía es mayor (1400 &gt; 1210) y al mes 12 también (3400 &gt; 3138). Si se extiende la tabla, B alcanza a A entre el mes 14 y el 15: al mes 14, B ≈ 3797 y A = 3800; al mes 15, B ≈ 4177 y A = 4000. Calcula tú esos valores y comprueba el cruce con tus propias operaciones.</p>
+<h2 id="criterios-de-autoevaluacion">Criterios de autoevaluación</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Logrado</th><th>Por mejorar</th></tr></thead><tbody><tr><td>Completé las tablas sin errores de cálculo</td><td></td><td></td></tr><tr><td>Calculé diferencias y cocientes correctamente</td><td></td><td></td></tr><tr><td>Mi gráfica tiene ejes, escala, leyenda y título</td><td></td><td></td></tr><tr><td>Escribí las dos fórmulas con su significado</td><td></td><td></td></tr><tr><td>Encontré el punto de cruce con cálculos</td><td></td><td></td></tr><tr><td>Mi conclusión menciona supuestos y límites</td><td></td><td></td></tr></tbody></table></div>
+<h2 id="limites-de-esta-practica">Límites de esta práctica</h2>
+<ul>
+<li>No modela inflación, impuestos, comisiones ni riesgo; sirve para entender la diferencia matemática entre sumar y multiplicar.</li>
+<li>En la vida real las tasas no son constantes y los fenómenos tienen límites (una población no crece exponencialmente para siempre).</li>
+<li>Si usas una herramienta de hoja de cálculo, el resultado depende de las fórmulas; revisa los valores de la tabla antes de concluir.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="economia-escasez-y-costo-de-oportunidad.html">Economía: escasez, costo de oportunidad y decisiones</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-matematicas">Más artículos de Matemáticas</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es un ejercicio de modelado con datos inventados; no constituye asesoría financiera ni predicción económica.</li><li>Los modelos lineal y exponencial son simplificaciones. En situaciones reales hay inflación, impuestos, comisiones, topes y cambios de tasa que no se incluyen.</li><li>Riesgo bajo: solo requiere papel, calculadora o una hoja de cálculo; no se maneja dinero real.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Manejar razones, porcentajes y operaciones con decimales</li><li>Leer coordenadas en una gráfica</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La tasa de cambio promedio se calcula como cambio en la salida entre cambio en la entrada</li><li>Un crecimiento lineal suma una cantidad constante; uno exponencial multiplica por un factor constante</li><li>Las tablas y gráficas permiten comparar modelos y detectar patrones</li><li>Los modelos tienen dominio y supuestos que deben declararse</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «Prealgebra 2e» (2020) — «5.6 Ratios and Rate» — <a class="enlace" href="https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate" rel="noopener noreferrer">https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate</a></li><li>OpenStax — «Introductory Statistics 2e» — «1 Introduction» — <a class="enlace" href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" rel="noopener noreferrer">https://openstax.org/books/introductory-statistics-2e/pages/1-introduction</a></li><li>OpenIntro — «OpenIntro Statistics» — <a class="enlace" href="https://www.openintro.org/book/os/" rel="noopener noreferrer">https://www.openintro.org/book/os/</a></li><li>Python Software Foundation — «statistics — Funciones estadísticas» — <a class="enlace" href="https://docs.python.org/es/3/library/statistics.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/statistics.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="economia-escasez-y-costo-de-oportunidad.html">Economía: escasez, costo de oportunidad y decisiones</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-funciones-y-crecimiento">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

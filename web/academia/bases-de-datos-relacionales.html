@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Bases de datos relacionales: modelado, SQL, transacciones e índices — DatherX Academia</title>
+<meta name="description" content="Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/bases-de-datos-relacionales.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/bases-de-datos-relacionales.html">
+<meta property="og:title" content="Bases de datos relacionales: modelado, SQL, transacciones e índices — DatherX Academia">
+<meta property="og:description" content="Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bases de datos relacionales: modelado, SQL, transacciones e índices — DatherX Academia">
+<meta name="twitter:description" content="Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Modelado relacional, SQL, restricciones, transacciones e índices</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Bases de datos relacionales: modelado, SQL, transacciones e índices</h1>
+    <p class="entrada">Cómo modelar datos en tablas relacionadas, escribir consultas SQL con JOIN y GROUP BY, proteger la integridad con restricciones, usar transacciones y entender el costo de los índices.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Modelado relacional, SQL, restricciones, transacciones e índices</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 15 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/bases-de-datos-relacionales.md" rel="noopener noreferrer">academy/fichas/disciplinas/bases-de-datos-relacionales.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/bases-de-datos-relacionales.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#el-modelo-relacional">El modelo relacional</a></li><li><a href="#esquema-y-datos-de-ejemplo">Esquema y datos de ejemplo</a></li><li><a href="#consultas-con-filtros-union-y-agrupacion">Consultas con filtros, unión y agrupación</a></li><li><a href="#restricciones-e-integridad">Restricciones e integridad</a></li><li><a href="#transacciones">Transacciones</a></li><li><a href="#indices-y-plan-de-consulta">Índices y plan de consulta</a></li><li><a href="#sql-desde-python-sin-inyeccion">SQL desde Python sin inyección</a></li><li><a href="#dentro-del-gestor-de-bases-de-datos">Dentro del gestor de bases de datos</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás modelar un problema pequeño con tablas relacionadas, escribir consultas SQL con filtros, uniones y agrupaciones, proteger la integridad con restricciones, revertir operaciones dentro de una transacción y explicar para qué sirve un índice sin abusar de él. También usarás <code>sqlite3</code> desde Python con parámetros para evitar inyección SQL.</p>
+<h2 id="el-modelo-relacional">El modelo relacional</h2>
+<p>Una base de datos <strong>relacional</strong> guarda datos en <strong>tablas</strong>: cada fila representa un hecho y cada columna un atributo con un tipo y reglas. El diseño importa porque evita guardar lo mismo en dos lados y mantener información contradictoria.</p>
+<p>En el ejemplo de una biblioteca inventada hay tres entidades:</p>
+<ul>
+<li><code>socios</code>: personas que piden libros prestados.</li>
+<li><code>libros</code>: títulos disponibles identificados por ISBN.</li>
+<li><code>prestamos</code>: cada préstamo relaciona un socio con un libro y tiene fechas.</li>
+</ul>
+<p>La tabla <code>prestamos</code> guarda solo identificadores de socio e ISBN, no el nombre del socio ni el título: esa información vive en sus tablas y se recupera con <code>JOIN</code>. Las <strong>llaves primarias</strong> (<code>socios.id</code>, <code>libros.isbn</code>, <code>prestamos.id</code>) identifican filas únicas; las <strong>llaves foráneas</strong> (<code>prestamos.socio_id</code>, <code>prestamos.isbn</code>) exigen que el valor exista en la tabla referenciada.</p>
+<p>Un buen modelado suele cumplir formas normales básicas: cada columna guarda un valor simple (primera forma normal), cada atributo no llave depende de toda la llave primaria (segunda) y no hay dependencias transitivas entre atributos no llave (tercera). No necesitas memorizar definiciones; la idea práctica es <strong>un hecho en un lugar</strong> y relaciones explícitas.</p>
+<h3 id="superclaves-claves-candidatas-y-claves-primarias">Superclaves, claves candidatas y claves primarias</h3>
+<p>En el modelo relacional, una <strong>superclave</strong> es cualquier conjunto de atributos que identifica de forma única cada fila de una tabla. En <code>socios(id, nombre, correo)</code>, tanto <code>{id}</code> como <code>{id, nombre}</code> y <code>{correo}</code> (si el correo es único) son superclaves: pueden sobrar atributos y seguir identificando. Una <strong>clave candidata</strong> es una superclave <strong>mínima</strong>: si quitas cualquier atributo deja de ser única. <code>{id, nombre}</code> no es candidata porque <code>{id}</code> ya identifica; <code>{id}</code> y <code>{correo}</code> sí pueden serlo.</p>
+<p>La <strong>clave primaria</strong> es la clave candidata que el diseñador elige como identificador principal; las demás claves candidatas se declaran con <code>UNIQUE</code>. Una clave puede ser <strong>natural</strong> (el correo, el ISBN, la CURP) o <strong>sustituta</strong> (un número autoincremental sin significado de negocio). Las sustitutas son estables si el dato de negocio cambia, pero no impiden duplicados si no se declara la restricción <code>UNIQUE</code> sobre la clave natural. Las <strong>claves foráneas</strong> referencian una clave candidata de otra tabla y garantizan integridad referencial; el conjunto de atributos que las forma también debe ser único en la tabla referenciada. Pensar en superclaves y candidatas antes de crear la tabla evita anomalías de actualización y duplicados que después son costosos de limpiar.</p>
+<h2 id="esquema-y-datos-de-ejemplo">Esquema y datos de ejemplo</h2>
+<p>Guarda este script como <code>crear.sql</code> en una carpeta temporal de tu VM:</p>
+<pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+CREATE TABLE socios (
+    id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    correo TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE libros (
+    isbn TEXT PRIMARY KEY,
+    titulo TEXT NOT NULL,
+    anio INTEGER NOT NULL CHECK (anio BETWEEN 1450 AND 2100)
+);
+
+CREATE TABLE prestamos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    socio_id INTEGER NOT NULL REFERENCES socios(id),
+    isbn TEXT NOT NULL REFERENCES libros(isbn),
+    fecha_prestamo TEXT NOT NULL,
+    fecha_devolucion TEXT
+);
+
+INSERT INTO socios (id, nombre, correo) VALUES
+    (1, &#x27;Ana&#x27;, &#x27;ana@example.invalid&#x27;),
+    (2, &#x27;Luis&#x27;, &#x27;luis@example.invalid&#x27;),
+    (3, &#x27;Marta&#x27;, &#x27;marta@example.invalid&#x27;);
+
+INSERT INTO libros (isbn, titulo, anio) VALUES
+    (&#x27;978-1&#x27;, &#x27;Sistemas operativos&#x27;, 2020),
+    (&#x27;978-2&#x27;, &#x27;Bases de datos&#x27;, 2021),
+    (&#x27;978-3&#x27;, &#x27;Redes&#x27;, 2019);
+
+INSERT INTO prestamos (socio_id, isbn, fecha_prestamo, fecha_devolucion) VALUES
+    (1, &#x27;978-1&#x27;, &#x27;2026-01-10&#x27;, NULL),
+    (2, &#x27;978-1&#x27;, &#x27;2026-01-12&#x27;, &#x27;2026-01-20&#x27;),
+    (2, &#x27;978-2&#x27;, &#x27;2026-01-15&#x27;, NULL),
+    (3, &#x27;978-3&#x27;, &#x27;2026-01-18&#x27;, &#x27;2026-01-22&#x27;);</code></pre>
+<p>Crea la base con <code>rm -f biblioteca.db &amp;&amp; sqlite3 biblioteca.db &lt; crear.sql</code>. La orden <code>PRAGMA foreign_keys = ON</code> activa la comprobación de llaves foráneas en esa conexión; en SQLite es necesario activarla en cada conexión nueva, porque por compatibilidad histórica viene desactivada por defecto.</p>
+<p>Comprueba los conteos:</p>
+<pre><code class="language-sh">sqlite3 -header -column biblioteca.db \
+  &quot;SELECT (SELECT COUNT(*) FROM socios) AS socios,
+          (SELECT COUNT(*) FROM libros) AS libros,
+          (SELECT COUNT(*) FROM prestamos) AS prestamos;&quot;</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">socios  libros  prestamos
+------  ------  ---------
+     3       3          4</code></pre>
+<h2 id="consultas-con-filtros-union-y-agrupacion">Consultas con filtros, unión y agrupación</h2>
+<h3 id="prestamos-activos-con-join">Préstamos activos con JOIN</h3>
+<p>Un préstamo está activo si <code>fecha_devolucion</code> es <code>NULL</code>. Para mostrar el nombre del socio y el título del libro hay que unir tres tablas:</p>
+<pre><code class="language-sh">sqlite3 -header -column biblioteca.db \
+  &quot;SELECT p.id, s.nombre, l.titulo, p.fecha_prestamo
+   FROM prestamos AS p
+   JOIN socios AS s ON s.id = p.socio_id
+   JOIN libros AS l ON l.isbn = p.isbn
+   WHERE p.fecha_devolucion IS NULL
+   ORDER BY p.fecha_prestamo;&quot;</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">id  nombre        titulo         fecha_prestamo
+--  ------  -------------------  --------------
+ 1  Ana     Sistemas operativos  2026-01-10
+ 3  Luis    Bases de datos       2026-01-15</code></pre>
+<p>Observa <code>IS NULL</code> en lugar de <code>= NULL</code>: en SQL, comparar con <code>NULL</code> usando <code>=</code> devuelve un valor desconocido, no verdadero. Para buscar nulos se usa <code>IS NULL</code> o <code>IS NOT NULL</code>. En fechas guardadas como texto ISO <code>AAAA-MM-DD</code>, las comparaciones y el orden funcionan de forma lexicográfica, lo cual es útil; si guardas formatos locales como <code>10/01/2026</code>, el orden se vuelve incorrecto.</p>
+<h3 id="cuantos-prestamos-tiene-cada-socio">Cuántos préstamos tiene cada socio</h3>
+<p>Para incluir socios sin préstamos se usa <code>LEFT JOIN</code>; para agrupar se usa <code>GROUP BY</code> y para contar, <code>COUNT</code>:</p>
+<pre><code class="language-sh">sqlite3 -header -column biblioteca.db \
+  &quot;SELECT s.nombre, COUNT(p.id) AS prestamos
+   FROM socios AS s
+   LEFT JOIN prestamos AS p ON p.socio_id = s.id
+   GROUP BY s.id, s.nombre
+   ORDER BY prestamos DESC, s.nombre;&quot;</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">nombre  prestamos
+------  ---------
+Luis            2
+Ana             1
+Marta           1</code></pre>
+<h3 id="libros-sin-prestamo-activo">Libros sin préstamo activo</h3>
+<p>El filtro de la tabla unida va en el <code>ON</code> del <code>LEFT JOIN</code>, no en el <code>WHERE</code>, para no convertir la unión en interna y perder los libros que no tienen préstamo activo:</p>
+<pre><code class="language-sh">sqlite3 -header -column biblioteca.db \
+  &quot;SELECT l.titulo
+   FROM libros AS l
+   LEFT JOIN prestamos AS p
+     ON p.isbn = l.isbn AND p.fecha_devolucion IS NULL
+   WHERE p.id IS NULL;&quot;</code></pre>
+<p>Resultado:</p>
+<pre><code class="language-text">titulo
+------
+Redes</code></pre>
+<h2 id="restricciones-e-integridad">Restricciones e integridad</h2>
+<p>Las restricciones declaradas en el esquema son la primera línea de defensa: si un programa intenta guardar un dato inválido, la base lo rechaza aunque el código de la aplicación olvide validarlo. En la práctica anterior se prueban tres casos:</p>
+<pre><code class="language-sh">sqlite3 biblioteca.db &quot;INSERT INTO prestamos (socio_id, isbn, fecha_prestamo) VALUES (99, &#x27;978-1&#x27;, &#x27;2026-01-25&#x27;);&quot;
+sqlite3 biblioteca.db &quot;INSERT INTO libros (isbn, titulo, anio) VALUES (&#x27;978-9&#x27;, &#x27;Viejo&#x27;, 1200);&quot;
+sqlite3 biblioteca.db &quot;INSERT INTO socios (nombre, correo) VALUES (&#x27;Otra&#x27;, &#x27;ana@example.invalid&#x27;);&quot;</code></pre>
+<p>En SQLite 3.55 con <code>PRAGMA foreign_keys = ON</code> en la conexión, los errores son del estilo:</p>
+<pre><code class="language-text">FOREIGN KEY constraint failed
+CHECK constraint failed: anio BETWEEN 1450 AND 2100
+UNIQUE constraint failed: socios.correo</code></pre>
+<p>El número de préstamos sigue siendo 4 después de los intentos fallidos. Fíjate en que el primer comando del bloque no incluye <code>PRAGMA foreign_keys = ON</code>, así que la llave foránea se comprueba solo si la conexión la tiene activada; si no, SQLite aceptaría el socio 99 y la integridad quedaría rota. Por eso, en Python y en scripts, activa las llaves foráneas en cada conexión.</p>
+<h2 id="transacciones">Transacciones</h2>
+<p>Una <strong>transacción</strong> agrupa varias operaciones como una unidad: o se aplican todas o ninguna. El ejemplo clásico es una transferencia entre cuentas: si se resta a una y se suma a otra, no puede quedar a medias si hay un error. Las propiedades que se buscan se resumen en <strong>ACID</strong>: atomicidad, consistencia, aislamiento y durabilidad.</p>
+<p>SQLite admite <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> y <code>SAVEPOINT</code>. Prueba en una copia de la base:</p>
+<pre><code class="language-sh">cp biblioteca.db prueba_tx.db
+sqlite3 prueba_tx.db &lt;&lt;&#x27;SQL&#x27;
+PRAGMA foreign_keys = ON;
+BEGIN;
+INSERT INTO prestamos (socio_id, isbn, fecha_prestamo) VALUES (3, &#x27;978-1&#x27;, &#x27;2026-01-25&#x27;);
+SELECT &#x27;dentro&#x27;, COUNT(*) FROM prestamos;
+ROLLBACK;
+SELECT &#x27;despues&#x27;, COUNT(*) FROM prestamos;
+SQL</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">dentro|5
+despues|4</code></pre>
+<p>El préstamo insertado dentro de la transacción desaparece al hacer <code>ROLLBACK</code>. Si en lugar de revertir ejecutas <code>COMMIT</code>, los cambios quedan permanentes. En Python, <code>with conexion:</code> confirma si el bloque termina bien y revierte si lanza una excepción; aun así debes cerrar la conexión al final. Recuerda que las transacciones también tienen costos de bloqueo y aislamiento: dos conexiones que escriben a la vez pueden esperar o fallar por bloqueo; eso se conecta con <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a>.</p>
+<h2 id="indices-y-plan-de-consulta">Índices y plan de consulta</h2>
+<p>Sin índice, para buscar préstamos de un ISBN SQLite puede recorrer toda la tabla. Un <strong>índice</strong> es una estructura ordenada (habitualmente un árbol B) que permite localizar filas por una o varias columnas sin leer todo. En SQLite puedes ver el plan de ejecución con <code>EXPLAIN QUERY PLAN</code>:</p>
+<pre><code class="language-sh">sqlite3 biblioteca.db &quot;EXPLAIN QUERY PLAN SELECT * FROM prestamos WHERE isbn = &#x27;978-1&#x27;;&quot;</code></pre>
+<p>Al principio muestra algo como:</p>
+<pre><code class="language-text">QUERY PLAN
+`--SCAN prestamos</code></pre>
+<p>Después crea un índice y repite:</p>
+<pre><code class="language-sh">sqlite3 biblioteca.db &quot;CREATE INDEX idx_prestamos_isbn ON prestamos(isbn);&quot;
+sqlite3 biblioteca.db &quot;EXPLAIN QUERY PLAN SELECT * FROM prestamos WHERE isbn = &#x27;978-1&#x27;;&quot;</code></pre>
+<p>En SQLite 3.55 el plan cambia a:</p>
+<pre><code class="language-text">QUERY PLAN
+`--SEARCH prestamos USING INDEX idx_prestamos_isbn (isbn=?)</code></pre>
+<p><code>SCAN</code> indica recorrido completo; <code>SEARCH ... USING INDEX</code> indica búsqueda aprovechando el índice. Los detalles del plan cambian según la versión y la cantidad de datos, así que lee la idea: comparar antes y después de crear el índice. Los índices no son gratis: ocupan espacio y hacen más lentas las inserciones, actualizaciones y borrados porque hay que actualizar también el índice. Se crean para columnas usadas con frecuencia en filtros, uniones u ordenaciones; no tiene sentido indexar todo ni una columna con dos valores distintos en millones de filas.</p>
+<h2 id="sql-desde-python-sin-inyeccion">SQL desde Python sin inyección</h2>
+<p>La biblioteca <code>sqlite3</code> de Python permite parametrizar consultas con marcadores <code>?</code>. El motor trata cada parámetro como un valor, nunca como código SQL. Prueba en una copia:</p>
+<pre><code class="language-python">import sqlite3
+
+conexion = sqlite3.connect(&quot;biblioteca_python.db&quot;)
+conexion.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+with conexion:
+    conexion.execute(
+        &quot;INSERT INTO socios (nombre, correo) VALUES (?, ?)&quot;,
+        (&quot;Eva&quot;, &quot;eva@example.invalid&quot;),
+    )
+fila = conexion.execute(
+    &quot;SELECT nombre FROM socios WHERE correo = ?&quot;, (&quot;eva@example.invalid&quot;,)
+).fetchone()
+print(fila[0])  # Eva
+
+intento = &quot;&#x27; OR &#x27;1&#x27;=&#x27;1&quot;
+print(conexion.execute(&quot;SELECT nombre FROM socios WHERE correo = ?&quot;, (intento,)).fetchone())  # None
+print(conexion.execute(&quot;SELECT COUNT(*) FROM socios WHERE correo = &#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;&quot;).fetchone()[0])  # 4
+conexion.close()</code></pre>
+<p>La salida es:</p>
+<pre><code class="language-text">Eva
+None
+4</code></pre>
+<p>La tercera consulta ilustra qué haría una <strong>inyección SQL</strong> si concatenaras texto del usuario en la consulta: <code>&#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;</code> es siempre verdadera y devuelve todas las filas. Con <code>?</code>, el texto sospechoso se trata como un correo literal y no coincide con nadie. Esta regla aplica a cualquier motor y lenguaje: <strong>parametriza siempre</strong>; si además usas un ORM o un generador de consultas, verifica que no estés concatenando fragmentos no confiables.</p>
+<h2 id="dentro-del-gestor-de-bases-de-datos">Dentro del gestor de bases de datos</h2>
+<p>Hasta aquí se usó SQLite como caja que recibe SQL y devuelve filas. Un <strong>DBMS</strong> (<em>Database Management System</em>) es un software complejo con varios componentes:</p>
+<ul>
+<li><strong>Analizador y compilador de consultas:</strong> revisa sintaxis, resuelve nombres de tablas y columnas contra el catálogo y construye un árbol lógico. El <strong>catálogo</strong> o diccionario de datos guarda esquemas, tipos, restricciones, índices y permisos.</li>
+<li><strong>Planificador y optimizador:</strong> convierte el árbol lógico en un <strong>plan físico</strong> (qué índices usar, en qué orden unir, cómo filtrar). El optimizador basado en costos estima filas y páginas usando estadísticas; por eso <code>EXPLAIN QUERY PLAN</code> cambia según los índices y la consulta.</li>
+<li><strong>Ejecutor:</strong> recorre el plan con operadores (scan, index seek, join, sort, aggregate) y produce el resultado.</li>
+<li><strong>Gestor de transacciones y recuperación:</strong> controla concurrencia (bloqueos o versiones), registra un <strong>log</strong> de cambios y garantiza atomicidad y durabilidad tras una caída (WAL en SQLite, redo/undo logs en motores de servidor).</li>
+<li><strong>Gestor de almacenamiento y búfer:</strong> organiza archivos, páginas y espacio libre; mantiene páginas calientes en memoria (buffer pool) y decide cuándo escribirlas. El <strong>motor de almacenamiento</strong> puede ser un árbol B+ para índices, un montículo para tablas o estructuras columnares según el caso.</li>
+</ul>
+<p>Dos ideas de diseño atraviesan todo: la <strong>independencia de datos</strong> permite cambiar el esquema físico (índices, archivos, particiones) sin reescribir las aplicaciones, y el <strong>modelo lógico</strong> se mantiene separado del almacenamiento. Las operaciones <strong>CRUD</strong> (<em>Create, Read, Update, Delete</em>) son la base de las aplicaciones: <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code> y <code>DELETE</code>, con <code>WHERE</code> para acotar las modificaciones. <code>UPDATE</code> o <code>DELETE</code> sin <code>WHERE</code> afectan todas las filas; por eso conviene probar en transacción y mirar el conteo de filas antes de confirmar.</p>
+<h3 id="mas-alla-de-las-tablas-nosql-datos-distribuidos-y-mapreduce">Más allá de las tablas: NoSQL, datos distribuidos y MapReduce</h3>
+<p>No todo son tablas con esquema fijo. Los sistemas <strong>NoSQL</strong> renuncian a parte del rigor relacional para escalar o modelar datos flexibles: <strong>clave-valor</strong> (Redis, DynamoDB), <strong>documentales</strong> (MongoDB, CouchDB), <strong>columnares</strong> (Cassandra, HBase) y <strong>de grafos</strong> (Neo4j). El teorema <strong>CAP</strong> resume que ante una partición de red no se puede tener a la vez consistencia fuerte y disponibilidad total; los sistemas eligen y ofrecen modelos como consistencia eventual o lecturas monotónicas. <a href="computacion-distribuida-y-nube.html" class="enlace">Computación distribuida y nube</a> desarrolla réplicas, particiones, quórums y <strong>MapReduce</strong>, un modelo de procesamiento por lotes que aplica una función <em>map</em> a cada registro y una <em>reduce</em> que agrega por clave; los almacenes columnares y los motores distribuidos lo usan para analítica de gran escala.</p>
+<p>Los datos <strong>semiestructurados y no estructurados</strong> (JSON, XML, texto, imágenes, logs) caben en documentos, objetos o bases especializadas, no solo en filas y columnas. La elección no es ideológica: una contabilidad bancaria quiere transacciones ACID y restricciones; un catálogo de productos con atributos cambiantes puede preferir documentos; una red social se beneficia de un grafo; un registro de eventos masivo puede usar almacenamiento por columnas. La pregunta es qué consultas, garantías y escala necesita el problema.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Olvidar <code>PRAGMA foreign_keys = ON</code> en SQLite.</strong> Cada conexión empieza con las llaves foráneas desactivadas por compatibilidad; sin activarlo, las referencias inválidas pasan.</li>
+<li><strong>Concatenar entradas del usuario en SQL.</strong> Es la puerta clásica a la inyección SQL; usa parámetros <code>?</code> o marcadores con nombre.</li>
+<li><strong>Usar <code>float</code> para dinero.</strong> Los decimales binarios producen errores de redondeo; guarda centavos como enteros o usa un tipo decimal exacto según el motor.</li>
+<li><strong>Comparar con <code>= NULL</code>.</strong> Devuelve desconocido; usa <code>IS NULL</code> y <code>IS NOT NULL</code>.</li>
+<li><strong>Escribir el filtro de la tabla derecha en <code>WHERE</code> después de un <code>LEFT JOIN</code>.</strong> Convierte la unión en interna y elimina las filas sin coincidencia; ponlo en <code>ON</code> cuando quieras conservar la tabla izquierda.</li>
+<li><strong>Dejar transacciones abiertas.</strong> Una conexión que no confirma ni revierte mantiene bloqueos y cambios pendientes; cierra y maneja errores con <code>try</code>/<code>with</code>.</li>
+<li><strong>Crear índices sin medir.</strong> Un índice acelera lecturas concretas pero encarece escrituras y ocupa disco; revisa el plan de consulta y mide.</li>
+<li><strong>Guardar fechas en formatos locales mezclados.</strong> Usa un formato ordenable (ISO 8601) y documenta la zona horaria cuando importe.</li>
+<li><strong>Confiar en validaciones solo de la interfaz.</strong> Las restricciones de la base y la validación en el servidor protegen los datos aunque otro cliente llame directamente.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta el script <code>crear.sql</code> y verifica los conteos <code>3</code>, <code>3</code>, <code>4</code>. Si no coinciden, revisa si ejecutaste dos veces las inserciones o si el archivo de base estaba en otra carpeta.</li>
+<li>Escribe una consulta que muestre los préstamos ya devueltos con nombre de socio y título, ordenados por fecha de devolución. Respuesta esperada: dos filas (<code>Ana</code>, <code>Sistemas operativos</code>, <code>2026-01-20</code> y <code>Marta</code>, <code>Redes</code>, <code>2026-01-22</code>).</li>
+<li>Prueba un <code>ROLLBACK</code> con un préstamo nuevo y comprueba que el conteo vuelve a 4; después repite con <code>COMMIT</code> en una base de prueba y observa que queda en 5.</li>
+<li>Compara <code>EXPLAIN QUERY PLAN</code> antes y después de crear un índice sobre <code>prestamos(isbn)</code>. Debe aparecer <code>SEARCH ... USING INDEX</code>; si no aparece, comprueba que el índice existe y que la consulta filtra por esa columna.</li>
+<li>Ejecuta el ejemplo de Python en una copia de la base. ¿Qué devuelve la consulta con el parámetro <code>&quot;? OR &#x27;1&#x27;=&#x27;1&quot;</code>? Respuesta esperada: <code>None</code>; si devolviera una fila, estarías concatenando en lugar de parametrizar.</li>
+<li>Diseña una tabla <code>multas</code> que relacione un préstamo con un monto y una fecha. ¿Qué columna sería llave primaria y cuál sería llave foránea? Respuesta esperada: una llave primaria propia para la multa (o el préstamo si hay una multa por préstamo) y una llave foránea a <code>prestamos(id)</code>; el monto debería guardarse en centavos enteros.</li>
+<li>En <code>socios(id, nombre, correo)</code>, enumera dos superclaves, una clave candidata que no sea la primaria y explica por qué <code>{id, nombre}</code> no es candidata. Respuesta esperada: <code>{id}</code>, <code>{correo}</code>, <code>{id, correo}</code>, <code>{id, nombre}</code> son superclaves; <code>{correo}</code> es candidata si es única; <code>{id, nombre}</code> no es mínima porque <code>{id}</code> ya identifica.</li>
+<li>Nombra dos componentes internos del gestor de bases de datos y qué hace cada uno. Respuesta esperada: planificador/optimizador (elige índices y orden de unión), gestor de transacciones (atomicidad y concurrencia), gestor de almacenamiento/búfer (páginas), entre otros.</li>
+</ol>
+<p>Practica todo el flujo en <a href="practica-sql.html" class="enlace">Práctica — SQL</a> y aplícalo al servicio de la <a href="practica-servicio-local.html" class="enlace">Práctica — servicio local</a> y al <a href="proyecto-nivel-3.html" class="enlace">Proyecto de Nivel 3</a>, donde la base guarda eventos de seguridad.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre un índice de una columna y uno compuesto por dos columnas, y por qué importa el orden de las columnas?</li>
+<li>¿Cómo cambia el diseño de una base si guardas eventos en una tabla cada vez más grande? ¿Qué papel tienen las fechas y los índices?</li>
+<li>¿Qué niveles de aislamiento existen entre transacciones y qué anomalías evita cada uno?</li>
+<li>¿Cuándo conviene una base relacional y cuándo otro tipo de almacenamiento, como un archivo de eventos o una base clave-valor?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="privacidad-tecnologia-y-libertades-civiles.html">Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Los ejemplos usan SQLite 3, una base de datos embebida sin servidor; PostgreSQL y MySQL tienen diferencias de tipos, permisos y administración que se mencionan pero no se enseñan a fondo.</li><li>No se cubren administración de bases de datos, respaldos a gran escala ni ajuste de rendimiento avanzado; la replicación y los almacenes distribuidos se introducen conceptualmente y se amplían en Computación distribuida y nube.</li><li>Las prácticas usan datos inventados en una carpeta temporal; no guardes datos personales reales.</li><li>Las transacciones se explican a nivel introductorio; los niveles de aislamiento y su interacción con la concurrencia se conectan con la ficha de concurrencia y el proyecto.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender tablas y asociaciones clave-valor</li><li>Manejar la terminal y archivos</li><li>Comprender claves primarias y búsqueda por clave a nivel básico</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="colecciones-basicas.html">Colecciones básicas: listas, tuplas, diccionarios y conjuntos</a></li><li><a class="enlace" href="complejidad-algoritmica.html">Complejidad algorítmica: contar operaciones y entender Big-O</a></li><li><a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li aria-current="step"><strong>Bases de datos relacionales: modelado, SQL, transacciones e índices</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>El modelo relacional organiza datos en tablas con filas, columnas, llaves y restricciones</li><li>SQL declara qué datos se quieren obtener con SELECT, JOIN, WHERE y GROUP BY</li><li>Las restricciones NOT NULL, UNIQUE, CHECK y FOREIGN KEY impiden datos incoherentes</li><li>Las transacciones agrupan operaciones bajo las propiedades ACID y permiten confirmar o revertir</li><li>Los índices aceleran búsquedas a cambio de más espacio y trabajo de escritura</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>SQLite — «SELECT» — <a class="enlace" href="https://www.sqlite.org/lang_select.html" rel="noopener noreferrer">https://www.sqlite.org/lang_select.html</a></li><li>SQLite — «CREATE TABLE» — <a class="enlace" href="https://www.sqlite.org/lang_createtable.html" rel="noopener noreferrer">https://www.sqlite.org/lang_createtable.html</a></li><li>SQLite — «Transactions» — <a class="enlace" href="https://www.sqlite.org/lang_transaction.html" rel="noopener noreferrer">https://www.sqlite.org/lang_transaction.html</a></li><li>SQLite — «Foreign Key Support» — <a class="enlace" href="https://www.sqlite.org/foreignkeys.html" rel="noopener noreferrer">https://www.sqlite.org/foreignkeys.html</a></li><li>SQLite — «Datatypes In SQLite» — <a class="enlace" href="https://www.sqlite.org/datatype3.html" rel="noopener noreferrer">https://www.sqlite.org/datatype3.html</a></li><li>SQLite — «CREATE INDEX» — <a class="enlace" href="https://www.sqlite.org/lang_createindex.html" rel="noopener noreferrer">https://www.sqlite.org/lang_createindex.html</a></li><li>SQLite — «Query Planning» — <a class="enlace" href="https://www.sqlite.org/queryplanner.html" rel="noopener noreferrer">https://www.sqlite.org/queryplanner.html</a></li><li>PostgreSQL — «The SQL Language» (tutorial) — <a class="enlace" href="https://www.postgresql.org/docs/current/tutorial-sql.html" rel="noopener noreferrer">https://www.postgresql.org/docs/current/tutorial-sql.html</a></li><li>PostgreSQL — «Transactions» — <a class="enlace" href="https://www.postgresql.org/docs/current/tutorial-transactions.html" rel="noopener noreferrer">https://www.postgresql.org/docs/current/tutorial-transactions.html</a></li><li>PostgreSQL — «Indexes» — <a class="enlace" href="https://www.postgresql.org/docs/current/indexes-intro.html" rel="noopener noreferrer">https://www.postgresql.org/docs/current/indexes-intro.html</a></li><li>Python Software Foundation — «sqlite3 — DB-API 2.0 interface for SQLite databases» — <a class="enlace" href="https://docs.python.org/es/3/library/sqlite3.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/sqlite3.html</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Data Management — <a class="enlace" href="https://csed.acm.org/data-management/" rel="noopener noreferrer">https://csed.acm.org/data-management/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="tablas-hash.html">Tablas hash: asociación rápida, colisiones y factor de carga</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="privacidad-tecnologia-y-libertades-civiles.html">Privacidad, tecnología y libertades civiles: datos personales, cifrado y derechos digitales</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="datos-y-ciclo-de-vida.html">El dato y su ciclo de vida: de la captura a la eliminación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="inteligencia-artificial-fundamentos.html">Fundamentos de inteligencia artificial: datos, modelos, evaluación y límites</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-sql.html">Práctica — bases de datos SQL con biblioteca inventada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="representacion-del-conocimiento-y-razonamiento.html">Representación del conocimiento y razonamiento: cómo razonan las máquinas con símbolos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="bases-de-datos-relacionales">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

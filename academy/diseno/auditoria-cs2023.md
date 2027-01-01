@@ -78,7 +78,7 @@ acercamiento (KA Core o Non-core) solo para orientar el trabajo futuro.
    `sumativ`, `olores de código`, `MVC`, `microservicios`, `pipes`, etcétera).
 5. **Evidencia:** cada fila de la matriz cita los slugs de las fichas o
    prácticas que sostienen el veredicto; en el sitio público cada slug
-   corresponde a `/datherx/academy/<slug>.html`.
+   corresponde a `/datherx/academia/<slug>.html`.
 
 ## 3. Resultado global
 

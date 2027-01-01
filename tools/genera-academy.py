@@ -2,7 +2,7 @@
 """DatherX Academia — generador y validador estático (solo librería estándar).
 
 Uso:
-    tools/genera-academy.py          Genera web/academy/*.html, catalogo.json y sitemap.xml
+    tools/genera-academy.py          Genera web/academia/*.html, JSON, web/academy/ de redirección y sitemap.xml
     tools/genera-academy.py --check  Valida fichas, seguridad, commits y enlaces sin escribir
 
 Lee archivos Markdown de academy/fichas/**/*.md y genera páginas HTML estáticas
@@ -24,7 +24,8 @@ from typing import Any
 RAIZ = Path(__file__).resolve().parent.parent
 FICHAS_DIR = RAIZ / "academy" / "fichas"
 VISION_PATH = RAIZ / "academy" / "vision.md"
-SALIDA_DIR = RAIZ / "web" / "academy"
+SALIDA_DIR = RAIZ / "web" / "academia"
+REDIRECCION_DIR = RAIZ / "web" / "academy"
 SITEMAP_PATH = RAIZ / "web" / "sitemap.xml"
 BASE_PUBLICA = "https://datherx.github.io/datherx"
 
@@ -293,7 +294,6 @@ PAGINAS_FIJAS = {
     "practicas.html",
     "laboratorios.html",
     "mi-aprendizaje.html",
-    "arquitectura.html",
     "cambios.html",
     # URLs retiradas: se conservan como stubs noindex fuera del sitemap.
     "explorar.html",
@@ -311,9 +311,6 @@ NAV_PRINCIPAL = [
     ("laboratorios.html", "Laboratorios", "laboratorios"),
     ("mi-aprendizaje.html", "Mi aprendizaje", "mi-aprendizaje"),
 ]
-
-ARQUITECTURA_PATH = RAIZ / "academy" / "arquitectura.md"
-
 
 def parse_frontmatter(texto: str, archivo: Path) -> tuple[dict[str, Any], str]:
     lineas = texto.splitlines()
@@ -857,8 +854,8 @@ def envolver_pagina(
     canonical = canonical_override or (
         f"{BASE_PUBLICA}/{canonical_rel}".rstrip("/") + ("/" if canonical_rel.endswith("/") else "")
     )
-    if canonical_override is None and canonical_rel == "academy/index.html":
-        canonical = f"{BASE_PUBLICA}/academy/"
+    if canonical_override is None and canonical_rel == "academia/index.html":
+        canonical = f"{BASE_PUBLICA}/academia/"
     titulo_attr = html.escape(titulo, quote=True)
     descripcion_attr = html.escape(descripcion, quote=True)
     canonical_attr = html.escape(canonical, quote=True)
@@ -966,7 +963,7 @@ def envolver_pagina(
       </ul>
     </div>
     <div class="legal">
-      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
       <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
       <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
     </div>
@@ -1084,7 +1081,7 @@ def render_disciplina(nombre: str, fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo=f"{nombre} — DatherX Academia",
         descripcion=f"{nombre}: {descripcion} {len(de_esa)} fichas con fuentes y límites.",
-        canonical_rel=f"academy/{pagina_disciplina(nombre)}",
+        canonical_rel=f"academia/{pagina_disciplina(nombre)}",
         cuerpo_html=cuerpo,
     )
 
@@ -1306,7 +1303,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
     <p class="titulo">Límites de esta guía</p>
     <h2>Ordenar no es evaluar</h2>
     <div class="nota">
-      La ruta usa solo los prerrequisitos declarados en las fichas: no mide comprensión, no emite certificados ni infiere lo que ya sabes. Los límites generales están en <a class="enlace" href="arquitectura.html">Arquitectura</a>. Para una pregunta abierta, ve a <a class="enlace" href="investigar.html">Investigar</a>; para probar algo, a <a class="enlace" href="practicas.html">Prácticas</a>.
+      La ruta usa solo los prerrequisitos declarados en las fichas: no mide comprensión, no emite certificados ni infiere lo que ya sabes. Para una pregunta abierta, ve a <a class="enlace" href="investigar.html">Investigar</a>; para probar algo, a <a class="enlace" href="practicas.html">Prácticas</a>.
     </div>
   </div>
 </section>
@@ -1316,7 +1313,7 @@ def render_aprender(fichas: list[dict[str, Any]], rutas: dict[str, Any]) -> str:
     return envolver_pagina(
         titulo="Aprender — DatherX Academia",
         descripcion="Guía de aprendizaje algorítmica de DatherX Academia: rutas calculadas con prerrequisitos declarados, sin IA y sin evaluación automática.",
-        canonical_rel="academy/aprender.html",
+        canonical_rel="academia/aprender.html",
         cuerpo_html=cuerpo,
         activo="aprender",
     )
@@ -1760,7 +1757,7 @@ def render_investigar(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="Investigar — DatherX Academia",
         descripcion="Mesa de investigación de DatherX Academia: proceso de diez pasos, editor local de investigaciones con fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.",
-        canonical_rel="academy/investigar.html",
+        canonical_rel="academia/investigar.html",
         cuerpo_html=cuerpo,
         activo="investigar",
     )
@@ -1903,7 +1900,7 @@ def render_practicas(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="Prácticas — DatherX Academia",
         descripcion="Prácticas guiadas de bajo riesgo de DatherX Academia, con cuaderno local, reglas de seguridad y aislamiento.",
-        canonical_rel="academy/practicas.html",
+        canonical_rel="academia/practicas.html",
         cuerpo_html=cuerpo,
         activo="practicas",
     )
@@ -2031,7 +2028,7 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="Laboratorios — DatherX Códice — DatherX Academia",
         descripcion="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.",
-        canonical_rel="academy/laboratorios.html",
+        canonical_rel="academia/laboratorios.html",
         cuerpo_html=cuerpo,
         activo="laboratorios",
     )
@@ -2041,8 +2038,8 @@ def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
         (
             "2027-01-01",
-            "Nivelación de las 15 materias: 193 fichas",
-            "Se añaden 65 fichas verificadas (40 de disciplina y 25 prácticas) para llevar a 8 fichas todas las materias no informáticas, con Matemáticas en 11. El sitio queda con 193 fichas en 15 materias (Informática 78; 61 prácticas). Se retira el enlace «Arquitectura y limitaciones» de la columna «Academia y DatherX» del pie; la documentación técnica sigue disponible en la página Arquitectura y en el repositorio.",
+            "Nueva dirección /datherx/academia/ y nivelación de las 15 materias",
+            "DatherX Academia se muda de /datherx/academy/ a /datherx/academia/; las direcciones antiguas redirigen a la nueva ruta conservando la ruta, la consulta y el ancla. Se añaden 65 fichas verificadas (40 de disciplina y 25 prácticas) para llevar a 8 fichas todas las materias no informáticas, con Matemáticas en 11. El sitio queda con 193 fichas en 15 materias (Informática 78; 61 prácticas). La documentación de mantenimiento deja de publicarse como página y permanece en el repositorio.",
         ),
         (
             "2026-12-30",
@@ -2121,7 +2118,6 @@ def render_cambios(fichas: list[dict[str, Any]]) -> str:
     <nav class="subnav" aria-label="Secciones de cambios">
       <a href="#hitos">Hitos</a>
       <a href="#como-leer">Cómo leer esta lista</a>
-      <a href="arquitectura.html">Arquitectura</a>
     </nav>
   </div>
 </section>
@@ -2167,7 +2163,7 @@ def render_cambios(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="Cambios curados — DatherX Academia",
         descripcion="Hitos curados de DatherX Academia: materias, reorganización del sitio, publicación y decisiones con fecha verificable.",
-        canonical_rel="academy/cambios.html",
+        canonical_rel="academia/cambios.html",
         cuerpo_html=cuerpo,
     )
 
@@ -2279,103 +2275,9 @@ def render_mi_aprendizaje(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="Mi aprendizaje — DatherX Academia",
         descripcion="Panel local de DatherX Academia: progreso, investigaciones, prácticas, notas y borradores, con respaldo único en JSON, sin cuentas ni sincronización.",
-        canonical_rel="academy/mi-aprendizaje.html",
+        canonical_rel="academia/mi-aprendizaje.html",
         cuerpo_html=cuerpo,
         activo="mi-aprendizaje",
-    )
-
-
-def render_arquitectura() -> str:
-    texto = ARQUITECTURA_PATH.read_text(encoding="utf-8")
-    lineas = texto.splitlines()
-    titulo = "Arquitectura de DatherX Academia"
-    if lineas and lineas[0].startswith("# "):
-        titulo = lineas[0][2:].strip()
-        resto = lineas[1:]
-    else:
-        resto = lineas
-
-    inicio = next((i for i, l in enumerate(resto) if l.strip().startswith("## ")), len(resto))
-    intro = [
-        l.strip()
-        for l in resto[:inicio]
-        if l.strip() and not re.fullmatch(r"-{3,}", l.strip())
-    ]
-    subtitulo = intro[0] if intro else "Arquitectura, modelo de datos, pruebas y limitaciones"
-    lema = intro[1] if len(intro) > 1 else ""
-
-    md_cuerpo = "\n".join(resto[inicio:]).strip() + "\n"
-    indice, secciones = _documento_intro_y_toc(md_cuerpo)
-    cuerpo_render = md_a_html(md_cuerpo)
-
-    lema_html = (
-        f'<p style="margin:14px 0 0;color:var(--oro-claro);font-size:clamp(16px,2vw,19px)">{html.escape(lema)}</p>'
-        if lema
-        else ""
-    )
-
-    cuerpo = f"""
-<div class="cabecera-ficha">
-  <div class="env">
-    <div class="migas"><a href="index.html">Academia</a> / Arquitectura</div>
-    <div class="kicker" style="font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-claro);margin-bottom:12px">Documentación técnica · {len(secciones)} apartados</div>
-    <h1>{html.escape(titulo)}</h1>
-    <p class="entrada">{html.escape(_con_punto(subtitulo))}</p>
-    {lema_html}
-  </div>
-</div>
-
-<div class="env">
-  <div class="cuerpo-ficha">
-    <article class="contenido">
-      <nav class="indice-vision" aria-label="Contenido del documento">
-        <h2>En esta página</h2>
-        <ol>{indice}</ol>
-      </nav>
-      {cuerpo_render}
-      <p class="subnav" style="margin-top:36px"><a href="#contenido">Volver arriba</a></p>
-    </article>
-
-    <aside class="lateral">
-      <div class="caja-lateral alerta">
-        <h3>Estado real</h3>
-        <ul>
-          <li>Documento de mantenimiento, no una promesa de funciones.</li>
-          <li>Las etapas y limitaciones se actualizan con cada entrega.</li>
-          <li>Si una capacidad no está probada, se marca como pendiente.</li>
-        </ul>
-        <p class="caja-pie"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
-      </div>
-
-      <div class="caja-lateral">
-        <h3>Pruebas</h3>
-        <ul>
-          <li><code>python3 tools/genera-academy.py --check</code></li>
-          <li><code>python3 tools/valida-web.py</code></li>
-          <li><code>tidy -qe web/academy/*.html</code></li>
-          <li><code>node --check web/academy/academy.js</code></li>
-        </ul>
-      </div>
-
-      <div class="caja-lateral">
-        <h3>Volver a la práctica</h3>
-        <ul>
-          <li><a class="enlace" href="investigar.html#mesa-investigacion">Mesa de investigación</a></li>
-          <li><a class="enlace" href="aprender.html">Guía de aprendizaje</a></li>
-          <li><a class="enlace" href="cambios.html">Cambios curados</a></li>
-          <li><a class="enlace" href="https://github.com/datherx/datherx" rel="noopener noreferrer">Repositorio en GitHub</a></li>
-        </ul>
-      </div>
-    </aside>
-  </div>
-</div>
-"""
-    return envolver_pagina(
-        titulo=f"{titulo} — DatherX Academia",
-        descripcion="Arquitectura real, modelo de datos, pipeline, seguridad, pruebas, etapas y limitaciones conocidas de DatherX Academia.",
-        canonical_rel="academy/arquitectura.html",
-        cuerpo_html=cuerpo,
-        activo="arquitectura",
     )
 
 
@@ -2398,7 +2300,7 @@ def construir_experiencias(fichas: list[dict[str, Any]]) -> dict[str, Any]:
             "fundamentos": m.get("fundamentos", []),
             "relaciones": normalizar_relaciones(m),
             "fuente": f"https://github.com/datherx/datherx/blob/main/{ruta_rel}",
-            "ruta": f"academy/{m['slug']}.html",
+            "ruta": f"academia/{m['slug']}.html",
         }
         if tipo == "caso":
             commit = str(m.get("commit", ""))
@@ -2650,7 +2552,7 @@ def render_ficha(ficha: dict[str, Any], mapa_slugs: dict[str, dict[str, Any]]) -
     return envolver_pagina(
         titulo=f"{meta['titulo']} — DatherX Academia",
         descripcion=str(meta["resumen"]),
-        canonical_rel=f"academy/{slug}.html",
+        canonical_rel=f"academia/{slug}.html",
         cuerpo_html=cuerpo,
     )
 
@@ -2963,7 +2865,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
         <h3>Útil sin IA, sin cuentas y sin rastreo.</h3>
         <ul>
           <li>Todo el contenido se lee en HTML estático, sin JavaScript obligatorio.</li>
-          <li>Los límites, la privacidad y la ausencia de backend se explican una sola vez en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</li>
+          <li>La privacidad y la ausencia de backend se mantienen en todo el sitio: sin cuentas ni rastreo.</li>
           <li>Los datos del conocimiento son públicos: <a class="enlace" href="grafo.json">grafo.json</a> · <a class="enlace" href="catalogo.json">catalogo.json</a> · <a class="enlace" href="indice.json">indice.json</a>.</li>
         </ul>
       </div>
@@ -2974,7 +2876,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     return envolver_pagina(
         titulo="DatherX Academia — Aprender, comprender y construir",
         descripcion="Entorno abierto de aprendizaje, casos de estudio verificables de DatherX y conexiones interdisciplinarias con límites explícitos.",
-        canonical_rel="academy/index.html",
+        canonical_rel="academia/index.html",
         cuerpo_html=cuerpo,
         activo="academy",
     )
@@ -3029,9 +2931,35 @@ STUBS_RETIRADOS = {
 }
 
 
+def render_redireccion(destino: str) -> str:
+    """Página de redirección desde /datherx/academy/ a /datherx/academia/."""
+    canonical = f"{BASE_PUBLICA}/academia/" + ("" if destino == "index.html" else destino)
+    rel = "../academia/" + ("" if destino == "index.html" else destino)
+    canonical_attr = html.escape(canonical, quote=True)
+    rel_attr = html.escape(rel, quote=True)
+    return f"""<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatherX Academia se mudó</title>
+<meta name="description" content="Redirección a la nueva dirección de DatherX Academia en /datherx/academia/.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{canonical_attr}">
+<meta http-equiv="refresh" content="0; url={rel_attr}">
+<script>location.replace("{rel_attr}" + location.search + location.hash);</script>
+</head>
+<body>
+<h1>DatherX Academia se mudó</h1>
+<p>La nueva dirección es <a href="{rel_attr}">{canonical_attr}</a>.</p>
+</body>
+</html>
+"""
+
+
 def render_estub(nombre: str, datos: dict[str, Any]) -> str:
     destino = str(datos["destino"])
-    canonical = f"{BASE_PUBLICA}/academy/" + ("" if destino == "index.html" else destino)
+    canonical = f"{BASE_PUBLICA}/academia/" + ("" if destino == "index.html" else destino)
     extra_html = ""
     if datos.get("extra"):
         href_extra, texto_extra = datos["extra"]
@@ -3054,7 +2982,7 @@ def render_estub(nombre: str, datos: dict[str, Any]) -> str:
     pagina = envolver_pagina(
         titulo=f"{datos['titulo']} — DatherX Academia",
         descripcion=f"Aviso de dirección retirada: {datos['texto']}",
-        canonical_rel=f"academy/{nombre}",
+        canonical_rel=f"academia/{nombre}",
         cuerpo_html=cuerpo,
         activo="",
         robots="noindex, follow",
@@ -3080,13 +3008,13 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] 
             re.DOTALL,
         ):
             loc, lastmod, freq, prio = (g.strip() for g in m.groups())
-            if "/academy/" not in loc:
+            if "/academy/" not in loc and "/academia/" not in loc:
                 urls_existentes.append((loc, lastmod, freq, prio))
 
     if not urls_existentes:
         urls_existentes.append((f"{BASE_PUBLICA}/", fecha_def, "weekly", "1.0"))
 
-    urls_existentes.append((f"{BASE_PUBLICA}/academy/", fecha_def, "weekly", "0.9"))
+    urls_existentes.append((f"{BASE_PUBLICA}/academia/", fecha_def, "weekly", "0.9"))
     fijas = [
         ("aprender.html", "monthly", "0.8"),
         ("investigar.html", "monthly", "0.7"),
@@ -3094,14 +3022,13 @@ def actualizar_sitemap(slugs: list[str], fecha_def: str, disciplinas: list[str] 
         ("cambios.html", "monthly", "0.6"),
         ("laboratorios.html", "monthly", "0.5"),
         ("mi-aprendizaje.html", "monthly", "0.6"),
-        ("arquitectura.html", "monthly", "0.7"),
     ]
     for ruta, freq, prio in fijas:
-        urls_existentes.append((f"{BASE_PUBLICA}/academy/{ruta}", fecha_def, freq, prio))
+        urls_existentes.append((f"{BASE_PUBLICA}/academia/{ruta}", fecha_def, freq, prio))
     for disc in sorted(disciplinas or [], key=orden_disciplina):
-        urls_existentes.append((f"{BASE_PUBLICA}/academy/{pagina_disciplina(disc)}", fecha_def, "monthly", "0.8"))
+        urls_existentes.append((f"{BASE_PUBLICA}/academia/{pagina_disciplina(disc)}", fecha_def, "monthly", "0.8"))
     for slug, fecha in slugs:
-        urls_existentes.append((f"{BASE_PUBLICA}/academy/{slug}.html", fecha, "monthly", "0.7"))
+        urls_existentes.append((f"{BASE_PUBLICA}/academia/{slug}.html", fecha, "monthly", "0.7"))
 
     vistos_url: set[str] = set()
     unicas: list[tuple[str, str, str, str]] = []
@@ -3204,7 +3131,6 @@ def main() -> int:
 
     for doc_path, nombre in (
         (VISION_PATH, "documento fundacional"),
-        (ARQUITECTURA_PATH, "documento de arquitectura"),
     ):
         if not doc_path.exists():
             errores.append(f"No existe el {nombre} {doc_path}")
@@ -3238,10 +3164,13 @@ def main() -> int:
     esperados[SALIDA_DIR / "laboratorios.html"] = render_laboratorios(fichas)
     esperados[SALIDA_DIR / "cambios.html"] = render_cambios(fichas)
     esperados[SALIDA_DIR / "mi-aprendizaje.html"] = render_mi_aprendizaje(fichas)
-    esperados[SALIDA_DIR / "arquitectura.html"] = render_arquitectura()
     for f in fichas:
         slug = f["meta"]["slug"]
         esperados[SALIDA_DIR / f"{slug}.html"] = render_ficha(f, mapa_slugs)
+
+    # Redirecciones desde la ruta antigua /datherx/academy/ a /datherx/academia/.
+    for ruta in [p for p in esperados if p.parent == SALIDA_DIR and p.suffix == ".html"]:
+        esperados[REDIRECCION_DIR / ruta.name] = render_redireccion(ruta.name)
 
     catalogo = []
     for f in fichas:
@@ -3258,7 +3187,7 @@ def main() -> int:
             "estado": m["estado"],
             "fecha_revision": m["fecha_revision"],
             "resumen": m["resumen"],
-            "ruta": f"academy/{m['slug']}.html",
+            "ruta": f"academia/{m['slug']}.html",
             "fuente": f"https://github.com/datherx/datherx/blob/main/{ruta_rel}",
             "relaciones": normalizar_relaciones(m),
             "prerrequisitos": m.get("prerrequisitos", []),
@@ -3295,7 +3224,7 @@ def main() -> int:
             "fecha_revision": m["fecha_revision"],
             "resumen": m["resumen"],
             "conceptos": m.get("fundamentos", []),
-            "ruta": f"academy/{m['slug']}.html",
+            "ruta": f"academia/{m['slug']}.html",
         })
         origen = m.get("id", m["slug"])
         for rel in normalizar_relaciones(m):
@@ -3334,10 +3263,14 @@ def main() -> int:
         for ruta, contenido in esperados.items():
             if not ruta.exists() or ruta.read_text(encoding="utf-8") != contenido:
                 desactualizados.append(ruta)
-        # Verificar que no haya archivos HTML huérfanos en web/academy/
+        # Verificar que no haya archivos HTML huérfanos en web/academia/
         if SALIDA_DIR.exists():
             for existente in SALIDA_DIR.glob("*.html"):
                 if existente not in esperados:
+                    desactualizados.append(existente)
+        if REDIRECCION_DIR.exists():
+            for existente in REDIRECCION_DIR.rglob("*"):
+                if existente.is_file() and existente not in esperados:
                     desactualizados.append(existente)
         if desactualizados:
             for d in desactualizados:
@@ -3348,9 +3281,13 @@ def main() -> int:
         return 0
 
     SALIDA_DIR.mkdir(parents=True, exist_ok=True)
+    REDIRECCION_DIR.mkdir(parents=True, exist_ok=True)
     # Limpiar HTML huérfanos si se renombró alguna ficha
     for existente in SALIDA_DIR.glob("*.html"):
         if existente not in esperados:
+            existente.unlink()
+    for existente in list(REDIRECCION_DIR.rglob("*")):
+        if existente.is_file() and existente not in esperados:
             existente.unlink()
 
     for ruta, contenido in esperados.items():

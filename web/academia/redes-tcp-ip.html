@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico — DatherX Academia</title>
+<meta name="description" content="Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academia/redes-tcp-ip.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academia/redes-tcp-ip.html">
+<meta property="og:title" content="Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico — DatherX Academia">
+<meta property="og:description" content="Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico — DatherX Academia">
+<meta name="twitter:description" content="Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-informatica">Informática</a> / Capas de red, IP, TCP, UDP, DNS y diagnóstico en loopback</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-informatica">Informática</a>
+      <span class="badge">Profundo</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</h1>
+    <p class="entrada">Cómo viajan los datos por capas desde una aplicación hasta la red, qué resuelven IP, TCP, UDP y DNS, cómo se conectan dos procesos con sockets y cómo diagnosticar fallos en una máquina aislada.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Capas de red, IP, TCP, UDP, DNS y diagnóstico en loopback</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 13 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/redes-tcp-ip.md" rel="noopener noreferrer">academy/fichas/disciplinas/redes-tcp-ip.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/redes-tcp-ip.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#objetivo-de-aprendizaje">Objetivo de aprendizaje</a></li><li><a href="#capas-y-encapsulacion">Capas y encapsulación</a></li><li><a href="#direcciones-ip-y-puertos">Direcciones IP y puertos</a></li><li><a href="#dns-de-nombres-a-direcciones">DNS: de nombres a direcciones</a></li><li><a href="#internet-como-red-de-redes-isp-conmutacion-y-capas">Internet como red de redes: ISP, conmutación y capas</a></li><li><a href="#tcp-y-udp">TCP y UDP</a></li><li><a href="#un-socket-tcp-en-loopback">Un socket TCP en loopback</a></li><li><a href="#diagnostico-por-capas">Diagnóstico por capas</a></li><li><a href="#mas-alla-de-la-red-local-p2p-nube-edge-y-movilidad">Más allá de la red local: P2P, nube, edge y movilidad</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li></ol></nav>
+      <h2 id="objetivo-de-aprendizaje">Objetivo de aprendizaje</h2>
+<p>Al terminar podrás explicar qué añade cada capa de red, distinguir direcciones IP, puertos y nombres de dominio, comparar TCP con UDP, describir la resolución DNS y construir un cliente y un servidor TCP mínimos en loopback usando Python. También podrás usar <code>ip</code>, <code>ss</code>, <code>getent</code> y <code>curl</code> para diagnosticar un fallo de red por capas.</p>
+<h2 id="capas-y-encapsulacion">Capas y encapsulación</h2>
+<p>Una aplicación no coloca sus bytes directamente en el cable ni en el aire. Los entrega a una pila de protocolos que los va envolviendo en capas:</p>
+<pre><code class="language-text">Aplicación      HTTP, DNS, SSH, SMTP...
+Transporte      TCP o UDP (puertos)
+Red             IP (direcciones)
+Enlace          Ethernet, Wi-Fi, loopback (interfaces)
+Física          cables, antenas, señales</code></pre>
+<p>Cuando un navegador pide una página, HTTP produce una petición de texto, TCP la divide en segmentos numerados, IP la empaqueta en paquetes con dirección origen y destino, y la capa de enlace los entrega al siguiente dispositivo. Al recibir, cada capa quita su encabezado y entrega el contenido a la capa superior. En un mismo equipo, la interfaz <strong>loopback</strong> (<code>lo</code>, con dirección <code>127.0.0.1</code> en IPv4 y <code>::1</code> en IPv6) hace este recorrido sin salir a la red física: es ideal para aprender y para servicios internos.</p>
+<h2 id="direcciones-ip-y-puertos">Direcciones IP y puertos</h2>
+<p>Una dirección IPv4 se escribe como cuatro números de 0 a 255 separados por puntos y ocupa 32 bits, por ejemplo <code>192.0.2.10</code>. IPv6 usa 128 bits y se escribe en hexadecimal, por ejemplo <code>2001:db8::1</code>. Algunas direcciones tienen significado especial:</p>
+<div class="tabla-env"><table><thead><tr><th>Rango o dirección</th><th>Uso</th></tr></thead><tbody><tr><td><code>127.0.0.0/8</code> (<code>127.0.0.1</code>)</td><td>Loopback en IPv4</td></tr><tr><td><code>::1</code></td><td>Loopback en IPv6</td></tr><tr><td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></td><td>Redes privadas IPv4 (RFC 1918)</td></tr><tr><td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td><td>Documentación y ejemplos (RFC 5737)</td></tr><tr><td><code>0.0.0.0</code></td><td>Al escuchar, significa «todas las interfaces locales»; nunca es una dirección de destino válida</td></tr></tbody></table></div>
+<p>Un <strong>puerto</strong> es un número de 16 bits (0 a 65535) que distingue un proceso o servicio dentro de una dirección IP. Los puertos bien conocidos (0 a 1023) suelen requerir privilegios para escuchar en ellos; los puertos efímeros se asignan temporalmente a conexiones salientes. La combinación protocolo + IP + puerto se llama <strong>socket</strong> y el archivo <code>/etc/services</code> asocia nombres conocidos como <code>http</code> (80) o <code>ssh</code> (22) con números, aunque muchos servicios modernos usan otros puertos configurados aparte.</p>
+<p>En una VM Linux puedes ver tus interfaces y rutas:</p>
+<pre><code class="language-sh">ip -brief addr
+ip route</code></pre>
+<p>La salida varía: en una VM aparecerá <code>lo</code> y alguna interfaz como <code>eth0</code> o <code>ens3</code> con una dirección privada. <code>ip route</code> muestra la ruta por defecto (gateway) si hay conexión a una red. En una VM sin red externa seguirás teniendo <code>lo</code>, suficiente para las prácticas.</p>
+<h2 id="dns-de-nombres-a-direcciones">DNS: de nombres a direcciones</h2>
+<p>Los humanos recordamos nombres; la red enruta direcciones. El <strong>Sistema de Nombres de Dominio (DNS)</strong> traduce nombres como <code>ejemplo.org</code> a direcciones IP. Un cliente pregunta a un resolutor configurado (normalmente en <code>/etc/resolv.conf</code> o gestionado por systemd-resolved) y este consulta servidores autoritativos si no tiene la respuesta en caché. Los registros habituales son:</p>
+<ul>
+<li><code>A</code>: dirección IPv4 de un nombre.</li>
+<li><code>AAAA</code>: dirección IPv6.</li>
+<li><code>CNAME</code>: alias hacia otro nombre.</li>
+<li><code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>SRV</code>: correo, texto, servidores de nombres y servicios.</li>
+</ul>
+<p>Antes de consultar DNS suele revisarse <code>/etc/hosts</code>, una tabla local de nombres. Prueba en tu VM:</p>
+<pre><code class="language-sh">getent hosts localhost
+cat /etc/hosts
+cat /etc/resolv.conf</code></pre>
+<p><code>getent hosts</code> usa la misma configuración que las aplicaciones (NSS) y sirve para ver qué resolución obtendría un programa. Los dominios <code>.invalid</code> están reservados por la RFC 2606 para ejemplos que nunca deben resolverse; si un ejercicio pide <code>servicio.example.invalid</code>, no esperes una IP real.</p>
+<h2 id="internet-como-red-de-redes-isp-conmutacion-y-capas">Internet como red de redes: ISP, conmutación y capas</h2>
+<p>Ninguna computadora está conectada directamente a todas las demás. Internet es una <strong>red de redes</strong> interconectadas por <strong>proveedores de servicios de Internet (ISP)</strong>, puntos de intercambio y <strong>sistemas autónomos (AS)</strong>: conjuntos de redes administradas por una misma organización con una política de enrutamiento común. Los AS se comunican con <strong>BGP</strong> (Border Gateway Protocol), que anuncia qué rutas alcanzan y permite decidir por cuál salir; un error de configuración de BGP puede dejar regiones enteras sin acceso. En el hogar, el módem/router traduce direcciones privadas a públicas (<strong>NAT</strong>), asigna IP por DHCP y reenvía el tráfico al ISP.</p>
+<p>Dentro de una red, los dispositivos se conectan con <strong>conmutadores</strong> (switches) que reenvían tramas Ethernet según la dirección MAC, o mediante <strong>Wi-Fi</strong> en el mismo dominio de difusión; los <strong>enrutadores</strong> conectan redes distintas y deciden el siguiente salto según la IP. Las <strong>CDN</strong> (<em>Content Delivery Networks</em>) replican contenido en servidores cercanos al usuario y en puntos de presencia del ISP para reducir latencia y carga; explican por qué un video se ve fluido aunque el servidor origen esté en otro continente.</p>
+<p>La <strong>conmutación</strong> puede ser de circuitos (reservar un camino, como la telefonía clásica), de paquetes (cada paquete viaja por donde conviene, como Internet) o de mensajes; Internet usa conmutación de paquetes porque tolera fallos y comparte enlaces, a cambio de posibles retrasos, pérdidas y reordenamiento. Las <strong>colas</strong> en routers y switches absorben ráfagas; si llegan más paquetes de los que salen, se llenan y descartan paquetes. La <strong>congestión</strong> se gestiona con algoritmos como TCP (que reduce su ventana al detectar pérdidas o retrasos), <strong>AQM</strong> (gestión activa de colas, como CoDel) y <strong>ECN</strong> (marcar congestión en vez de descartar). Las capas (aplicación, transporte, red, enlace) separan responsabilidades: cada nivel ofrece un servicio al de arriba sin exponer sus detalles internos, y encapsula los datos del nivel superior con su propia cabecera.</p>
+<p>Los elementos físicos de una red —tarjetas de interfaz, cables, puntos de acceso, módems, switches, routers, firewalls, balanceadores y servidores— tienen costos, capacidades y puntos de fallo distintos. Diseñar una red implica decidir redundancia, segmentación, direccionamiento, calidad de servicio y monitoreo; en una red doméstica basta con poco, en un centro escolar o empresa pequeña ya conviene separar redes y documentar direcciones. Las prácticas de esta ficha usan solo <code>127.0.0.1</code> (loopback) para no depender de la red ni escanear equipos ajenos.</p>
+<h2 id="tcp-y-udp">TCP y UDP</h2>
+<p>Los dos protocolos de transporte más usados tienen objetivos distintos:</p>
+<div class="tabla-env"><table><thead><tr><th>Aspecto</th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>Conexión</td><td>Orientado a conexión; handshake de tres pasos</td><td>Sin conexión</td></tr><tr><td>Entrega</td><td>Confiable y ordenada (flujo de bytes)</td><td>Datagramas sin garantía de orden ni entrega</td></tr><tr><td>Uso típico</td><td>Web (HTTP/1.1, HTTP/2), SSH, correo, bases de datos</td><td>DNS, VoIP, juegos, telemetría, streaming en tiempo real</td></tr><tr><td>Encabezado mínimo</td><td>20 bytes</td><td>8 bytes</td></tr><tr><td>Fronteras de mensaje</td><td>No las conserva: es un flujo continuo</td><td>Un datagrama por envío</td></tr></tbody></table></div>
+<p>TCP establece una conexión con <code>SYN</code>, <code>SYN-ACK</code> y <code>ACK</code>, numera los bytes para reordenar y retransmitir lo que falte, y regula el ritmo con control de flujo y congestión. Al cerrar, pasa por estados como <code>FIN-WAIT</code>, <code>TIME-WAIT</code> y <code>CLOSED</code>. Por eso una aplicación sobre TCP debe definir su propio <strong>protocolo de mensajes</strong> (por ejemplo líneas terminadas en salto de línea o un encabezado con longitud); no puede asumir que cada <code>recv</code> devuelve exactamente lo que envió el otro extremo.</p>
+<p>UDP no establece conexión ni reintenta: envía un datagrama y se olvida. Eso lo hace ligero y útil cuando la aplicación tolera pérdidas o implementa su propia lógica (DNS usa UDP normalmente y reintenta si no hay respuesta).</p>
+<h2 id="un-socket-tcp-en-loopback">Un socket TCP en loopback</h2>
+<p>Un <strong>socket</strong> es el punto de comunicación que un proceso usa para enviar y recibir datos. En Python se crea con <code>socket.socket(familia, tipo)</code>. El siguiente programa crea un servidor y un cliente en la misma máquina usando un puerto libre asignado por el sistema:</p>
+<pre><code class="language-python">import socket
+import threading
+
+
+def atender(servidor):
+    conexion, _ = servidor.accept()
+    with conexion:
+        datos = conexion.recv(1024)
+        conexion.sendall(datos.upper())
+
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as servidor:
+    servidor.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    servidor.bind((&quot;127.0.0.1&quot;, 0))
+    servidor.listen(1)
+    puerto = servidor.getsockname()[1]
+    hilo = threading.Thread(target=atender, args=(servidor,))
+    hilo.start()
+    with socket.create_connection((&quot;127.0.0.1&quot;, puerto)) as cliente:
+        cliente.sendall(b&quot;hola red\n&quot;)
+        print(cliente.recv(1024).decode().strip())
+    hilo.join()</code></pre>
+<p>Al ejecutarlo, la salida es:</p>
+<pre><code class="language-text">HOLA RED</code></pre>
+<p>Puntos clave:</p>
+<ul>
+<li><code>bind((&quot;127.0.0.1&quot;, 0))</code> escucha solo en loopback y pide al sistema un puerto libre; <code>getsockname()</code> lo devuelve.</li>
+<li><code>listen(1)</code> marca el socket como pasivo, listo para aceptar conexiones. <code>accept()</code> espera a que un cliente se conecte y devuelve otro socket para esa conexión.</li>
+<li><code>create_connection()</code> crea un socket cliente y realiza el handshake TCP contra el servidor.</li>
+<li><code>recv(1024)</code> devuelve los bytes disponibles, no necesariamente todo el mensaje; <code>sendall()</code> insiste hasta enviar todo.</li>
+<li>Si usaras <code>connect()</code>/<code>accept()</code> en el mismo hilo sin separar al servidor, el programa se bloquearía esperando; por eso hay un hilo para atender.</li>
+</ul>
+<p>En una aplicación real querrás escuchar en <code>127.0.0.1</code> si el servicio es solo local, y en una dirección concreta o <code>0.0.0.0</code> solo si necesitas que otros equipos se conecten. Exponer sin querer un servicio de desarrollo en todas las interfaces es un riesgo: cualquiera en la red local podría acceder. Eso se relaciona con <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a>.</p>
+<h2 id="diagnostico-por-capas">Diagnóstico por capas</h2>
+<p>Cuando algo «no tiene red», conviene revisar de abajo hacia arriba en lugar de adivinar:</p>
+<div class="tabla-env"><table><thead><tr><th>Capa o síntoma</th><th>Comando útil</th><th>Qué mirar</th></tr></thead><tbody><tr><td>Interfaz</td><td><code>ip -brief addr</code></td><td>¿Existe <code>lo</code>? ¿La interfaz tiene IP y estado <code>UP</code>?</td></tr><tr><td>Ruta</td><td><code>ip route</code></td><td>¿Hay ruta por defecto o a la red destino?</td></tr><tr><td>DNS</td><td><code>getent hosts nombre</code></td><td>¿El nombre resuelve? ¿Es un nombre inventado <code>.invalid</code>?</td></tr><tr><td>Puertos locales</td><td><code>ss -ltn</code></td><td>¿El servidor está escuchando en el puerto esperado y en la IP correcta?</td></tr><tr><td>Conexiones</td><td><code>ss -tan</code></td><td>¿Hay conexiones <code>ESTABLISHED</code>, <code>LISTEN</code> o <code>TIME-WAIT</code>?</td></tr><tr><td>Aplicación</td><td><code>curl -v http://127.0.0.1:8765/</code></td><td>¿Qué código HTTP, encabezados o error devuelve?</td></tr></tbody></table></div>
+<p><code>ss</code> muestra sockets; <code>-l</code> lista los que escuchan, <code>-t</code> los de TCP, <code>-n</code> evita traducir nombres y <code>-p</code> puede mostrar el proceso si tienes permisos. <code>curl</code> puede usar HTTP o HTTPS según la URL; en la práctica solo usarás <code>http://127.0.0.1:...</code> para no salir a internet. Observa que un <code>ping</code> exitoso no garantiza que un servicio esté disponible, y que un <code>ping</code> bloqueado no implica que la máquina esté caída: depende de qué protocolos permita la red.</p>
+<h2 id="mas-alla-de-la-red-local-p2p-nube-edge-y-movilidad">Más allá de la red local: P2P, nube, edge y movilidad</h2>
+<ul>
+<li>**P2P (<em>peer-to-peer</em>):** los nodos actúan a la vez como clientes y servidores; se usan para distribución de archivos, blockchain y mensajería. Evitan un servidor central, pero exigen descubrimiento de pares, tolerancia a nodos que entran y salen, y confianza distribuida.</li>
+<li><strong>Nube y centros de datos:</strong> los servicios corren en granjas de servidores con <strong>balanceadores de carga</strong> y escalado; desde la red del usuario se accede por HTTPS a un nombre DNS que resuelve a la CDN o al balanceador, no a una sola máquina. <a href="computacion-distribuida-y-nube.html" class="enlace">Computación distribuida y nube</a> desarrolla modelos de servicio, contenedores y fallos parciales.</li>
+<li>**Edge y niebla (<em>fog</em>):** procesar cerca del usuario (en la estación base, el gateway del edificio o el propio dispositivo) reduce latencia y tráfico de subida; es útil en video, vehículos, fábricas y sensores, pero multiplica nodos que administrar y asegurar.</li>
+<li><strong>Diversidad de demandas:</strong> no todo el tráfico necesita lo mismo. El video en streaming tolera algo de pérdida y prefiere ancho de banda estable; una videollamada prefiere baja latencia; un archivo grande prefiere velocidad; un juego en línea necesita latencia mínima y pocos tirones. Los operadores usan <strong>QoS</strong> y priorización para atenderlos, con el debate sobre neutralidad de la red.</li>
+<li><strong>Movilidad:</strong> cambiar de red Wi-Fi a datos móviles cambia la IP y puede cortar conexiones TCP; por eso hay mecanismos de handover en redes móviles y protocolos que amortiguan la interrupción. Las redes móviles 4G/5G agregan estaciones base, núcleo de paquetes y gestión de movilidad.</li>
+<li><strong>Seguridad de red:</strong> firewalls filtran tráfico, VPN cifra el túnel, TLS protege la capa de transporte y los IDS/IPS detectan patrones anómalos. La seguridad extremo a extremo no se logra solo en la red: también cuenta el sistema operativo y la aplicación. <a href="seguridad-en-sistemas.html" class="enlace">Seguridad en sistemas</a> y <a href="criptografia-moderna-y-criptoanalisis.html" class="enlace">Criptografía moderna y criptoanálisis</a> amplían estos mecanismos.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Confundir nombre con dirección.</strong> Un dominio no es una IP fija; puede resolver a varias direcciones y cambiar con el tiempo.</li>
+<li><strong>Confundir puerto con protocolo.</strong> El puerto 53 suele usarse para DNS, pero la combinación de IP, puerto y protocolo es la que identifica al socket; no hay garantía de que un servicio use solo su puerto «oficial».</li>
+<li><strong>Pensar que <code>localhost</code> es accesible desde otra máquina.</strong> <code>localhost</code> y <code>127.0.0.1</code> apuntan a la propia máquina; si quieres acceso desde otra, el servicio debe escuchar en una interfaz accesible y permitirlo explícitamente.</li>
+<li><strong>Escuchar en <code>0.0.0.0</code> sin querer.</strong> Un servidor de práctica puede quedar expuesto a toda la red local. Usa <code>127.0.0.1</code> salvo necesidad concreta y documentada.</li>
+<li><strong>Asumir que UDP entrega todo.</strong> UDP no garantiza entrega ni orden; la aplicación debe tolerarlo o implementar su propia fiabilidad.</li>
+<li><strong>Tratar TCP como mensajes.</strong> <code>recv()</code> puede devolver fragmentos o varios mensajes juntos; define delimitadores o longitudes.</li>
+<li><strong>Ignorar que DNS puede fallar o cachear.</strong> Un nombre nuevo puede tardar en propagarse; un error de DNS no se arregla cambiando el código HTTP.</li>
+<li><strong>Usar <code>ifconfig</code> como única herramienta.</strong> En sistemas modernos <code>ip</code> y <code>ss</code> son las herramientas recomendadas; <code>ifconfig</code> puede no estar instalado.</li>
+</ul>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ol>
+<li>Ejecuta el ejemplo de socket TCP en tu VM. Debe imprimir <code>HOLA RED</code>. Cambia el mensaje por <code>hola datherx</code> y comprueba que se devuelve en mayúsculas.</li>
+<li>Ejecuta <code>ip -brief addr</code> e identifica <code>lo</code> y su dirección. ¿Qué rango de direcciones pertenece a loopback? Respuesta esperada: <code>127.0.0.0/8</code> en IPv4 y <code>::1</code> en IPv6.</li>
+<li>¿Qué comando usarías para saber si un servicio Python escucha en <code>127.0.0.1:8765</code>? Respuesta esperada: <code>ss -ltnp</code> (o <code>ss -ltn</code> si no necesitas el proceso) y buscar esa dirección y puerto.</li>
+<li>Explica por qué <code>127.0.0.1</code> y <code>0.0.0.0</code> no significan lo mismo al llamar a <code>bind</code>. Respuesta esperada: el primero limita a loopback; el segundo escucha en todas las interfaces locales.</li>
+<li>¿Por qué HTTP sobre TCP necesita indicar dónde termina cada mensaje y UDP no? Respuesta esperada: TCP es un flujo de bytes sin fronteras; UDP entrega datagramas individuales, aunque sin garantía de entrega.</li>
+<li>En una VM sin conexión a internet, ¿puedes practicar red? Respuesta esperada: sí, con la interfaz <code>lo</code> y servicios locales en <code>127.0.0.1</code>; no podrás resolver dominios externos ni salir a otras redes.</li>
+</ol>
+<p>Sigue con <a href="practica-red-local.html" class="enlace">Práctica — red local</a> para ejecutar un servidor, conectarte por TCP y observar los puertos. Después, <a href="http-y-web-estatica.html" class="enlace">HTTP y web estática</a> usa esta base para entender las peticiones web.</p>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué diferencia hay entre una dirección IP privada y una pública, y qué papel tiene la traducción de direcciones (NAT) en una red doméstica?</li>
+<li>¿Por qué un servidor puede atender varios clientes con hilos o con un bucle de eventos? Relaciónalo con <a href="concurrencia-y-paralelismo.html" class="enlace">Concurrencia y paralelismo</a>.</li>
+<li>¿Qué ocurre exactamente durante el handshake de tres pasos de TCP y qué se guarda en cada extremo?</li>
+<li>¿Cómo puede un atacante en la misma red local aprovechar un servicio que escucha en <code>0.0.0.0</code>?</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Parte de</span> <a href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-informatica">Más artículos de Informática</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Las prácticas se hacen solo con la interfaz local (loopback) dentro de una VM o contenedor aislado; no se escanean redes ni dispositivos ajenos.</li><li>No se profundiza en protocolos de enrutamiento interno, BGP, Wi-Fi, IPv6 avanzado ni en el diseño interno de DNS; se presentan ISP, conmutación, CDN, congestión y movilidad a nivel conceptual.</li><li>Las salidas de comandos de red varían según la máquina, la distribución y el entorno; se explican las columnas, no valores concretos.</li><li>No sustituye una certificación de redes ni enseña a administrar un cortafuegos de producción; es una base práctica para programar y diagnosticar servicios locales.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Entender procesos y llamadas al sistema</li><li>Saber representar datos en binario y usar puertos y protocolos como conceptos básicos de terminal</li><li>Manejar la terminal y archivos de configuración</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="investigar-y-verificar.html">Investigar antes de asumir y distinguir qué sabes de verdad</a></li><li><a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><a class="enlace" href="algoritmos-y-pseudocodigo.html">Algoritmos y pseudocódigo: resolver el problema antes de programar</a></li><li><a class="enlace" href="primer-programa-python.html">Tu primer programa en Python: variables, tipos y errores</a></li><li><a class="enlace" href="control-de-flujo.html">Control de flujo: decisiones, ciclos y casos límite</a></li><li><a class="enlace" href="funciones-y-modularidad.html">Funciones y modularidad: descomponer un problema en piezas</a></li><li><a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><a class="enlace" href="memoria-y-punteros-en-c.html">Memoria y punteros en C: pila, montículo y malloc/free</a></li><li><a class="enlace" href="arquitectura-de-computadoras.html">Arquitectura de computadoras: CPU, registros, memoria y jerarquía</a></li><li><a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li aria-current="step"><strong>Redes TCP/IP: capas, direcciones, puertos, DNS y diagnóstico</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Las redes se organizan en capas; cada capa encapsula los datos de la anterior y añade su encabezado</li><li>Una dirección IP identifica una interfaz y un puerto identifica un proceso dentro de un protocolo de transporte</li><li>TCP ofrece un flujo de bytes confiable y ordenado; UDP envía datagramas sin conexión ni garantía de entrega</li><li>DNS traduce nombres legibles a direcciones IP mediante consultas recursivas y caché</li><li>Los sockets y las herramientas de diagnóstico permiten observar conexiones y resolver fallos por capas</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>IETF — RFC 791, «Internet Protocol» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc791" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc791</a></li><li>IETF — RFC 9293, «Transmission Control Protocol (TCP)» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc9293" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc9293</a></li><li>IETF — RFC 768, «User Datagram Protocol» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc768" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc768</a></li><li>IETF — RFC 1034, «Domain Names - Concepts and Facilities» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc1034</a></li><li>IETF — RFC 1035, «Domain Names - Implementation and Specification» — <a class="enlace" href="https://www.rfc-editor.org/rfc/rfc1035" rel="noopener noreferrer">https://www.rfc-editor.org/rfc/rfc1035</a></li><li>ACM, IEEE-CS y AAAI (2024) — CS2023: Networking and Communication — <a class="enlace" href="https://csed.acm.org/networking-and-communication/" rel="noopener noreferrer">https://csed.acm.org/networking-and-communication/</a></li><li>ArchWiki — «Network configuration» — <a class="enlace" href="https://wiki.archlinux.org/title/Network_configuration" rel="noopener noreferrer">https://wiki.archlinux.org/title/Network_configuration</a></li><li>Linux man-pages — ip(8) — <a class="enlace" href="https://man7.org/linux/man-pages/man8/ip.8.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man8/ip.8.html</a></li><li>Linux man-pages — ss(8) — <a class="enlace" href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener noreferrer">https://man7.org/linux/man-pages/man8/ss.8.html</a></li><li>Python Software Foundation — «socket — Low-level networking interface» — <a class="enlace" href="https://docs.python.org/es/3/library/socket.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/socket.html</a></li><li>Python Software Foundation — «Socket Programming HOWTO» — <a class="enlace" href="https://docs.python.org/es/3/howto/sockets.html" rel="noopener noreferrer">https://docs.python.org/es/3/howto/sockets.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="representacion-de-datos.html">Representación de datos: bits, bytes, texto y errores de redondeo</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="terminal-y-archivos.html">Terminal y archivos: rutas, permisos y flujos estándar</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-operativos-procesos.html">Sistemas operativos: procesos, hilos, planificación y llamadas al sistema</a></li><li><span class="rel-tipo">Parte de</span> <a class="enlace" href="informatica-mapa.html">Informática en DatherX Academia: mapa de la disciplina (en construcción)</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-servicio-local.html">Práctica — servicio local con /salud, /contador y unidad de systemd</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="criptografia-moderna-y-criptoanalisis.html">Criptografía moderna y criptoanálisis: de los cifrados clásicos a curvas elípticas y modelos de seguridad</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="rendimiento-y-evaluacion-de-sistemas.html">Rendimiento y evaluación de sistemas: CPI, caché, benchmarks y metodología</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="computacion-distribuida-y-nube.html">Computación distribuida y nube: RPC, consistencia, MapReduce, contenedores y borde</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="concurrencia-y-paralelismo.html">Concurrencia y paralelismo: condiciones de carrera, candados y procesos distribuidos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="delitos-informaticos-y-marco-legal.html">Delitos informáticos, políticas y marco legal</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="http-y-web-estatica.html">HTTP y web estática: peticiones, respuestas, HTML/CSS/JS y publicación</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="programacion-paralela.html">Programación paralela y distribuida: tareas, mensajes y fallos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="proyecto-nivel-3.html">Proyecto de Nivel 3 — servicio local de eventos con bitácora encadenada</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="practica-red-local.html">Práctica — red local en loopback: sockets TCP y HTTP estático</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="seguridad-en-sistemas.html">Seguridad en sistemas: permisos, aislamiento, criptografía práctica y riesgos</a></li><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="sistemas-moviles-embebidos-y-robotica.html">Sistemas móviles, embebidos y robótica: sensores, actuadores, tiempo real y recursos</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="redes-tcp-ip">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>
