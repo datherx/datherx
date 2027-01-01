@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas — DatherX Academia</title>
+<meta name="description" content="Cómo reconocer una función en una tabla, una gráfica o una fórmula, cómo calcular e interpretar su tasa de cambio y cómo distinguir el crecimiento lineal del exponencial para modelar situaciones cotidianas.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/funciones-y-cambio.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/funciones-y-cambio.html">
+<meta property="og:title" content="Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas — DatherX Academia">
+<meta property="og:description" content="Cómo reconocer una función en una tabla, una gráfica o una fórmula, cómo calcular e interpretar su tasa de cambio y cómo distinguir el crecimiento lineal del exponencial para modelar situaciones cotidianas.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas — DatherX Academia">
+<meta name="twitter:description" content="Cómo reconocer una función en una tabla, una gráfica o una fórmula, cómo calcular e interpretar su tasa de cambio y cómo distinguir el crecimiento lineal del exponencial para modelar situaciones cotidianas.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-matematicas">Matemáticas</a> / Funciones, tasa de cambio y modelos lineales y exponenciales</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-matematicas">Matemáticas</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</h1>
+    <p class="entrada">Cómo reconocer una función en una tabla, una gráfica o una fórmula, cómo calcular e interpretar su tasa de cambio y cómo distinguir el crecimiento lineal del exponencial para modelar situaciones cotidianas.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Funciones, tasa de cambio y modelos lineales y exponenciales</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/funciones-y-cambio.md" rel="noopener noreferrer">academy/fichas/disciplinas/funciones-y-cambio.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/funciones-y-cambio.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-encontrar-aqui">Qué vas a encontrar aquí</a></li><li><a href="#que-es-una-funcion">Qué es una función</a></li><li><a href="#dominio-rango-y-unidades">Dominio, rango y unidades</a></li><li><a href="#tasa-de-cambio-promedio">Tasa de cambio promedio</a></li><li><a href="#crecimiento-lineal-y-crecimiento-exponencial">Crecimiento lineal y crecimiento exponencial</a></li><li><a href="#construir-e-interpretar-un-modelo">Construir e interpretar un modelo</a></li><li><a href="#graficas-que-enganan">Gráficas que engañan</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li><li><a href="#preguntas-para-seguir-explorando">Preguntas para seguir explorando</a></li><li><a href="#lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</a></li></ol></nav>
+      <h2 id="que-vas-a-encontrar-aqui">Qué vas a encontrar aquí</h2>
+<p>Muchas preguntas empiezan con «¿cómo cambia una cantidad cuando cambia otra?»: cuánto crece un ahorro al mes, cómo aumenta la temperatura de un líquido, cuánto cuesta un viaje según los kilómetros recorridos o cómo cambia una población con los años. Las <strong>funciones</strong> son la herramienta matemática para describir esas relaciones.</p>
+<p>En esta ficha verás cómo representar una función con una tabla, una gráfica o una fórmula, cómo medir su tasa de cambio y cómo distinguir dos patrones que aparecen constantemente: el crecimiento lineal y el exponencial.</p>
+<h2 id="que-es-una-funcion">Qué es una función</h2>
+<p>Una <strong>función</strong> relaciona una entrada con una salida de modo que a cada entrada le corresponde <strong>una sola</strong> salida. La entrada se llama variable independiente (a menudo <code>x</code>) y la salida, variable dependiente (a menudo <code>y</code>). Si para el mismo valor de entrada aparecen dos salidas distintas, la relación no es una función.</p>
+<p>Una función puede presentarse de varias formas:</p>
+<div class="tabla-env"><table><thead><tr><th>Representación</th><th>Ejemplo: costo de un viaje</th><th>Ventaja</th><th>Cuidado</th></tr></thead><tbody><tr><td>Palabras</td><td>«Cada kilómetro cuesta $8 más una tarifa base de $20»</td><td>Se entiende el contexto</td><td>Menos precisa para calcular</td></tr><tr><td>Tabla</td><td>km: 0, 1, 2, 5 → costo: 20, 28, 36, 60</td><td>Muestra datos concretos</td><td>Solo contiene los valores listados</td></tr><tr><td>Gráfica</td><td>Puntos alineados que suben 8 por cada km</td><td>Muestra tendencia y valores intermedios</td><td>La escala puede engañar</td></tr><tr><td>Fórmula</td><td><code>C(k) = 20 + 8k</code></td><td>Permite calcular cualquier valor</td><td>Hay que interpretar el dominio</td></tr></tbody></table></div>
+<p>La notación <code>C(k)</code> se lee «C de k»: el valor de la función <code>C</code> cuando la entrada es <code>k</code>. No es una multiplicación.</p>
+<h2 id="dominio-rango-y-unidades">Dominio, rango y unidades</h2>
+<p>El <strong>dominio</strong> es el conjunto de entradas con sentido; el <strong>rango</strong> o imagen, el conjunto de salidas posibles. En el ejemplo del viaje, si solo se cobran kilómetros enteros y el viaje máximo es de 50 km, el dominio razonable es <code>0 ≤ k ≤ 50</code> (o los enteros de ese intervalo). Un dominio matemático más amplio no siempre tiene sentido físico: no se puede recorrer «−3 km» ni cobrar una distancia mayor a la ruta real.</p>
+<p>Las unidades son parte de la respuesta. La tasa de cambio del viaje es <code>8 pesos por kilómetro</code>, no solo «8». Si se cambia de pesos a dólares o de kilómetros a millas, cambia el número y también la interpretación.</p>
+<h2 id="tasa-de-cambio-promedio">Tasa de cambio promedio</h2>
+<p>La <strong>tasa de cambio promedio</strong> de una función entre dos entradas <code>x₁</code> y <code>x₂</code> es:</p>
+<p><code>Δy / Δx = (y₂ − y₁) / (x₂ − x₁)</code></p>
+<p>Es el cambio en la salida dividido entre el cambio en la entrada. Con la tabla del viaje:</p>
+<ul>
+<li>Entre 0 y 2 km: <code>(36 − 20) / (2 − 0) = 16 / 2 = 8</code> pesos por km.</li>
+<li>Entre 2 y 5 km: <code>(60 − 36) / (5 − 2) = 24 / 3 = 8</code> pesos por km.</li>
+</ul>
+<p>La tasa es constante: cada kilómetro adicional cuesta lo mismo. Eso define a una <strong>función lineal</strong>, cuya forma general es <code>y = m x + b</code>, donde <code>m</code> es la pendiente (tasa de cambio) y <code>b</code> es el valor inicial (intersección con el eje vertical). En la gráfica, <code>m</code> es el desplazamiento vertical por cada unidad que avanzamos a la derecha.</p>
+<p>Si la tasa no es constante, la función no es lineal. Puede ser cuadrática, exponencial o de otra forma, y la tasa promedio entre dos puntos será solo una descripción parcial de lo que ocurre entre ellos.</p>
+<h2 id="crecimiento-lineal-y-crecimiento-exponencial">Crecimiento lineal y crecimiento exponencial</h2>
+<p>Comparemos dos procesos:</p>
+<div class="tabla-env"><table><thead><tr><th>Tiempo</th><th>Proceso lineal: suma $100 al mes</th><th>Proceso exponencial: crece 10 % al mes</th></tr></thead><tbody><tr><td>0</td><td>$0</td><td>$100</td></tr><tr><td>1</td><td>$100</td><td>$110</td></tr><tr><td>2</td><td>$200</td><td>$121</td></tr><tr><td>3</td><td>$300</td><td>$133.10</td></tr><tr><td>6</td><td>$600</td><td>$177.16</td></tr><tr><td>12</td><td>$1,200</td><td>$313.84</td></tr></tbody></table></div>
+<p>En el proceso lineal, <strong>se suma la misma cantidad</strong> en cada paso: diferencia constante, tasa de cambio constante. En el exponencial, <strong>se multiplica por el mismo factor</strong> en cada paso: cada mes es 1.10 veces el anterior. La fórmula es <code>y = a · b^x</code>, donde <code>a</code> es el valor inicial y <code>b &gt; 1</code> es el factor de crecimiento por unidad de tiempo (si <code>0 &lt; b &lt; 1</code>, decae).</p>
+<p>El porcentaje se convierte en factor así: un aumento de 10 % equivale a multiplicar por <code>1 + 0.10 = 1.10</code>; una disminución de 5 % equivale a multiplicar por <code>1 − 0.05 = 0.95</code>. Un error común es sumar el porcentaje al total cada periodo; eso sería lineal, no exponencial.</p>
+<p>A corto plazo, una exponencial puede parecer lenta y luego dispararse. A largo plazo, ninguna tasa lineal fija compite con una tasa porcentual positiva constante. Por eso conviene preguntar siempre: ¿me están sumando una cantidad fija o multiplicando por un factor?</p>
+<h2 id="construir-e-interpretar-un-modelo">Construir e interpretar un modelo</h2>
+<p>Para modelar un fenómeno:</p>
+<ol>
+<li><strong>Identifica variables y unidades:</strong> ¿qué cambia con qué? Por ejemplo, tiempo en meses y saldo en pesos.</li>
+<li><strong>Decide el patrón con datos:</strong> ¿las diferencias son constantes (lineal) o los cocientes son constantes (exponencial)?</li>
+<li><strong>Estima parámetros:</strong> valor inicial y tasa o factor. Con dos puntos de una línea, calcula la pendiente; con dos puntos de una exponencial, divide los valores para estimar el factor por periodo.</li>
+<li><strong>Escribe la fórmula y compruébala</strong> con un valor conocido.</li>
+<li><strong>Declara el dominio y los límites:</strong> ¿hasta cuándo tiene sentido el modelo? ¿Qué supone (que la tasa no cambia, que no hay topes, que no hay factores externos)?</li>
+</ol>
+<p>La <a href="practica-funciones-y-crecimiento.html" class="enlace">Práctica — funciones y crecimiento</a> te pide hacer exactamente este recorrido con dos situaciones inventadas.</p>
+<h2 id="graficas-que-enganan">Gráficas que engañan</h2>
+<p>Una gráfica es útil, pero puede distorsionar:</p>
+<ul>
+<li><strong>Eje vertical truncado:</strong> si empieza en 95 en vez de 0, un cambio de 96 a 98 parece enorme.</li>
+<li><strong>Escalas distintas:</strong> una gráfica con escala logarítmica es válida si se anuncia; sin aviso, puede confundir.</li>
+<li><strong>Pocos puntos:</strong> unir dos puntos con una recta no demuestra que la relación sea lineal.</li>
+<li><strong>Extrapolar:</strong> prolongar la línea más allá de los datos observados supone que el patrón continúa, algo que a veces falla (una población no crece sin límite indefinidamente).</li>
+</ul>
+<p>Antes de aceptar una conclusión, mira los ejes, las unidades, el número de datos y si la gráfica muestra lo que el texto afirma.</p>
+<h2 id="como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</h2>
+<ul>
+<li>Con <code>y = 20 + 8k</code>, calcula el costo de 7 km e interpreta qué significan <code>20</code>, <code>8</code> y el resultado.</li>
+<li>Con los datos <code>(1, 3), (2, 6), (3, 12), (4, 24)</code>, decide si el patrón es lineal o exponencial, justifica con diferencias y cocientes, y escribe una fórmula posible.</li>
+<li>Un teléfono cuesta $8,000 y se deprecia 15 % anual. Escribe la fórmula y calcula el valor después de dos años.</li>
+<li>Explica con un ejemplo por qué una tasa de cambio promedio no describe necesariamente lo que ocurre entre los extremos.</li>
+</ul>
+<h2 id="preguntas-para-seguir-explorando">Preguntas para seguir explorando</h2>
+<ul>
+<li>¿Qué otras funciones conoces fuera de las lineales y exponenciales (cuadráticas, logarítmicas, periódicas)?</li>
+<li>¿Cómo se relaciona la pendiente con el concepto de derivada que se estudia en cálculo?</li>
+<li>¿Por qué los modelos de población suelen incorporar un límite máximo?</li>
+</ul>
+<h2 id="lo-que-esta-ficha-no-resuelve">Lo que esta ficha no resuelve</h2>
+<ul>
+<li>No enseña a ajustar modelos estadísticos ni a calcular intervalos de confianza; para eso están <a href="probabilidad.html" class="enlace">Probabilidad</a> y <a href="estadistica-descriptiva-e-inferencial.html" class="enlace">Estadística descriptiva e inferencial</a>.</li>
+<li>No cubre funciones trigonométricas, logarítmicas ni cálculo diferencial; las menciona como continuación.</li>
+<li>No valida datos reales ni emite recomendaciones financieras o sanitarias: los modelos deben alimentarse de datos verificados y revisarse con especialistas cuando las decisiones importan.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="estadistica-descriptiva-e-inferencial.html">Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="movimiento-fuerzas-y-energia.html">Movimiento, fuerzas y energía: describir y explicar por qué se mueven las cosas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="oferta-demanda-y-mercados.html">Oferta, demanda y mercados: precios, elasticidad y fallas</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="practica-funciones-y-crecimiento.html">Práctica — funciones, crecimiento lineal y exponencial</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-matematicas">Más artículos de Matemáticas</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción algebraica y de modelado; no sustituye un curso de cálculo ni de funciones especializadas.</li><li>Los modelos lineales y exponenciales son aproximaciones: no toda relación real es lineal ni exponencial, y fuera del rango observado la extrapolación es arriesgada.</li><li>Los ejemplos son ilustrativos; para decisiones financieras, sanitarias o ambientales se requiere verificar datos, supuestos y asesoría competente.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Manejar razones, fracciones y porcentajes</li><li>Leer coordenadas en una gráfica</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li aria-current="step"><strong>Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>Una función asigna a cada entrada una sola salida y puede representarse con tabla, gráfica, fórmula o palabras</li><li>La tasa de cambio promedio compara cuánto cambia la salida por cada unidad de la entrada</li><li>En un modelo lineal la tasa de cambio es constante; en uno exponencial cambia un factor constante</li><li>Las variables, unidades y dominio delimitan qué significa una respuesta</li><li>Un modelo es una simplificación: sirve dentro de ciertos rangos y deja de aplicarse fuera de ellos</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «Prealgebra 2e» (2020) — «5.6 Ratios and Rate» — <a class="enlace" href="https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate" rel="noopener noreferrer">https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate</a></li><li>OpenStax — «Introductory Statistics 2e» — «1 Introduction» — <a class="enlace" href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" rel="noopener noreferrer">https://openstax.org/books/introductory-statistics-2e/pages/1-introduction</a></li><li>OpenIntro — «OpenIntro Statistics» — <a class="enlace" href="https://www.openintro.org/book/os/" rel="noopener noreferrer">https://www.openintro.org/book/os/</a></li><li>Python Software Foundation — «statistics — Funciones estadísticas» — <a class="enlace" href="https://docs.python.org/es/3/library/statistics.html" rel="noopener noreferrer">https://docs.python.org/es/3/library/statistics.html</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="razones-y-fracciones-equivalentes.html">Razones y fracciones equivalentes: el mismo valor escrito distinto</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="probabilidad.html">Probabilidad: azar, eventos y distribuciones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="estadistica-descriptiva-e-inferencial.html">Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="movimiento-fuerzas-y-energia.html">Movimiento, fuerzas y energía: describir y explicar por qué se mueven las cosas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="oferta-demanda-y-mercados.html">Oferta, demanda y mercados: precios, elasticidad y fallas</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="practica-funciones-y-crecimiento.html">Práctica — funciones, crecimiento lineal y exponencial</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="geometria-y-trigonometria.html">Geometría y trigonometría: medir formas, ángulos y distancias</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="luz-espectros-y-mediciones-astronomicas.html">Luz, espectros y mediciones astronómicas: cómo leer el mensajero del cosmos</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-circuito-serie-paralelo.html">Práctica — circuito en serie y en paralelo</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-funciones-y-crecimiento.html">Práctica — funciones, crecimiento lineal y exponencial</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-oferta-demanda-con-hoja-de-calculo.html">Práctica — oferta, demanda y equilibrio con hoja de cálculo</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="funciones-y-cambio">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

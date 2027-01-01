@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lógica formal y validez: proposiciones, conectivas y deducción — DatherX Academia</title>
+<meta name="description" content="Cómo se representa un argumento con proposiciones y conectivas, cómo las tablas de verdad permiten probar validez deductiva y por qué validez y verdad de las premisas son cosas distintas.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/logica-formal-y-validez.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/logica-formal-y-validez.html">
+<meta property="og:title" content="Lógica formal y validez: proposiciones, conectivas y deducción — DatherX Academia">
+<meta property="og:description" content="Cómo se representa un argumento con proposiciones y conectivas, cómo las tablas de verdad permiten probar validez deductiva y por qué validez y verdad de las premisas son cosas distintas.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lógica formal y validez: proposiciones, conectivas y deducción — DatherX Academia">
+<meta name="twitter:description" content="Cómo se representa un argumento con proposiciones y conectivas, cómo las tablas de verdad permiten probar validez deductiva y por qué validez y verdad de las premisas son cosas distintas.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-filosofia">Filosofía</a> / Lógica proposicional, conectivas, tablas de verdad, validez, solidez y reglas de inferencia</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Disciplina</span>
+      <a class="badge" href="index.html#disc-filosofia">Filosofía</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Lógica formal y validez: proposiciones, conectivas y deducción</h1>
+    <p class="entrada">Cómo se representa un argumento con proposiciones y conectivas, cómo las tablas de verdad permiten probar validez deductiva y por qué validez y verdad de las premisas son cosas distintas.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Lógica proposicional, conectivas, tablas de verdad, validez, solidez y reglas de inferencia</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/disciplinas/logica-formal-y-validez.md" rel="noopener noreferrer">academy/fichas/disciplinas/logica-formal-y-validez.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/disciplinas/logica-formal-y-validez.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-encontrar-aqui">Qué vas a encontrar aquí</a></li><li><a href="#proposiciones-y-conectivas">Proposiciones y conectivas</a></li><li><a href="#validez-y-solidez">Validez y solidez</a></li><li><a href="#tablas-de-verdad-y-metodo">Tablas de verdad y método</a></li><li><a href="#limites-de-la-logica-formal">Límites de la lógica formal</a></li></ol></nav>
+      <h2 id="que-vas-a-encontrar-aqui">Qué vas a encontrar aquí</h2>
+<p>En <a href="filosofia-argumentos-y-etica.html" class="enlace">Filosofía: argumentos, evidencia y ética</a> aprendiste a reconstruir un argumento y a detectar falacias informales. Esta ficha da un paso más: presenta una <strong>herramienta formal</strong> para saber si una conclusión se sigue de las premisas por su sola forma. Esa herramienta es la lógica proposicional, base de la matemática, de la programación y de la filosofía analítica.</p>
+<h2 id="proposiciones-y-conectivas">Proposiciones y conectivas</h2>
+<p>Una <strong>proposición</strong> es una oración que afirma algo y de la que tiene sentido preguntar si es verdadera o falsa. «México está en América» es una proposición; «cierra la puerta» no lo es. Usamos letras como <code>P</code>, <code>Q</code>, <code>R</code> para representarlas y conectivas para combinarlas:</p>
+<div class="tabla-env"><table><thead><tr><th>Símbolo</th><th>Nombre</th><th>Se lee</th><th>Verdadera cuando…</th></tr></thead><tbody><tr><td><code>¬ P</code></td><td>Negación</td><td>no <code>P</code></td><td><code>P</code> es falsa</td></tr><tr><td><code>P ∧ Q</code></td><td>Conjunción</td><td><code>P</code> y <code>Q</code></td><td>ambas son verdaderas</td></tr><tr><td><code>P ∨ Q</code></td><td>Disyunción</td><td><code>P</code> o <code>Q</code></td><td>al menos una es verdadera</td></tr><tr><td><code>P → Q</code></td><td>Condicional</td><td>si <code>P</code>, entonces <code>Q</code></td><td><code>P</code> es falsa o <code>Q</code> es verdadera</td></tr><tr><td><code>P ↔ Q</code></td><td>Bicondicional</td><td><code>P</code> si y solo si <code>Q</code></td><td>ambas tienen el mismo valor</td></tr></tbody></table></div>
+<p>El condicional <code>P → Q</code> es el que más confunde: no afirma que <code>P</code> sea verdadera, ni que exista una relación causal entre <code>P</code> y <code>Q</code>. Solo es falso cuando el antecedente <code>P</code> es verdadero y el consecuente <code>Q</code> es falso.</p>
+<h2 id="validez-y-solidez">Validez y solidez</h2>
+<p>Un argumento deductivo es <strong>válido</strong> si es imposible que todas sus premisas sean verdaderas y la conclusión sea falsa. Esta definición tiene dos consecuencias importantes:</p>
+<ol>
+<li>La validez es una propiedad de la <strong>forma</strong> del argumento. «Todos los humanos son mortales; Sócrates es humano; luego Sócrates es mortal» y «Todos los gatos son reptiles; Micho es un gato; luego Micho es un reptil» tienen la misma forma válida, aunque las premisas de la segunda sean falsas.</li>
+<li>La <strong>verdad</strong> de las premisas es independiente de la validez. Un argumento <strong>sólido</strong> es válido y además tiene premisas verdaderas.</li>
+</ol>
+<p>Reglas de inferencia básicas:</p>
+<ul>
+<li><strong>Modus ponens:</strong> <code>P → Q</code>, <code>P</code>, por tanto <code>Q</code>.</li>
+<li><strong>Modus tollens:</strong> <code>P → Q</code>, <code>¬ Q</code>, por tanto <code>¬ P</code>.</li>
+<li><strong>Silogismo hipotético:</strong> <code>P → Q</code>, <code>Q → R</code>, por tanto <code>P → R</code>.</li>
+<li><strong>Contraposición:</strong> de <code>P → Q</code> se sigue <code>¬ Q → ¬ P</code>.</li>
+</ul>
+<p>Dos errores frecuentes: <strong>afirmar el consecuente</strong> (<code>P → Q</code>, <code>Q</code>, por tanto <code>P</code>) y <strong>negar el antecedente</strong> (<code>P → Q</code>, <code>¬ P</code>, por tanto <code>¬ Q</code>). Ninguno es válido; se pueden comprobar con una tabla de verdad.</p>
+<h2 id="tablas-de-verdad-y-metodo">Tablas de verdad y método</h2>
+<p>Una tabla de verdad enumera los valores posibles de las proposiciones simples y calcula el valor de la expresión compuesta. Para un argumento, se prueba la <strong>validez</strong> así: se escriben todas las filas en que las premisas son verdaderas y se comprueba que en ninguna de ellas la conclusión sea falsa. Si no hay contraejemplo, el argumento es válido.</p>
+<p>Ejemplo con modus ponens:</p>
+<div class="tabla-env"><table><thead><tr><th><code>P</code></th><th><code>Q</code></th><th><code>P → Q</code></th><th>Premisa <code>P</code></th><th>Conclusión <code>Q</code></th></tr></thead><tbody><tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td></tr><tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr></tbody></table></div>
+<p>La única fila con todas las premisas verdaderas es la primera, y ahí <code>Q</code> es verdadera. Por eso la forma es válida. El paso a paso de este método está en <a href="practica-tablas-de-verdad.html" class="enlace">Práctica — tablas de verdad</a>, y su relación con las demostraciones matemáticas aparece en <a href="matematica-discreta-demostraciones-y-conteo.html" class="enlace">Matemática discreta: demostraciones y conteo</a>.</p>
+<h2 id="limites-de-la-logica-formal">Límites de la lógica formal</h2>
+<p>La lógica proposicional no distingue la estructura interna de las oraciones: «todo número par es divisible entre 2» y «algún número par es divisible entre 2» se tratarían como proposiciones simples si no añadimos cuantificadores. Para eso existe la lógica de predicados, que está fuera de esta ficha. Además, la validez no sirve para decidir si un argumento inductivo es fuerte ni para evaluar la verdad de las premisas: para eso hacen falta evidencia, observación y <a href="epistemologia-conocimiento-y-justificacion.html" class="enlace">epistemología</a>.</p>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Prerrequisito</span> <a href="filosofia-argumentos-y-etica.html">Filosofía: argumentos, evidencia y ética</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-analizar-un-argumento.html">Práctica — reconstruir y evaluar un argumento</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Fundamenta</span> <a href="practica-tablas-de-verdad.html">Práctica — tablas de verdad y validez deductiva</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="epistemologia-conocimiento-y-justificacion.html">Epistemología: conocimiento, justificación y escepticismo</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-filosofia">Más artículos de Filosofía</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es una introducción a la lógica proposicional; no cubre lógica de predicados, silogística, lógica modal, lógica intuicionista ni teoría de la demostración.</li><li>Las tablas de verdad funcionan para argumentos proposicionales finitos; los argumentos con cuantificadores o dominios infinitos requieren otros métodos.</li><li>Un argumento válido con premisas falsas no establece una conclusión verdadera en el mundo real: la validez no sustituye la investigación empírica.</li><li>La lógica formal modela la inferencia deductiva; no explica por sí sola la argumentación cotidiana, la retórica ni la fuerza de los argumentos inductivos.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Identificar premisas y conclusión en un argumento</li><li>Manejar la diferencia entre una afirmación verdadera y una inferencia correcta</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Orden calculado con los prerrequisitos declarados. Es una guía, no un bloqueo.</p><ol class="ruta-pasos"><li><a class="enlace" href="filosofia-argumentos-y-etica.html">Filosofía: argumentos, evidencia y ética</a></li><li aria-current="step"><strong>Lógica formal y validez: proposiciones, conectivas y deducción</strong> <span class="muted">(este artículo)</span></li></ol><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La lógica proposicional estudia cómo se combinan proposiciones mediante conectivas como negación, conjunción, disyunción y condicional</li><li>Un argumento deductivo es válido si es imposible que sus premisas sean verdaderas y su conclusión falsa</li><li>La validez depende de la forma del argumento, no del contenido de sus frases</li><li>Un argumento sólido es válido y además tiene premisas verdaderas</li><li>La lógica formal no decide por sí sola qué premisas son verdaderas en el mundo</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «Introduction to Philosophy» (2022) — «5.1 Philosophical Methods for Discovering Truth» — <a class="enlace" href="https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth" rel="noopener noreferrer">https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth</a></li><li>OpenStax — «Introduction to Philosophy» (2022) — «5.2 Logical Statements» — <a class="enlace" href="https://openstax.org/books/introduction-philosophy/pages/5-2-logical-statements" rel="noopener noreferrer">https://openstax.org/books/introduction-philosophy/pages/5-2-logical-statements</a></li><li>OpenStax — «Introduction to Philosophy» (2022) — «5.3 Arguments» — <a class="enlace" href="https://openstax.org/books/introduction-philosophy/pages/5-3-arguments" rel="noopener noreferrer">https://openstax.org/books/introduction-philosophy/pages/5-3-arguments</a></li><li>OpenStax — «Introduction to Philosophy» (2022) — «5.4 Types of Inferences» — <a class="enlace" href="https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences" rel="noopener noreferrer">https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences</a></li><li>Stanford Encyclopedia of Philosophy — «Classical Logic» (revisión 2024) — <a class="enlace" href="https://plato.stanford.edu/entries/logic-classical/" rel="noopener noreferrer">https://plato.stanford.edu/entries/logic-classical/</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Prerrequisito</span> <a class="enlace" href="filosofia-argumentos-y-etica.html">Filosofía: argumentos, evidencia y ética</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-analizar-un-argumento.html">Práctica — reconstruir y evaluar un argumento</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="matematica-discreta-demostraciones-y-conteo.html">Matemática discreta: demostraciones, conteo combinatorio y cardinalidad</a></li><li><span class="rel-tipo">Fundamenta</span> <a class="enlace" href="practica-tablas-de-verdad.html">Práctica — tablas de verdad y validez deductiva</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="epistemologia-conocimiento-y-justificacion.html">Epistemología: conocimiento, justificación y escepticismo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="lenguajes-y-compilacion.html">Lenguajes y compilación: intérpretes, tokens, AST y enlace</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="epistemologia-conocimiento-y-justificacion.html">Epistemología: conocimiento, justificación y escepticismo</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="escritura-argumentativa-y-expositiva.html">Escritura argumentativa y expositiva: explicar, defender y dialogar con razones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-escribir-un-parrafo-argumentativo.html">Práctica — escribir un párrafo argumentativo con evidencia</a></li><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="practica-tablas-de-verdad.html">Práctica — tablas de verdad y validez deductiva</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="logica-formal-y-validez">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

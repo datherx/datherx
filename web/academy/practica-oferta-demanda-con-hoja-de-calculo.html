@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Práctica — oferta, demanda y equilibrio con hoja de cálculo — DatherX Academia</title>
+<meta name="description" content="Construir en una hoja de cálculo una tabla de oferta y demanda, calcular el precio y la cantidad de equilibrio, simular desplazamientos y un precio máximo, y explicar los resultados.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/academy/practica-oferta-demanda-con-hoja-de-calculo.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://datherx.github.io/datherx/academy/practica-oferta-demanda-con-hoja-de-calculo.html">
+<meta property="og:title" content="Práctica — oferta, demanda y equilibrio con hoja de cálculo — DatherX Academia">
+<meta property="og:description" content="Construir en una hoja de cálculo una tabla de oferta y demanda, calcular el precio y la cantidad de equilibrio, simular desplazamientos y un precio máximo, y explicar los resultados.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Práctica — oferta, demanda y equilibrio con hoja de cálculo — DatherX Academia">
+<meta name="twitter:description" content="Construir en una hoja de cálculo una tabla de oferta y demanda, calcular el precio y la cantidad de equilibrio, simular desplazamientos y un precio máximo, y explicar los resultados.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../assets/fuentes/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="academy.css">
+<noscript><style>
+@media (max-width: 1179px) {
+  .menu-btn { display: none !important; }
+  header.barra .env { height: auto; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+  .barra nav { display: flex !important; position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 0; background: none; border: 0; box-shadow: none; }
+  .barra nav a { padding: 4px 0; width: auto; font-size: 13.5px; border-bottom: 0; }
+}
+</style></noscript>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="../index.html"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="sub">Academia</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="investigar.html">Investigar</a>
+      <a href="practicas.html">Prácticas</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="mi-aprendizaje.html">Mi aprendizaje</a>
+      <a class="etiqueta" href="../index.html">DatherX OS</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="cabecera-ficha">
+  <div class="env">
+    <div class="migas"><a href="index.html">Academia</a> / <a href="index.html#disc-economia">Economía</a> / Curvas de oferta y demanda, tablas, equilibrio, desplazamientos, precio máximo y análisis de sensibilidad</div>
+    <div class="insignias" style="margin-bottom:14px">
+      <span class="badge oro">Práctica aislada</span>
+      <a class="badge" href="index.html#disc-economia">Economía</a>
+      <span class="badge">Inicial</span>
+      <span class="badge estado-verificado">Verificado</span>
+    </div>
+    <h1>Práctica — oferta, demanda y equilibrio con hoja de cálculo</h1>
+    <p class="entrada">Construir en una hoja de cálculo una tabla de oferta y demanda, calcular el precio y la cantidad de equilibrio, simular desplazamientos y un precio máximo, y explicar los resultados.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Tema</span><strong>Curvas de oferta y demanda, tablas, equilibrio, desplazamientos, precio máximo y análisis de sensibilidad</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2026-12-30</strong></div>
+      <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 3 min</strong></div>
+      <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/practicas/practica-oferta-demanda-con-hoja-de-calculo.md" rel="noopener noreferrer">academy/fichas/practicas/practica-oferta-demanda-con-hoja-de-calculo.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/practicas/practica-oferta-demanda-con-hoja-de-calculo.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="env">
+  <div class="cuerpo-ficha">
+    <article class="contenido">
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#que-vas-a-hacer">Qué vas a hacer</a></li><li><a href="#materiales">Materiales</a></li><li><a href="#datos-iniciales-hipoteticos">Datos iniciales (hipotéticos)</a></li><li><a href="#preguntas-de-analisis">Preguntas de análisis</a></li><li><a href="#criterios-de-autoevaluacion">Criterios de autoevaluación</a></li><li><a href="#limites-de-esta-practica">Límites de esta práctica</a></li></ol></nav>
+      <h2 id="que-vas-a-hacer">Qué vas a hacer</h2>
+<p>Modelarás un mercado ficticio de café con una hoja de cálculo. Construirás las tablas de demanda y oferta, encontrarás el equilibrio, graficarás las curvas y simularás tres cambios: un aumento de la demanda, un impuesto o costo mayor y un precio máximo. Al final explicarás qué predice el modelo y qué no.</p>
+<h2 id="materiales">Materiales</h2>
+<ul>
+<li>Hoja de cálculo (LibreOffice Calc, Google Sheets u otra).</li>
+<li>Papel o documento para anotar conclusiones.</li>
+<li><strong>Riesgo bajo.</strong></li>
+</ul>
+<h2 id="datos-iniciales-hipoteticos">Datos iniciales (hipotéticos)</h2>
+<p>Usa cantidades en miles de kg al mes y precios en pesos por kg:</p>
+<div class="tabla-env"><table><thead><tr><th>Precio</th><th>Cantidad demandada</th><th>Cantidad ofrecida</th></tr></thead><tbody><tr><td>20</td><td>100</td><td>40</td></tr><tr><td>30</td><td>80</td><td>55</td></tr><tr><td>40</td><td>60</td><td>70</td></tr><tr><td>50</td><td>40</td><td>85</td></tr><tr><td>60</td><td>20</td><td>100</td></tr></tbody></table></div>
+<h3 id="1-encuentra-el-equilibrio">1. Encuentra el equilibrio</h3>
+<p>En la hoja:</p>
+<ol>
+<li>Copia la tabla.</li>
+<li>Calcula la diferencia <code>Demanda − Oferta</code> en cada fila: en precio 20 es +60; en 30, +25; en 40, −10; en 50, −45; en 60, −80.</li>
+<li>El cruce está entre 30 y 40. Interpola: <code>30 + 10 × 25 / (25 + 10) ≈ 37.14</code>; la cantidad correspondiente es aproximadamente 65.7.</li>
+<li>Comprueba con las funciones lineales que representan esa tabla: <code>Qd = 140 − 2P</code> y <code>Qs = 10 + 1.5P</code>. Igualando: <code>140 − 2P = 10 + 1.5P</code>, de donde <code>130 = 3.5P</code>, <code>P ≈ 37.14</code> y <code>Q ≈ 65.7</code>.</li>
+</ol>
+<h3 id="2-grafica">2. Grafica</h3>
+<p>Inserta un gráfico de dispersión con líneas: precio en el eje vertical y cantidad en el horizontal (o al revés, sé consistente y explica la convención que uses). Rotula los ejes y las curvas.</p>
+<h3 id="3-simula-cambios">3. Simula cambios</h3>
+<ul>
+<li><strong>Aumento de demanda:</strong> si el ingreso sube, la demanda se desplaza a <code>Qd = 160 - 2P</code>. Calcula nuevo equilibrio.</li>
+<li><strong>Aumento de costos:</strong> la oferta se desplaza a <code>Qs = -5 + 1.5P</code>. Calcula nuevo equilibrio.</li>
+<li><strong>Precio máximo:</strong> fija un precio máximo de $30 con la demanda y oferta iniciales. Calcula cantidad demandada, cantidad ofrecida y escasez (<code>Qd - Qs</code>).</li>
+</ul>
+<h3 id="4-elasticidad-sencilla">4. Elasticidad sencilla</h3>
+<p>Con el arco de precios 30–40 y la demanda inicial <code>Qd = 140 − 2P</code>:</p>
+<ul>
+<li><code>Q</code> pasa de 80 a 60; <code>P</code> pasa de 30 a 40.</li>
+<li>Elasticidad precio (método del punto medio) = <code>(ΔQ / Q_medio) / (ΔP / P_medio) = (−20/70) / (10/35) ≈ −1</code>.</li>
+</ul>
+<p>Interpreta: un aumento de 1 % en el precio se asocia con una caída cercana a 1 % en la cantidad demandada en ese tramo.</p>
+<h3 id="5-interpreta">5. Interpreta</h3>
+<p>Escribe un párrafo con:</p>
+<ul>
+<li>El equilibrio inicial y final.</li>
+<li>Qué dirección tomaron precio y cantidad.</li>
+<li>Quién se beneficia o perjudica con el precio máximo.</li>
+<li>Dos supuestos del modelo que podrían no cumplirse en la vida real.</li>
+</ul>
+<h2 id="preguntas-de-analisis">Preguntas de análisis</h2>
+<ol>
+<li>¿Por qué un precio máximo puede empeorar la escasez en lugar de resolverla?</li>
+<li>¿Qué diferencia hay entre moverse a lo largo de una curva y desplazar la curva?</li>
+<li>¿Qué pasaría si la demanda fuera muy inelástica en el corto plazo?</li>
+<li>¿Qué datos reales necesitarías para estimar la demanda de café en tu ciudad?</li>
+</ol>
+<h2 id="criterios-de-autoevaluacion">Criterios de autoevaluación</h2>
+<div class="tabla-env"><table><thead><tr><th>Criterio</th><th>Logrado</th><th>Por mejorar</th></tr></thead><tbody><tr><td>Las fórmulas y el equilibrio están bien calculados</td><td></td><td></td></tr><tr><td>La gráfica está rotulada y es legible</td><td></td><td></td></tr><tr><td>Simulé los tres escenarios correctamente</td><td></td><td></td></tr><tr><td>Interpreté resultados sin exagerar causalidad</td><td></td><td></td></tr><tr><td>Enuncié supuestos y límites del modelo</td><td></td><td></td></tr></tbody></table></div>
+<h2 id="limites-de-esta-practica">Límites de esta práctica</h2>
+<ul>
+<li>Los datos y funciones son ficticios; no sirven para predecir precios reales.</li>
+<li>El modelo lineal es una simplificación para aprender conceptos, no una estimación econométrica.</li>
+<li>No da recomendaciones de política pública ni de negocios.</li>
+</ul>
+      <nav class="ficha-siguientes" aria-label="Seguir explorando">
+        <h2>Seguir explorando</h2>
+        <ul><li><span class="rel-tipo">Aplicación de</span> <a href="oferta-demanda-y-mercados.html">Oferta, demanda y mercados: precios, elasticidad y fallas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="economia-escasez-y-costo-de-oportunidad.html">Economía: escasez, costo de oportunidad y decisiones</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="estadistica-descriptiva-e-inferencial.html">Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</a></li><li><span class="rel-tipo">Relacionado con</span> <a href="practica-leer-indicadores-economicos.html">Práctica — leer indicadores económicos con criterio</a></li></ul>
+        <div class="subnav">
+          <a href="index.html#disc-economia">Más artículos de Economía</a>
+          <a href="aprender.html">Guía de aprendizaje</a>
+          <a href="practicas.html">Prácticas</a>
+          <a href="como-usar-academy.html">Cómo usar Academia</a>
+          <button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button>
+        </div>
+      </nav>
+    </article>
+
+    <aside class="lateral">
+      <div class="caja-lateral alerta">
+        <h3>Límites y alcance</h3>
+        <ul><li>Es un ejercicio con datos hipotéticos y funciones lineales; no representa un mercado real ni estima elasticidades empíricas.</li><li>El modelo de oferta y demanda supone competencia, información y otras condiciones que no siempre se cumplen; no incorpora externalidades, poder de mercado ni dinero en el corto plazo.</li><li>No sustituye un curso de microeconomía ni análisis de políticas públicas; las conclusiones normativas requieren discutir objetivos y valores.</li><li>Riesgo bajo: hoja de cálculo y calculadora.</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Prerrequisitos</h3>
+        <ul><li>Leer coordenadas en un plano cartesiano</li><li>Resolver una ecuación lineal sencilla</li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Ruta sugerida</h3><p style="margin:0 0 10px;color:var(--gris);font-size:13px">Sin prerrequisitos declarados: puedes entrar directo. Si quieres una ruta con fundamentos, usa la guía.</p><p class="caja-pie"><a class="enlace" href="aprender.html">Abrir guía de aprendizaje →</a></p></div>
+
+      <div class="caja-lateral">
+        <h3>Fundamentos</h3>
+        <ul><li>La demanda muestra la cantidad que los compradores desean a cada precio; la oferta, la que los vendedores desean ofrecer</li><li>El equilibrio ocurre donde la cantidad demandada iguala la cantidad ofrecida</li><li>Un desplazamiento de la curva (por ingreso, costos, tecnología, expectativas) cambia el equilibrio</li><li>Un precio máximo por debajo del equilibrio genera escasez; un precio mínimo por encima genera excedente</li><li>Los modelos son simplificaciones y sus supuestos deben explicitarse</li></ul>
+      </div>
+
+      <div class="caja-lateral">
+        <h3>Fuentes y evidencia</h3>
+        <ul><li>OpenStax — «Principles of Economics 3e» (2022) — «3.1 Demand, Supply, and Equilibrium in Markets for Goods and Services» — <a class="enlace" href="https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services</a></li><li>OpenStax — «Principles of Economics 3e» (2022) — «3.2 Shifts in Demand and Supply for Goods and Services» — <a class="enlace" href="https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services</a></li><li>OpenStax — «Principles of Economics 3e» (2022) — «3.3 Changes in Equilibrium Price and Quantity: The Four-Step Process» — <a class="enlace" href="https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process</a></li><li>OpenStax — «Principles of Economics 3e» (2022) — «3.4 Price Ceilings and Price Floors» — <a class="enlace" href="https://openstax.org/books/principles-economics-3e/pages/3-4-price-ceilings-and-price-floors" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/3-4-price-ceilings-and-price-floors</a></li><li>OpenStax — «Principles of Economics 3e» (2022) — «5.1 Price Elasticity of Demand and Price Elasticity of Supply» — <a class="enlace" href="https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply" rel="noopener noreferrer">https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply</a></li></ul>
+      </div>
+
+      <div class="caja-lateral"><h3>Relaciones del artículo</h3><p class="caja-sub">Este artículo enlaza a</p><ul class="lista-relaciones"><li><span class="rel-tipo">Aplicación de</span> <a class="enlace" href="oferta-demanda-y-mercados.html">Oferta, demanda y mercados: precios, elasticidad y fallas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="economia-escasez-y-costo-de-oportunidad.html">Economía: escasez, costo de oportunidad y decisiones</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="funciones-y-cambio.html">Funciones y cambio: modelar relaciones con tablas, gráficas y fórmulas</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="estadistica-descriptiva-e-inferencial.html">Estadística descriptiva e inferencial: resumir datos y decidir con incertidumbre</a></li><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-leer-indicadores-economicos.html">Práctica — leer indicadores económicos con criterio</a></li></ul><p class="caja-sub">Enlazan a este artículo</p><ul class="lista-relaciones"><li><span class="rel-tipo">Relacionado con</span> <a class="enlace" href="practica-leer-indicadores-economicos.html">Práctica — leer indicadores económicos con criterio</a></li></ul></div>
+
+      <div id="cuaderno-ficha" class="caja-lateral cuaderno-caja oculto" data-slug="practica-oferta-demanda-con-hoja-de-calculo">
+        <h3>Mi cuaderno local</h3>
+        <p style="margin:0 0 8px;color:var(--gris);font-size:13px">Opcional. Se guarda únicamente en este navegador, sin cuentas ni servidores.</p>
+        <label for="cuaderno-progreso" style="font-size:12.5px;color:var(--texto)">Mi estado de aprendizaje</label>
+        <select id="cuaderno-progreso">
+          <option value="">Sin marcar</option>
+          <option value="consultado">1 · Información consultada</option>
+          <option value="explicado">2 · Concepto comprendido</option>
+          <option value="ejercitado">3 · Ejercicio realizado</option>
+          <option value="verificado">4 · Resultado verificado</option>
+        </select>
+        <label for="cuaderno-nota" style="display:block;margin-top:10px;font-size:12.5px;color:var(--texto)">Mis preguntas o notas</label>
+        <textarea id="cuaderno-nota" placeholder="¿Qué comprobaste, qué duda surgió o con qué lo relacionaste?"></textarea>
+        <div id="cuaderno-estado" class="estado-guardado"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="env">
+    <div>
+      <div class="firma"><img src="../assets/isotipo.svg" alt=""><span>Dather<b>X</b></span><span class="firma-sub">Academia</span></div>
+      <p style="margin:12px 0 0;color:var(--gris);font-size:13px">Aprender → Comprender → Construir → Descubrir → Aprender.</p>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Conocimiento</h2>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#buscador">Buscar fichas</a></li>
+        <li><a href="index.html#disciplinas">Por disciplina</a></li>
+        <li><a href="cambios.html">Cambios curados</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Aprender e investigar</h2>
+      <ul>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="investigar.html">Investigar</a></li>
+        <li><a href="practicas.html">Prácticas</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="mi-aprendizaje.html">Mi aprendizaje</a></li>
+        <li><a href="como-usar-academy.html">Cómo usar Academia</a></li>
+        <li><a href="ruta-de-entrada.html">Ruta sugerida (opcional)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie-titulo">Academia y DatherX</h2>
+      <ul>
+        <li><a href="https://datherx.github.io/codice/">DatherX Códice</a></li>
+        <li><a href="../index.html">DatherX OS</a></li>
+        <li><a href="https://datherx.github.io/">Portal DatherX</a></li>
+        <li><a href="https://datherx.github.io/monarca/">MONARCA</a></li>
+        <li><a href="https://github.com/datherx/datherx" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/datherx/datherx/issues" rel="noopener noreferrer">Issues / Reportes</a></li>
+        <li><a href="https://github.com/datherx/datherx/blob/main/LICENSE" rel="noopener noreferrer">Licencia GPL-3.0+</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>DatherX Academia funciona sin cookies, sin analítica, sin cuentas y sin IA obligatoria. La privacidad, el alcance y los límites se explican en <a class="enlace" href="arquitectura.html">Arquitectura</a>.</p>
+      <p>Tipografías locales Space Grotesk e Inter bajo <a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">SIL OFL 1.1</a> (<a class="enlace" href="../assets/fuentes/OFL-SpaceGrotesk.txt">Space Grotesk</a> · <a class="enlace" href="../assets/fuentes/OFL-Inter.txt">Inter</a>). Sin recursos externos en tiempo de ejecución.</p>
+      <p class="pie-acciones"><button class="boton secundario chico oculto" type="button" data-imprimir>Imprimir o guardar PDF</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="academy.js" defer></script>
+</body>
+</html>

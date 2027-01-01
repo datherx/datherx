@@ -795,7 +795,7 @@ def main(argv=None) -> int:
         )
         runner.exigir(all(t["listas"] == 0 for t in tarjetas), "portada: una tarjeta de disciplina aún lista fichas")
         sesion.click(".rejilla-disciplinas .disc-card a.disc-enlace")
-        sesion.esperar("return location.pathname.endsWith('disc-metodologia-de-la-investigacion.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 5;")
+        sesion.esperar("return location.pathname.endsWith('disc-metodologia-de-la-investigacion.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 8;")
         sesion.url("academy/index.html")
         sesion.click("#disc-informatica a.disc-enlace")
         sesion.esperar("return location.pathname.endsWith('disc-informatica.html') && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 78;")
@@ -812,11 +812,11 @@ def main(argv=None) -> int:
             sesion.url(f"academy/{pagina}")
             sesion.esperar(
                 "const h=document.querySelector('.cabecera-seccion h1'); "
-                "return h && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 3;"
+                "return h && document.querySelectorAll('#fichas-disciplina .articulo-card').length === 8;"
             )
             titulo = sesion.texto(".cabecera-seccion h1")
             runner.exigir(titulo == disciplina, f"{pagina}: título {titulo!r} != {disciplina!r}")
-        return "portada: 15 tarjetas con disciplina+definición y enlaces a páginas de disciplina (5, 78 y 3 en cada una de las 7 nuevas)"
+        return "portada: 15 tarjetas con disciplina+definición y enlaces a páginas de disciplina (8 por disciplina; 78 en Informática y 11 en Matemáticas)"
 
     prueba("Portada: tarjetas de disciplina y páginas propias", t_portada_disciplinas)
 
@@ -828,7 +828,7 @@ def main(argv=None) -> int:
             " ayuda: document.getElementById('buscador-ayuda').classList.contains('oculto'),"
             " controles: document.getElementById('buscador-controles').classList.contains('oculto')};"
         )
-        runner.exigir(inicial["contador"] == "128 fichas", f"contador inicial inesperado: {inicial}")
+        runner.exigir(inicial["contador"] == "193 fichas", f"contador inicial inesperado: {inicial}")
         runner.exigir(inicial["tarjetas"] == 0, "el buscador pinta tarjetas antes de filtrar")
         runner.exigir(not inicial["ayuda"], "la ayuda del buscador debería verse al inicio")
         runner.exigir(not inicial["controles"], "los controles del buscador no se mostraron")
@@ -842,8 +842,8 @@ def main(argv=None) -> int:
             " vacio: document.getElementById('buscador-vacio').classList.contains('oculto'),"
             " primero: (document.querySelector('#buscador-resultados .articulo-card h3 a')||{}).getAttribute ? document.querySelector('#buscador-resultados .articulo-card h3 a').getAttribute('href') : ''};"
         )
-        runner.exigir(0 < texto["n"] < 128, f"filtro de texto no redujo resultados: {texto}")
-        runner.exigir(f"{texto['n']} de 128 fichas" in texto["contador"], f"contador de texto inesperado: {texto['contador']!r}")
+        runner.exigir(0 < texto["n"] < 193, f"filtro de texto no redujo resultados: {texto}")
+        runner.exigir(f"{texto['n']} de 193 fichas" in texto["contador"], f"contador de texto inesperado: {texto['contador']!r}")
         runner.exigir(texto["ayuda"] and texto["vacio"], "la ayuda o el estado vacío no se ocultaron al buscar")
         runner.exigir(texto["primero"].endswith(".html"), f"la tarjeta de resultado no enlaza a una ficha: {texto['primero']!r}")
         sesion.click("#buscador-resultados .articulo-card h3 a")
@@ -852,16 +852,16 @@ def main(argv=None) -> int:
         # Limpiar
         sesion.click("#btn-limpiar-buscador")
         runner.exigir(sesion.valor("#buscador-fichas") == "", "limpiar no vació el texto")
-        runner.exigir(sesion.texto("#buscador-contador") == "128 fichas", "limpiar no restauró el contador")
+        runner.exigir(sesion.texto("#buscador-contador") == "193 fichas", "limpiar no restauró el contador")
         runner.exigir(
             sesion.js("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 0;"),
             "limpiar no vació los resultados",
         )
         # Filtro por disciplina
         sesion.set_valor("#buscador-disciplina", "Historia", eventos=("change",))
-        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 3;")
+        sesion.esperar("return document.querySelectorAll('#buscador-resultados .articulo-card').length === 8;")
         runner.exigir(
-            "3 de 128 fichas" in sesion.texto("#buscador-contador"),
+            "8 de 193 fichas" in sesion.texto("#buscador-contador"),
             f"contador por disciplina inesperado: {sesion.texto('#buscador-contador')!r}",
         )
         # Combinación sin resultados
@@ -874,8 +874,8 @@ def main(argv=None) -> int:
         runner.exigir("No hay fichas" in sesion.texto("#buscador-vacio"), "estado vacío sin mensaje claro")
         sesion.click("#btn-limpiar-buscador")
         runner.exigir(sesion.valor("#buscador-disciplina") == "", "limpiar no restauró la disciplina")
-        runner.exigir(sesion.texto("#buscador-contador") == "128 fichas", "limpiar no restauró el total final")
-        return f"buscador de portada: texto ({texto['n']} de 128), disciplina (3), vacío, limpiar y navegación a ficha"
+        runner.exigir(sesion.texto("#buscador-contador") == "193 fichas", "limpiar no restauró el total final")
+        return f"buscador de portada: texto ({texto['n']} de 193), disciplina (8), vacío, limpiar y navegación a ficha"
 
     prueba("Buscador de portada: texto, disciplina, vacío y limpiar", t_buscador_portada)
 
@@ -924,8 +924,8 @@ def main(argv=None) -> int:
         # Prácticas tiene su propia página con cuaderno y seguridad
         sesion.url("academy/practicas.html")
         runner.exigir(
-            sesion.js("return !!document.querySelector('#form-laboratorio') && !!document.querySelector('#cuaderno-practicas') && !!document.querySelector('#seguridad') && document.querySelectorAll('#practicas .tarjeta').length === 36;"),
-            "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 36 prácticas",
+            sesion.js("return !!document.querySelector('#form-laboratorio') && !!document.querySelector('#cuaderno-practicas') && !!document.querySelector('#seguridad') && document.querySelectorAll('#practicas .tarjeta').length === 61;"),
+            "Prácticas no reúne el formulario, el cuaderno, la seguridad y las 61 prácticas",
         )
         sesion.url("academy/laboratorios.html")
         lab = sesion.js(

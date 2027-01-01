@@ -8,8 +8,8 @@
 > (`probabilidad`, `estadistica-descriptiva-e-inferencial`,
 > `algebra-lineal-para-computacion`, `matematica-discreta-demostraciones-y-conteo`)
 > y para ética en 2 de Filosofía (`etica-aplicada-y-teorias-de-la-justicia`,
-> `filosofia-argumentos-y-etica`). El resto de DatherX Academia (128 fichas en
-> 15 materias) no forma parte de esta auditoría.
+> `filosofia-argumentos-y-etica`). El resto de DatherX Academia (193 fichas en
+> 15 materias tras la nivelación de 2027-01-01) no forma parte de esta auditoría.
 > **Naturaleza:** documento de diseño interno; no se renderiza en el sitio y no
 > sustituye una revisión por persona competente ni una prueba con estudiantes.
 > Tampoco es una certificación ni una acreditación.
@@ -146,8 +146,8 @@ ampliadas (26):** `representacion-de-datos`, `arquitectura-de-computadoras`,
 `hci-y-accesibilidad`, `redes-tcp-ip`, `etica-licencias-y-profesion`,
 `inteligencia-artificial-fundamentos`,
 `representacion-del-conocimiento-y-razonamiento` y
-`modelos-formales-de-computo`. El sitio pasa a **128 fichas en 15 materias**
-(Informática 78; Matemáticas suma la de matemática discreta).
+`modelos-formales-de-computo`. El sitio pasó a **128 fichas en 15 materias**
+(Informática 78; Matemáticas suma la de matemática discreta); tras la nivelación de 2027-01-01 son 193 fichas en 15 materias.
 
 Los 68 KUs que pasaron de `Parcial` a `Cubierta`:
 
