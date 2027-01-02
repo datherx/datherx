@@ -118,5 +118,39 @@
     </p>
     <p class="pie">DatherX OS · 0.4.0 «Obsidiana» · Sin cookies ni rastreo</p>
   </main>
+  <script>
+  (function () {
+    var p = location.pathname;
+    var esAcademia =
+      p === "/datherx/academia" || p.indexOf("/datherx/academia/") === 0 ||
+      p === "/datherx/academy" || p.indexOf("/datherx/academy/") === 0;
+    if (!esAcademia || typeof fetch !== "function" || window.__datherx404Academia) return;
+    fetch("/datherx/academia/404.html", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        var parsed = new DOMParser().parseFromString(html, "text/html");
+        var raiz = document.documentElement;
+        Array.prototype.forEach.call(parsed.documentElement.attributes, function (a) {
+          raiz.setAttribute(a.name, a.value);
+        });
+        function reemplazar(destino, origen) {
+          while (destino.firstChild) destino.removeChild(destino.firstChild);
+          Array.prototype.forEach.call(origen.childNodes, function (n) {
+            destino.appendChild(document.importNode(n, true));
+          });
+        }
+        reemplazar(document.head, parsed.head);
+        document.body.className = parsed.body.className;
+        document.body.removeAttribute("style");
+        reemplazar(document.body, parsed.body);
+        document.title = parsed.title;
+        window.__datherx404Academia = true;
+      })
+      .catch(function () {});
+  })();
+  </script>
 </body>
 </html>

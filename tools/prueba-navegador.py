@@ -44,6 +44,15 @@ CLAVES_RESPALDO = [
     "datherx_academia_wiki_borradores_v1",
     "datherx_codice_v1",
 ]
+# Rutas inexistentes que la prueba de 404 pide a propósito (HTTP 404 esperado).
+RUTAS_404_ESPERADAS = {
+    "/datherx/academia/no-existe-x",
+    "/datherx/academia/no/existe/mas",
+    "/datherx/academy/no-existe-x",
+    "/datherx/academia/arquitectura.html",
+    "/datherx/academy/arquitectura.html",
+    "/datherx/no-existe-x",
+}
 
 
 class ErrorWebDriver(Exception):
@@ -69,6 +78,24 @@ class ManejadorWeb(SimpleHTTPRequestHandler):
     def send_response(self, code, message=None):
         super().send_response(code, message)
         self.server.registro_peticiones.append((self.command, self.path, code))
+
+    def send_head(self):
+        # GitHub Pages sirve su 404.html (web/404.html) con estado 404 en
+        # cualquier ruta inexistente; se imita aquí para probar la delegación.
+        if not Path(self.translate_path(self.path)).exists():
+            return self._servir_404()
+        return super().send_head()
+
+    def _servir_404(self):
+        cuerpo = (WEB / "404.html").read_bytes()
+        self.send_response(404, "File not found")
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(cuerpo)
+        return None
 
 
 class ServidorWeb:
@@ -696,6 +723,153 @@ def main(argv=None) -> int:
 
     prueba("Redirecciones: /datherx/academy/ lleva a /datherx/academia/", t_redirecciones)
 
+    # ------------------------------------------------------------------- 404
+    def t_404():
+        def datos_404():
+            return sesion.js(
+                """
+                return {
+                  titulo: document.title,
+                  lang: document.documentElement.lang,
+                  h1: document.querySelectorAll('h1').length,
+                  textoH1: (document.querySelector('h1') || {}).textContent || '',
+                  main: !!document.querySelector('main#contenido.error-404'),
+                  bodyClass: document.body.className,
+                  robots: (document.querySelector('meta[name="robots"]') || {}).content || '',
+                  canonical: !!document.querySelector('link[rel="canonical"]'),
+                  icono: (document.querySelector('.error-404-marca img') || {}).naturalWidth || 0,
+                  imgsOk: Array.from(document.images).length > 0 && Array.from(document.images).every(i => i.complete && i.naturalWidth > 0),
+                  fondo: getComputedStyle(document.body).backgroundImage,
+                  fuente: getComputedStyle(document.querySelector('h1')).fontFamily,
+                  portada: !!document.querySelector('a.boton[href="/datherx/academia/"]'),
+                  practicas: !!document.querySelector('.error-404-acciones a[href="/datherx/academia/practicas.html"]'),
+                  enlaces: Array.from(document.querySelectorAll('main a[href]')).map(a => a.getAttribute('href')),
+                  ruta: location.pathname,
+                  query: location.search,
+                  hash: location.hash,
+                  scrollW: document.documentElement.scrollWidth,
+                  innerW: window.innerWidth
+                };
+                """
+            )
+
+        def revisar_404(info, ruta, query, hash, contexto):
+            runner.exigir(info["titulo"] == "Página no encontrada — DatherX Academia", f"{contexto}: título {info['titulo']!r}")
+            runner.exigir(info["lang"] == "es-MX", f"{contexto}: lang {info['lang']!r}")
+            runner.exigir(info["h1"] == 1 and "no existe" in info["textoH1"].lower(), f"{contexto}: h1 inesperado {info['textoH1']!r}")
+            runner.exigir(info["main"], f"{contexto}: falta main#contenido.error-404")
+            runner.exigir("pagina-404" in info["bodyClass"], f"{contexto}: body sin clase pagina-404")
+            runner.exigir("noindex" in info["robots"], f"{contexto}: robots inesperado {info['robots']!r}")
+            runner.exigir(not info["canonical"], f"{contexto}: una 404 no debe llevar canonical")
+            runner.exigir(info["icono"] > 0 and info["imgsOk"], f"{contexto}: el isotipo no cargó")
+            runner.exigir("radial-gradient" in info["fondo"], f"{contexto}: academy.css no se aplicó")
+            runner.exigir("Space Grotesk" in info["fuente"], f"{contexto}: fuente inesperada {info['fuente']!r}")
+            runner.exigir(info["portada"] and info["practicas"], f"{contexto}: faltan enlaces principales")
+            runner.exigir(info["ruta"] == ruta and info["query"] == query and info["hash"] == hash,
+                          f"{contexto}: URL cambió a {info['ruta']}{info['query']}{info['hash']}")
+            esperados = {
+                "/datherx/academia/",
+                "/datherx/academia/aprender.html",
+                "/datherx/academia/investigar.html",
+                "/datherx/academia/practicas.html",
+                "/datherx/academia/laboratorios.html",
+                "/datherx/academia/cambios.html",
+                "/datherx/",
+                "https://datherx.github.io/",
+                "https://datherx.github.io/monarca/",
+                "https://datherx.github.io/codice/",
+            }
+            faltan = sorted(esperados - set(info["enlaces"]))
+            runner.exigir(not faltan, f"{contexto}: faltan enlaces {faltan}")
+            for enlace in info["enlaces"]:
+                runner.exigir(enlace.startswith(("/datherx/", "https://")), f"{contexto}: enlace no absoluto {enlace!r}")
+            runner.exigir(info["scrollW"] <= info["innerW"] + 1, f"{contexto}: desborde horizontal {info['scrollW']} > {info['innerW']}")
+
+        casos = [
+            ("academia/no-existe-x", "/datherx/academia/no-existe-x", "", ""),
+            ("academia/no/existe/mas?origen=1#detalle", "/datherx/academia/no/existe/mas", "?origen=1", "#detalle"),
+            ("academy/no-existe-x", "/datherx/academy/no-existe-x", "", ""),
+            ("academia/arquitectura.html", "/datherx/academia/arquitectura.html", "", ""),
+            ("academy/arquitectura.html", "/datherx/academy/arquitectura.html", "", ""),
+        ]
+        for rel, ruta, query, hash in casos:
+            inicio = len(server.registro)
+            sesion.url(rel)
+            sesion.esperar(
+                "return document.readyState === 'complete' && document.title === 'Página no encontrada — DatherX Academia';",
+                timeout=5.0,
+            )
+            info = datos_404()
+            revisar_404(info, ruta, query, hash, rel)
+            nuevos = server.registro[inicio:]
+            esperada404 = [r for r in nuevos if r[0] == "GET" and r[1].split("?")[0] == ruta and r[2] == 404]
+            runner.exigir(bool(esperada404), f"{rel}: la ruta inexistente no respondió HTTP 404")
+            delega = [r for r in nuevos if r[0] == "GET" and r[1].split("?")[0] == "/datherx/academia/404.html" and r[2] == 200]
+            runner.exigir(bool(delega), f"{rel}: no se solicitó la 404 de Academia con HTTP 200")
+            fallos = [
+                r for r in nuevos
+                if r[2] >= 400 and not (r[0] == "GET" and r[1].split("?")[0] == ruta and r[2] == 404)
+            ]
+            runner.exigir(not fallos, f"{rel}: recursos con error {fallos[:5]}")
+
+        # Acceso directo a la 404 de Academia: HTTP 200 y sin delegación.
+        inicio = len(server.registro)
+        sesion.url("academia/404.html")
+        sesion.esperar("return document.readyState === 'complete' && document.title === 'Página no encontrada — DatherX Academia';")
+        revisar_404(datos_404(), "/datherx/academia/404.html", "", "", "academia/404.html directo")
+        directo = server.registro[inicio:]
+        runner.exigir(all(r[2] < 400 for r in directo), f"academia/404.html directo: respuestas con error {directo[:5]}")
+        runner.exigir(
+            not any(r[1].split("?")[0] == "/datherx/academia/404.html" and r[0] == "GET" for r in directo[1:]),
+            "academia/404.html directo no debe volver a pedirse por fetch",
+        )
+
+        # La 404 de DatherX OS sigue intacta para rutas fuera de Academia.
+        inicio = len(server.registro)
+        sesion.url("no-existe-x")
+        sesion.esperar("return document.readyState === 'complete' && document.title === 'Página no encontrada — DatherX OS';")
+        os404 = sesion.js(
+            "return {titulo: document.title, ruta: location.pathname, main: document.querySelectorAll('main').length, estilo: !!document.querySelector('.caja')};"
+        )
+        runner.exigir(os404["titulo"] == "Página no encontrada — DatherX OS", f"OS 404 alterada: {os404}")
+        runner.exigir(os404["ruta"] == "/datherx/no-existe-x" and os404["main"] == 1 and os404["estilo"], f"OS 404 inesperada: {os404}")
+        nuevos = server.registro[inicio:]
+        runner.exigir(
+            not any(r[1].split("?")[0] == "/datherx/academia/404.html" for r in nuevos),
+            "la 404 de OS no debe pedir la de Academia fuera de sus rutas",
+        )
+        runner.exigir(
+            any(r[1].split("?")[0] == "/datherx/no-existe-x" and r[2] == 404 for r in nuevos),
+            "la ruta inexistente de OS debe responder HTTP 404",
+        )
+
+        # Móvil 500 px: sin desborde y objetivos táctiles ≥44 px.
+        sesion.window(500, 930)
+        sesion.url("academia/no-existe-x")
+        sesion.esperar(
+            "return document.readyState === 'complete' && document.title === 'Página no encontrada — DatherX Academia';",
+            timeout=5.0,
+        )
+        movil = datos_404()
+        runner.exigir(movil["scrollW"] <= movil["innerW"] + 1, f"404 con desborde a 500 px: {movil['scrollW']} > {movil['innerW']}")
+        minimos = sesion.js(
+            """
+            const malos = [];
+            document.querySelectorAll('main a[href], main button').forEach(function (el) {
+              const r = el.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44)) {
+                malos.push((el.textContent || '').trim().slice(0, 30));
+              }
+            });
+            return malos;
+            """
+        )
+        runner.exigir(not minimos, f"objetivos táctiles menores de 44 px en la 404: {minimos}")
+        sesion.window(1280, 900)
+        return f"{len(casos)} rutas de Academia (incluidas antiguas y anidadas) muestran la 404 propia con HTTP 404; directo 200; OS intacta; móvil 500 px OK"
+
+    prueba("404: página propia de Academia, delegación desde OS y rutas antiguas", t_404)
+
     # -------------------------------------------------------------- contraste
     def t_contraste():
         páginas = [
@@ -705,6 +879,7 @@ def main(argv=None) -> int:
             "academia/academy-sin-backend.html", "academia/como-usar-academy.html",
             "academia/circulacion-y-corazon.html", "academia/ruta-de-entrada.html", "index.html",
             "academia/explorar.html", "academia/wiki.html", "academia/linea-temporal.html",
+            "academia/404.html",
         ]
         fallos = []
         for rel in páginas:
@@ -981,6 +1156,7 @@ def main(argv=None) -> int:
             "laboratorios.html", "cambios.html", "mi-aprendizaje.html",
             "agentes-y-busqueda-en-ia.html", "circulacion-y-corazon.html", "disc-informatica.html",
             "como-usar-academy.html", "explorar.html", "wiki.html", "linea-temporal.html",
+            "404.html",
         ]
         fallos = []
         for rel in paginas:
@@ -1741,23 +1917,39 @@ def main(argv=None) -> int:
                 'href="https://datherx.github.io/codice/"' in fuente,
                 "sin JS Laboratorios no enlaza a DatherX Códice",
             )
+            nojs.url("academia/404.html")
+            fuente = nojs._r("GET", "/source")
+            runner.exigir(
+                "Página no encontrada — DatherX Academia" in fuente and "Error 404" in fuente,
+                "sin JS la 404 propia de Academia no se sirve directo",
+            )
+            nojs.url("academia/no-existe-x")
+            fuente = nojs._r("GET", "/source")
+            runner.exigir(
+                "Página no encontrada — DatherX OS" in fuente,
+                "sin JS una ruta inexistente de Academia cae a la 404 de OS",
+            )
         finally:
             try:
                 nojs.cerrar()
             except Exception:
                 pass
             gecko_nojs.cerrar()
-        return "sin JavaScript: artículo, cuaderno, Investigar, stub con enlace visible, Laboratorios con Códice y menú de 6 entradas funcionan"
+        return "sin JavaScript: artículo, cuaderno, Investigar, stub con enlace visible, Laboratorios con Códice, menú de 6 entradas y 404 funcionan"
 
     prueba("Sin JavaScript: lectura y navegación básica", t_sin_javascript)
 
     # ------------------------------------------------------------- red local
     def t_sin_errores_consola_y_red():
         runner.capturar_consola(sesion)
-        fallos_http = [r for r in server.fallos_http() if not r[1].startswith("/favicon.ico")]
+        fallos_http = [
+            r for r in server.fallos_http()
+            if not r[1].startswith("/favicon.ico")
+            and not (r[2] == 404 and r[0] == "GET" and r[1].split("?")[0] in RUTAS_404_ESPERADAS)
+        ]
         runner.exigir(not runner.consola, f"errores de consola/JS: {runner.consola[:5]}")
         runner.exigir(not fallos_http, f"peticiones HTTP >=400: {fallos_http[:8]}")
-        return f"{len(server.registro)} peticiones locales, 0 errores HTTP y 0 errores JS"
+        return f"{len(server.registro)} peticiones locales, 0 errores HTTP inesperados y 0 errores JS"
 
     prueba("Red y consola: sin errores HTTP ni excepciones JS", t_sin_errores_consola_y_red)
 

@@ -1282,3 +1282,204 @@ footer .legal .enlace:hover { color: var(--hueso); }
     content: " (" attr(href) ")"; font-size: .82em; word-break: break-all;
   }
 }
+
+/* ==========================================================================
+   Página 404 propia de Academia (se sirve desde rutas arbitrarias)
+   ========================================================================== */
+
+body.pagina-404 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--onix);
+  background-image:
+    radial-gradient(ellipse 64% 48% at 82% 8%, rgba(201, 162, 39, .12), transparent 64%),
+    radial-gradient(ellipse 52% 44% at 12% 90%, rgba(201, 162, 39, .07), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(242, 240, 235, .05) 1px, transparent 1.2px);
+  background-size: auto, auto, 28px 28px;
+  background-attachment: fixed;
+}
+.error-404 {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(40px, 8vh, 84px) 24px;
+  overflow: hidden;
+}
+.error-404::before {
+  content: "";
+  position: absolute;
+  top: 50%; right: -6%;
+  width: min(560px, 56vw); height: min(560px, 56vw);
+  transform: translateY(-50%);
+  background: url("../assets/constelacion.svg") right center / contain no-repeat;
+  opacity: .34;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 18%, transparent 92%);
+  mask-image: linear-gradient(to left, #000 18%, transparent 92%);
+}
+.error-404-caja {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.error-404-marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 2px 0;
+  color: var(--hueso);
+  font-family: var(--titulo);
+  font-weight: 700;
+  text-decoration: none;
+}
+.error-404-marca img { width: 40px; height: 40px; border-radius: 10px; display: block; }
+.error-404-marca-texto { display: flex; align-items: center; gap: 8px; }
+.error-404-nombre { font-size: 21px; letter-spacing: -.02em; color: var(--hueso); }
+.error-404-nombre b { color: var(--oro-claro); font-weight: 700; }
+.error-404-sub {
+  font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--oro-claro);
+  border: 1px solid rgba(201, 162, 39, .35); background: rgba(201, 162, 39, .08);
+  border-radius: 5px; padding: 3px 7px; line-height: 1.4;
+}
+.error-404-marca:hover .error-404-nombre { color: var(--oro-claro); }
+.error-404-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(26px, 5vh, 46px) 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+}
+.error-404-rotulo::before,
+.error-404-rotulo::after { content: ""; width: 24px; height: 1px; background: rgba(201, 162, 39, .6); }
+.error-404-codigo {
+  margin: 0 0 8px;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: clamp(92px, 21vw, 154px);
+  line-height: .9;
+  letter-spacing: -.055em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(201, 162, 39, .66);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 20px 46px rgba(0, 0, 0, .45);
+}
+@supports not (-webkit-text-stroke: 1px #000) {
+  .error-404-codigo { color: var(--oro); }
+}
+.error-404 h1 {
+  margin: 0 0 16px;
+  font-family: var(--titulo);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  font-size: clamp(28px, 4.6vw, 42px);
+  line-height: 1.12;
+  color: var(--hueso);
+  text-wrap: balance;
+}
+.error-404 h1 em { font-style: normal; color: var(--oro-claro); }
+.error-404-texto {
+  margin: 0 auto 28px;
+  max-width: 48ch;
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+.error-404-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 26px;
+}
+.error-404-acciones .boton { flex: 1 1 210px; max-width: 290px; }
+.error-404-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 4px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.error-404-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 162, 39, .38);
+  text-underline-offset: 3px;
+}
+.error-404-enlaces a:hover,
+.error-404-enlaces a:focus-visible { color: var(--oro-claro); text-decoration-color: var(--oro-claro); }
+.error-404-ecosistema {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+.error-404-ecosistema span { padding: 0 4px; color: rgba(224, 188, 72, .45); }
+.error-404-ecosistema a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  color: var(--gris);
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 188, 72, .25);
+  text-underline-offset: 3px;
+}
+.error-404-ecosistema a:hover,
+.error-404-ecosistema a:focus-visible { color: var(--oro-claro); text-decoration-color: var(--oro-claro); }
+.error-404-pie {
+  margin: 18px 0 0;
+  padding-top: 18px;
+  width: 100%;
+  border-top: 1px solid var(--linea);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+@media (max-width: 620px) {
+  .error-404::before { right: -34%; width: 420px; height: 420px; opacity: .24; }
+  .error-404 { padding: 38px 20px; }
+}
+@media (max-width: 560px) {
+  .error-404-acciones .boton { flex-basis: 100%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pagina-404 a,
+  body.pagina-404 .boton { transition: none; }
+}
+@media print {
+  body.pagina-404 { background: #fff !important; color: #111; }
+  .error-404 { padding: 24px 0; }
+  .error-404::before { display: none; }
+  .error-404-codigo { color: #111; -webkit-text-stroke: 0; text-shadow: none; }
+  .error-404 h1, .error-404-rotulo, .error-404-texto, .error-404-pie { color: #111; }
+  .error-404-acciones, .error-404-enlaces, .error-404-ecosistema { display: none !important; }
+}

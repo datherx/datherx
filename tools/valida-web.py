@@ -261,9 +261,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     errores: list[str] = []
-    for prohibida in (WEB / "academia" / "arquitectura.html", WEB / "academy" / "arquitectura.html"):
+    for prohibida in (
+        WEB / "academia" / "arquitectura.html",
+        WEB / "academy" / "arquitectura.html",
+        WEB / "academy" / "404.html",
+    ):
         if prohibida.exists():
-            errores.append(f"{prohibida.relative_to(RAIZ)}: la página de arquitectura no debe publicarse")
+            errores.append(f"{prohibida.relative_to(RAIZ)}: no debe publicarse")
     ids: dict[Path, set[str]] = {}
     contenidos: dict[Path, str] = {}
     enlaces_internos = 0
@@ -292,7 +296,12 @@ def main(argv: list[str] | None = None) -> int:
 
         robots_meta = re.search(r'<meta\b[^>]*name="robots"[^>]*content="([^"]*)"', s, re.I)
         es_noindex = bool(robots_meta and "noindex" in robots_meta.group(1).lower())
-        if p.name != "404.html":
+        if p.name == "404.html":
+            if not es_noindex:
+                errores.append(f"{rel}: la página 404 debe llevar noindex")
+            if re.search(r'<link\b[^>]*rel="canonical"', s, re.I):
+                errores.append(f"{rel}: una página 404 no debe llevar canonical")
+        else:
             canon = re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"', s, re.I)
             esperado = url_esperada(p)
             if not canon:

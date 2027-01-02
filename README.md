@@ -25,7 +25,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 | `academy/` | Fichas Markdown de DatherX Academia: `fichas/**/*.md`, `esquema.md`, `plantilla.md` y documentación interna (`vision.md`, `arquitectura.md`). |
 | `tools/genera-academy.py` | Generador y validador de Academia (Python estándar, sin Node). Regenera HTML, catálogo, grafo y sitemap; `--check` valida sin escribir. |
 | `tools/valida-web.py` | Valida enlaces internos, anclas, sitemap, canonical, descripciones y JSON-LD del sitio. |
-| `web/` | Sitio público en GitHub Pages (incluye `web/academia/` generado y `web/academy/` con redirecciones de la ruta antigua). `./serve.sh` levanta `http://127.0.0.1:8080` localmente. `web/_headers` solo lo aplica Cloudflare Pages; GitHub Pages lo ignora. |
+| `web/` | Sitio público en GitHub Pages (incluye `web/academia/` generado con la 404 propia, `web/academy/` con redirecciones de la ruta antigua y `web/404.html` de DatherX OS, que delega las rutas de Academia). `./serve.sh` levanta `http://127.0.0.1:8080` localmente. `web/_headers` solo lo aplica Cloudflare Pages; GitHub Pages lo ignora. |
 | `kernel/` | Esqueleto de kernel x86_64 para Limine. En pausa. |
 | `.github/workflows/build-iso.yml` | Compila la ISO gratis en GitHub Actions (contenedor Debian 13). |
 | `.github/workflows/pages.yml` | Valida y publica `web/` en GitHub Pages al hacer push a `main`. |
@@ -49,7 +49,7 @@ Los artículos fuente están en `academy/fichas/**/*.md` (**193 fichas en 15 mat
 - **Mi aprendizaje** (`mi-aprendizaje.html`): mochila local única (progreso, investigaciones, prácticas, rutas, notas, borradores y, si existe, avance de Códice) y respaldo general v2 compatible con v1.
 - **Cambios curados** (`cambios.html`): hitos del sitio con fecha.
 
-La marca visible del sitio es **DatherX Academia**; la ruta pública es `/academia/`, las direcciones antiguas `/academy/` redirigen a la nueva ruta y los slugs de artículos y las claves internas `datherx_academy_*` se conservan para no romper enlaces ni datos guardados.
+La marca visible del sitio es **DatherX Academia**; la ruta pública es `/academia/`, las direcciones antiguas `/academy/` redirigen a la nueva ruta y los slugs de artículos y las claves internas `datherx_academy_*` se conservan para no romper enlaces ni datos guardados. Las rutas inexistentes de Academia muestran su propia página 404 (`web/academia/404.html`, `noindex`), inyectada desde la 404 del sitio sin cambiar la URL ni el estado HTTP; sin JavaScript se muestra la 404 de DatherX OS.
 
 El HTML se genera con Python estándar:
 
