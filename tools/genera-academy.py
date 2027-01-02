@@ -1912,8 +1912,8 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 <section class="cabecera-seccion">
   <div class="env">
     <div class="rotulo">Laboratorios</div>
-    <h1>DatherX Códice: práctica interactiva, sin conexión</h1>
-    <p><strong>DatherX Códice ya está publicado.</strong> Es el laboratorio de práctica de DatherX Academia: ejercicios por disciplina que se ejecutan en tu navegador, con el avance guardado solo en este dispositivo. El primer módulo es <strong>Códice · Informática · Nivel 1</strong>, con 16 ejercicios conectados a las fichas de nivel inicial.</p>
+    <h1>DatherX Códice: práctica interactiva en tu navegador</h1>
+    <p><strong>DatherX Códice ya está publicado.</strong> Es el laboratorio de práctica de DatherX Academia: ejercicios por disciplina que se ejecutan en tu navegador, con el avance guardado solo en este dispositivo. El primer módulo es <strong>Códice · Informática · Nivel 1</strong>, con 16 ejercicios conectados a las fichas de nivel inicial. La web publicada necesita internet para abrirse; durante el uso no hace peticiones de red.</p>
     <div class="acciones">
       <a class="boton" href="https://datherx.github.io/codice/">Abrir DatherX Códice →</a>
       <a class="boton secundario" href="#como-funciona">Cómo funciona</a>
@@ -1967,7 +1967,8 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
           <li>Brython 3.15.1 vendorizado con su licencia BSD-3-Clause.</li>
           <li>El sandbox solo permite scripts; el iframe no comparte origen con la app.</li>
           <li>Si un ejercicio entra en un bucle infinito, se corta a los 5 segundos.</li>
-          <li>Se sirve por HTTPS desde GitHub Pages; abrirlo con <code>file://</code> no basta para el sandbox.</li>
+          <li>La web publicada se sirve por HTTPS desde GitHub Pages y necesita internet para abrirse; abrirla con <code>file://</code> no basta para el sandbox.</li>
+          <li>Para usarlo sin conexión, descarga el repositorio y ejecuta <code>./serve.sh</code> (HTTP local con Python 3); no requiere internet durante el uso.</li>
         </ul>
       </div>
       <div class="bloque oro">
@@ -2027,7 +2028,7 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 """
     return envolver_pagina(
         titulo="Laboratorios — DatherX Códice — DatherX Academia",
-        descripcion="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.",
+        descripcion="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, con avance local y exportación JSON. La web publicada necesita internet para abrirse; para uso sin conexión se sirve una copia local con ./serve.sh.",
         canonical_rel="academia/laboratorios.html",
         cuerpo_html=cuerpo,
         activo="laboratorios",
@@ -2036,6 +2037,11 @@ def render_laboratorios(fichas: list[dict[str, Any]]) -> str:
 
 def render_cambios(fichas: list[dict[str, Any]]) -> str:
     hitos = [
+        (
+            "2027-01-01",
+            "Aclaración honesta del uso sin conexión",
+            "Se corrigieron los textos que presentaban la web publicada como «sin conexión»: Academia, Códice y MONARCA necesitan internet para abrirse y no hacen peticiones de red propias durante el uso. La copia de Academia en la ISO de DatherX OS se lee sin conexión; Códice se sirve localmente con ./serve.sh y MONARCA se abre desde una copia local. Sin cambios de funcionamiento ni de contenido de las fichas.",
+        ),
         (
             "2027-01-01",
             "Nueva dirección /datherx/academia/ y nivelación de las 15 materias",
@@ -2795,7 +2801,7 @@ def render_portada(fichas: list[dict[str, Any]]) -> str:
     {bloque_rutas}
 
     <div class="nota" style="margin-top:22px">
-      <strong>Laboratorios · DatherX Códice ya está publicado.</strong> 16 ejercicios interactivos de Informática Nivel 1 para practicar en el navegador, sin conexión ni cuentas. <a class="enlace" href="https://datherx.github.io/codice/">Abrir Códice →</a> · <a class="enlace" href="laboratorios.html">Qué incluye</a> · <a class="enlace" href="practicas.html">Prácticas guiadas</a>
+      <strong>Laboratorios · DatherX Códice ya está publicado.</strong> 16 ejercicios interactivos de Informática Nivel 1 para practicar en el navegador, sin cuentas ni backend. La web publicada necesita internet para abrirse; para uso sin conexión, descarga el repositorio y ejecuta <code>./serve.sh</code>. <a class="enlace" href="https://datherx.github.io/codice/">Abrir Códice →</a> · <a class="enlace" href="laboratorios.html">Qué incluye</a> · <a class="enlace" href="practicas.html">Prácticas guiadas</a>
     </div>
 
     <div id="cuaderno-resumen" class="nota oculto" style="margin-top:22px">

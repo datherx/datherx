@@ -72,7 +72,7 @@
     <p class="entrada">Qué decisiones permitieron publicar Academia como sitio estático, sin cuentas ni base de datos, y cómo se comprueba que el contenido y el HTML siguen sincronizados.</p>
     <div class="meta-grid">
       <div class="meta-item"><span>Tema</span><strong>Sitios estáticos y mejora progresiva</strong></div>
-      <div class="meta-item"><span>Última revisión</span><strong>2026-12-13</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2027-01-01</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Experiencia registrada</strong></div>
       <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 4 min</strong></div>
       <div class="meta-item"><span>Origen verificable</span><strong>DatherX Academia · primera versión pública (<a class="enlace" href="https://github.com/datherx/datherx/commit/8552e16" rel="noopener noreferrer">8552e16</a>)</strong></div><div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/casos-datherx/academy-sin-backend.md" rel="noopener noreferrer">academy/fichas/casos-datherx/academy-sin-backend.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/casos-datherx/academy-sin-backend.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
@@ -94,7 +94,7 @@
 <p>Al mismo tiempo, la web de DatherX ya se publicaba como sitio estático en GitHub Pages. Añadir un servidor solo para Academia habría creado dos sistemas que mantener, dos formas de autenticación y un costo innecesario para una primera versión.</p>
 <h2 id="la-decision">La decisión</h2>
 <p>En lugar de construir una plataforma grande, se eligió una cadena sencilla:</p>
-<div class="tabla-env"><table><thead><tr><th>Capa</th><th>Qué se usa</th><th>Qué evita</th></tr></thead><tbody><tr><td>Contenido</td><td>Markdown con metadatos en <code>academy/fichas/</code></td><td>Editar HTML a mano y perder la fuente</td></tr><tr><td>Generación</td><td><code>tools/genera-academy.py</code>, solo librería estándar de Python</td><td>Dependencias, servidores y bases de datos</td></tr><tr><td>Presentación</td><td>HTML y CSS estáticos en <code>web/academia/</code></td><td>Depender de JavaScript para leer</td></tr><tr><td>Mejora</td><td>JavaScript opcional para filtros, copiar y cuaderno local</td><td>Funciones que se rompen sin conexión</td></tr><tr><td>Publicación</td><td>GitHub Pages sobre archivos ya generados</td><td>Un backend que haya que operar</td></tr></tbody></table></div>
+<div class="tabla-env"><table><thead><tr><th>Capa</th><th>Qué se usa</th><th>Qué evita</th></tr></thead><tbody><tr><td>Contenido</td><td>Markdown con metadatos en <code>academy/fichas/</code></td><td>Editar HTML a mano y perder la fuente</td></tr><tr><td>Generación</td><td><code>tools/genera-academy.py</code>, solo librería estándar de Python</td><td>Dependencias, servidores y bases de datos</td></tr><tr><td>Presentación</td><td>HTML y CSS estáticos en <code>web/academia/</code></td><td>Depender de JavaScript para leer</td></tr><tr><td>Mejora</td><td>JavaScript opcional para filtros, copiar y cuaderno local</td><td>Funciones que dependen de un servidor remoto</td></tr><tr><td>Publicación</td><td>GitHub Pages sobre archivos ya generados</td><td>Un backend que haya que operar</td></tr></tbody></table></div>
 <p>El generador lee cada ficha, valida sus metadatos y produce el HTML, un <code>catalogo.json</code> y la entrada correspondiente en <code>sitemap.xml</code>. El HTML generado se guarda en el repositorio, porque GitHub Pages sirve archivos, no ejecuta el generador en cada visita.</p>
 <p>Ese guardado tiene un riesgo evidente: si alguien cambia una ficha y olvida regenerar, la web queda desactualizada. Para eso existe la comprobación.</p>
 <h2 id="como-se-comprueba">Cómo se comprueba</h2>
@@ -122,7 +122,7 @@
 <h2 id="la-misma-idea-fuera-de-la-informatica">La misma idea fuera de la informática</h2>
 <p>Piensa en un catálogo impreso de una biblioteca:</p>
 <ul>
-<li>El catálogo puede leerse sin electricidad, sin conexión y sin preguntar a nadie.</li>
+<li>Un catálogo impreso puede leerse sin electricidad, sin servidor y sin conexión a internet.</li>
 <li>Es barato de reproducir y fácil de archivar.</li>
 <li>Pero no se actualiza solo cuando llega un libro nuevo: alguien tiene que reimprimirlo.</li>
 </ul>

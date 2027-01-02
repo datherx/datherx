@@ -6,7 +6,7 @@ disciplina: Metodología de la investigación
 tema: Recorrido inicial sugerido
 nivel: inicial
 estado: propuesta
-fecha_revision: 2026-12-28
+fecha_revision: 2027-01-01
 resumen: Un orden posible para las primeras seis fichas, con la razón de cada paso y lo que deberías poder hacer al final. Es una sugerencia, no un requisito.
 prerrequisitos:
   - Ninguno. No hace falta saber programar ni tener equipo especial.
@@ -92,7 +92,7 @@ Esta ruta se escribió cuando Academia tenía trece fichas. Hoy hay más fichas 
 - **Aprender (`aprender.html`)** calcula rutas con los prerrequisitos declarados; esta ruta de seis pasos puede servir como calentamiento, pero no reemplaza esa guía.
 - **Investigar (`investigar.html`)** ordena preguntas con fuentes y estados, y guarda notas y borradores locales.
 - **Prácticas (`practicas.html`)** reúne las prácticas de bajo riesgo y su cuaderno local.
-- **Laboratorios (`laboratorios.html`)** presenta **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se abren en el navegador sin conexión.
+- **Laboratorios (`laboratorios.html`)** presenta **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se abren en el navegador. La web publicada necesita internet para abrirse; para usarlo sin conexión se sirve una copia local con `./serve.sh`.
 - **Mi aprendizaje (`mi-aprendizaje.html`)** reúne tu progreso y el respaldo general, incluido el avance de Códice si existe.
 
 ## La analogía y su límite

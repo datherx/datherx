@@ -6,7 +6,7 @@ disciplina: Informática
 tema: Sitios estáticos y mejora progresiva
 nivel: intermedio
 estado: experiencia
-fecha_revision: 2026-12-13
+fecha_revision: 2027-01-01
 proyecto: DatherX Academia
 version: primera versión pública
 commit: 8552e16
@@ -55,7 +55,7 @@ En lugar de construir una plataforma grande, se eligió una cadena sencilla:
 | Contenido | Markdown con metadatos en `academy/fichas/` | Editar HTML a mano y perder la fuente |
 | Generación | `tools/genera-academy.py`, solo librería estándar de Python | Dependencias, servidores y bases de datos |
 | Presentación | HTML y CSS estáticos en `web/academia/` | Depender de JavaScript para leer |
-| Mejora | JavaScript opcional para filtros, copiar y cuaderno local | Funciones que se rompen sin conexión |
+| Mejora | JavaScript opcional para filtros, copiar y cuaderno local | Funciones que dependen de un servidor remoto |
 | Publicación | GitHub Pages sobre archivos ya generados | Un backend que haya que operar |
 
 El generador lee cada ficha, valida sus metadatos y produce el HTML, un `catalogo.json` y la entrada correspondiente en `sitemap.xml`. El HTML generado se guarda en el repositorio, porque GitHub Pages sirve archivos, no ejecuta el generador en cada visita.
@@ -97,7 +97,7 @@ Si alguna de esas necesidades aparece de verdad, se puede evaluar una solución.
 
 Piensa en un catálogo impreso de una biblioteca:
 
-- El catálogo puede leerse sin electricidad, sin conexión y sin preguntar a nadie.
+- Un catálogo impreso puede leerse sin electricidad, sin servidor y sin conexión a internet.
 - Es barato de reproducir y fácil de archivar.
 - Pero no se actualiza solo cuando llega un libro nuevo: alguien tiene que reimprimirlo.
 

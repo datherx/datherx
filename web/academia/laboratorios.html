@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Laboratorios — DatherX Códice — DatherX Academia</title>
-<meta name="description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.">
+<meta name="description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, con avance local y exportación JSON. La web publicada necesita internet para abrirse; para uso sin conexión se sirve una copia local con ./serve.sh.">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="https://datherx.github.io/datherx/academia/laboratorios.html">
 <meta name="robots" content="index, follow">
@@ -14,13 +14,13 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://datherx.github.io/datherx/academia/laboratorios.html">
 <meta property="og:title" content="Laboratorios — DatherX Códice — DatherX Academia">
-<meta property="og:description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.">
+<meta property="og:description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, con avance local y exportación JSON. La web publicada necesita internet para abrirse; para uso sin conexión se sirve una copia local con ./serve.sh.">
 <meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Laboratorios — DatherX Códice — DatherX Academia">
-<meta name="twitter:description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, con avance local y exportación JSON.">
+<meta name="twitter:description" content="DatherX Códice ya está publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, con avance local y exportación JSON. La web publicada necesita internet para abrirse; para uso sin conexión se sirve una copia local con ./serve.sh.">
 <meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -62,8 +62,8 @@
 <section class="cabecera-seccion">
   <div class="env">
     <div class="rotulo">Laboratorios</div>
-    <h1>DatherX Códice: práctica interactiva, sin conexión</h1>
-    <p><strong>DatherX Códice ya está publicado.</strong> Es el laboratorio de práctica de DatherX Academia: ejercicios por disciplina que se ejecutan en tu navegador, con el avance guardado solo en este dispositivo. El primer módulo es <strong>Códice · Informática · Nivel 1</strong>, con 16 ejercicios conectados a las fichas de nivel inicial.</p>
+    <h1>DatherX Códice: práctica interactiva en tu navegador</h1>
+    <p><strong>DatherX Códice ya está publicado.</strong> Es el laboratorio de práctica de DatherX Academia: ejercicios por disciplina que se ejecutan en tu navegador, con el avance guardado solo en este dispositivo. El primer módulo es <strong>Códice · Informática · Nivel 1</strong>, con 16 ejercicios conectados a las fichas de nivel inicial. La web publicada necesita internet para abrirse; durante el uso no hace peticiones de red.</p>
     <div class="acciones">
       <a class="boton" href="https://datherx.github.io/codice/">Abrir DatherX Códice →</a>
       <a class="boton secundario" href="#como-funciona">Cómo funciona</a>
@@ -117,7 +117,8 @@
           <li>Brython 3.15.1 vendorizado con su licencia BSD-3-Clause.</li>
           <li>El sandbox solo permite scripts; el iframe no comparte origen con la app.</li>
           <li>Si un ejercicio entra en un bucle infinito, se corta a los 5 segundos.</li>
-          <li>Se sirve por HTTPS desde GitHub Pages; abrirlo con <code>file://</code> no basta para el sandbox.</li>
+          <li>La web publicada se sirve por HTTPS desde GitHub Pages y necesita internet para abrirse; abrirla con <code>file://</code> no basta para el sandbox.</li>
+          <li>Para usarlo sin conexión, descarga el repositorio y ejecuta <code>./serve.sh</code> (HTTP local con Python 3); no requiere internet durante el uso.</li>
         </ul>
       </div>
       <div class="bloque oro">

@@ -72,9 +72,9 @@
     <p class="entrada">Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.</p>
     <div class="meta-grid">
       <div class="meta-item"><span>Tema</span><strong>Uso de Academia</strong></div>
-      <div class="meta-item"><span>Última revisión</span><strong>2026-12-28</strong></div>
+      <div class="meta-item"><span>Última revisión</span><strong>2027-01-01</strong></div>
       <div class="meta-item"><span>Estado del contenido</span><strong>Verificado</strong></div>
-      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 6 min</strong></div>
+      <div class="meta-item"><span>Tiempo de lectura</span><strong>≈ 7 min</strong></div>
       <div class="meta-item"><span>Procedencia</span><strong><a class="enlace" href="https://github.com/datherx/datherx/blob/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">academy/fichas/fundamentos/como-usar-academy.md</a></strong></div><div class="meta-item"><span>Historial</span><strong><a class="enlace" href="https://github.com/datherx/datherx/commits/main/academy/fichas/fundamentos/como-usar-academy.md" rel="noopener noreferrer">Cambios en Git</a></strong></div>
     </div>
   </div>
@@ -83,7 +83,7 @@
 <div class="env">
   <div class="cuerpo-ficha">
     <article class="contenido">
-      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#no-hay-un-orden-obligatorio">No hay un orden obligatorio</a></li><li><a href="#las-secciones-de-academia">Las secciones de Academia</a></li><li><a href="#como-leer-un-articulo">Cómo leer un artículo</a></li><li><a href="#que-significan-los-estados">Qué significan los estados</a></li><li><a href="#el-cuaderno-local-es-opcional">El cuaderno local es opcional</a></li><li><a href="#atajos-para-moverte-por-academia">Atajos para moverte por Academia</a></li><li><a href="#una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</a></li><li><a href="#como-saber-si-avanzaste">Cómo saber si avanzaste</a></li><li><a href="#si-algo-falta-o-esta-mal">Si algo falta o está mal</a></li><li><a href="#lo-que-academia-no-decide-por-ti">Lo que Academia no decide por ti</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
+      <nav class="indice-ficha" aria-label="Contenido del artículo"><h2>En este artículo</h2><ol><li><a href="#no-hay-un-orden-obligatorio">No hay un orden obligatorio</a></li><li><a href="#las-secciones-de-academia">Las secciones de Academia</a></li><li><a href="#leer-sin-conexion">Leer sin conexión</a></li><li><a href="#como-leer-un-articulo">Cómo leer un artículo</a></li><li><a href="#que-significan-los-estados">Qué significan los estados</a></li><li><a href="#el-cuaderno-local-es-opcional">El cuaderno local es opcional</a></li><li><a href="#atajos-para-moverte-por-academia">Atajos para moverte por Academia</a></li><li><a href="#una-primera-sesion-de-30-minutos">Una primera sesión de 30 minutos</a></li><li><a href="#como-saber-si-avanzaste">Cómo saber si avanzaste</a></li><li><a href="#si-algo-falta-o-esta-mal">Si algo falta o está mal</a></li><li><a href="#lo-que-academia-no-decide-por-ti">Lo que Academia no decide por ti</a></li><li><a href="#como-comprobar-lo-aprendido">Cómo comprobar lo aprendido</a></li></ol></nav>
       <h2 id="no-hay-un-orden-obligatorio">No hay un orden obligatorio</h2>
 <p>Academia no te pide empezar por informática ni terminar todas las fichas. Puedes entrar por donde tengas una pregunta real:</p>
 <ul>
@@ -99,11 +99,18 @@
 <li><strong>Aprender (<code>aprender.html</code>):</strong> constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.</li>
 <li><strong>Investigar (<code>investigar.html</code>):</strong> proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.</li>
 <li><strong>Prácticas (<code>practicas.html</code>):</strong> prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.</li>
-<li><strong>Laboratorios (<code>laboratorios.html</code>):</strong> portada de <strong>DatherX Códice</strong>, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, en &lt;https://datherx.github.io/codice/&gt;.</li>
+<li><strong>Laboratorios (<code>laboratorios.html</code>):</strong> portada de <strong>DatherX Códice</strong>, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, en &lt;https://datherx.github.io/codice/&gt;. La web publicada necesita internet para abrirse; para usarlo sin conexión, descarga el repositorio y ejecuta <code>./serve.sh</code>.</li>
 <li><strong>Mi aprendizaje (<code>mi-aprendizaje.html</code>):</strong> resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON, que incluye también el avance de Códice si existe.</li>
 <li><strong>Cambios curados (<code>cambios.html</code>):</strong> hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.</li>
 </ul>
 <p>Las direcciones antiguas de Explorar, Wiki, Genealogía, Conexiones y Línea temporal se conservan solo como avisos con enlace, porque esas tareas ahora viven en Inicio, Aprender, Investigar y Cambios curados. Los datos públicos del catálogo siguen en <code>catalogo.json</code>, <code>grafo.json</code>, <code>rutas.json</code>, <code>indice.json</code> y <code>experiencias.json</code>.</p>
+<h2 id="leer-sin-conexion">Leer sin conexión</h2>
+<p>La web publicada de Academia necesita internet para abrirse la primera vez. Durante la lectura no hace peticiones externas, y sin JavaScript las fichas siguen siendo legibles. Para usar Academia sin conexión tienes dos caminos:</p>
+<ul>
+<li><strong>Copia incluida en DatherX OS 0.4.0:</strong> la ISO «Obsidiana» trae Academia para leer sin red desde el menú Aprende.</li>
+<li><strong>Copia local del repositorio:</strong> descarga <code>datherx/datherx</code> y sirve la carpeta <code>web/</code> con un servidor local, por ejemplo <code>cd web &amp;&amp; python3 -m http.server 8000</code>, y abre <code>http://127.0.0.1:8000/academia/</code>. Ese servidor usa solo Python 3 y no necesita internet; abrir los HTML con <code>file://</code> deja sin cargar las funciones que leen JSON.</li>
+</ul>
+<p>Códice, el laboratorio interactivo, se explica en <a href="laboratorios.html" class="enlace">Laboratorios</a>: su web publicada también necesita internet para abrirse y su copia local se sirve con <code>./serve.sh</code>.</p>
 <h2 id="como-leer-un-articulo">Cómo leer un artículo</h2>
 <p>Cada ficha muestra cuatro insignias:</p>
 <div class="tabla-env"><table><thead><tr><th>Insignia</th><th>Qué te dice</th></tr></thead><tbody><tr><td><strong>Tipo</strong></td><td>Si es un fundamento, un caso, una disciplina, una conexión o una práctica</td></tr><tr><td><strong>Disciplina</strong></td><td>El área principal desde la que se aborda el tema</td></tr><tr><td><strong>Nivel</strong></td><td>Inicial, intermedio o profundo</td></tr><tr><td><strong>Estado</strong></td><td>Qué tan comprobado está lo que estás leyendo</td></tr></tbody></table></div>

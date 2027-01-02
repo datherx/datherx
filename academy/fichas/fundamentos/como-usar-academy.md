@@ -6,7 +6,7 @@ disciplina: Metodología de la investigación
 tema: Uso de Academia
 nivel: inicial
 estado: verificado
-fecha_revision: 2026-12-28
+fecha_revision: 2027-01-01
 resumen: Una guía breve para entrar a Academia desde cualquier interés, usar sus secciones sin perderte, leer un artículo con criterio y comprobar tu avance sin depender de un orden obligatorio.
 prerrequisitos:
   - Ninguno (puedes empezar por cualquier ficha)
@@ -48,11 +48,20 @@ Academia se organiza en seis entradas principales y varias páginas de apoyo. To
 - **Aprender (`aprender.html`):** constructor de rutas por prerrequisitos y rutas sugeridas por disciplina.
 - **Investigar (`investigar.html`):** proceso de diez pasos y mesa de investigación con editor de fuentes y estados, notas libres, borradores de artículo y apoyo opcional de IA.
 - **Prácticas (`practicas.html`):** prácticas de bajo riesgo con su cuaderno local y reglas de seguridad.
-- **Laboratorios (`laboratorios.html`):** portada de **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador sin conexión, en <https://datherx.github.io/codice/>.
+- **Laboratorios (`laboratorios.html`):** portada de **DatherX Códice**, ya publicado: 16 ejercicios interactivos de Informática Nivel 1 que se ejecutan en el navegador, en <https://datherx.github.io/codice/>. La web publicada necesita internet para abrirse; para usarlo sin conexión, descarga el repositorio y ejecuta `./serve.sh`.
 - **Mi aprendizaje (`mi-aprendizaje.html`):** resumen de tu progreso, investigaciones, prácticas, notas, borradores y el respaldo general en JSON, que incluye también el avance de Códice si existe.
 - **Cambios curados (`cambios.html`):** hitos del sitio con fecha, sin fechas automáticas ni listado por artículo.
 
 Las direcciones antiguas de Explorar, Wiki, Genealogía, Conexiones y Línea temporal se conservan solo como avisos con enlace, porque esas tareas ahora viven en Inicio, Aprender, Investigar y Cambios curados. Los datos públicos del catálogo siguen en `catalogo.json`, `grafo.json`, `rutas.json`, `indice.json` y `experiencias.json`.
+
+## Leer sin conexión
+
+La web publicada de Academia necesita internet para abrirse la primera vez. Durante la lectura no hace peticiones externas, y sin JavaScript las fichas siguen siendo legibles. Para usar Academia sin conexión tienes dos caminos:
+
+- **Copia incluida en DatherX OS 0.4.0:** la ISO «Obsidiana» trae Academia para leer sin red desde el menú Aprende.
+- **Copia local del repositorio:** descarga `datherx/datherx` y sirve la carpeta `web/` con un servidor local, por ejemplo `cd web && python3 -m http.server 8000`, y abre `http://127.0.0.1:8000/academia/`. Ese servidor usa solo Python 3 y no necesita internet; abrir los HTML con `file://` deja sin cargar las funciones que leen JSON.
+
+Códice, el laboratorio interactivo, se explica en [Laboratorios](laboratorios.html): su web publicada también necesita internet para abrirse y su copia local se sirve con `./serve.sh`.
 
 ## Cómo leer un artículo
 
